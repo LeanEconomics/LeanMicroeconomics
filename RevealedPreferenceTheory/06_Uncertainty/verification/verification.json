@@ -1,0 +1,2422 @@
+{
+  "checked_at_utc": "2026-12-25T10:52:20.139335+00:00",
+  "theorems": 173,
+  "module_theorems": {
+    "CEUncertainty/ObjectiveData.lean": 6,
+    "CEUncertainty/ExpectedLotteries.lean": 13,
+    "CEUncertainty/ObjectiveFirstOrder.lean": 11,
+    "CEUncertainty/ObjectiveSAREU.lean": 20,
+    "CEUncertainty/ObjectiveClaims.lean": 11,
+    "CEUncertainty/EpsteinTest.lean": 16,
+    "CEUncertainty/RationalCertificate.lean": 3,
+    "CEUncertainty/SubjectiveUtility.lean": 11,
+    "CEUncertainty/ActBasics.lean": 17,
+    "CEUncertainty/CompleteClass.lean": 22,
+    "CEUncertainty/MonotoneContent.lean": 9,
+    "CEUncertainty/PriorDependent.lean": 18,
+    "CEUncertainty/PriorCertaintyInclusive.lean": 16
+  },
+  "audited_declarations": 243,
+  "declarations": [
+    {
+      "name": "CE.Uncertainty.probSimplex",
+      "kind": "def",
+      "module": "CEUncertainty/ObjectiveData.lean"
+    },
+    {
+      "name": "CE.Uncertainty.StateDataset",
+      "kind": "abbrev",
+      "module": "CEUncertainty/ObjectiveData.lean"
+    },
+    {
+      "name": "CE.Uncertainty.IsRiskAverseUtility",
+      "kind": "structure",
+      "module": "CEUncertainty/ObjectiveData.lean"
+    },
+    {
+      "name": "CE.Uncertainty.IsRiskAverseUtility.mk",
+      "kind": "constructor",
+      "module": "CEUncertainty/ObjectiveData.lean"
+    },
+    {
+      "name": "CE.Uncertainty.IsRiskAverseUtility.strictMono",
+      "kind": "projection",
+      "module": "CEUncertainty/ObjectiveData.lean"
+    },
+    {
+      "name": "CE.Uncertainty.IsRiskAverseUtility.concave",
+      "kind": "projection",
+      "module": "CEUncertainty/ObjectiveData.lean"
+    },
+    {
+      "name": "CE.Uncertainty.isRiskAverseUtility_id",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveData.lean"
+    },
+    {
+      "name": "CE.Uncertainty.expectedUtility",
+      "kind": "def",
+      "module": "CEUncertainty/ObjectiveData.lean"
+    },
+    {
+      "name": "CE.Uncertainty.EURationalizes",
+      "kind": "def",
+      "module": "CEUncertainty/ObjectiveData.lean"
+    },
+    {
+      "name": "CE.Uncertainty.SEURationalizable",
+      "kind": "def",
+      "module": "CEUncertainty/ObjectiveData.lean"
+    },
+    {
+      "name": "CE.Uncertainty.riskNeutral",
+      "kind": "def",
+      "module": "CEUncertainty/ObjectiveData.lean"
+    },
+    {
+      "name": "CE.Uncertainty.Balanced",
+      "kind": "def",
+      "module": "CEUncertainty/ObjectiveData.lean"
+    },
+    {
+      "name": "CE.Uncertainty.DoublyBalanced",
+      "kind": "def",
+      "module": "CEUncertainty/ObjectiveData.lean"
+    },
+    {
+      "name": "CE.Uncertainty.Descending",
+      "kind": "def",
+      "module": "CEUncertainty/ObjectiveData.lean"
+    },
+    {
+      "name": "CE.Uncertainty.SAREU",
+      "kind": "def",
+      "module": "CEUncertainty/ObjectiveData.lean"
+    },
+    {
+      "name": "CE.Uncertainty.SARSEU",
+      "kind": "def",
+      "module": "CEUncertainty/ObjectiveData.lean"
+    },
+    {
+      "name": "CE.Uncertainty.SARSEUPrinted",
+      "kind": "def",
+      "module": "CEUncertainty/ObjectiveData.lean"
+    },
+    {
+      "name": "CE.Uncertainty.sum_eq_of_card_eq",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveData.lean"
+    },
+    {
+      "name": "CE.Uncertainty.card_eq_sum_indicator",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveData.lean"
+    },
+    {
+      "name": "CE.Uncertainty.prod_div_le_one_iff",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveData.lean"
+    },
+    {
+      "name": "CE.Uncertainty.sum_two_change",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveData.lean"
+    },
+    {
+      "name": "CE.Uncertainty.exists_two_change",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveData.lean"
+    },
+    {
+      "name": "CE.Uncertainty.Lottery",
+      "kind": "abbrev",
+      "module": "CEUncertainty/ExpectedLotteries.lean"
+    },
+    {
+      "name": "CE.Uncertainty.IsExpectedUtility",
+      "kind": "def",
+      "module": "CEUncertainty/ExpectedLotteries.lean"
+    },
+    {
+      "name": "CE.Uncertainty.lotteryMix",
+      "kind": "def",
+      "module": "CEUncertainty/ExpectedLotteries.lean"
+    },
+    {
+      "name": "CE.Uncertainty.Independence",
+      "kind": "def",
+      "module": "CEUncertainty/ExpectedLotteries.lean"
+    },
+    {
+      "name": "CE.Uncertainty.sum_lotteryMix",
+      "kind": "theorem",
+      "module": "CEUncertainty/ExpectedLotteries.lean"
+    },
+    {
+      "name": "CE.Uncertainty.IsExpectedUtility.isPreference",
+      "kind": "theorem",
+      "module": "CEUncertainty/ExpectedLotteries.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_1_independence",
+      "kind": "theorem",
+      "module": "CEUncertainty/ExpectedLotteries.lean"
+    },
+    {
+      "name": "CE.Uncertainty.Independence.strict",
+      "kind": "theorem",
+      "module": "CEUncertainty/ExpectedLotteries.lean"
+    },
+    {
+      "name": "CE.Uncertainty.sureLottery",
+      "kind": "def",
+      "module": "CEUncertainty/ExpectedLotteries.lean"
+    },
+    {
+      "name": "CE.Uncertainty.uniformThree",
+      "kind": "def",
+      "module": "CEUncertainty/ExpectedLotteries.lean"
+    },
+    {
+      "name": "CE.Uncertainty.example_8_1",
+      "kind": "theorem",
+      "module": "CEUncertainty/ExpectedLotteries.lean"
+    },
+    {
+      "name": "CE.Uncertainty.example_8_1_independence",
+      "kind": "theorem",
+      "module": "CEUncertainty/ExpectedLotteries.lean"
+    },
+    {
+      "name": "CE.Uncertainty.example_8_1_transitivity",
+      "kind": "theorem",
+      "module": "CEUncertainty/ExpectedLotteries.lean"
+    },
+    {
+      "name": "CE.Uncertainty.example_8_1_joint",
+      "kind": "theorem",
+      "module": "CEUncertainty/ExpectedLotteries.lean"
+    },
+    {
+      "name": "CE.Uncertainty.lottery_alternative",
+      "kind": "theorem",
+      "module": "CEUncertainty/ExpectedLotteries.lean"
+    },
+    {
+      "name": "CE.Uncertainty.theorem_8_2",
+      "kind": "theorem",
+      "module": "CEUncertainty/ExpectedLotteries.lean"
+    },
+    {
+      "name": "CE.Uncertainty.theorem_8_2_instance",
+      "kind": "theorem",
+      "module": "CEUncertainty/ExpectedLotteries.lean"
+    },
+    {
+      "name": "CE.Uncertainty.compoundLottery",
+      "kind": "def",
+      "module": "CEUncertainty/ExpectedLotteries.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_1_compound",
+      "kind": "theorem",
+      "module": "CEUncertainty/ExpectedLotteries.lean"
+    },
+    {
+      "name": "CE.Uncertainty.threeLottery",
+      "kind": "def",
+      "module": "CEUncertainty/ExpectedLotteries.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_5_allais",
+      "kind": "theorem",
+      "module": "CEUncertainty/ExpectedLotteries.lean"
+    },
+    {
+      "name": "CE.Uncertainty.firstLeftSlope",
+      "kind": "def",
+      "module": "CEUncertainty/ObjectiveFirstOrder.lean"
+    },
+    {
+      "name": "CE.Uncertainty.first_slope_lower",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveFirstOrder.lean"
+    },
+    {
+      "name": "CE.Uncertainty.firstLeftSlope_le",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveFirstOrder.lean"
+    },
+    {
+      "name": "CE.Uncertainty.firstLeftSlope_pos",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveFirstOrder.lean"
+    },
+    {
+      "name": "CE.Uncertainty.firstLeftSlope_gain",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveFirstOrder.lean"
+    },
+    {
+      "name": "CE.Uncertainty.firstLeftSlope_anti",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveFirstOrder.lean"
+    },
+    {
+      "name": "CE.Uncertainty.firstLeftSlope_loss",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveFirstOrder.lean"
+    },
+    {
+      "name": "CE.Uncertainty.first_exchange",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveFirstOrder.lean"
+    },
+    {
+      "name": "CE.Uncertainty.first_null_state",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveFirstOrder.lean"
+    },
+    {
+      "name": "CE.Uncertainty.first_multipliers",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveFirstOrder.lean"
+    },
+    {
+      "name": "CE.Uncertainty.first_utility",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveFirstOrder.lean"
+    },
+    {
+      "name": "CE.Uncertainty.first_sufficient",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveFirstOrder.lean"
+    },
+    {
+      "name": "CE.Uncertainty.ExpectedMultipliers",
+      "kind": "def",
+      "module": "CEUncertainty/ObjectiveSAREU.lean"
+    },
+    {
+      "name": "CE.Uncertainty.StateAfriat",
+      "kind": "def",
+      "module": "CEUncertainty/ObjectiveSAREU.lean"
+    },
+    {
+      "name": "CE.Uncertainty.SAREUCycles",
+      "kind": "def",
+      "module": "CEUncertainty/ObjectiveSAREU.lean"
+    },
+    {
+      "name": "CE.Uncertainty.ratioBound",
+      "kind": "def",
+      "module": "CEUncertainty/ObjectiveSAREU.lean"
+    },
+    {
+      "name": "CE.Uncertainty.walkValue",
+      "kind": "def",
+      "module": "CEUncertainty/ObjectiveSAREU.lean"
+    },
+    {
+      "name": "CE.Uncertainty.riskNeutral_pos",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveSAREU.lean"
+    },
+    {
+      "name": "CE.Uncertainty.ExpectedMultipliers.sareu",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveSAREU.lean"
+    },
+    {
+      "name": "CE.Uncertainty.SAREU.cycles",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveSAREU.lean"
+    },
+    {
+      "name": "CE.Uncertainty.ratioBound_nonneg",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveSAREU.lean"
+    },
+    {
+      "name": "CE.Uncertainty.ratioBound_finite",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveSAREU.lean"
+    },
+    {
+      "name": "CE.Uncertainty.le_ratioBound",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveSAREU.lean"
+    },
+    {
+      "name": "CE.Uncertainty.ratioBound_attained",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveSAREU.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_1_eta_cycle",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveSAREU.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_1_cycle_deletion",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveSAREU.lean"
+    },
+    {
+      "name": "CE.Uncertainty.walkValue_short",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveSAREU.lean"
+    },
+    {
+      "name": "CE.Uncertainty.exists_max_walk",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveSAREU.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_1_multipliers",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveSAREU.lean"
+    },
+    {
+      "name": "CE.Uncertainty.eu_iff_multipliers",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveSAREU.lean"
+    },
+    {
+      "name": "CE.Uncertainty.theorem_8_3",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveSAREU.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_1_sareu_iff_cycles",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveSAREU.lean"
+    },
+    {
+      "name": "CE.Uncertainty.remark_8_4_multipliers",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveSAREU.lean"
+    },
+    {
+      "name": "CE.Uncertainty.remark_8_4",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveSAREU.lean"
+    },
+    {
+      "name": "CE.Uncertainty.remark_8_4_state_independent",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveSAREU.lean"
+    },
+    {
+      "name": "CE.Uncertainty.topData",
+      "kind": "def",
+      "module": "CEUncertainty/ObjectiveSAREU.lean"
+    },
+    {
+      "name": "CE.Uncertainty.topData_multipliers",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveSAREU.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_1_multipliers_printed_false",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveSAREU.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_1_risk_averse_iff",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveClaims.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_1_risk_averse",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveClaims.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_1_state_prices",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveClaims.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_1_state_prices_instance",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveClaims.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_1_downward_sloping",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveClaims.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_1_two_pairs",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveClaims.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_deriv_pos",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveClaims.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_deriv_anti",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveClaims.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_1_no_supergradient_at_zero",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveClaims.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_1_first_order",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveClaims.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_1_smooth_pairs",
+      "kind": "theorem",
+      "module": "CEUncertainty/ObjectiveClaims.lean"
+    },
+    {
+      "name": "CE.Uncertainty.upperProb",
+      "kind": "def",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.FirstOrderDominates",
+      "kind": "def",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.StrictlyFirstOrderDominates",
+      "kind": "def",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.BundleRelation",
+      "kind": "abbrev",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.SophisticatedFor",
+      "kind": "structure",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.SophisticatedFor.mk",
+      "kind": "constructor",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.SophisticatedFor.preference",
+      "kind": "projection",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.SophisticatedFor.prob",
+      "kind": "projection",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.SophisticatedFor.weak",
+      "kind": "projection",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.SophisticatedFor.strict",
+      "kind": "projection",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.ProbabilisticallySophisticated",
+      "kind": "def",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.upperProb_eq",
+      "kind": "theorem",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.firstOrderDominates_of_le",
+      "kind": "theorem",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.FirstOrderDominates.trans",
+      "kind": "theorem",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.strictlyDominates_add_const",
+      "kind": "theorem",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.StrictlyFirstOrderDominates.trans_weak",
+      "kind": "theorem",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.dominates_swap",
+      "kind": "theorem",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.SophisticatedFor.not_dominated",
+      "kind": "theorem",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_2_reveals_weak",
+      "kind": "theorem",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_2_reveals_strict",
+      "kind": "theorem",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.theorem_8_5",
+      "kind": "theorem",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.epsteinData",
+      "kind": "def",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.theorem_8_5_instance",
+      "kind": "theorem",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.exists_step_weights",
+      "kind": "theorem",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.expectedUtility_sub",
+      "kind": "theorem",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_2_seu_sophisticated",
+      "kind": "theorem",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.sophisticated_instance",
+      "kind": "theorem",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_2_seu_sophisticated_data",
+      "kind": "theorem",
+      "module": "CEUncertainty/EpsteinTest.lean"
+    },
+    {
+      "name": "CE.Uncertainty.exists_nat_multipliers",
+      "kind": "theorem",
+      "module": "CEUncertainty/RationalCertificate.lean"
+    },
+    {
+      "name": "CE.Uncertainty.integer_real_affine",
+      "kind": "theorem",
+      "module": "CEUncertainty/RationalCertificate.lean"
+    },
+    {
+      "name": "CE.Uncertainty.exists_seq_of_weights",
+      "kind": "theorem",
+      "module": "CEUncertainty/RationalCertificate.lean"
+    },
+    {
+      "name": "CE.Uncertainty.ratCast_indicator",
+      "kind": "theorem",
+      "module": "CEUncertainty/SubjectiveUtility.lean"
+    },
+    {
+      "name": "CE.Uncertainty.sarseu_of_seu",
+      "kind": "theorem",
+      "module": "CEUncertainty/SubjectiveUtility.lean"
+    },
+    {
+      "name": "CE.Uncertainty.multipliers_of_sarseu",
+      "kind": "theorem",
+      "module": "CEUncertainty/SubjectiveUtility.lean"
+    },
+    {
+      "name": "CE.Uncertainty.theorem_8_6",
+      "kind": "theorem",
+      "module": "CEUncertainty/SubjectiveUtility.lean"
+    },
+    {
+      "name": "CE.Uncertainty.SARSEUPrinted.sarseu",
+      "kind": "theorem",
+      "module": "CEUncertainty/SubjectiveUtility.lean"
+    },
+    {
+      "name": "CE.Uncertainty.singleData",
+      "kind": "def",
+      "module": "CEUncertainty/SubjectiveUtility.lean"
+    },
+    {
+      "name": "CE.Uncertainty.singleData_seu",
+      "kind": "theorem",
+      "module": "CEUncertainty/SubjectiveUtility.lean"
+    },
+    {
+      "name": "CE.Uncertainty.theorem_8_6_printed_false",
+      "kind": "theorem",
+      "module": "CEUncertainty/SubjectiveUtility.lean"
+    },
+    {
+      "name": "CE.Uncertainty.theorem_8_6_instance",
+      "kind": "theorem",
+      "module": "CEUncertainty/SubjectiveUtility.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_5_exists_known",
+      "kind": "theorem",
+      "module": "CEUncertainty/SubjectiveUtility.lean"
+    },
+    {
+      "name": "CE.Uncertainty.CommonAdditive",
+      "kind": "def",
+      "module": "CEUncertainty/SubjectiveUtility.lean"
+    },
+    {
+      "name": "CE.Uncertainty.StateAdditive",
+      "kind": "def",
+      "module": "CEUncertainty/SubjectiveUtility.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_2_seu_additive",
+      "kind": "theorem",
+      "module": "CEUncertainty/SubjectiveUtility.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_2_additive_printed_false",
+      "kind": "theorem",
+      "module": "CEUncertainty/SubjectiveUtility.lean"
+    },
+    {
+      "name": "CE.Uncertainty.constAct",
+      "kind": "def",
+      "module": "CEUncertainty/ActBasics.lean"
+    },
+    {
+      "name": "CE.Uncertainty.constRank",
+      "kind": "def",
+      "module": "CEUncertainty/ActBasics.lean"
+    },
+    {
+      "name": "CE.Uncertainty.NullState",
+      "kind": "def",
+      "module": "CEUncertainty/ActBasics.lean"
+    },
+    {
+      "name": "CE.Uncertainty.MonotoneActs",
+      "kind": "def",
+      "module": "CEUncertainty/ActBasics.lean"
+    },
+    {
+      "name": "CE.Uncertainty.seuValue",
+      "kind": "def",
+      "module": "CEUncertainty/ActBasics.lean"
+    },
+    {
+      "name": "CE.Uncertainty.seuRel",
+      "kind": "def",
+      "module": "CEUncertainty/ActBasics.lean"
+    },
+    {
+      "name": "CE.Uncertainty.IsSEUPreference",
+      "kind": "def",
+      "module": "CEUncertainty/ActBasics.lean"
+    },
+    {
+      "name": "CE.Uncertainty.constRank_isPreference",
+      "kind": "theorem",
+      "module": "CEUncertainty/ActBasics.lean"
+    },
+    {
+      "name": "CE.Uncertainty.act_indiff_of_null",
+      "kind": "theorem",
+      "module": "CEUncertainty/ActBasics.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_3_all_null_iff",
+      "kind": "theorem",
+      "module": "CEUncertainty/ActBasics.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_3_exists_better_state",
+      "kind": "theorem",
+      "module": "CEUncertainty/ActBasics.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_3_exists_better_payoff",
+      "kind": "theorem",
+      "module": "CEUncertainty/ActBasics.lean"
+    },
+    {
+      "name": "CE.Uncertainty.monotoneActs_total",
+      "kind": "theorem",
+      "module": "CEUncertainty/ActBasics.lean"
+    },
+    {
+      "name": "CE.Uncertainty.single_mem_probSimplex",
+      "kind": "theorem",
+      "module": "CEUncertainty/ActBasics.lean"
+    },
+    {
+      "name": "CE.Uncertainty.seuRel_represents",
+      "kind": "theorem",
+      "module": "CEUncertainty/ActBasics.lean"
+    },
+    {
+      "name": "CE.Uncertainty.IsSEUPreference.isPreference",
+      "kind": "theorem",
+      "module": "CEUncertainty/ActBasics.lean"
+    },
+    {
+      "name": "CE.Uncertainty.seuValue_constAct",
+      "kind": "theorem",
+      "module": "CEUncertainty/ActBasics.lean"
+    },
+    {
+      "name": "CE.Uncertainty.seuRel_constRank",
+      "kind": "theorem",
+      "module": "CEUncertainty/ActBasics.lean"
+    },
+    {
+      "name": "CE.Uncertainty.seuValue_update_sub",
+      "kind": "theorem",
+      "module": "CEUncertainty/ActBasics.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_3_seu_null_iff",
+      "kind": "theorem",
+      "module": "CEUncertainty/ActBasics.lean"
+    },
+    {
+      "name": "CE.Uncertainty.seuRel_monotone",
+      "kind": "theorem",
+      "module": "CEUncertainty/ActBasics.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_3_seu_monotone",
+      "kind": "theorem",
+      "module": "CEUncertainty/ActBasics.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_3_no_states",
+      "kind": "theorem",
+      "module": "CEUncertainty/ActBasics.lean"
+    },
+    {
+      "name": "CE.Uncertainty.monotoneActs_instance",
+      "kind": "theorem",
+      "module": "CEUncertainty/ActBasics.lean"
+    },
+    {
+      "name": "CE.Uncertainty.completeWeight",
+      "kind": "def",
+      "module": "CEUncertainty/CompleteClass.lean"
+    },
+    {
+      "name": "CE.Uncertainty.completeWeight_nonneg",
+      "kind": "theorem",
+      "module": "CEUncertainty/CompleteClass.lean"
+    },
+    {
+      "name": "CE.Uncertainty.completeWeight_eq_zero",
+      "kind": "theorem",
+      "module": "CEUncertainty/CompleteClass.lean"
+    },
+    {
+      "name": "CE.Uncertainty.completeWeight_sum_pos",
+      "kind": "theorem",
+      "module": "CEUncertainty/CompleteClass.lean"
+    },
+    {
+      "name": "CE.Uncertainty.completeWeight_lt",
+      "kind": "theorem",
+      "module": "CEUncertainty/CompleteClass.lean"
+    },
+    {
+      "name": "CE.Uncertainty.complete_class_core",
+      "kind": "theorem",
+      "module": "CEUncertainty/CompleteClass.lean"
+    },
+    {
+      "name": "CE.Uncertainty.payoffRank",
+      "kind": "def",
+      "module": "CEUncertainty/CompleteClass.lean"
+    },
+    {
+      "name": "CE.Uncertainty.payoffRank_mono",
+      "kind": "theorem",
+      "module": "CEUncertainty/CompleteClass.lean"
+    },
+    {
+      "name": "CE.Uncertainty.payoffRank_strict",
+      "kind": "theorem",
+      "module": "CEUncertainty/CompleteClass.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_3_induction_hypothesis",
+      "kind": "theorem",
+      "module": "CEUncertainty/CompleteClass.lean"
+    },
+    {
+      "name": "CE.Uncertainty.complete_class_general",
+      "kind": "theorem",
+      "module": "CEUncertainty/CompleteClass.lean"
+    },
+    {
+      "name": "CE.Uncertainty.theorem_8_7",
+      "kind": "theorem",
+      "module": "CEUncertainty/CompleteClass.lean"
+    },
+    {
+      "name": "CE.Uncertainty.theorem_8_7_infinite",
+      "kind": "theorem",
+      "module": "CEUncertainty/CompleteClass.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_5_same_null_states",
+      "kind": "theorem",
+      "module": "CEUncertainty/CompleteClass.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_5_same_constants_iff",
+      "kind": "theorem",
+      "module": "CEUncertainty/CompleteClass.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_5_same_constants",
+      "kind": "theorem",
+      "module": "CEUncertainty/CompleteClass.lean"
+    },
+    {
+      "name": "CE.Uncertainty.lexOrder_no_utility",
+      "kind": "theorem",
+      "module": "CEUncertainty/CompleteClass.lean"
+    },
+    {
+      "name": "CE.Uncertainty.lexActs",
+      "kind": "def",
+      "module": "CEUncertainty/CompleteClass.lean"
+    },
+    {
+      "name": "CE.Uncertainty.lexActs_isPreference",
+      "kind": "theorem",
+      "module": "CEUncertainty/CompleteClass.lean"
+    },
+    {
+      "name": "CE.Uncertainty.lexActs_monotone",
+      "kind": "theorem",
+      "module": "CEUncertainty/CompleteClass.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_5_same_constants_printed_false",
+      "kind": "theorem",
+      "module": "CEUncertainty/CompleteClass.lean"
+    },
+    {
+      "name": "CE.Uncertainty.theorem_8_7_no_states",
+      "kind": "theorem",
+      "module": "CEUncertainty/CompleteClass.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_3_arbitrary_prior_printed_false",
+      "kind": "theorem",
+      "module": "CEUncertainty/CompleteClass.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_3_zero_prior_printed_false",
+      "kind": "theorem",
+      "module": "CEUncertainty/CompleteClass.lean"
+    },
+    {
+      "name": "CE.Uncertainty.theorem_8_7_instance",
+      "kind": "theorem",
+      "module": "CEUncertainty/CompleteClass.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_3_single_observation",
+      "kind": "theorem",
+      "module": "CEUncertainty/MonotoneContent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_3_same_content",
+      "kind": "theorem",
+      "module": "CEUncertainty/MonotoneContent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.twoObsUtility",
+      "kind": "def",
+      "module": "CEUncertainty/MonotoneContent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_3_two_observations",
+      "kind": "theorem",
+      "module": "CEUncertainty/MonotoneContent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.selectionRel",
+      "kind": "def",
+      "module": "CEUncertainty/MonotoneContent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.exists_monotone_extension",
+      "kind": "theorem",
+      "module": "CEUncertainty/MonotoneContent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.proposition_8_8_infinite",
+      "kind": "theorem",
+      "module": "CEUncertainty/MonotoneContent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.proposition_8_8",
+      "kind": "theorem",
+      "module": "CEUncertainty/MonotoneContent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_3_seu_test",
+      "kind": "theorem",
+      "module": "CEUncertainty/MonotoneContent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.proposition_8_8_instance",
+      "kind": "theorem",
+      "module": "CEUncertainty/MonotoneContent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.proposition_8_8_violation",
+      "kind": "theorem",
+      "module": "CEUncertainty/MonotoneContent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.UniformlyMonotone",
+      "kind": "def",
+      "module": "CEUncertainty/PriorDependent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.IsActDependent",
+      "kind": "def",
+      "module": "CEUncertainty/PriorDependent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_4_monotone_uniform",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorDependent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_4_uniform_violation",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorDependent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.seuValue_le",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorDependent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.le_seuValue",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorDependent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.seuValue_single",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorDependent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_4_convex_combination",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorDependent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.IsActDependent.uniformlyMonotone",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorDependent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.IsActDependent.isPreference",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorDependent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.proposition_8_9_general",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorDependent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.proposition_8_9",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorDependent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.proposition_8_9_no_states",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorDependent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.proposition_8_9_finite_needed",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorDependent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.IsMaxminSelection",
+      "kind": "def",
+      "module": "CEUncertainty/PriorDependent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.IsMaxmin",
+      "kind": "def",
+      "module": "CEUncertainty/PriorDependent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_4_maxmin_value",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorDependent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_4_maxmin_act_dependent",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorDependent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_4_seu_maxmin",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorDependent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_4_maxmin_selection_exists",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorDependent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_4_maxmin_needs_closed",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorDependent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.worstOutcome",
+      "kind": "def",
+      "module": "CEUncertainty/PriorDependent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_4_maxmin_example",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorDependent.lean"
+    },
+    {
+      "name": "CE.Uncertainty.CertaintyInclusive",
+      "kind": "def",
+      "module": "CEUncertainty/PriorCertaintyInclusive.lean"
+    },
+    {
+      "name": "CE.Uncertainty.UniformlyRevealed",
+      "kind": "def",
+      "module": "CEUncertainty/PriorCertaintyInclusive.lean"
+    },
+    {
+      "name": "CE.Uncertainty.UniformUnion",
+      "kind": "def",
+      "module": "CEUncertainty/PriorCertaintyInclusive.lean"
+    },
+    {
+      "name": "CE.Uncertainty.uniformUnion_isOrderPair",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorCertaintyInclusive.lean"
+    },
+    {
+      "name": "CE.Uncertainty.revealed_or_strict_of_pair",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorCertaintyInclusive.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_4_constants_complete",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorCertaintyInclusive.lean"
+    },
+    {
+      "name": "CE.Uncertainty.theorem_8_10_necessary",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorCertaintyInclusive.lean"
+    },
+    {
+      "name": "CE.Uncertainty.UniformUnionRefl",
+      "kind": "def",
+      "module": "CEUncertainty/PriorCertaintyInclusive.lean"
+    },
+    {
+      "name": "CE.Uncertainty.uniformUnionRefl_cases",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorCertaintyInclusive.lean"
+    },
+    {
+      "name": "CE.Uncertainty.uniformUnionRefl_acyclic",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorCertaintyInclusive.lean"
+    },
+    {
+      "name": "CE.Uncertainty.theorem_8_10_distinct",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorCertaintyInclusive.lean"
+    },
+    {
+      "name": "CE.Uncertainty.theorem_8_10",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorCertaintyInclusive.lean"
+    },
+    {
+      "name": "CE.Uncertainty.claim_8_4_act_dependent_test",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorCertaintyInclusive.lean"
+    },
+    {
+      "name": "CE.Uncertainty.certaintyTable",
+      "kind": "abbrev",
+      "module": "CEUncertainty/PriorCertaintyInclusive.lean"
+    },
+    {
+      "name": "CE.Uncertainty.certaintyTableBad",
+      "kind": "abbrev",
+      "module": "CEUncertainty/PriorCertaintyInclusive.lean"
+    },
+    {
+      "name": "CE.Uncertainty.uncertainTable",
+      "kind": "abbrev",
+      "module": "CEUncertainty/PriorCertaintyInclusive.lean"
+    },
+    {
+      "name": "CE.Uncertainty.certaintyTable_valid",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorCertaintyInclusive.lean"
+    },
+    {
+      "name": "CE.Uncertainty.certaintyTableBad_valid",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorCertaintyInclusive.lean"
+    },
+    {
+      "name": "CE.Uncertainty.uncertainTable_valid",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorCertaintyInclusive.lean"
+    },
+    {
+      "name": "CE.Uncertainty.certaintyInclusive_ofTable",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorCertaintyInclusive.lean"
+    },
+    {
+      "name": "CE.Uncertainty.theorem_8_10_instance",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorCertaintyInclusive.lean"
+    },
+    {
+      "name": "CE.Uncertainty.theorem_8_10_violation",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorCertaintyInclusive.lean"
+    },
+    {
+      "name": "CE.Uncertainty.theorem_8_10_needs_certainty",
+      "kind": "theorem",
+      "module": "CEUncertainty/PriorCertaintyInclusive.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "CE.Uncertainty.probSimplex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.StateDataset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.IsRiskAverseUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.IsRiskAverseUtility.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.IsRiskAverseUtility.strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.IsRiskAverseUtility.concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.isRiskAverseUtility_id": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.expectedUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.EURationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.SEURationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.riskNeutral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.Balanced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.DoublyBalanced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.Descending": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.SAREU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.SARSEU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.SARSEUPrinted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.sum_eq_of_card_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.card_eq_sum_indicator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.prod_div_le_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.sum_two_change": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.exists_two_change": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.Lottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.IsExpectedUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.lotteryMix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.Independence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.sum_lotteryMix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.IsExpectedUtility.isPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_1_independence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.Independence.strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.sureLottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.uniformThree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.example_8_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.example_8_1_independence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.example_8_1_transitivity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.example_8_1_joint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.lottery_alternative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.theorem_8_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.theorem_8_2_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.compoundLottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_1_compound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.threeLottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_5_allais": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.firstLeftSlope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.first_slope_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.firstLeftSlope_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.firstLeftSlope_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.firstLeftSlope_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.firstLeftSlope_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.firstLeftSlope_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.first_exchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.first_null_state": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.first_multipliers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.first_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.first_sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.ExpectedMultipliers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.StateAfriat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.SAREUCycles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.ratioBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.walkValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.riskNeutral_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.ExpectedMultipliers.sareu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.SAREU.cycles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.ratioBound_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.ratioBound_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.le_ratioBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.ratioBound_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_1_eta_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_1_cycle_deletion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.walkValue_short": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.exists_max_walk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_1_multipliers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.eu_iff_multipliers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.theorem_8_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_1_sareu_iff_cycles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.remark_8_4_multipliers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.remark_8_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.remark_8_4_state_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.topData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.topData_multipliers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_1_multipliers_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_1_risk_averse_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_1_risk_averse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_1_state_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_1_state_prices_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_1_downward_sloping": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_1_two_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_deriv_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_deriv_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_1_no_supergradient_at_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_1_first_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_1_smooth_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.upperProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.FirstOrderDominates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.StrictlyFirstOrderDominates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.BundleRelation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.SophisticatedFor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.SophisticatedFor.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.SophisticatedFor.preference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.SophisticatedFor.prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.SophisticatedFor.weak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.SophisticatedFor.strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.ProbabilisticallySophisticated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.upperProb_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.firstOrderDominates_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.FirstOrderDominates.trans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.strictlyDominates_add_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.StrictlyFirstOrderDominates.trans_weak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.dominates_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.SophisticatedFor.not_dominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_2_reveals_weak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_2_reveals_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.theorem_8_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.epsteinData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.theorem_8_5_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.exists_step_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.expectedUtility_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_2_seu_sophisticated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.sophisticated_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_2_seu_sophisticated_data": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.exists_nat_multipliers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.integer_real_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.exists_seq_of_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.ratCast_indicator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.sarseu_of_seu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.multipliers_of_sarseu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.theorem_8_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.SARSEUPrinted.sarseu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.singleData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.singleData_seu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.theorem_8_6_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.theorem_8_6_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_5_exists_known": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.CommonAdditive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.StateAdditive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_2_seu_additive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_2_additive_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.constAct": [],
+    "CE.Uncertainty.constRank": [],
+    "CE.Uncertainty.NullState": [],
+    "CE.Uncertainty.MonotoneActs": [],
+    "CE.Uncertainty.seuValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.seuRel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.IsSEUPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.constRank_isPreference": [],
+    "CE.Uncertainty.act_indiff_of_null": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_3_all_null_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_3_exists_better_state": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_3_exists_better_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.monotoneActs_total": [],
+    "CE.Uncertainty.single_mem_probSimplex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.seuRel_represents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.IsSEUPreference.isPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.seuValue_constAct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.seuRel_constRank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.seuValue_update_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_3_seu_null_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.seuRel_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_3_seu_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_3_no_states": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.monotoneActs_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.completeWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.completeWeight_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.completeWeight_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.completeWeight_sum_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.completeWeight_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.complete_class_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.payoffRank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.payoffRank_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.payoffRank_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_3_induction_hypothesis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.complete_class_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.theorem_8_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.theorem_8_7_infinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_5_same_null_states": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_5_same_constants_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_5_same_constants": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.lexOrder_no_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.lexActs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.lexActs_isPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.lexActs_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_5_same_constants_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.theorem_8_7_no_states": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_3_arbitrary_prior_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_3_zero_prior_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.theorem_8_7_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_3_single_observation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_3_same_content": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.twoObsUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_3_two_observations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.selectionRel": [],
+    "CE.Uncertainty.exists_monotone_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.proposition_8_8_infinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.proposition_8_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_3_seu_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.proposition_8_8_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.proposition_8_8_violation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.UniformlyMonotone": [],
+    "CE.Uncertainty.IsActDependent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_4_monotone_uniform": [],
+    "CE.Uncertainty.claim_8_4_uniform_violation": [],
+    "CE.Uncertainty.seuValue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.le_seuValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.seuValue_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_4_convex_combination": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.IsActDependent.uniformlyMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.IsActDependent.isPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.proposition_8_9_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.proposition_8_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.proposition_8_9_no_states": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.proposition_8_9_finite_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.IsMaxminSelection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.IsMaxmin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_4_maxmin_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_4_maxmin_act_dependent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_4_seu_maxmin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_4_maxmin_selection_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_4_maxmin_needs_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.worstOutcome": [],
+    "CE.Uncertainty.claim_8_4_maxmin_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.CertaintyInclusive": [],
+    "CE.Uncertainty.UniformlyRevealed": [],
+    "CE.Uncertainty.UniformUnion": [],
+    "CE.Uncertainty.uniformUnion_isOrderPair": [],
+    "CE.Uncertainty.revealed_or_strict_of_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_4_constants_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.theorem_8_10_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.UniformUnionRefl": [],
+    "CE.Uncertainty.uniformUnionRefl_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.uniformUnionRefl_acyclic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.theorem_8_10_distinct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.theorem_8_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.claim_8_4_act_dependent_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.certaintyTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.certaintyTableBad": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.uncertainTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.certaintyTable_valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.certaintyTableBad_valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.uncertainTable_valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.certaintyInclusive_ofTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.theorem_8_10_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.theorem_8_10_violation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Uncertainty.theorem_8_10_needs_certainty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "CEUncertainty/ObjectiveData.lean": "8ab367ff9393ce610cac988f795992ce0d9d87dba223dca42a9e19be5aa7e605",
+    "CEUncertainty/ExpectedLotteries.lean": "38ece37b7176d828023ba572d96cc79cf3e5f5c97b13aa0c3c491b8c1e761ab2",
+    "CEUncertainty/ObjectiveFirstOrder.lean": "53f5ea1cfd95b575391904218f465a9368974f557cf20441717fe8ac3f264939",
+    "CEUncertainty/ObjectiveSAREU.lean": "61899b7dd03c33234764190e3bc6eccf2d130be43d9a19ccab56e233881b7cd8",
+    "CEUncertainty/ObjectiveClaims.lean": "7277fb46eb8afd860541b84c465603c4dfa28f9d03affe6a2056f9b8d14a6058",
+    "CEUncertainty/EpsteinTest.lean": "e6f15eafc58b523a3ec040c015327aaba18d17cc7ff3444486f69fd1196eaff2",
+    "CEUncertainty/RationalCertificate.lean": "c55051019cc144c9b5c152b44693dd29dbb7f248ca9d4548b0e843d114544cee",
+    "CEUncertainty/SubjectiveUtility.lean": "6eaa2625646429ffa77f1a0a05702e9066487fee02eff8a4ce14f150430787bf",
+    "CEUncertainty/ActBasics.lean": "67b14b5bc2e0c2bb1d44f432ff3a23e6b481c9c7746644e0369529d1db2f4cb8",
+    "CEUncertainty/CompleteClass.lean": "26c97d0dfdf7f2773475147a131da798b9c368f40694ea80a6fa735579213118",
+    "CEUncertainty/MonotoneContent.lean": "bef7b82915f1b4eafdc88b32004278d0418adec214063e44db126772fdc42878",
+    "CEUncertainty/PriorDependent.lean": "05f9ca84e0fc6aecb02dee8aaf91158a3e33ab6c8f196f46d2395e0485449998",
+    "CEUncertainty/PriorCertaintyInclusive.lean": "14f33fdeb53e57aa76a2e962da6dd5b6a10ed328395e15d67be80dea6f2f5508",
+    "CEUncertainty.lean": "82cd13d0758fd7ec51ca37d3bcf4bdc6127cddfbbda40abac897b26b704364a8",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "070e46f0b5efa551e2c724e13414acbd56a0719fa4e38c0d77b336158ad3edc1",
+    "lake-manifest.json": "1d26efe591e5168f5c3f438ffa32ce8a7b7b97301d005afab0131b44aca4cd91",
+    "proof-manifest.json": "95d4c7e1fdb08df21088b89d7f0ffe56e8f01b4fedb6d08f94303b3e06a2b32f",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "0c45285c76051898ee908cc6d3bf2c8dfdd5a8748d943421eb535730899bf26d",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Chambers and Echenique, Revealed Preference Theory, Chapter 8: expected utility with known and with subjective probabilities, monotone preferences over acts, and act-dependent priors.",
+  "source": "Christopher P. Chambers and Federico Echenique, Revealed Preference Theory, Cambridge University Press, 2016, Chapter 8, pp. 114-128. Exact scope: docs/source-map.md."
+}

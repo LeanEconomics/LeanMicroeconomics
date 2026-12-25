@@ -264,8 +264,9 @@ decisions. Each project is an independent Lean/Mathlib project
 | [RevealedPreferenceTheory/03_RationalDemand](RevealedPreferenceTheory/03_RationalDemand/README.md) | Chapter 3 | 287 theorems / 426 declarations; fresh audit passed | [Project overview](RevealedPreferenceTheory/03_RationalDemand/README.md) |
 | [RevealedPreferenceTheory/04_DemandProduction](RevealedPreferenceTheory/04_DemandProduction/README.md) | Chapters 4-6 | 309 theorems / 490 declarations; fresh audit passed | [Project overview](RevealedPreferenceTheory/04_DemandProduction/README.md) |
 | [RevealedPreferenceTheory/05_StochasticChoice](RevealedPreferenceTheory/05_StochasticChoice/README.md) | Chapter 7 | 332 theorems / 457 declarations; fresh audit passed | [Project overview](RevealedPreferenceTheory/05_StochasticChoice/README.md) |
+| [RevealedPreferenceTheory/06_Uncertainty](RevealedPreferenceTheory/06_Uncertainty/README.md) | Chapter 8 | 173 theorems / 243 declarations; fresh audit passed | [Project overview](RevealedPreferenceTheory/06_Uncertainty/README.md) |
 
-Implemented Chambers-Echenique projects: 01, 02, 03, 04, 05.
+Implemented Chambers-Echenique projects: 01, 02, 03, 04, 05, 06.
 
 ## Build and verify
 
