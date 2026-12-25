@@ -335,8 +335,9 @@ Lake library `Gilboa<Project>` and namespace `Gilboa.<Project>`.
 | --- | --- | --- | --- |
 | [DecisionTheory/01_UtilitySemiorders](DecisionTheory/01_UtilitySemiorders/README.md) | Chapter 7: utility and semi-orders | 130 theorems / 171 declarations; fresh audit passed | [Project overview](DecisionTheory/01_UtilitySemiorders/README.md) |
 | [DecisionTheory/02_LotteriesBets](DecisionTheory/02_LotteriesBets/README.md) | Chapters 9 and 10: expected utility, and probability from bets | 164 theorems / 212 declarations; fresh audit passed | [Project overview](DecisionTheory/02_LotteriesBets/README.md) |
+| [DecisionTheory/05_ChoquetUtility](DecisionTheory/05_ChoquetUtility/README.md) | Chapters 15 and 16, Sections 17.3 and 17.4: Anscombe-Aumann and Choquet expected utility | 173 theorems / 256 declarations; fresh audit passed | [Project overview](DecisionTheory/05_ChoquetUtility/README.md) |
 
-Implemented Gilboa projects: 01, 02.
+Implemented Gilboa projects: 01, 02, 05.
 
 ## Build and verify
 
