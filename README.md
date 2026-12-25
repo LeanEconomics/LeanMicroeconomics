@@ -288,8 +288,9 @@ plan and decisions. Each project is an independent Lean/Mathlib project
 | [MechanismDesign/02_IncentiveCompatibility](MechanismDesign/02_IncentiveCompatibility/README.md) | Chapter 5 | 183 theorems / 248 declarations; fresh audit passed | [Project overview](MechanismDesign/02_IncentiveCompatibility/README.md) |
 | [MechanismDesign/03_BayesianExamples](MechanismDesign/03_BayesianExamples/README.md) | Chapter 3 | 665 theorems / 913 declarations; fresh audit passed | [Project overview](MechanismDesign/03_BayesianExamples/README.md) |
 | [MechanismDesign/07_DominantDesign](MechanismDesign/07_DominantDesign/README.md) | Chapter 7 | 125 theorems / 155 declarations; fresh audit passed | [Project overview](MechanismDesign/07_DominantDesign/README.md) |
+| [MechanismDesign/08_VotingInterdependence](MechanismDesign/08_VotingInterdependence/README.md) | Chapters 8-9 | 290 theorems / 423 declarations; fresh audit passed | [Project overview](MechanismDesign/08_VotingInterdependence/README.md) |
 
-Implemented Börgers projects: 01, 02, 03, 07.
+Implemented Börgers projects: 01, 02, 03, 07, 08.
 
 ## Build and verify
 

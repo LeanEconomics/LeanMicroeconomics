@@ -1,0 +1,4161 @@
+{
+  "checked_at_utc": "2026-12-25T13:21:40.247574+00:00",
+  "theorems": 290,
+  "module_theorems": {
+    "BorgersVotingInterdependence/VotingDefinitions.lean": 17,
+    "BorgersVotingInterdependence/MonotoneMechanisms.lean": 13,
+    "BorgersVotingInterdependence/RenyFigures.lean": 17,
+    "BorgersVotingInterdependence/GibbardSatterthwaite.lean": 13,
+    "BorgersVotingInterdependence/TwoAlternatives.lean": 13,
+    "BorgersVotingInterdependence/SinglePeakedDomain.lean": 12,
+    "BorgersVotingInterdependence/MedianVoting.lean": 19,
+    "BorgersVotingInterdependence/FixedPriceTrade.lean": 1,
+    "BorgersVotingInterdependence/CompromiseModel.lean": 30,
+    "BorgersVotingInterdependence/CompromiseImpossibility.lean": 16,
+    "BorgersVotingInterdependence/CompromiseLiteral.lean": 5,
+    "BorgersVotingInterdependence/InterdependentExample.lean": 9,
+    "BorgersVotingInterdependence/InterdependentSecondBest.lean": 14,
+    "BorgersVotingInterdependence/InterdependentGradients.lean": 8,
+    "BorgersVotingInterdependence/InterdependentModel.lean": 17,
+    "BorgersVotingInterdependence/InterdependentImpossibility.lean": 8,
+    "BorgersVotingInterdependence/InterdependentPrimitives.lean": 14,
+    "BorgersVotingInterdependence/InterdependentInstances.lean": 12,
+    "BorgersVotingInterdependence/InterdependentRegularity.lean": 3,
+    "BorgersVotingInterdependence/InterdependentCharacterization.lean": 6,
+    "BorgersVotingInterdependence/ExPostIncentives.lean": 11,
+    "BorgersVotingInterdependence/ExPostLinear.lean": 7,
+    "BorgersVotingInterdependence/ExPostConstant.lean": 15,
+    "BorgersVotingInterdependence/ExPostSecondPrice.lean": 8,
+    "BorgersVotingInterdependence/ExPostWithoutMoney.lean": 2
+  },
+  "audited_declarations": 423,
+  "declarations": [
+    {
+      "name": "Borgers.VotingInterdependence.LinearPref",
+      "kind": "abbrev",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.StrictlyPrefers",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.PrefProfile",
+      "kind": "abbrev",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.pref_total",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.pref_refl",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.pref_trans",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.pref_antisymm",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.strictlyPrefers_iff",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.strictlyPrefers_iff_not",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.exists_linearPref",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.exists_top",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.tierPref",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.tierPref_iff",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.DirectMechanism",
+      "kind": "abbrev",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsDSIC",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsDictatorial",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsMonotone",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsSetMonotone",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.RespectsUnanimity",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsDSICOn",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsDictatorialOn",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsMonotoneOn",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsSetMonotoneOn",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.RespectsUnanimityOn",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.isDSICOn_univ",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.isDictatorialOn_univ",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.isMonotoneOn_univ",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.isSetMonotoneOn_univ",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.respectsUnanimityOn_univ",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsDSICOn.mono",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsDominantStrategyProfile",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_8_2_revelation_principle",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_8_2_truth_dominant",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/VotingDefinitions.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.dsic_single_change",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MonotoneMechanisms.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.problem_8_a_proposition_8_2",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MonotoneMechanisms.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.proposition_8_2",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MonotoneMechanisms.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.problem_8_a_proposition_8_3",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MonotoneMechanisms.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.proposition_8_3",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MonotoneMechanisms.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.problem_8_a_proposition_8_4",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MonotoneMechanisms.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.problem_8_a_proposition_8_4_onto",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MonotoneMechanisms.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.proposition_8_4",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MonotoneMechanisms.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.topPrefOf",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/MonotoneMechanisms.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.topPrefOf_top",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MonotoneMechanisms.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.exists_pref_top",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MonotoneMechanisms.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.problem_8_a_proposition_8_2_fails",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MonotoneMechanisms.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.problem_8_a_proposition_8_4_fails",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MonotoneMechanisms.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.problem_8_c",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MonotoneMechanisms.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.placeTwo",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/RenyFigures.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.placeThree",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/RenyFigures.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.placeTwo_fst",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/RenyFigures.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.placeTwo_snd",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/RenyFigures.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.placeTwo_other",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/RenyFigures.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.placeThree_fst",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/RenyFigures.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.placeThree_snd",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/RenyFigures.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.placeThree_trd",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/RenyFigures.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.placeThree_other",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/RenyFigures.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.switchedProfile",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/RenyFigures.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.raisedProfile",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/RenyFigures.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.profile_8_7",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/RenyFigures.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.profile_8_8",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/RenyFigures.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.profile_8_9",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/RenyFigures.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.profile_8_1",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/RenyFigures.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.figure_8_2",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/RenyFigures.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.figure_8_3",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/RenyFigures.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.figure_8_4",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/RenyFigures.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.all_switched",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/RenyFigures.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.pivotal_agent",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/RenyFigures.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.figure_8_8",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/RenyFigures.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.figure_8_7",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/RenyFigures.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.figure_8_9",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/RenyFigures.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.figure_8_1",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/RenyFigures.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.dictator_for",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/RenyFigures.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.dictatorial_of_monotone_fin",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.proposition_8_5_general",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.exists_three_of_card",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.proposition_8_5",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_8_2_sufficiency",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.proposition_8_1_general",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.proposition_8_1",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.dictatorship",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.dictatorship_best",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.proposition_8_1_instance",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_8_2_irrelevant_alternatives",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.restrictPref",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.exists_extendPref",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_8_2_range",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.gibbard_satterthwaite_utility_form",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/GibbardSatterthwaite.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.votes",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/TwoAlternatives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.majorityRule",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/TwoAlternatives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.majorityRule_swap",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/TwoAlternatives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.votes_add",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/TwoAlternatives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.pref_eq_of_two",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/TwoAlternatives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.majority_truthful",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/TwoAlternatives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_8_2_majority_dsic",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/TwoAlternatives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.majorityRule_unanimous",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/TwoAlternatives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_8_2_majority_range",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/TwoAlternatives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.exists_lone_voter",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/TwoAlternatives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_8_2_majority_not_dictatorial",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/TwoAlternatives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_8_2_majority_not_dictatorial_of_three",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/TwoAlternatives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_8_2_majority_not_dictatorial_printed_false",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/TwoAlternatives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_8_2_exact_number",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/TwoAlternatives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.problem_8_b",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/TwoAlternatives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.bestOf",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/SinglePeakedDomain.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.bestOf_spec",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/SinglePeakedDomain.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.bestOf_eq",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/SinglePeakedDomain.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsSinglePeakedAt",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/SinglePeakedDomain.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsSinglePeaked",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/SinglePeakedDomain.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.singlePeakedProfiles",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/SinglePeakedDomain.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsSinglePeakedAt.between",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/SinglePeakedDomain.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsSinglePeaked.at_bestOf",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/SinglePeakedDomain.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.exists_singlePeaked",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/SinglePeakedDomain.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.exists_singlePeaked_profile",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/SinglePeakedDomain.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.isSinglePeaked_iff_mwg",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/SinglePeakedDomain.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.isSinglePeaked_fin_iff",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/SinglePeakedDomain.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsSinglePeakedPrinted",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/SinglePeakedDomain.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.singlePeaked_printed_iff",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/SinglePeakedDomain.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.singlePeaked_printed_no_onto",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/SinglePeakedDomain.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_8_3_interior_not_worst",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/SinglePeakedDomain.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_8_3_figure_8_1",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/SinglePeakedDomain.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.countAbove",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/MedianVoting.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.medianOf",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/MedianVoting.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.le_medianOf_iff",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MedianVoting.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.countAbove_update",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MedianVoting.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.median_between",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MedianVoting.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_8_3_median_range",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MedianVoting.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.medianRule",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/MedianVoting.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.phantomMedian",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/MedianVoting.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.countAbove_elim",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MedianVoting.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.le_phantomMedian_iff",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MedianVoting.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.medianRule_eq_phantomMedian",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MedianVoting.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.phantomMedian_dsic",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MedianVoting.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.phantomMedian_range",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MedianVoting.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.phantomMedian_exchange",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MedianVoting.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.phantomMedian_not_dictatorial",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MedianVoting.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.proposition_8_6_odd",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MedianVoting.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.proposition_8_6_even",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MedianVoting.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.proposition_8_6",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MedianVoting.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_8_3_proposition_8_5_fails",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MedianVoting.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.proposition_8_6_one_agent_printed_false",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MedianVoting.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.problem_8_d_phantoms",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MedianVoting.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.limitedRule",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/MedianVoting.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.problem_8_d",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MedianVoting.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.proposition_8_6_instance",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/MedianVoting.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.tradeUtility",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/FixedPriceTrade.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.fixedPriceRule",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/FixedPriceTrade.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_8_3_fixed_price",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/FixedPriceTrade.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseTypes",
+      "kind": "structure",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseTypes.mk",
+      "kind": "constructor",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseTypes.density",
+      "kind": "projection",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseTypes.measurable_density",
+      "kind": "projection",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseTypes.density_pos",
+      "kind": "projection",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseTypes.integral_density",
+      "kind": "projection",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseTypes.law",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.uniformTypes",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseTypes.isProbabilityMeasure",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseTypes.law_ac_restrict",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseTypes.law_ac",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseTypes.ae_mem",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseTypes.restrict_ac",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseTypes.law_singleton",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseTypes.law_Ioo_pos",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseMechanism",
+      "kind": "structure",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseMechanism.mk",
+      "kind": "constructor",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseMechanism.qa",
+      "kind": "projection",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseMechanism.qb",
+      "kind": "projection",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseMechanism.qc",
+      "kind": "projection",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseMechanism.measurable_qa",
+      "kind": "projection",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseMechanism.measurable_qb",
+      "kind": "projection",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseMechanism.measurable_qc",
+      "kind": "projection",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseMechanism.qa_nonneg",
+      "kind": "projection",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseMechanism.qb_nonneg",
+      "kind": "projection",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseMechanism.qc_nonneg",
+      "kind": "projection",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseMechanism.sum_one",
+      "kind": "projection",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseMechanism.swap",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.utilityOne",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.utilityTwo",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsBIC",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.utilityOne_swap",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.firstBestB",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.firstBestB_comm",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.firstBestB_mem",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.measurable_firstBestB",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_8_4_welfare",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_8_4_efficient",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_8_4_public_good",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseTypes.ae_mem_prod",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseTypes.integrable_prod",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseTypes.integrable_law",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseMechanism.le_one",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseMechanism.integrable_qa",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseMechanism.integrable_qb",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.utilityOne_eq",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expectedWelfare",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.integrable_welfareOne",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.integrable_welfareTwo",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.integral_utilityOne",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.integral_utilityTwo",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expectedWelfare_eq",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.CompromiseTypes.ae_sum_ne_one",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.firstBestWelfare",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.firstBest_gap",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_8_4_first_best",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.thresholdMechanism",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.thresholdMechanism_isBIC",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.firstBest_length",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.firstBest_interim_integral",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.ImplementsFirstBest",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/CompromiseImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.ImplementsFirstBest.swap",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.utilityOne_envelope",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.utilityOne_top",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.utilityOne_lower",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.integrable_min",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.integral_utilityOne_lower",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_8_4_impossibility",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_8_4_impossibility_welfare",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.equalSplitMechanism",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/CompromiseImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.equalSplit_utility",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.compromise_prob_lt",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.compromise_prob_pos",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.problem_8_e_high",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.problem_8_e_low",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.problem_8_e",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.softMechanism",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/CompromiseLiteral.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.uniformTypes_law",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseLiteral.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.softMechanism_utility",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseLiteral.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.softMechanism_swap",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseLiteral.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.softMechanism_isBIC",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseLiteral.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_8_4_impossibility_printed_false",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/CompromiseLiteral.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentSquare",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentExample.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentExamplePayoff",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentExample.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsInterdependentExampleRule",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentExample.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsInterdependentExampleIC",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentExample.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsInterdependentExampleFirstBest",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentExample.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentExampleWelfare",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentExample.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_2_first_best",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentExample.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_2_constant_payment",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentExample.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_2_two_reports",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentExample.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.equation_9_1",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentExample.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_2_impossible",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentExample.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_2_monotone",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentExample.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_2_impossible_ae",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentExample.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_2_implementable",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentExample.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_2_dimension",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentExample.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentGain",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentSecondBest.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentPriceRule",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentSecondBest.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentExpectedWelfare",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentSecondBest.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentPriceRule_mem",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentSecondBest.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentPriceRule_measurable",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentSecondBest.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentPriceRule_ic",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentSecondBest.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentGain_abs_le",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentSecondBest.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentGain_measurable",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentSecondBest.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentGain_integrable",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentSecondBest.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentExpectedWelfare_eq",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentSecondBest.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentPriceRule_exists_max",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentSecondBest.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.problem_9_a",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentSecondBest.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.problem_9_a_independent",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentSecondBest.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentUnitUniform",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentSecondBest.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentUnitUniform_prob",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentSecondBest.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentUnitUniform_integral",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentSecondBest.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.problem_9_a_uniform",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentSecondBest.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.problem_9_a_uniform_first_best",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentSecondBest.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentCube",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentGradients.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentCube_convex",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentGradients.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentCube_update",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentGradients.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependent_line_deriv",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentGradients.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentIndirect",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentGradients.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsInterdependentTruthful",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentGradients.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentTruthful_iff",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentGradients.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependent_line_subgradient",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentGradients.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependent_gradient",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentGradients.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependent_independence",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentGradients.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependent_deriv_zero",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentGradients.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentValue",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentWeight",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentWelfare",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentWelfare_eq",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsInterdependentProfile",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentProfile_update",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsInterdependentRule",
+      "kind": "structure",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsInterdependentRule.mk",
+      "kind": "constructor",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsInterdependentRule.measurable",
+      "kind": "projection",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsInterdependentRule.nonneg",
+      "kind": "projection",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsInterdependentRule.sum_one",
+      "kind": "projection",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsInterdependentRule.le_one",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsInterdependentFirstBest",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentProb",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsInterdependentTransfer",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentInterim",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsInterdependentBIC",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentOthers",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentValue_update",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentPayment",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentProfile_ae",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentSignal_measurable",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentRule_measurable",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentProb_integrable",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentOthers_measurable",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentOthers_abs_le",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentOthers_integrable",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentInterim_eq",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentBIC_iff",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentFirstBest_le",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentFirstBest_truthful",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentWelfare_measurable",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.exists_interdependentFirstBest",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentModel.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.equation_9_7",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentGradient",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentGradient_apply",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentIndirect_hasFDerivAt",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.equation_9_10",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.proposition_9_1_rigidity",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.proposition_9_1_local",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentWeight_ne_zero",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.proposition_9_1",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentImpossibility.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependent_pi_null",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentPrimitives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsInterdependentPrior",
+      "kind": "structure",
+      "module": "BorgersVotingInterdependence/InterdependentPrimitives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsInterdependentPrior.mk",
+      "kind": "constructor",
+      "module": "BorgersVotingInterdependence/InterdependentPrimitives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsInterdependentPrior.prob",
+      "kind": "projection",
+      "module": "BorgersVotingInterdependence/InterdependentPrimitives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsInterdependentPrior.density",
+      "kind": "projection",
+      "module": "BorgersVotingInterdependence/InterdependentPrimitives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentCube_eq_pi",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentPrimitives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentCube_measurableSet",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentPrimitives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsInterdependentPrior.ae_mem",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentPrimitives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsInterdependentPrior.null",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentPrimitives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsInterdependentPrior.pos",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentPrimitives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependent_hyperplane_null",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentPrimitives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependent_tie_null",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentPrimitives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.proposition_9_1_primitive_aux",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentPrimitives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.proposition_9_1_primitive",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentPrimitives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.proposition_9_1_positive",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentPrimitives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_3_single_agent",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentPrimitives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependent_weights_null",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentPrimitives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_3_generic",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentPrimitives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentUniform",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentInstances.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentUniform_eq_pi",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentInstances.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentUniform_prob",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentInstances.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentUniform_prior",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentInstances.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentGap",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentInstances.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentGap_continuous",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentInstances.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentGap_update",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentInstances.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentGap_ae_ne",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentInstances.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentGapProb",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentInstances.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentGapProb_eq",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentInstances.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentGapProb_hasDerivAt",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentInstances.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependent_uniform_interim",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentInstances.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependent_uniform_fderiv",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentInstances.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentWeightsTwo",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentInstances.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.proposition_9_1_instance_two",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentInstances.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentWeightsThree",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentInstances.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.proposition_9_1_instance_three",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentInstances.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.InterdependentCondition",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentRegularity.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_3_condition_single_agent",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentRegularity.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependent_corner",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentRegularity.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_3_condition_two_agents",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentRegularity.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_4_convex",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentCharacterization.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_4_determined",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentCharacterization.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_4_implementable",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentCharacterization.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_2_irrelevant_component",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentCharacterization.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_2_no_own_relevance",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentCharacterization.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.interdependentWeightsForeign",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/InterdependentCharacterization.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_2_extension_instance",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/InterdependentCharacterization.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expostPayoff",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/ExPostIncentives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsExPostIC",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/ExPostIncentives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsExPostDominant",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/ExPostIncentives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsExPostPrivate",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/ExPostIncentives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_4_dominant_expost",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostIncentives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_4_private_values",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostIncentives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_4_expost_not_dominant",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostIncentives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_4_beliefs",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostIncentives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_4_expost_sections",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostIncentives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_4_expost_implementable",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostIncentives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expostGroves",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/ExPostIncentives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsExPostEfficient",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/ExPostIncentives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.equation_9_6",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostIncentives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_3_vcg_misaligned",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostIncentives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.equation_9_4",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostIncentives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_3_vcg_private",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostIncentives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expostExampleUtility",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/ExPostIncentives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_3_vcg_fails",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostIncentives.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_4_linear_implementable",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostLinear.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_4_linear_nonconstant",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostLinear.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_4_dictator",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostLinear.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_4_dictator_others",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostLinear.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_4_dictator_not_expost",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostLinear.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_4_dictator_instance",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostLinear.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_1_one_dimension",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostLinear.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expostDot",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/ExPostConstant.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expostRot",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/ExPostConstant.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expostOpenSquare",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/ExPostConstant.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expostNormal",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/ExPostConstant.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsExPostMonotone",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/ExPostConstant.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsExPostCritical",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/ExPostConstant.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expostDot_line",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostConstant.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expostDot_sub",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostConstant.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expostDot_smul",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostConstant.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expostNormal_line",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostConstant.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expostOpenSquare_line",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostConstant.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expost_small_pos",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostConstant.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expost_eventually_right",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostConstant.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expost_exists_direction",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostConstant.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expost_critical_of_line",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostConstant.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expost_exists_critical",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostConstant.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expost_critical_transport",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostConstant.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expost_critical_swap",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostConstant.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsExPostTwisted",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/ExPostConstant.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expost_no_critical",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostConstant.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_4_only_constant",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostConstant.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expostTwistedUtility",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/ExPostConstant.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.claim_9_4_only_constant_instance",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostConstant.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expostAuctionPayoff",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/ExPostSecondPrice.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsExPostAuctionEquilibrium",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/ExPostSecondPrice.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expost_auction_best",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostSecondPrice.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expost_auction_iff",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostSecondPrice.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.problem_9_b",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostSecondPrice.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.problem_9_b_reply",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostSecondPrice.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.problem_9_b_interval",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostSecondPrice.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.problem_9_b_symmetric",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostSecondPrice.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.problem_9_b_linear",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostSecondPrice.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.problem_9_b_degenerate",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostSecondPrice.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.ExPostSquare",
+      "kind": "abbrev",
+      "module": "BorgersVotingInterdependence/ExPostWithoutMoney.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expostSquareUtility",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/ExPostWithoutMoney.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.IsExPostWithoutMoney",
+      "kind": "def",
+      "module": "BorgersVotingInterdependence/ExPostWithoutMoney.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.expost_square_step",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostWithoutMoney.lean"
+    },
+    {
+      "name": "Borgers.VotingInterdependence.problem_9_c",
+      "kind": "theorem",
+      "module": "BorgersVotingInterdependence/ExPostWithoutMoney.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Borgers.VotingInterdependence.LinearPref": [],
+    "Borgers.VotingInterdependence.StrictlyPrefers": [],
+    "Borgers.VotingInterdependence.PrefProfile": [],
+    "Borgers.VotingInterdependence.pref_total": [],
+    "Borgers.VotingInterdependence.pref_refl": [],
+    "Borgers.VotingInterdependence.pref_trans": [],
+    "Borgers.VotingInterdependence.pref_antisymm": [],
+    "Borgers.VotingInterdependence.strictlyPrefers_iff": [],
+    "Borgers.VotingInterdependence.strictlyPrefers_iff_not": [],
+    "Borgers.VotingInterdependence.exists_linearPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.exists_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.tierPref": [],
+    "Borgers.VotingInterdependence.tierPref_iff": [],
+    "Borgers.VotingInterdependence.DirectMechanism": [],
+    "Borgers.VotingInterdependence.IsDSIC": [],
+    "Borgers.VotingInterdependence.IsDictatorial": [],
+    "Borgers.VotingInterdependence.IsMonotone": [],
+    "Borgers.VotingInterdependence.IsSetMonotone": [],
+    "Borgers.VotingInterdependence.RespectsUnanimity": [],
+    "Borgers.VotingInterdependence.IsDSICOn": [],
+    "Borgers.VotingInterdependence.IsDictatorialOn": [],
+    "Borgers.VotingInterdependence.IsMonotoneOn": [],
+    "Borgers.VotingInterdependence.IsSetMonotoneOn": [],
+    "Borgers.VotingInterdependence.RespectsUnanimityOn": [],
+    "Borgers.VotingInterdependence.isDSICOn_univ": [],
+    "Borgers.VotingInterdependence.isDictatorialOn_univ": [],
+    "Borgers.VotingInterdependence.isMonotoneOn_univ": [],
+    "Borgers.VotingInterdependence.isSetMonotoneOn_univ": [],
+    "Borgers.VotingInterdependence.respectsUnanimityOn_univ": [],
+    "Borgers.VotingInterdependence.IsDSICOn.mono": [],
+    "Borgers.VotingInterdependence.IsDominantStrategyProfile": [],
+    "Borgers.VotingInterdependence.claim_8_2_revelation_principle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_8_2_truth_dominant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.dsic_single_change": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.problem_8_a_proposition_8_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.proposition_8_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.problem_8_a_proposition_8_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.proposition_8_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.problem_8_a_proposition_8_4": [],
+    "Borgers.VotingInterdependence.problem_8_a_proposition_8_4_onto": [],
+    "Borgers.VotingInterdependence.proposition_8_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.topPrefOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.topPrefOf_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.exists_pref_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.problem_8_a_proposition_8_2_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.problem_8_a_proposition_8_4_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.problem_8_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.placeTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.placeThree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.placeTwo_fst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.placeTwo_snd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.placeTwo_other": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.placeThree_fst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.placeThree_snd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.placeThree_trd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.placeThree_other": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.switchedProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.raisedProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.profile_8_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.profile_8_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.profile_8_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.profile_8_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.figure_8_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.figure_8_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.figure_8_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.all_switched": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.pivotal_agent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.figure_8_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.figure_8_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.figure_8_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.figure_8_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.dictator_for": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.dictatorial_of_monotone_fin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.proposition_8_5_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.exists_three_of_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.proposition_8_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_8_2_sufficiency": [],
+    "Borgers.VotingInterdependence.proposition_8_1_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.proposition_8_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.dictatorship": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.dictatorship_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.proposition_8_1_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_8_2_irrelevant_alternatives": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.restrictPref": [],
+    "Borgers.VotingInterdependence.exists_extendPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_8_2_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.gibbard_satterthwaite_utility_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.votes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.majorityRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.majorityRule_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.votes_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.pref_eq_of_two": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.majority_truthful": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_8_2_majority_dsic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.majorityRule_unanimous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_8_2_majority_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.exists_lone_voter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_8_2_majority_not_dictatorial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_8_2_majority_not_dictatorial_of_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_8_2_majority_not_dictatorial_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_8_2_exact_number": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.problem_8_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.bestOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.bestOf_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.bestOf_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsSinglePeakedAt": [
+      "propext"
+    ],
+    "Borgers.VotingInterdependence.IsSinglePeaked": [
+      "propext"
+    ],
+    "Borgers.VotingInterdependence.singlePeakedProfiles": [
+      "propext"
+    ],
+    "Borgers.VotingInterdependence.IsSinglePeakedAt.between": [
+      "propext"
+    ],
+    "Borgers.VotingInterdependence.IsSinglePeaked.at_bestOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.exists_singlePeaked": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.exists_singlePeaked_profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.isSinglePeaked_iff_mwg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.isSinglePeaked_fin_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsSinglePeakedPrinted": [],
+    "Borgers.VotingInterdependence.singlePeaked_printed_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.singlePeaked_printed_no_onto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_8_3_interior_not_worst": [
+      "propext"
+    ],
+    "Borgers.VotingInterdependence.claim_8_3_figure_8_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.countAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.medianOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.le_medianOf_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.countAbove_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.median_between": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_8_3_median_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.medianRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.phantomMedian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.countAbove_elim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.le_phantomMedian_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.medianRule_eq_phantomMedian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.phantomMedian_dsic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.phantomMedian_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.phantomMedian_exchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.phantomMedian_not_dictatorial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.proposition_8_6_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.proposition_8_6_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.proposition_8_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_8_3_proposition_8_5_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.proposition_8_6_one_agent_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.problem_8_d_phantoms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.limitedRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.problem_8_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.proposition_8_6_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.tradeUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.fixedPriceRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_8_3_fixed_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseTypes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseTypes.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseTypes.density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseTypes.measurable_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseTypes.density_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseTypes.integral_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseTypes.law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.uniformTypes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseTypes.isProbabilityMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseTypes.law_ac_restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseTypes.law_ac": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseTypes.ae_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseTypes.restrict_ac": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseTypes.law_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseTypes.law_Ioo_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseMechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseMechanism.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseMechanism.qa": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseMechanism.qb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseMechanism.qc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseMechanism.measurable_qa": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseMechanism.measurable_qb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseMechanism.measurable_qc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseMechanism.qa_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseMechanism.qb_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseMechanism.qc_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseMechanism.sum_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseMechanism.swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.utilityOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.utilityTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsBIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.utilityOne_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.firstBestB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.firstBestB_comm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.firstBestB_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.measurable_firstBestB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_8_4_welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_8_4_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_8_4_public_good": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseTypes.ae_mem_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseTypes.integrable_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseTypes.integrable_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseMechanism.le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseMechanism.integrable_qa": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseMechanism.integrable_qb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.utilityOne_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expectedWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.integrable_welfareOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.integrable_welfareTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.integral_utilityOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.integral_utilityTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expectedWelfare_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.CompromiseTypes.ae_sum_ne_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.firstBestWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.firstBest_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_8_4_first_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.thresholdMechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.thresholdMechanism_isBIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.firstBest_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.firstBest_interim_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.ImplementsFirstBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.ImplementsFirstBest.swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.utilityOne_envelope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.utilityOne_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.utilityOne_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.integrable_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.integral_utilityOne_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_8_4_impossibility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_8_4_impossibility_welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.equalSplitMechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.equalSplit_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.compromise_prob_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.compromise_prob_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.problem_8_e_high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.problem_8_e_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.problem_8_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.softMechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.uniformTypes_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.softMechanism_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.softMechanism_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.softMechanism_isBIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_8_4_impossibility_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentSquare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentExamplePayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsInterdependentExampleRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsInterdependentExampleIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsInterdependentExampleFirstBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentExampleWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_2_first_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_2_constant_payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_2_two_reports": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.equation_9_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_2_impossible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_2_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_2_impossible_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_2_implementable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_2_dimension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentGain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentPriceRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentExpectedWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentPriceRule_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentPriceRule_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentPriceRule_ic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentGain_abs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentGain_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentGain_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentExpectedWelfare_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentPriceRule_exists_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.problem_9_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.problem_9_a_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentUnitUniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentUnitUniform_prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentUnitUniform_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.problem_9_a_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.problem_9_a_uniform_first_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentCube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentCube_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentCube_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependent_line_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentIndirect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsInterdependentTruthful": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentTruthful_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependent_line_subgradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependent_gradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependent_independence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependent_deriv_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentWelfare_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsInterdependentProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentProfile_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsInterdependentRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsInterdependentRule.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsInterdependentRule.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsInterdependentRule.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsInterdependentRule.sum_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsInterdependentRule.le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsInterdependentFirstBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsInterdependentTransfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentInterim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsInterdependentBIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentOthers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentValue_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentPayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentProfile_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentSignal_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentRule_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentProb_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentOthers_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentOthers_abs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentOthers_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentInterim_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentBIC_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentFirstBest_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentFirstBest_truthful": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentWelfare_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.exists_interdependentFirstBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.equation_9_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentGradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentGradient_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentIndirect_hasFDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.equation_9_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.proposition_9_1_rigidity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.proposition_9_1_local": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentWeight_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.proposition_9_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependent_pi_null": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsInterdependentPrior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsInterdependentPrior.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsInterdependentPrior.prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsInterdependentPrior.density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentCube_eq_pi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentCube_measurableSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsInterdependentPrior.ae_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsInterdependentPrior.null": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsInterdependentPrior.pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependent_hyperplane_null": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependent_tie_null": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.proposition_9_1_primitive_aux": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.proposition_9_1_primitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.proposition_9_1_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_3_single_agent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependent_weights_null": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_3_generic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentUniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentUniform_eq_pi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentUniform_prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentUniform_prior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentGap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentGap_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentGap_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentGap_ae_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentGapProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentGapProb_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentGapProb_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependent_uniform_interim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependent_uniform_fderiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentWeightsTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.proposition_9_1_instance_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentWeightsThree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.proposition_9_1_instance_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.InterdependentCondition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_3_condition_single_agent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependent_corner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_3_condition_two_agents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_4_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_4_determined": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_4_implementable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_2_irrelevant_component": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_2_no_own_relevance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.interdependentWeightsForeign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_2_extension_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expostPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsExPostIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsExPostDominant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsExPostPrivate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_4_dominant_expost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_4_private_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_4_expost_not_dominant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_4_beliefs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_4_expost_sections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_4_expost_implementable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expostGroves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsExPostEfficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.equation_9_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_3_vcg_misaligned": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.equation_9_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_3_vcg_private": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expostExampleUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_3_vcg_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_4_linear_implementable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_4_linear_nonconstant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_4_dictator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_4_dictator_others": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_4_dictator_not_expost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_4_dictator_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_1_one_dimension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expostDot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expostRot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expostOpenSquare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expostNormal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsExPostMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsExPostCritical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expostDot_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expostDot_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expostDot_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expostNormal_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expostOpenSquare_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expost_small_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expost_eventually_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expost_exists_direction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expost_critical_of_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expost_exists_critical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expost_critical_transport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expost_critical_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsExPostTwisted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expost_no_critical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_4_only_constant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expostTwistedUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.claim_9_4_only_constant_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expostAuctionPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsExPostAuctionEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expost_auction_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expost_auction_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.problem_9_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.problem_9_b_reply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.problem_9_b_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.problem_9_b_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.problem_9_b_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.problem_9_b_degenerate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.ExPostSquare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expostSquareUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.IsExPostWithoutMoney": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.expost_square_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.VotingInterdependence.problem_9_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "BorgersVotingInterdependence/VotingDefinitions.lean": "80c93caccecdc9d166df913d0b8c3f401f0c1114a5e934cfcff5f3a243caa031",
+    "BorgersVotingInterdependence/MonotoneMechanisms.lean": "a8005fddcdfa6253457d81407832b8c39937414c6fbad2ecd4fc601c02b184b1",
+    "BorgersVotingInterdependence/RenyFigures.lean": "688e67ddc55ed648b816ce2759f764e3228f5afe719683a8c9970232461e4ba1",
+    "BorgersVotingInterdependence/GibbardSatterthwaite.lean": "463d53b0b3a532741ce470e5ce0d07ec9b810a1b75c7f7e255b2db811b1ecd5f",
+    "BorgersVotingInterdependence/TwoAlternatives.lean": "d710826c2103a670a3c66c53688cce07b2eee6d1e2ecb2c0d83c496315829672",
+    "BorgersVotingInterdependence/SinglePeakedDomain.lean": "2b621cf61ea0c29fde7e5b381e3e0a1315b013ae55ea2a26633b15ee7246ba9d",
+    "BorgersVotingInterdependence/MedianVoting.lean": "e989325631dee4e0d81c031d0fa8a22b18a5023d6fa8ff86d8504a033a6b58cd",
+    "BorgersVotingInterdependence/FixedPriceTrade.lean": "889a4d3ec1f7857abd1ce5f60aea7ca47fe7537de0d10543341d27beeefc2124",
+    "BorgersVotingInterdependence/CompromiseModel.lean": "294d1aaba1512b908de6e22a12b7ebbd70e38bdb47ff6884dd100815d2e42e63",
+    "BorgersVotingInterdependence/CompromiseImpossibility.lean": "5df086b49e14c06e18e912ec3bcf073b4d6ccd2aaae3a7c0e2c9c299964fa9a1",
+    "BorgersVotingInterdependence/CompromiseLiteral.lean": "cb697e6862b5383a405cd2e3eeb6d922c07b71315c28acd18a88e5cfa855e113",
+    "BorgersVotingInterdependence/InterdependentExample.lean": "30bd802bb2976e0a4d823d010aeff029c81708ef81dfec3d8aeb47ec49ce17dc",
+    "BorgersVotingInterdependence/InterdependentSecondBest.lean": "5d2e5cbf6be54c6f8ed34b50e6bd7ab32d92a5ba6891c866d8b89be5535376a9",
+    "BorgersVotingInterdependence/InterdependentGradients.lean": "93d3bdeae948854e0f4c163c753cec6de4ff33d33212bdfb69c96ae98f3a5b72",
+    "BorgersVotingInterdependence/InterdependentModel.lean": "b5b761fca312bd85b51b4e6bf43a8857ce15480fe57ab9670e7d4bb05bf5cd33",
+    "BorgersVotingInterdependence/InterdependentImpossibility.lean": "68bdbe876ff75d6a8af62585051b5aff239a3c40aade897e2278d733154131ba",
+    "BorgersVotingInterdependence/InterdependentPrimitives.lean": "2e2b3efbf221a6a63677eb48873ef5e5743c50b8365c7fa14dfbf81f12edf86e",
+    "BorgersVotingInterdependence/InterdependentInstances.lean": "b4b36747e94a8cbfa50484412b6d707fe1db77b3cf3530f4ffb12b588eaf06a5",
+    "BorgersVotingInterdependence/InterdependentRegularity.lean": "702878c17b79af9030af96f32f5d2c50ac771aeec59f0c23b48f00cba6d75fc1",
+    "BorgersVotingInterdependence/InterdependentCharacterization.lean": "a1d52c5ee9efede5a3c00a36006ec91bd136ea64f3ec43af4553e1b78ac4f85b",
+    "BorgersVotingInterdependence/ExPostIncentives.lean": "705c00416a59884931e6ea9dd397f65cb6aa8cc8961cd79c88e3ae0431e46496",
+    "BorgersVotingInterdependence/ExPostLinear.lean": "7b2b31172a04405b5d6413eb25c926bc1eec75d62002775090401bef86041d3a",
+    "BorgersVotingInterdependence/ExPostConstant.lean": "eb1ac8d4f6acbcf3c286b57dd95fa8fe156f230c35e412da222769a44f8d3952",
+    "BorgersVotingInterdependence/ExPostSecondPrice.lean": "a26fd3224d6b93c074cb9656352bf51cadeb3aff6d71e04af26694b0fffceed7",
+    "BorgersVotingInterdependence/ExPostWithoutMoney.lean": "52f27ac8ca7863cf6754c4b9c8891c6c6b3335b52bf4c131ac4453d9f613a789",
+    "BorgersVotingInterdependence.lean": "49ff1a26053fa12409fca75352b5c4e985876330f7b4e0c8825c89c6c19eef03",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "38b0de33eba22400dfd869f355b94a841a4e70c6606e830ca055260449c91348",
+    "lake-manifest.json": "2e495bd6eaf4c429b07ea83ad99b171aec30275911726549060b4beb78486aec",
+    "proof-manifest.json": "d4b7d2971818e560395e3effca17813592f0d237d823a2d8ab5d541bd019c6b9",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "ee9488aa2811e0c5c3c73716185b0795a5e288a1e1ab64e973356ff85bf19825",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "B\u00f6rgers, An Introduction to the Theory of Mechanism Design, Chapters 8 and 9: mechanism design without transfers and with interdependent types, with all problems.",
+  "source": "Tilman B\u00f6rgers, with Daniel Kr\u00e4hmer and Roland Strausz, An Introduction to the Theory of Mechanism Design, Oxford University Press, 2015, Chapters 8-9 (pp. 141-163). Exact scope: docs/source-map.md."
+}
