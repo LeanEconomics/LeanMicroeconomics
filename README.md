@@ -323,6 +323,19 @@ independent Lean/Mathlib project `StochasticChoiceTheory/NN_Project/`, with Lake
 
 Implemented Strzalecki projects: 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13.
 
+## Gilboa, *Theory of Decision under Uncertainty*
+
+A further programme formalizes Itzhak Gilboa, *Theory of Decision under Uncertainty*, under
+`DecisionTheory/`, in nine projects. The source is the lecture-notes draft of 22 July 2008, not the
+edition published in 2009. The [proposal](PROPOSAL-DecisionTheory.md) gives the project plan and
+decisions. Each project is an independent Lean/Mathlib project `DecisionTheory/NN_Project/`, with
+Lake library `Gilboa<Project>` and namespace `Gilboa.<Project>`.
+
+| Project | Source | Checked results | Start here |
+| --- | --- | --- | --- |
+
+No Gilboa project is implemented yet.
+
 ## Build and verify
 
 From an implemented chapter directory:

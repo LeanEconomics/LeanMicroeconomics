@@ -54,6 +54,10 @@ It also formalizes Strzalecki, *Stochastic Choice Theory*, under `StochasticChoi
 Strzalecki section below and [PROPOSAL-StochasticChoice.md](PROPOSAL-StochasticChoice.md). The MWG
 section applies to it, with the differences listed there.
 
+It also formalizes Gilboa, *Theory of Decision under Uncertainty*, under `DecisionTheory/`; see the
+Gilboa section below and [PROPOSAL-DecisionTheory.md](PROPOSAL-DecisionTheory.md). The MWG section
+applies to it, with the differences listed there.
+
 ## Project structure and environment
 
 - Each `Volume1/NN_Project/` directory is an independent Lake project. Use the two-digit
@@ -287,6 +291,20 @@ Everything in the MWG section applies, with these differences:
   `**Proposition 2.3** (Strzalecki, p. 21)`.
 - Many results have no proof in the book; the proofs here are our own. A result marked with a dagger
   in the book is stated with a condition of our own, marked as ours, or is left open.
+- A false printed claim is proved false (`..._printed_false`) beside the corrected statement.
+- Check every formula against the page image; extraction faults are never textbook corrections.
+
+## Gilboa (`DecisionTheory/`)
+
+Everything in the MWG section applies, with these differences:
+
+- Directories `DecisionTheory/NN_Project/`, as listed in the proposal. The Lake package and library
+  are `Gilboa<Project>` and the namespace is `Gilboa.<Project>`.
+- The source is the lecture-notes draft of 22 July 2008, not the edition published in 2009. Page and
+  theorem numbers are those of the draft; every README says so.
+- The eleven numbered theorems are `theorem_1` to `theorem_11`; an unnumbered claim is
+  `claim_<section>_<descriptive name>`, with the page in the docstring: `**Theorem 8** (Gilboa, p. 215)`.
+- Most results have no complete proof in the book; the proofs here are our own.
 - A false printed claim is proved false (`..._printed_false`) beside the corrected statement.
 - Check every formula against the page image; extraction faults are never textbook corrections.
 
