@@ -1,0 +1,3830 @@
+{
+  "checked_at_utc": "2026-12-25T11:18:40.142506+00:00",
+  "theorems": 242,
+  "module_theorems": {
+    "CEGeneralEquilibrium/StrictRationalization.lean": 15,
+    "CEGeneralEquilibrium/ExcessDemand.lean": 34,
+    "CEGeneralEquilibrium/SonnenscheinMantelDebreu.lean": 23,
+    "CEGeneralEquilibrium/StrictPriceCone.lean": 1,
+    "CEGeneralEquilibrium/NumberOfConsumers.lean": 9,
+    "CEGeneralEquilibrium/SARPDecomposition.lean": 8,
+    "CEGeneralEquilibrium/HomotheticDual.lean": 8,
+    "CEGeneralEquilibrium/HomotheticEstimates.lean": 19,
+    "CEGeneralEquilibrium/HomotheticMantel.lean": 19,
+    "CEGeneralEquilibrium/HomotheticRepresentative.lean": 3,
+    "CEGeneralEquilibrium/WalrasRationalizability.lean": 12,
+    "CEGeneralEquilibrium/QuantifierElimination.lean": 15,
+    "CEGeneralEquilibrium/CoreDefinitions.lean": 16,
+    "CEGeneralEquilibrium/CorePathOrder.lean": 23,
+    "CEGeneralEquilibrium/CoreNecessity.lean": 17,
+    "CEGeneralEquilibrium/CoreBossertSprumont.lean": 10,
+    "CEGeneralEquilibrium/CoreExamples.lean": 10
+  },
+  "audited_declarations": 377,
+  "declarations": [
+    {
+      "name": "CE.GeneralEquilibrium.srG",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/StrictRationalization.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.sr_self_nonneg",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/StrictRationalization.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.sr_self_pos",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/StrictRationalization.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.srG_continuous",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/StrictRationalization.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.srG_zero",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/StrictRationalization.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.srG_nonneg",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/StrictRationalization.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.srG_pos",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/StrictRationalization.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.srG_strictConvex",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/StrictRationalization.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.srG_add_le",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/StrictRationalization.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.sr_iInf_attained",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/StrictRationalization.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.srMu",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/StrictRationalization.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.srMu_continuous",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/StrictRationalization.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.srMu_zero",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/StrictRationalization.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.srMu_add_le",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/StrictRationalization.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.srKappa_lt",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/StrictRationalization.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.sr_utility_of_level",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/StrictRationalization.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.strict_rationalization",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/StrictRationalization.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.Pref",
+      "kind": "abbrev",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.Economy",
+      "kind": "structure",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.Economy.mk",
+      "kind": "constructor",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.Economy.pref",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.Economy.endow",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.Economy.endow_nonneg",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.demandSet",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.demandFn",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.indivExcess",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.Economy.excess",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.Economy.SingleValuedAt",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.Economy.IsEquilibriumPrice",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.RegularPref",
+      "kind": "structure",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.RegularPref.mk",
+      "kind": "constructor",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.RegularPref.isPreference",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.RegularPref.continuous",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.RegularPref.strictlyConvex",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.RegularPref.monotonic",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.RegularPref.strictlyMonotonic",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.isUpperSet_nonnegOrthant",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.RegularPref.locallyNonsatiated",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.regularPref_of_utility",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.demandFn_of_eq",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.demandFn_congr",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.demandFn_mem",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.indivExcess_of_eq",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.exists_best_finset",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_0_demand_well_defined",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.demandSet_exhausts",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.demandSet_smul",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_0_excess_homogeneous",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_0_walras",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.dot_nonneg_of_nonneg",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.eq_zero_of_dot_nonpos",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.indivExcess_continuousOn",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_0_excess_continuous",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.Economy.singleValuedAt",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.WARPOn",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.SARPOn",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.SARPOn.warpOn",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.sarpOn_of_level",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_0_warp_iff",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_0_sarp",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_0_warp",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.indivExcess_sarpOn",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.priceSphere",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.priceSphereInt",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.priceSimplex",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.priceSimplexInt",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.priceSphereInt_subset",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.priceSimplexInt_subset",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.priceSphere_le_one",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_1_sphere_interior",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_1_simplex_interior",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.normalize_sphere",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.normalize_simplex",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_1_normalize",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.sqrtPref_regular",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_0_instance",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/ExcessDemand.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_1_1_projection",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SonnenscheinMantelDebreu.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_1_1_debreuZ",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SonnenscheinMantelDebreu.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_1_1_scaling",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SonnenscheinMantelDebreu.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.exists_bounds_of_pos",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SonnenscheinMantelDebreu.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.exists_pos_le_all",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SonnenscheinMantelDebreu.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.exists_coord_lower_bound",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SonnenscheinMantelDebreu.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_1_1_exists_f",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SonnenscheinMantelDebreu.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_1_1_decomposition",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SonnenscheinMantelDebreu.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.smd_utility_nonempty",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SonnenscheinMantelDebreu.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.ones_mem_priceSphereInt",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SonnenscheinMantelDebreu.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.smd_utility",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SonnenscheinMantelDebreu.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.regularPref_shift",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SonnenscheinMantelDebreu.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.demandSet_shift",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SonnenscheinMantelDebreu.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_1_1_generated",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SonnenscheinMantelDebreu.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.smd_utilities",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SonnenscheinMantelDebreu.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.sonnenschein_mantel_debreu_on",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SonnenscheinMantelDebreu.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.sonnenschein_mantel_debreu",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SonnenscheinMantelDebreu.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_3_zero_iff",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SonnenscheinMantelDebreu.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_3_proof",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SonnenscheinMantelDebreu.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.corollary_9_3",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SonnenscheinMantelDebreu.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.corollary_9_3_printed_false",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SonnenscheinMantelDebreu.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.smd_strict_on_pEps",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SonnenscheinMantelDebreu.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.smd_instance",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SonnenscheinMantelDebreu.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.mwg_17_E_3_strictly_convex",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/StrictPriceCone.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.projDiff",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/NumberOfConsumers.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.coordAtLeast",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/NumberOfConsumers.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_1_footnote",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/NumberOfConsumers.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_1_positive",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/NumberOfConsumers.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_1_not_parallel",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/NumberOfConsumers.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.coordAtLeast_isCompact",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/NumberOfConsumers.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.coordAtLeast_subset",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/NumberOfConsumers.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.exists_orthogonal",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/NumberOfConsumers.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.proposition_9_1_warp",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/NumberOfConsumers.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.proposition_9_1",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/NumberOfConsumers.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.proposition_9_1_printed_false",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/NumberOfConsumers.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.leontiefZ",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/SARPDecomposition.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.dot_leontiefZ",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SARPDecomposition.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.priceSphere_sum_pos",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SARPDecomposition.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.leontiefZ_sarp",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SARPDecomposition.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.leontief_decomposition",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SARPDecomposition.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.theorem_9_2",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SARPDecomposition.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.theorem_9_2_projection",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SARPDecomposition.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_2_projection_fails",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SARPDecomposition.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_2_projection_fails_instance",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/SARPDecomposition.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.HomotheticOnOrthant",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/HomotheticDual.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.HomotheticRegular",
+      "kind": "structure",
+      "module": "CEGeneralEquilibrium/HomotheticDual.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.HomotheticRegular.mk",
+      "kind": "constructor",
+      "module": "CEGeneralEquilibrium/HomotheticDual.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.HomotheticRegular.isPreference",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/HomotheticDual.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.HomotheticRegular.continuous",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/HomotheticDual.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.HomotheticRegular.convex",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/HomotheticDual.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.HomotheticRegular.homothetic",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/HomotheticDual.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.HomotheticRegular.monotonic",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/HomotheticDual.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.dualUtility",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/HomotheticDual.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.dualUtility_spec",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticDual.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.dualUtility_smul",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticDual.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.dualUtility_concave",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticDual.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.dualUtility_strictlyMonotonic",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticDual.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.dualUtility_regular",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticDual.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.dualUtility_demand_mem",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticDual.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.dualUtility_demand",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticDual.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_2_utility",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticDual.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.mantelBase",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/HomotheticEstimates.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.mantelBaseX",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/HomotheticEstimates.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.gradVec",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/HomotheticEstimates.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.mantelG",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/HomotheticEstimates.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.mantelX",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/HomotheticEstimates.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.dot_gradVec",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticEstimates.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.mulVec_pos",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticEstimates.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.log_quad",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticEstimates.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.mantelBase_quad",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticEstimates.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.mantelBase_smul",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticEstimates.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.dot_mantelBaseX",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticEstimates.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.mantelBaseX_pos",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticEstimates.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.mulVec_continuous",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticEstimates.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.mantelBaseX_continuousOn",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticEstimates.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.mantelBase_continuousOn",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticEstimates.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.mantelBase_hasDerivAt",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticEstimates.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.isOpen_strictlyPositive",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticEstimates.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.smooth_quad",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticEstimates.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.dot_gradVec_of_homogeneous",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticEstimates.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.gradVec_continuousOn",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticEstimates.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.simplexAtLeast",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/HomotheticEstimates.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.simplexAtLeast_subset",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticEstimates.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.simplexAtLeast_isCompact",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticEstimates.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.mantel_support",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticEstimates.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_2_g_convex",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticEstimates.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.homExt",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/HomotheticMantel.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.homExt_eq",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticMantel.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.homExt_smul",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticMantel.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.homExt_contDiffOn",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticMantel.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.homExt_walras",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticMantel.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.hasDerivAt_line",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticMantel.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.sum_income_grad",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticMantel.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.sum_income_base",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticMantel.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.mantel_homothetic",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticMantel.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.mantelMatrix",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/HomotheticMantel.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.mantelMatrix_spec",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticMantel.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.theorem_9_4",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticMantel.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_2_instance",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticMantel.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_2_derivative_walras",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticMantel.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_2_aggregate",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticMantel.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_2_positive_entries_needed",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticMantel.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.simplexInt_line",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticMantel.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.priceSimplex_isCompact",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticMantel.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.mulVec_pos_of_simplex",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticMantel.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.mantelBase_continuousOn_simplex",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticMantel.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.remark_9_5",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticMantel.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.repUtility",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/HomotheticRepresentative.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_2_representative",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticRepresentative.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_2_representative_dual",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticRepresentative.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_2_representative_instance",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/HomotheticRepresentative.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.Orthant",
+      "kind": "abbrev",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.IsAllocation",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.IsWalrasianEquilibrium",
+      "kind": "structure",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.IsWalrasianEquilibrium.mk",
+      "kind": "constructor",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.IsWalrasianEquilibrium.price_pos",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.IsWalrasianEquilibrium.allocation",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.IsWalrasianEquilibrium.optimal",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.EconomyData",
+      "kind": "structure",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.EconomyData.mk",
+      "kind": "constructor",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.EconomyData.p",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.EconomyData.e",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.EconomyData.price_pos",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.EconomyData.endowment_nonneg",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.EconomyData.WalrasRationalizable",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.IncomeData",
+      "kind": "structure",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.IncomeData.mk",
+      "kind": "constructor",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.IncomeData.p",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.IncomeData.m",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.IncomeData.w",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.IncomeData.price_pos",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.IncomeData.income_nonneg",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.IncomeData.resources_nonneg",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.IncomeData.WalrasRationalizable",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.EconomyData.toIncome",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_3_incomes",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_3_income_balance",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_3_incomes_converse",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.EconomyData.consumer",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.walrasRationalizable_iff_consumers",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_3_garp",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.theorem_9_6",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.theorem_9_6_concave",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.figure_9_1",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_3_figure_warp",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_3_figure",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_3_testable",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.theorem_9_6_index_printed_false",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.theorem_9_6_zero_income",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/WalrasRationalizability.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.PolyCondition",
+      "kind": "structure",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.PolyCondition.mk",
+      "kind": "constructor",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.PolyCondition.poly",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.PolyCondition.rel",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.PolyCondition.Holds",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.SolvesSystem",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.EliminatesQuantifiers",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_3_quadratic",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_3_quadratic_needs_ne_zero",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.quadraticSystem",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.discriminantSystem",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_3_quadratic_elimination",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.DistinctSeq",
+      "kind": "abbrev",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.SelectedIneq",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.quantifier_exists_distinct",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_3_matrixGARP_distinct",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.Selection",
+      "kind": "abbrev",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.DataIneq",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.SatisfiesSelection",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.dataIneq_iff",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.matrixGARP_iff_selection",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_3_garp_distinct",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_3_selection",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.afriat_solvable_iff_selection",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_3_afriat_selection",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_3_single_observation",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.costPoly",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.eval_costPoly",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.afriatSystem",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.selectedCondition",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.selectionSystems",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.selectedCondition_holds",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_3_afriat_elimination",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/QuantifierElimination.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.EdgeworthBox",
+      "kind": "abbrev",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.boxOther",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.coe_boxOther",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.boxOther_boxOther",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.boxOther_injective",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.continuous_boxOther",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.boxOther_lt",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.exists_boxMix",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.boxOther_mix",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.weakPareto",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.strongPareto",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.boxCore",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.IsBoxPreference",
+      "kind": "structure",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.IsBoxPreference.mk",
+      "kind": "constructor",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.IsBoxPreference.pref",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.IsBoxPreference.cont",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.IsBoxPreference.mono",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.IsBoxPreference.convex",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.strongPareto_subset_weakPareto",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.exists_strictly_better",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_4_pareto",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.boxCore_eq_singleton",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.IsRegularCorr",
+      "kind": "structure",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.IsRegularCorr.mk",
+      "kind": "constructor",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.IsRegularCorr.upper",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.IsRegularCorr.lower",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.IsRegularCorr.connected",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.Persistence",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.selectedSet",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.pathHull",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.boxBottom",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.boxTop",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.StrictPathMonotone",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.PrintedPathMonotone",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.relInterior",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.StrictAveraging",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.subset_pathHull",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.mem_selectedSet",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.Persistence.mem_selectedSet_iff",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_4_persistence",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.selectedSet_boxCore",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreDefinitions.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.ArcLike",
+      "kind": "structure",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.ArcLike.mk",
+      "kind": "constructor",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.ArcLike.path",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.ArcLike.left",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.ArcLike.right",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.ArcLike.cut",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.arcLe",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.ArcLike.symm",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.arcLe_refl",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.arcLe.trans",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.arcLe_left",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.ArcLike.arcLe_right",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.arcLe.mem",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.exists_first_visit",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.isPathConnected_image_Icc",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.ArcLike.antisymm",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.ArcLike.arcLe_of_symm",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.ArcLike.arcLe_symm_iff",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.ArcLike.total",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.ArcLike.initial",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.ArcLike.final_eq",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.ArcLike.isCompact",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.ArcLike.initial_arcLike",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.ArcLike.interval",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.ArcLike.interval_subset",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.ArcLike.interval_subset_of_connected",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.ArcLike.exists_between",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.ArcLike.not_mem_relInterior",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.ArcLike.exists_first",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.ArcLike.exists_first_of_hemicontinuous",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CorePathOrder.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.exists_boxUtility",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreNecessity.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.CoreUtilities",
+      "kind": "structure",
+      "module": "CEGeneralEquilibrium/CoreNecessity.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.CoreUtilities.mk",
+      "kind": "constructor",
+      "module": "CEGeneralEquilibrium/CoreNecessity.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.CoreUtilities.cont_left",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/CoreNecessity.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.CoreUtilities.cont_right",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/CoreNecessity.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.CoreUtilities.mono_left",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/CoreNecessity.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.CoreUtilities.anti_right",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/CoreNecessity.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.CoreUtilities.mix_left",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/CoreNecessity.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.CoreUtilities.mix_right",
+      "kind": "projection",
+      "module": "CEGeneralEquilibrium/CoreNecessity.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.utilityPareto",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/CoreNecessity.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.exists_coreUtilities",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreNecessity.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.CoreUtilities.eq_of_le",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreNecessity.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.CoreUtilities.eq_of_left_eq",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreNecessity.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.CoreUtilities.le_iff",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreNecessity.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.CoreUtilities.isClosed_pareto",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreNecessity.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.CoreUtilities.left_bounds",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreNecessity.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.CoreUtilities.right_bounds",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreNecessity.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.CoreUtilities.bottom_mem",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreNecessity.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.CoreUtilities.top_mem",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreNecessity.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.CoreUtilities.exists_pareto",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreNecessity.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.CoreUtilities.exists_curve",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreNecessity.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.CoreUtilities.exists_right_point",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreNecessity.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.CoreUtilities.le_right_point",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreNecessity.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.CoreUtilities.pathHull_eq",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreNecessity.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.mem_boxCore_iff",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreNecessity.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.theorem_9_9_necessity",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreNecessity.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.exists_mem_of_pathHull_ssubset",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreBossertSprumont.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.boxBottom_eq",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreBossertSprumont.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.boxTop_eq",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreBossertSprumont.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.arcLike_selectedSet",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreBossertSprumont.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.pathHull_eq_final",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreBossertSprumont.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.exists_firstPref",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreBossertSprumont.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.frequently_box_lt",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreBossertSprumont.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.boxMix_ne_bottom",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreBossertSprumont.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.theorem_9_9_sufficiency",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreBossertSprumont.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.theorem_9_9",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreBossertSprumont.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.sqrtPref",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/CoreExamples.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.isBoxPreference_sqrt",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreExamples.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.theorem_9_9_instance",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreExamples.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.theorem_9_9_one_good",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreExamples.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_4_printed_inclusions_false",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreExamples.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.theorem_9_9_printed_false",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreExamples.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.unitBundle",
+      "kind": "def",
+      "module": "CEGeneralEquilibrium/CoreExamples.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.unit_diagonal_pareto",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreExamples.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.unit_diagonal_core",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreExamples.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.unit_detour",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreExamples.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_4_path_sets_false",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreExamples.lean"
+    },
+    {
+      "name": "CE.GeneralEquilibrium.claim_9_4_persistence_prose_false",
+      "kind": "theorem",
+      "module": "CEGeneralEquilibrium/CoreExamples.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "CE.GeneralEquilibrium.srG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.sr_self_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.sr_self_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.srG_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.srG_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.srG_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.srG_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.srG_strictConvex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.srG_add_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.sr_iInf_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.srMu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.srMu_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.srMu_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.srMu_add_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.srKappa_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.sr_utility_of_level": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.strict_rationalization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.Pref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.Economy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.Economy.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.Economy.pref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.Economy.endow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.Economy.endow_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.demandSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.demandFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.indivExcess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.Economy.excess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.Economy.SingleValuedAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.Economy.IsEquilibriumPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.RegularPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.RegularPref.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.RegularPref.isPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.RegularPref.continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.RegularPref.strictlyConvex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.RegularPref.monotonic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.RegularPref.strictlyMonotonic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.isUpperSet_nonnegOrthant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.RegularPref.locallyNonsatiated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.regularPref_of_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.demandFn_of_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.demandFn_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.demandFn_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.indivExcess_of_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.exists_best_finset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_0_demand_well_defined": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.demandSet_exhausts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.demandSet_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_0_excess_homogeneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_0_walras": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.dot_nonneg_of_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.eq_zero_of_dot_nonpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.indivExcess_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_0_excess_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.Economy.singleValuedAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.WARPOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.SARPOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.SARPOn.warpOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.sarpOn_of_level": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_0_warp_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_0_sarp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_0_warp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.indivExcess_sarpOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.priceSphere": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.priceSphereInt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.priceSimplex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.priceSimplexInt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.priceSphereInt_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.priceSimplexInt_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.priceSphere_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_1_sphere_interior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_1_simplex_interior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.normalize_sphere": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.normalize_simplex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_1_normalize": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.sqrtPref_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_0_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_1_1_projection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_1_1_debreuZ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_1_1_scaling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.exists_bounds_of_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.exists_pos_le_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.exists_coord_lower_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_1_1_exists_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_1_1_decomposition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.smd_utility_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.ones_mem_priceSphereInt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.smd_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.regularPref_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.demandSet_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_1_1_generated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.smd_utilities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.sonnenschein_mantel_debreu_on": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.sonnenschein_mantel_debreu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_3_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_3_proof": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.corollary_9_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.corollary_9_3_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.smd_strict_on_pEps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.smd_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.mwg_17_E_3_strictly_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.projDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.coordAtLeast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_1_footnote": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_1_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_1_not_parallel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.coordAtLeast_isCompact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.coordAtLeast_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.exists_orthogonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.proposition_9_1_warp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.proposition_9_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.proposition_9_1_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.leontiefZ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.dot_leontiefZ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.priceSphere_sum_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.leontiefZ_sarp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.leontief_decomposition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.theorem_9_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.theorem_9_2_projection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_2_projection_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_2_projection_fails_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.HomotheticOnOrthant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.HomotheticRegular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.HomotheticRegular.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.HomotheticRegular.isPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.HomotheticRegular.continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.HomotheticRegular.convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.HomotheticRegular.homothetic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.HomotheticRegular.monotonic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.dualUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.dualUtility_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.dualUtility_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.dualUtility_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.dualUtility_strictlyMonotonic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.dualUtility_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.dualUtility_demand_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.dualUtility_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_2_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.mantelBase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.mantelBaseX": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.gradVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.mantelG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.mantelX": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.dot_gradVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.mulVec_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.log_quad": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.mantelBase_quad": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.mantelBase_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.dot_mantelBaseX": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.mantelBaseX_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.mulVec_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.mantelBaseX_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.mantelBase_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.mantelBase_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.isOpen_strictlyPositive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.smooth_quad": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.dot_gradVec_of_homogeneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.gradVec_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.simplexAtLeast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.simplexAtLeast_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.simplexAtLeast_isCompact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.mantel_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_2_g_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.homExt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.homExt_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.homExt_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.homExt_contDiffOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.homExt_walras": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.hasDerivAt_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.sum_income_grad": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.sum_income_base": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.mantel_homothetic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.mantelMatrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.mantelMatrix_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.theorem_9_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_2_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_2_derivative_walras": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_2_aggregate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_2_positive_entries_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.simplexInt_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.priceSimplex_isCompact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.mulVec_pos_of_simplex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.mantelBase_continuousOn_simplex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.remark_9_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.repUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_2_representative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_2_representative_dual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_2_representative_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.Orthant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.IsAllocation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.IsWalrasianEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.IsWalrasianEquilibrium.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.IsWalrasianEquilibrium.price_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.IsWalrasianEquilibrium.allocation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.IsWalrasianEquilibrium.optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.EconomyData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.EconomyData.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.EconomyData.p": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.EconomyData.e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.EconomyData.price_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.EconomyData.endowment_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.EconomyData.WalrasRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.IncomeData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.IncomeData.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.IncomeData.p": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.IncomeData.m": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.IncomeData.w": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.IncomeData.price_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.IncomeData.income_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.IncomeData.resources_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.IncomeData.WalrasRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.EconomyData.toIncome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_3_incomes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_3_income_balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_3_incomes_converse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.EconomyData.consumer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.walrasRationalizable_iff_consumers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_3_garp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.theorem_9_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.theorem_9_6_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.figure_9_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_3_figure_warp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_3_figure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_3_testable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.theorem_9_6_index_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.theorem_9_6_zero_income": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.PolyCondition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.PolyCondition.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.PolyCondition.poly": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.PolyCondition.rel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.PolyCondition.Holds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.SolvesSystem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.EliminatesQuantifiers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_3_quadratic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_3_quadratic_needs_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.quadraticSystem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.discriminantSystem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_3_quadratic_elimination": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.DistinctSeq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.SelectedIneq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.quantifier_exists_distinct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_3_matrixGARP_distinct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.Selection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.DataIneq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.SatisfiesSelection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.dataIneq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.matrixGARP_iff_selection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_3_garp_distinct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_3_selection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.afriat_solvable_iff_selection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_3_afriat_selection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_3_single_observation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.costPoly": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.eval_costPoly": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.afriatSystem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.selectedCondition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.selectionSystems": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.selectedCondition_holds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_3_afriat_elimination": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.EdgeworthBox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.boxOther": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.coe_boxOther": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.boxOther_boxOther": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.boxOther_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.continuous_boxOther": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.boxOther_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.exists_boxMix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.boxOther_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.weakPareto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.strongPareto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.boxCore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.IsBoxPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.IsBoxPreference.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.IsBoxPreference.pref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.IsBoxPreference.cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.IsBoxPreference.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.IsBoxPreference.convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.strongPareto_subset_weakPareto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.exists_strictly_better": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_4_pareto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.boxCore_eq_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.IsRegularCorr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.IsRegularCorr.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.IsRegularCorr.upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.IsRegularCorr.lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.IsRegularCorr.connected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.Persistence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.selectedSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.pathHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.boxBottom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.boxTop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.StrictPathMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.PrintedPathMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.relInterior": [],
+    "CE.GeneralEquilibrium.StrictAveraging": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.subset_pathHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.mem_selectedSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.Persistence.mem_selectedSet_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_4_persistence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.selectedSet_boxCore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.ArcLike": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.ArcLike.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.ArcLike.path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.ArcLike.left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.ArcLike.right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.ArcLike.cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.arcLe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.ArcLike.symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.arcLe_refl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.arcLe.trans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.arcLe_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.ArcLike.arcLe_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.arcLe.mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.exists_first_visit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.isPathConnected_image_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.ArcLike.antisymm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.ArcLike.arcLe_of_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.ArcLike.arcLe_symm_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.ArcLike.total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.ArcLike.initial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.ArcLike.final_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.ArcLike.isCompact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.ArcLike.initial_arcLike": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.ArcLike.interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.ArcLike.interval_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.ArcLike.interval_subset_of_connected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.ArcLike.exists_between": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.ArcLike.not_mem_relInterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.ArcLike.exists_first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.ArcLike.exists_first_of_hemicontinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.exists_boxUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.CoreUtilities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.CoreUtilities.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.CoreUtilities.cont_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.CoreUtilities.cont_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.CoreUtilities.mono_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.CoreUtilities.anti_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.CoreUtilities.mix_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.CoreUtilities.mix_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.utilityPareto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.exists_coreUtilities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.CoreUtilities.eq_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.CoreUtilities.eq_of_left_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.CoreUtilities.le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.CoreUtilities.isClosed_pareto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.CoreUtilities.left_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.CoreUtilities.right_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.CoreUtilities.bottom_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.CoreUtilities.top_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.CoreUtilities.exists_pareto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.CoreUtilities.exists_curve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.CoreUtilities.exists_right_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.CoreUtilities.le_right_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.CoreUtilities.pathHull_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.mem_boxCore_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.theorem_9_9_necessity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.exists_mem_of_pathHull_ssubset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.boxBottom_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.boxTop_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.arcLike_selectedSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.pathHull_eq_final": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.exists_firstPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.frequently_box_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.boxMix_ne_bottom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.theorem_9_9_sufficiency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.theorem_9_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.sqrtPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.isBoxPreference_sqrt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.theorem_9_9_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.theorem_9_9_one_good": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_4_printed_inclusions_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.theorem_9_9_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.unitBundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.unit_diagonal_pareto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.unit_diagonal_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.unit_detour": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_4_path_sets_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.GeneralEquilibrium.claim_9_4_persistence_prose_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "CEGeneralEquilibrium/StrictRationalization.lean": "014b5f9a6bd656f8b024349767726c31b9ab265e9cd36ea8c4fe6c9361749dd7",
+    "CEGeneralEquilibrium/ExcessDemand.lean": "4f376e18e82b44c7b8875400ec3d5bffba4226fb0f44f563830bff4721dcbb98",
+    "CEGeneralEquilibrium/SonnenscheinMantelDebreu.lean": "f826b0edf0a0fee0dd70780c1b2dd4184100911eb3180d4b301b8b8a5f56341b",
+    "CEGeneralEquilibrium/StrictPriceCone.lean": "a1bef0e2e89310a0ae8c7caf7c59831746211867ced9fd4cca94f23bfe6cca6c",
+    "CEGeneralEquilibrium/NumberOfConsumers.lean": "1419b39d1917416190da3d2b2e3ccb32a28d7f21fe6036252573c6537d4a45e7",
+    "CEGeneralEquilibrium/SARPDecomposition.lean": "ec9814130cc9fff868241fa01f4fe42e07ea5a76b46886df4fc7255b4030ee1c",
+    "CEGeneralEquilibrium/HomotheticDual.lean": "8cd20f2599ab116fc8ca2caa814afaa62ebb22d3106b522da3ed4d1e073f55d6",
+    "CEGeneralEquilibrium/HomotheticEstimates.lean": "adaaecb45fc750936a7dad328f8da2ad825519a074d6ffc23eeeafd76c22d257",
+    "CEGeneralEquilibrium/HomotheticMantel.lean": "f48cf28a031f4dc080abc5c011b76b8176c58055bfd427cb1c7758f8c859d819",
+    "CEGeneralEquilibrium/HomotheticRepresentative.lean": "a210116d7b970606a056665688bb86f9a970b57ca017a4ac09491f6516cb0098",
+    "CEGeneralEquilibrium/WalrasRationalizability.lean": "0b6fa98a289684a88dd07fe9ff8690958a73f195b939cc6f0d3eb7f9e8a5e28f",
+    "CEGeneralEquilibrium/QuantifierElimination.lean": "7423e14f1cbfa24d13a2bfe870e58e6a4bcadb0e39dd52a23582b797bbbdc869",
+    "CEGeneralEquilibrium/CoreDefinitions.lean": "df0a7821d2eeb4645587ce9a5c1945d4263486f4cf70391e700c66d6b16754fe",
+    "CEGeneralEquilibrium/CorePathOrder.lean": "950847a5aacb0fa0897b2ee14cfdce059593e9ae4ccb3413c539a1461dc1570b",
+    "CEGeneralEquilibrium/CoreNecessity.lean": "a2e7c2f50b5363444a9bfd1499d12050b318cc9154fac42f0dbd9e7a34ac8e8a",
+    "CEGeneralEquilibrium/CoreBossertSprumont.lean": "797d6ae16939faa3c4664526261e4559fed40ec6f8dffd9ef672cb171ab4497d",
+    "CEGeneralEquilibrium/CoreExamples.lean": "089dbfaab4e3efdf62f2cbf7ed600d594b394e044e7298b3142b048a1e4f212b",
+    "CEGeneralEquilibrium.lean": "03e85ae052d731a89ddba5c66e224b245d6be32f4b30f9380f57339277538ba2",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "87ff7425ee04931047b8b0803b435fd801dd15bafcd05154ff4ffafdfc8467fb",
+    "lake-manifest.json": "87ba55fcf811a74423d7f08f264f281f25f108261420271f0c03ff66d43f8245",
+    "proof-manifest.json": "55e5360781be566c4bd2080abb142adb04c6b9fb5f9a1517d96208cd181f7eca",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "67f71237f1b13c04ff26cc9462bba28867f8b562c3235310ab9b671d7d5a8ade",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Chambers and Echenique, Revealed Preference Theory, Chapter 9: the Sonnenschein-Mantel-Debreu theorem, homothetic consumers, Walras rationalizable data and the core correspondence.",
+  "source": "Christopher P. Chambers and Federico Echenique, Revealed Preference Theory, Cambridge University Press, 2016, Chapter 9, pp. 129-142. Exact scope: docs/source-map.md."
+}
