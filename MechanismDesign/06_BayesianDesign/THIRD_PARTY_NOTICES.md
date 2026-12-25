@@ -11,7 +11,7 @@ pins and CI conventions follow the same repository.
 
 It depends on Mathlib, `../02_IncentiveCompatibility`,
 `../../MicroeconomicTheory/23_MechanismDesign`, `../../MicroeconomicTheory/05_Production` and
-`../../AuctionTheory/10_MechanismsInterdependent`. Their results are imported, not copied; their
+`../../AuctionTheory/10_InterdependentMechanisms`. Their results are imported, not copied; their
 notices apply to them.
 
 Tilman Börgers, with Daniel Krähmer and Roland Strausz, *An Introduction to the Theory of Mechanism

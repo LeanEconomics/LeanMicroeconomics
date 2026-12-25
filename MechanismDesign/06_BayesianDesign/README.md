@@ -8,7 +8,7 @@ Severinov on budget balance; payments near independence; and the problems.
 
 The library has **205 theorems** (284 declarations). It depends on Mathlib,
 `../02_IncentiveCompatibility`, `../../MicroeconomicTheory/23_MechanismDesign`,
-`../../MicroeconomicTheory/05_Production` and `../../AuctionTheory/10_MechanismsInterdependent`.
+`../../MicroeconomicTheory/05_Production` and `../../AuctionTheory/10_InterdependentMechanisms`.
 
 The [source map](docs/source-map.md) links each item of the book to its Lean names, and
 [corrections](docs/corrections.md) records where the printed text is wrong or imprecise.

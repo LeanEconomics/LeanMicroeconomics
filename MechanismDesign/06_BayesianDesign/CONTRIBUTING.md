@@ -10,7 +10,7 @@ Lean and Mathlib `v4.34.0`.
 
 It depends on Mathlib, `../02_IncentiveCompatibility`,
 `../../MicroeconomicTheory/23_MechanismDesign`, `../../MicroeconomicTheory/05_Production` and
-`../../AuctionTheory/10_MechanismsInterdependent`. Results are used by import rather than by
+`../../AuctionTheory/10_InterdependentMechanisms`. Results are used by import rather than by
 copying. Check a dependency's hypotheses against the book before using it.
 
 Use explicit hypotheses and the book's domains, including boundary cases. Connect each source
