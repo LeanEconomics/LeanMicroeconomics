@@ -318,8 +318,9 @@ independent Lean/Mathlib project `StochasticChoiceTheory/NN_Project/`, with Lake
 | [StochasticChoiceTheory/10_ResponseTimes](StochasticChoiceTheory/10_ResponseTimes/README.md) | Chapter 9: response times | 595 theorems / 765 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/10_ResponseTimes/README.md) |
 | [StochasticChoiceTheory/11_DiscreteChoice](StochasticChoiceTheory/11_DiscreteChoice/README.md) | Chapter 10: discrete choice | 270 theorems / 397 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/11_DiscreteChoice/README.md) |
 | [StochasticChoiceTheory/12_ConsiderationDynamic](StochasticChoiceTheory/12_ConsiderationDynamic/README.md) | Chapters 11-12: consideration sets and dynamic discrete choice | 255 theorems / 369 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/12_ConsiderationDynamic/README.md) |
+| [StochasticChoiceTheory/13_CitedResults](StochasticChoiceTheory/13_CitedResults/README.md) | Section 5.3: random beliefs; open cited results | 232 theorems / 348 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/13_CitedResults/README.md) |
 
-Implemented Strzalecki projects: 01, 02, 03, 04, 05, 06, 08, 09, 10, 11, 12.
+Implemented Strzalecki projects: 01, 02, 03, 04, 05, 06, 08, 09, 10, 11, 12, 13.
 
 ## Build and verify
 
