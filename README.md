@@ -297,6 +297,19 @@ plan and decisions. Each project is an independent Lean/Mathlib project
 
 Implemented Börgers projects: 01, 02, 03, 04, 05, 06, 07, 08, 09, 10.
 
+## Strzalecki, *Stochastic Choice Theory*
+
+A further programme formalizes Tomasz Strzalecki, *Stochastic Choice Theory* (Cambridge University
+Press, 2025), under `StochasticChoiceTheory/`, in thirteen projects. The
+[proposal](PROPOSAL-StochasticChoice.md) gives the project plan and decisions. Each project is an
+independent Lean/Mathlib project `StochasticChoiceTheory/NN_Project/`, with Lake library
+`Strzalecki<Project>` and namespace `Strzalecki.<Project>`.
+
+| Project | Source | Checked results | Start here |
+| --- | --- | --- | --- |
+
+No Strzalecki project is implemented yet.
+
 ## Build and verify
 
 From an implemented chapter directory:

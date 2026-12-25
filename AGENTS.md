@@ -50,6 +50,10 @@ It also formalizes Börgers, *An Introduction to the Theory of Mechanism Design*
 [PROPOSAL-MechanismDesign.md](PROPOSAL-MechanismDesign.md). The MWG section applies to it, with
 the differences listed there.
 
+It also formalizes Strzalecki, *Stochastic Choice Theory*, under `StochasticChoiceTheory/`; see the
+Strzalecki section below and [PROPOSAL-StochasticChoice.md](PROPOSAL-StochasticChoice.md). The MWG
+section applies to it, with the differences listed there.
+
 ## Project structure and environment
 
 - Each `Volume1/NN_Project/` directory is an independent Lake project. Use the two-digit
@@ -271,6 +275,20 @@ Everything in the MWG section applies, with these differences:
 - A false printed claim is proved false (`..._printed_false`) beside the corrected statement.
 - The local PDFs are reflowed and the text layer garbles formulas. Check every formula against the
   page image; extraction faults are never textbook corrections.
+
+## Strzalecki (`StochasticChoiceTheory/`)
+
+Everything in the MWG section applies, with these differences:
+
+- Directories `StochasticChoiceTheory/NN_Project/`, as listed in the proposal. The Lake package and
+  library are `Strzalecki<Project>` and the namespace is `Strzalecki.<Project>`.
+- Declarations carry the book's number: `proposition_2_3`, `theorem_2_12`, `example_2_14`; an
+  unnumbered claim is `claim_<section>_<descriptive name>`, with the page in the docstring:
+  `**Proposition 2.3** (Strzalecki, p. 21)`.
+- Many results have no proof in the book; the proofs here are our own. A result marked with a dagger
+  in the book is stated with a condition of our own, marked as ours, or is left open.
+- A false printed claim is proved false (`..._printed_false`) beside the corrected statement.
+- Check every formula against the page image; extraction faults are never textbook corrections.
 
 ## Attribution and reusable work
 
