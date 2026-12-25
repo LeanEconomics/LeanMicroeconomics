@@ -1,0 +1,4018 @@
+{
+  "checked_at_utc": "2026-12-25T22:54:10.266967+00:00",
+  "theorems": 270,
+  "module_theorems": {
+    "StrzaleckiDiscreteChoice/AttributeChoice.lean": 19,
+    "StrzaleckiDiscreteChoice/DemandConditions.lean": 18,
+    "StrzaleckiDiscreteChoice/MixedDifferences.lean": 12,
+    "StrzaleckiDiscreteChoice/PotentialFunctions.lean": 27,
+    "StrzaleckiDiscreteChoice/SurplusGradient.lean": 20,
+    "StrzaleckiDiscreteChoice/DensityConstruction.lean": 16,
+    "StrzaleckiDiscreteChoice/WDZTheorem.lean": 18,
+    "StrzaleckiDiscreteChoice/WDZCounterexamples.lean": 19,
+    "StrzaleckiDiscreteChoice/PerturbedDemand.lean": 31,
+    "StrzaleckiDiscreteChoice/PerturbedExamples.lean": 20,
+    "StrzaleckiDiscreteChoice/Substitution.lean": 18,
+    "StrzaleckiDiscreteChoice/AttentionComplements.lean": 8,
+    "StrzaleckiDiscreteChoice/RandomCoefficients.lean": 17,
+    "StrzaleckiDiscreteChoice/PolynomialLogit.lean": 16,
+    "StrzaleckiDiscreteChoice/Endogeneity.lean": 11
+  },
+  "audited_declarations": 397,
+  "declarations": [
+    {
+      "name": "Strzalecki.DiscreteChoice.AttributeSCF",
+      "kind": "structure",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.AttributeSCF.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.AttributeSCF.P",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.AttributeSCF.nonneg",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.AttributeSCF.sum_eq_one",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.DemandSystem",
+      "kind": "abbrev",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.AttributeSCF.le_one",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.AttributeSCF.add_le_one",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.AttributeSCF.nonempty",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.AttributeSCF.ext_P",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.attributeMenu",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.mem_attributeMenu",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.attributeMenu_injective",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_1_menu_form",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.LabelFree",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.LabelFreePrinted",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_1_footnote_2_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_1_identical_attributes",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_1_brands",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IARURep",
+      "kind": "structure",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IARURep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IARURep.isProb",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IARURep.measurable",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IARURep.smooth",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IARURep.prob_eq",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.HasIARU",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimpleIARURep",
+      "kind": "structure",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimpleIARURep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimpleIARURep.isProb",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimpleIARURep.measurable",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimpleIARURep.smooth",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimpleIARURep.prob_eq",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.HasSimpleIARU",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_2_simple_is_iaru",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.simpleDemand",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.simpleDemand_rep",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_2_intermediate",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IARURep.exists_aru",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_2_footnote_4",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.logitDemand",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_2_logit",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.logitDemand_hasSimpleIARU",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_2_conditional_logit",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_2_mother_logit",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttributeChoice.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.hasDerivAt_update_comp",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.mixedPartial_cons_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.contDiff_mixedPartial",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.hasDerivAt_mixedPartial",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.mixedPartial_update",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.mixedPartial_sub",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.mixedPartial_linear",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.TranslationInvariance",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.ZeroLimitDemand",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.FullLimitDemand",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.sharePartial",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SymmetricPartials",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.GrossSubstitutes",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.AlternatingSigns",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.WeakGrossSubstitutes",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.WeakAlternatingSigns",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.jacobianForm",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.PosSemidefJacobian",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.PosDefJacobian",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.CyclicMonotonicity",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.mixedPartial_singleton",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.signs_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.weak_signs_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.GrossSubstitutes.weak",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.AlternatingSigns.weak",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.contDiff_share",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.sharePartial_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.fderiv_eq_sum",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.jacobianForm_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.sum_fderiv",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.TranslationInvariance.fderiv_const",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DemandConditions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.mixedDiff",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/MixedDifferences.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.mixedDiff_congr",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/MixedDifferences.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.boxVolume",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/MixedDifferences.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.boxVolume_congr",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/MixedDifferences.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.boxVolume_nonneg",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/MixedDifferences.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.deriv_le_neg",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/MixedDifferences.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.contDiff_comp_update",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/MixedDifferences.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.mixedPartial_decrease",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/MixedDifferences.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.mixedPartial_ge_of_mixedDiff",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/MixedDifferences.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.coordBox",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/MixedDifferences.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.measurableSet_coordBox",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/MixedDifferences.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.lintegral_neg_deriv",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/MixedDifferences.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.lmarginal_mixedPartial",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/MixedDifferences.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.boxCorner",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/MixedDifferences.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.mixedDiff_eq_sum",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/MixedDifferences.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.tendsto_mixedDiff",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/MixedDifferences.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.pairing",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.pairing_apply",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IsGradient",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IsSubgradient",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IsGradient.hasDerivAt_line",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IsGradient.hasDerivAt_update",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IsGradient.isSubgradient",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IsSubgradient.convexOn",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.AttributeSCF.norm_sub_le",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IsSubgradient.isGradient",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IsGradient.symm",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IsGradient.symmetricPartials",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SymmetricPartials.symm",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SymmetricPartials.exists_gradient",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_5_symmetric_iff_gradient",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.jacobianForm_laplacian",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_5_posSemidef",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_8_posDef",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.PosDefJacobian.posSemidef",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IsGradient.add_const",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IsGradient.translationInvariance",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SymmetricPartials.translationInvariance",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IsGradient.exists_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.cyclicMonotonicity_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.cyclicMonotonicity_iff_subgradient",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.theorem_A_10_1_continuous",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.hasDerivAt_share_line",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IsGradient.convexOn_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.theorem_A_10_1",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_5_convex_gradient",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PotentialFunctions.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimpleIARURep.ae_unique",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/SurplusGradient.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimpleIARURep.measurable_utility",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/SurplusGradient.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimpleIARURep.tendsto_share",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/SurplusGradient.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimpleIARURep.continuous",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/SurplusGradient.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimpleIARURep.translationInvariance",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/SurplusGradient.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimpleIARURep.zeroLimitDemand",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/SurplusGradient.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimpleIARURep.fullLimitDemand",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/SurplusGradient.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimpleIARURep.antitone_other",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/SurplusGradient.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimpleIARURep.monotone_own",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/SurplusGradient.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.sup'_le_add_norm",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/SurplusGradient.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.relativeSurplus",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/SurplusGradient.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.integrable_relative",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/SurplusGradient.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimpleIARURep.isSubgradient",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/SurplusGradient.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_5_footnote_8",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/SurplusGradient.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.socialSurplus_eq_relative",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/SurplusGradient.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.lemma_10_4",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/SurplusGradient.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_4_logit",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/SurplusGradient.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_4_logit_surplus",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/SurplusGradient.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_3_identified",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/SurplusGradient.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_3_onto",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/SurplusGradient.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_3_inversion",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/SurplusGradient.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.WeakGrossSubstitutes.share_le",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DensityConstruction.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.FullLimitDemand.tendsto_other",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DensityConstruction.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.FullLimitDemand.zeroLimitDemand",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DensityConstruction.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.demand_eq_of_share_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DensityConstruction.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.otherGoods",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/DensityConstruction.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.mem_otherGoods",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DensityConstruction.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.nodup_otherGoods",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DensityConstruction.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.length_otherGoods",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DensityConstruction.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.topPartial",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/DensityConstruction.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.continuous_topPartial",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DensityConstruction.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.topPartial_nonneg",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DensityConstruction.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.topPartial_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DensityConstruction.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.lmarginal_congr_outside",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DensityConstruction.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.lmarginal_topPartial",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DensityConstruction.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.shockDensity",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/DensityConstruction.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.continuous_shockDensity",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DensityConstruction.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.shock_probability",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DensityConstruction.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.shock_isProbability",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DensityConstruction.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.simpleIARURep_of_conditions",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/DensityConstruction.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.beatEvent",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/WDZTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.measurableSet_beatEvent",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.bandEvent",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/WDZTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.measurableSet_bandEvent",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.mixedDiff_beatEvent",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimpleIARURep.mixedDiff_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.contDiff_share_list",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimpleIARURep.weak_signs",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.HasContinuousPositiveDensity",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/WDZTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.HasContinuousPositiveDensity.hasPositiveDensity",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.shearMap",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/WDZTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.measurePreserving_shearMap",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.shearBox",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/WDZTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.volume_shearBox",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimpleIARURep.strict_signs",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimpleIARURep.symmetricPartials",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.differentiable_of_card",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.theorem_10_5",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.theorem_10_5_density",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.theorem_10_5_strict",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.theorem_10_5_printed_conditions",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.ZeroLimitDemand.fullLimitDemand",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.theorem_10_5_two_goods",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.softmax_hasDerivAt",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZCounterexamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.softmax_update_of_notMem",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZCounterexamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.prod_softmax_hasDerivAt",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZCounterexamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.mixedPartial_softmax",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZCounterexamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.mixedPartial_softmax_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZCounterexamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.mixedPartial_softmax_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZCounterexamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.contDiff_softmax",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZCounterexamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_5_logit",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZCounterexamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.halfLogit",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/WDZCounterexamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.halfLogit_le",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZCounterexamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.halfLogit_not_fullLimit",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZCounterexamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.softmax_tendsto_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZCounterexamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.halfLogit_conditions",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZCounterexamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.theorem_10_5_printed_false_if",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZCounterexamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.binaryDemand",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/WDZCounterexamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.binaryDemand_partial",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZCounterexamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.binaryDemand_conditions",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZCounterexamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.binaryDemand_hasSimpleIARU",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZCounterexamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.theorem_10_5_printed_false_only_if",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZCounterexamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.theorem_10_5_printed_false_one_good",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZCounterexamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_5_infinite_moments",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/WDZCounterexamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.positiveOrthant",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.openSimplex",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.isOpen_positiveOrthant",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.openSimplex_subset",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IsSimpleCost",
+      "kind": "structure",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IsSimpleCost.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IsSimpleCost.contDiffOn",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IsSimpleCost.posDef",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IsSimpleCost.steep",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimplePURep",
+      "kind": "structure",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimplePURep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimplePURep.isCost",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimplePURep.mem",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimplePURep.isMax",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.HasSimplePU",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.hasDerivAt_dotProduct_line",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.hasDerivAt_line_id",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.eventually_mem_openSimplex",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IsSimpleCost.hasFDerivAt",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IsSimpleCost.hasFDerivAt_fderiv",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimplePURep.foc",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimplePURep.second_order",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimplePURep.posDefJacobian",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimplePURep.symmetricPartials",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimplePURep.compare",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.exists_openSimplex",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimplePURep.fullLimitDemand",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimplePURep.zeroLimitDemand",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.SimplePURep.unique",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.PosDefJacobian.pos",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.PosDefJacobian.share_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.PosDefJacobian.eq_add_const",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.scaledShare",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.sum_scaledShare",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.hasFDerivAt_scaledShare",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.scaledShare_injective_fderiv",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.exists_inverse_share",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.conjugateCost",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.hasFDerivAt_conjugateCost",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.hasSimplePU_of_conditions",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.theorem_10_11",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.theorem_10_11_only_if",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.theorem_10_11_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_8_of_grossSubstitutes",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_8_iaru",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_8_logit",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedDemand.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.pairSum",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.pairSum_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.pairDemand",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.contDiff_pairSum",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.contDiff_pairDemand",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.isGradient_pairDemand",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.posDef_pairDemand",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.tendsto_exp_neg_half",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.fullLimit_pairDemand",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.hasDerivAt_pairSum",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.pairDemand_partial",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_8_not_grossSubstitutes",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.closedSimplex",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.HeterogeneousPU",
+      "kind": "structure",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.HeterogeneousPU.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.HeterogeneousPU.isProb",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.HeterogeneousPU.measurable",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.HeterogeneousPU.mem",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.HeterogeneousPU.isMax",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.HeterogeneousPU.integrable",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IsAssignment",
+      "kind": "structure",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IsAssignment.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IsAssignment.measurable",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IsAssignment.mem",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IsAssignment.average",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.IsAssignment.integrable",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.averageCost",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.integrable_simplex",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.integral_dotProduct",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.averageDemand",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.averageSurplus",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.averageSurplus_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.HeterogeneousPU.assignment_le",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_8_representative_agent",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_8_generalised_wdz",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_8_generalised_wdz_gradient",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_8_heterogeneous_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_8_no_bite",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_8_no_bite_unique",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PerturbedExamples.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.priceDemand",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/Substitution.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_6_quasilinear",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Substitution.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.sub_update",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Substitution.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.mixedPartial_price",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Substitution.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.sharePartial_price",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Substitution.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_5_footnote_9",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Substitution.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_6_substitutes",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Substitution.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_6_strict_substitutes",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Substitution.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.elasticity",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/Substitution.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_6_logit",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Substitution.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_6_logit_elasticity",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Substitution.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_A_10_2_formula",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Substitution.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.winProb",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/Substitution.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.integrable_winProb",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Substitution.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.iid_share_lt",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Substitution.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_A_10_2_equal_utilities",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Substitution.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.iid_share_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Substitution.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.iid_sharePartial_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Substitution.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.proposition_10_7",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Substitution.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.bounded_share_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Substitution.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.proposition_10_7_step_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Substitution.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.attentionValue",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/AttentionComplements.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.AttentionPlan",
+      "kind": "abbrev",
+      "module": "StrzaleckiDiscreteChoice/AttentionComplements.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.AttentionPlan.good",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/AttentionComplements.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.AttentionPlan.payoff",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/AttentionComplements.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.AttentionPlan.IsOptimal",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/AttentionComplements.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.AttentionPlan.demand",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/AttentionComplements.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.learnBoth",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/AttentionComplements.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.buySafe",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/AttentionComplements.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.payoff_inl",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttentionComplements.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.payoff_inr",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttentionComplements.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.learn_ext",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttentionComplements.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.attention_zero_prices",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttentionComplements.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.attention_higher_price",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttentionComplements.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.example_10_9",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttentionComplements.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.example_10_9_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttentionComplements.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_6_attention_not_iaru",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/AttentionComplements.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.MixedAttributeLogit",
+      "kind": "structure",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.MixedAttributeLogit.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.MixedAttributeLogit.isProb",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.MixedAttributeLogit.measurable",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.MixedAttributeLogit.prob_eq",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.integrable_softmax",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.mixedAttributeLogit",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.mixedAttributeLogit_rep",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.real_gumbel_argmaxEvent",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.RandomCoefficients",
+      "kind": "structure",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.RandomCoefficients.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.RandomCoefficients.isProb",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.RandomCoefficients.measurable",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.RandomCoefficients.prob_eq",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_6_random_coefficients",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_6_random_coefficients_exists",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_6_deterministic_coefficients",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_6_mixed_is_iaru",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_6_mixed_substitutes",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.tendsto_softmax_one",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.tendsto_softmax_other",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.tendsto_mixed_logit",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.PureCharacteristics",
+      "kind": "structure",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.PureCharacteristics.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.PureCharacteristics.isProb",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.PureCharacteristics.measurable",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.PureCharacteristics.noTies",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.PureCharacteristics.prob_eq",
+      "kind": "projection",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.HasAttributeRU",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.PureCharacteristics.measurableSet",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.PureCharacteristics.exists_best",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_6_pure_characteristics_limit",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_6_dominated_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_6_dominated_positive",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_6_probit_intercepts",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/RandomCoefficients.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.PolynomialLogitRep",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/PolynomialLogit.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.HasMixedPolynomialLogit",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/PolynomialLogit.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.HasMixedPolynomialLogitOfDegree",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/PolynomialLogit.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_6_linear_polynomials",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PolynomialLogit.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.exists_interpolation",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PolynomialLogit.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_6_mcfadden_train_pointwise",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PolynomialLogit.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.polynomialMap",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/PolynomialLogit.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.polynomialMap_apply",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PolynomialLogit.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.exists_dense_polynomials",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PolynomialLogit.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.exists_random_polynomial",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PolynomialLogit.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_6_mcfadden_train_uniform",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PolynomialLogit.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.HasMixedPolynomialLogit.continuous",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PolynomialLogit.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_6_uniform_limit_continuous",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PolynomialLogit.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.thresholdDemand",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/PolynomialLogit.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.thresholdDemand_apply_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PolynomialLogit.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.thresholdDemand_hasAttributeRU",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PolynomialLogit.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_6_uniform_needs_continuity",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PolynomialLogit.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_6_mcfadden_train_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PolynomialLogit.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.integerAttributes",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/PolynomialLogit.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.integerAttributes_finite",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PolynomialLogit.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.integerAttribute",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/PolynomialLogit.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.not_alternating",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PolynomialLogit.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_6_bounded_degree",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/PolynomialLogit.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_7_logit_inversion",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Endogeneity.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_7_logit_inversion_onto",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Endogeneity.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.regressionSlope",
+      "kind": "def",
+      "module": "StrzaleckiDiscreteChoice/Endogeneity.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.variance_residual",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Endogeneity.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.regressionSlope_optimal",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Endogeneity.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_7_naive_regression",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Endogeneity.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_7_naive_regression_bias",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Endogeneity.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_7_naive_regression_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Endogeneity.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_7_valid_instrument",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Endogeneity.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_7_instrumental_variables",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Endogeneity.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_7_instrument_relevance",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Endogeneity.lean"
+    },
+    {
+      "name": "Strzalecki.DiscreteChoice.claim_10_7_cost_shock",
+      "kind": "theorem",
+      "module": "StrzaleckiDiscreteChoice/Endogeneity.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Strzalecki.DiscreteChoice.AttributeSCF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.AttributeSCF.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.AttributeSCF.P": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.AttributeSCF.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.AttributeSCF.sum_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.DemandSystem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.AttributeSCF.le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.AttributeSCF.add_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.AttributeSCF.nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.AttributeSCF.ext_P": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.attributeMenu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.mem_attributeMenu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.attributeMenu_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_1_menu_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.LabelFree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.LabelFreePrinted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_1_footnote_2_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_1_identical_attributes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_1_brands": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IARURep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IARURep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IARURep.isProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IARURep.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IARURep.smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IARURep.prob_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.HasIARU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimpleIARURep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimpleIARURep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimpleIARURep.isProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimpleIARURep.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimpleIARURep.smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimpleIARURep.prob_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.HasSimpleIARU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_2_simple_is_iaru": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.simpleDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.simpleDemand_rep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_2_intermediate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IARURep.exists_aru": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_2_footnote_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.logitDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_2_logit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.logitDemand_hasSimpleIARU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_2_conditional_logit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_2_mother_logit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.hasDerivAt_update_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.mixedPartial_cons_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.contDiff_mixedPartial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.hasDerivAt_mixedPartial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.mixedPartial_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.mixedPartial_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.mixedPartial_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.TranslationInvariance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.ZeroLimitDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.FullLimitDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.sharePartial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SymmetricPartials": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.GrossSubstitutes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.AlternatingSigns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.WeakGrossSubstitutes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.WeakAlternatingSigns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.jacobianForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.PosSemidefJacobian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.PosDefJacobian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.CyclicMonotonicity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.mixedPartial_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.signs_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.weak_signs_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.GrossSubstitutes.weak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.AlternatingSigns.weak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.contDiff_share": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.sharePartial_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.fderiv_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.jacobianForm_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.sum_fderiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.TranslationInvariance.fderiv_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.mixedDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.mixedDiff_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.boxVolume": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.boxVolume_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.boxVolume_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.deriv_le_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.contDiff_comp_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.mixedPartial_decrease": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.mixedPartial_ge_of_mixedDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.coordBox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.measurableSet_coordBox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.lintegral_neg_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.lmarginal_mixedPartial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.boxCorner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.mixedDiff_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.tendsto_mixedDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.pairing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.pairing_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IsGradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IsSubgradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IsGradient.hasDerivAt_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IsGradient.hasDerivAt_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IsGradient.isSubgradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IsSubgradient.convexOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.AttributeSCF.norm_sub_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IsSubgradient.isGradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IsGradient.symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IsGradient.symmetricPartials": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SymmetricPartials.symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SymmetricPartials.exists_gradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_5_symmetric_iff_gradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.jacobianForm_laplacian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_5_posSemidef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_8_posDef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.PosDefJacobian.posSemidef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IsGradient.add_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IsGradient.translationInvariance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SymmetricPartials.translationInvariance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IsGradient.exists_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.cyclicMonotonicity_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.cyclicMonotonicity_iff_subgradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.theorem_A_10_1_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.hasDerivAt_share_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IsGradient.convexOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.theorem_A_10_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_5_convex_gradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimpleIARURep.ae_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimpleIARURep.measurable_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimpleIARURep.tendsto_share": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimpleIARURep.continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimpleIARURep.translationInvariance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimpleIARURep.zeroLimitDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimpleIARURep.fullLimitDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimpleIARURep.antitone_other": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimpleIARURep.monotone_own": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.sup'_le_add_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.relativeSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.integrable_relative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimpleIARURep.isSubgradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_5_footnote_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.socialSurplus_eq_relative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.lemma_10_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_4_logit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_4_logit_surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_3_identified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_3_onto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_3_inversion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.WeakGrossSubstitutes.share_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.FullLimitDemand.tendsto_other": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.FullLimitDemand.zeroLimitDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.demand_eq_of_share_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.otherGoods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.mem_otherGoods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.nodup_otherGoods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.length_otherGoods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.topPartial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.continuous_topPartial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.topPartial_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.topPartial_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.lmarginal_congr_outside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.lmarginal_topPartial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.shockDensity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.continuous_shockDensity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.shock_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.shock_isProbability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.simpleIARURep_of_conditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.beatEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.measurableSet_beatEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.bandEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.measurableSet_bandEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.mixedDiff_beatEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimpleIARURep.mixedDiff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.contDiff_share_list": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimpleIARURep.weak_signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.HasContinuousPositiveDensity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.HasContinuousPositiveDensity.hasPositiveDensity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.shearMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.measurePreserving_shearMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.shearBox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.volume_shearBox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimpleIARURep.strict_signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimpleIARURep.symmetricPartials": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.differentiable_of_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.theorem_10_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.theorem_10_5_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.theorem_10_5_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.theorem_10_5_printed_conditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.ZeroLimitDemand.fullLimitDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.theorem_10_5_two_goods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.softmax_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.softmax_update_of_notMem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.prod_softmax_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.mixedPartial_softmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.mixedPartial_softmax_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.mixedPartial_softmax_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.contDiff_softmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_5_logit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.halfLogit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.halfLogit_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.halfLogit_not_fullLimit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.softmax_tendsto_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.halfLogit_conditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.theorem_10_5_printed_false_if": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.binaryDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.binaryDemand_partial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.binaryDemand_conditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.binaryDemand_hasSimpleIARU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.theorem_10_5_printed_false_only_if": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.theorem_10_5_printed_false_one_good": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_5_infinite_moments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.positiveOrthant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.openSimplex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.isOpen_positiveOrthant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.openSimplex_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IsSimpleCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IsSimpleCost.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IsSimpleCost.contDiffOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IsSimpleCost.posDef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IsSimpleCost.steep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimplePURep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimplePURep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimplePURep.isCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimplePURep.mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimplePURep.isMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.HasSimplePU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.hasDerivAt_dotProduct_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.hasDerivAt_line_id": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.eventually_mem_openSimplex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IsSimpleCost.hasFDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IsSimpleCost.hasFDerivAt_fderiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimplePURep.foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimplePURep.second_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimplePURep.posDefJacobian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimplePURep.symmetricPartials": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimplePURep.compare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.exists_openSimplex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimplePURep.fullLimitDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimplePURep.zeroLimitDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.SimplePURep.unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.PosDefJacobian.pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.PosDefJacobian.share_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.PosDefJacobian.eq_add_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.scaledShare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.sum_scaledShare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.hasFDerivAt_scaledShare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.scaledShare_injective_fderiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.exists_inverse_share": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.conjugateCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.hasFDerivAt_conjugateCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.hasSimplePU_of_conditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.theorem_10_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.theorem_10_11_only_if": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.theorem_10_11_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_8_of_grossSubstitutes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_8_iaru": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_8_logit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.pairSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.pairSum_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.pairDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.contDiff_pairSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.contDiff_pairDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.isGradient_pairDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.posDef_pairDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.tendsto_exp_neg_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.fullLimit_pairDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.hasDerivAt_pairSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.pairDemand_partial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_8_not_grossSubstitutes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.closedSimplex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.HeterogeneousPU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.HeterogeneousPU.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.HeterogeneousPU.isProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.HeterogeneousPU.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.HeterogeneousPU.mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.HeterogeneousPU.isMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.HeterogeneousPU.integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IsAssignment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IsAssignment.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IsAssignment.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IsAssignment.mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IsAssignment.average": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.IsAssignment.integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.averageCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.integrable_simplex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.integral_dotProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.averageDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.averageSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.averageSurplus_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.HeterogeneousPU.assignment_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_8_representative_agent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_8_generalised_wdz": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_8_generalised_wdz_gradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_8_heterogeneous_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_8_no_bite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_8_no_bite_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.priceDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_6_quasilinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.sub_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.mixedPartial_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.sharePartial_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_5_footnote_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_6_substitutes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_6_strict_substitutes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.elasticity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_6_logit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_6_logit_elasticity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_A_10_2_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.winProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.integrable_winProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.iid_share_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_A_10_2_equal_utilities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.iid_share_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.iid_sharePartial_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.proposition_10_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.bounded_share_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.proposition_10_7_step_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.attentionValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.AttentionPlan": [],
+    "Strzalecki.DiscreteChoice.AttentionPlan.good": [],
+    "Strzalecki.DiscreteChoice.AttentionPlan.payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.AttentionPlan.IsOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.AttentionPlan.demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.learnBoth": [
+      "propext"
+    ],
+    "Strzalecki.DiscreteChoice.buySafe": [
+      "propext"
+    ],
+    "Strzalecki.DiscreteChoice.payoff_inl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.payoff_inr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.learn_ext": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.attention_zero_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.attention_higher_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.example_10_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.example_10_9_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_6_attention_not_iaru": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.MixedAttributeLogit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.MixedAttributeLogit.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.MixedAttributeLogit.isProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.MixedAttributeLogit.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.MixedAttributeLogit.prob_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.integrable_softmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.mixedAttributeLogit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.mixedAttributeLogit_rep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.real_gumbel_argmaxEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.RandomCoefficients": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.RandomCoefficients.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.RandomCoefficients.isProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.RandomCoefficients.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.RandomCoefficients.prob_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_6_random_coefficients": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_6_random_coefficients_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_6_deterministic_coefficients": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_6_mixed_is_iaru": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_6_mixed_substitutes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.tendsto_softmax_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.tendsto_softmax_other": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.tendsto_mixed_logit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.PureCharacteristics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.PureCharacteristics.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.PureCharacteristics.isProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.PureCharacteristics.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.PureCharacteristics.noTies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.PureCharacteristics.prob_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.HasAttributeRU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.PureCharacteristics.measurableSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.PureCharacteristics.exists_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_6_pure_characteristics_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_6_dominated_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_6_dominated_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_6_probit_intercepts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.PolynomialLogitRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.HasMixedPolynomialLogit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.HasMixedPolynomialLogitOfDegree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_6_linear_polynomials": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.exists_interpolation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_6_mcfadden_train_pointwise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.polynomialMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.polynomialMap_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.exists_dense_polynomials": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.exists_random_polynomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_6_mcfadden_train_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.HasMixedPolynomialLogit.continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_6_uniform_limit_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.thresholdDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.thresholdDemand_apply_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.thresholdDemand_hasAttributeRU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_6_uniform_needs_continuity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_6_mcfadden_train_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.integerAttributes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.integerAttributes_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.integerAttribute": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.not_alternating": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_6_bounded_degree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_7_logit_inversion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_7_logit_inversion_onto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.regressionSlope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.variance_residual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.regressionSlope_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_7_naive_regression": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_7_naive_regression_bias": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_7_naive_regression_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_7_valid_instrument": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_7_instrumental_variables": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_7_instrument_relevance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.DiscreteChoice.claim_10_7_cost_shock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "StrzaleckiDiscreteChoice/AttributeChoice.lean": "c4ded6633a4d6d2e94a5efbfd71e0dc65e23e9a5e69e7f77d9a5067b70f29a6d",
+    "StrzaleckiDiscreteChoice/DemandConditions.lean": "6a0388186953842c06d51f525dabf2faf729bdfc9ee6db9d5df9ae8509b1923d",
+    "StrzaleckiDiscreteChoice/MixedDifferences.lean": "025107b1794fba0fe5b440d83d612babee0517d9270ce239678e1f27cce121c3",
+    "StrzaleckiDiscreteChoice/PotentialFunctions.lean": "be09c99e3ecc045c38c85a5f3ec94f054e0d1cebbb867588299e015d79ba62bb",
+    "StrzaleckiDiscreteChoice/SurplusGradient.lean": "4dc4200177cce2563ab0cbd17cf9481aa13b833bb299e3efffc1a02ef893ad7b",
+    "StrzaleckiDiscreteChoice/DensityConstruction.lean": "82e2da10c59cbe985d6aba84df8126cb151ec58a3b96202482a151f26b2301a2",
+    "StrzaleckiDiscreteChoice/WDZTheorem.lean": "acfc72ee1beb488643bc714ffd3cc336d5e052342efc0015de429e9ac001c473",
+    "StrzaleckiDiscreteChoice/WDZCounterexamples.lean": "aad3699d531a77ae632d3df5d4df50c8635a971930f63d2027eb1b7262894594",
+    "StrzaleckiDiscreteChoice/PerturbedDemand.lean": "620c435550e2f168876f08e0c814c39f3dbe6865054c78f56b275dea74f7e3e8",
+    "StrzaleckiDiscreteChoice/PerturbedExamples.lean": "00c73c7c5a9d4f11f4fe450b3dcee0313601adb72088a1c6830ce77ae09cee70",
+    "StrzaleckiDiscreteChoice/Substitution.lean": "14776fece1ef8012d4bafd9e254a75b9ddcfecd0a4d5e8a4a834e7bb387d697e",
+    "StrzaleckiDiscreteChoice/AttentionComplements.lean": "9660c650619b9211997f2c3c3e96b00ae4f96f775fb2eb03ceb9f0a0021b1111",
+    "StrzaleckiDiscreteChoice/RandomCoefficients.lean": "d3f2e3a70f378666402507b3d8026b48df38b7a6d649fde79faf79e2ed83e584",
+    "StrzaleckiDiscreteChoice/PolynomialLogit.lean": "416f45c57e01ef16b8d034cff901fd4ad00276144029e357e375f855f944dc40",
+    "StrzaleckiDiscreteChoice/Endogeneity.lean": "8536a79539ab4c7cf5217e2fe0017e42883f63daadb522a5ff9a670300722f22",
+    "StrzaleckiDiscreteChoice.lean": "c5e7aa200e0ae74431b91a48345e4980a92662497390a35edd628ed6d8fa8831",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "709ab2312ceaebb93baa624b784d4b709bcd780aa0516d16f1f8640770f92cc5",
+    "lake-manifest.json": "ed30d2f5a2c82f82495ccf9bcf25b31fe133b184efdca581d1dbc65ec5592e33",
+    "proof-manifest.json": "38295708426e9a35af9602e7ac3436b5a783188bec9cb74cb38501467bf5065d",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "a063615a43eb6eece6cdf34424eddf4d75a53049285493f02ece8d02e090d7e0",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Strzalecki, Stochastic Choice Theory, Chapter 10 and Appendix A.10: discrete choice with attributes, demand systems and perturbed utility.",
+  "source": "Tomasz Strzalecki, Stochastic Choice Theory, Cambridge University Press, 2025, Chapter 10 (pp. 139-150) and Appendix A.10 (pp. 174-176). Exact scope: docs/source-map.md."
+}

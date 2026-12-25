@@ -315,9 +315,10 @@ independent Lean/Mathlib project `StochasticChoiceTheory/NN_Project/`, with Lake
 | [StochasticChoiceTheory/06_BayesianChoice](StochasticChoiceTheory/06_BayesianChoice/README.md) | Chapter 5: Bayesian choice | 220 theorems / 331 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/06_BayesianChoice/README.md) |
 | [StochasticChoiceTheory/08_DynamicChoice](StochasticChoiceTheory/08_DynamicChoice/README.md) | Chapter 7: dynamic choice | 159 theorems / 240 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/08_DynamicChoice/README.md) |
 | [StochasticChoiceTheory/09_MenusExpectations](StochasticChoiceTheory/09_MenusExpectations/README.md) | Chapter 8: menus and rational expectations | 205 theorems / 301 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/09_MenusExpectations/README.md) |
+| [StochasticChoiceTheory/11_DiscreteChoice](StochasticChoiceTheory/11_DiscreteChoice/README.md) | Chapter 10: discrete choice | 270 theorems / 397 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/11_DiscreteChoice/README.md) |
 | [StochasticChoiceTheory/12_ConsiderationDynamic](StochasticChoiceTheory/12_ConsiderationDynamic/README.md) | Chapters 11-12: consideration sets and dynamic discrete choice | 255 theorems / 369 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/12_ConsiderationDynamic/README.md) |
 
-Implemented Strzalecki projects: 01, 02, 03, 04, 05, 06, 08, 09, 12.
+Implemented Strzalecki projects: 01, 02, 03, 04, 05, 06, 08, 09, 11, 12.
 
 ## Build and verify
 
