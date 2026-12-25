@@ -1,0 +1,3692 @@
+{
+  "checked_at_utc": "2026-12-25T14:39:06.820349+00:00",
+  "theorems": 271,
+  "module_theorems": {
+    "StrzaleckiRandomUtility/StochasticChoice.lean": 31,
+    "StrzaleckiRandomUtility/RandomUtilityForms.lean": 18,
+    "StrzaleckiRandomUtility/DeterministicChoice.lean": 12,
+    "StrzaleckiRandomUtility/TieBreaking.lean": 27,
+    "StrzaleckiRandomUtility/IndependentShocks.lean": 9,
+    "StrzaleckiRandomUtility/AdditiveUtility.lean": 22,
+    "StrzaleckiRandomUtility/ComparativeJudgment.lean": 24,
+    "StrzaleckiRandomUtility/SocialSurplus.lean": 6,
+    "StrzaleckiRandomUtility/Regularity.lean": 13,
+    "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean": 22,
+    "StrzaleckiRandomUtility/SmallSets.lean": 16,
+    "StrzaleckiRandomUtility/AxiomsCoherency.lean": 15,
+    "StrzaleckiRandomUtility/AxiomsConvexHull.lean": 5,
+    "StrzaleckiRandomUtility/IdentificationPreferences.lean": 24,
+    "StrzaleckiRandomUtility/IdentificationAdditive.lean": 18,
+    "StrzaleckiRandomUtility/IdentificationCommonShock.lean": 9
+  },
+  "audited_declarations": 364,
+  "declarations": [
+    {
+      "name": "Strzalecki.RandomUtility.Menu",
+      "kind": "abbrev",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.SCF",
+      "kind": "abbrev",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.SCF.ext_of_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.SCF.le_one",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.SCF.singleton",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.SCF.pair_add",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.SCF.mk'",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.SCF.mk'_apply",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.scfEquiv",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_3_zero_outside",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.SCF.binary",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.SCF.binary_self",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.SCF.binary_of_ne",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.SCF.binary_add",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.Positivity",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.StrictPreference",
+      "kind": "abbrev",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.isStrictPreference_of_injective",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.strictPreferenceEquiv",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.strictPreferenceEquiv_apply",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.PreferenceRep",
+      "kind": "abbrev",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.HasPreferenceRep",
+      "kind": "abbrev",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.hasPreferenceRep_iff_relations",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.utilityEvent",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.HasUtilityRep",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.argmaxEvent",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.RURep",
+      "kind": "structure",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.RURep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.RURep.isProb",
+      "kind": "projection",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.RURep.measurable",
+      "kind": "projection",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.RURep.prob_eq",
+      "kind": "projection",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.HasRU",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.IsProper",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.measurableSet_utilityEvent",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.measurableSet_argmaxEvent",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.RURep.hasUtilityRep",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.hasUtilityRep_iff_hasRU",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.RURep.hasRU",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.isProper_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.IsProper.ae_injective",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.RURep.isProper",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.IsProper.real_argmaxEvent",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.IsProper.sum_real_argmaxEvent",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.scfOfProper",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.ruRep_scfOfProper",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.IsSmooth",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.ARURep",
+      "kind": "structure",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.ARURep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.ARURep.ru",
+      "kind": "projection",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.ARURep.smooth",
+      "kind": "projection",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.HasARU",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.ARURep.measurable",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.HasARU.hasRU",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.isSmooth_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.isSmooth_iff_density",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.HasPositiveDensity",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.HasPositiveDensity.isSmooth",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.volume_hyperplane",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.IsSmooth.isProper",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.exists_aruRep",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/StochasticChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.finiteLaw",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/RandomUtilityForms.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.finiteLaw_real",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/RandomUtilityForms.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.finiteLaw_real_setOf",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/RandomUtilityForms.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.isProbabilityMeasure_finiteLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/RandomUtilityForms.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.proposition_1_9_i_ii",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/RandomUtilityForms.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.RURep.hasPreferenceRep",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/RandomUtilityForms.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.proposition_1_9",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/RandomUtilityForms.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.hasPreferenceRep_iff_hasRU",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/RandomUtilityForms.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_5_event_max",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/RandomUtilityForms.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_5_open",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/RandomUtilityForms.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_5_discrete",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/RandomUtilityForms.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.exists_top_strictUtility",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/RandomUtilityForms.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.mixPreference",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/RandomUtilityForms.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.sum_mixPreference",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/RandomUtilityForms.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.isPreferenceDistribution_mixPreference",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/RandomUtilityForms.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_5_one_menu",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/RandomUtilityForms.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_5_menu_dependent",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/RandomUtilityForms.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_5_invariance_has_content",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/RandomUtilityForms.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.nonempty_strictPreference",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/RandomUtilityForms.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_5_countable",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/RandomUtilityForms.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.ChoiceFunction",
+      "kind": "structure",
+      "module": "StrzaleckiRandomUtility/DeterministicChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.ChoiceFunction.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiRandomUtility/DeterministicChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.ChoiceFunction.choice",
+      "kind": "projection",
+      "module": "StrzaleckiRandomUtility/DeterministicChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.ChoiceFunction.mem",
+      "kind": "projection",
+      "module": "StrzaleckiRandomUtility/DeterministicChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.SenAlpha",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/DeterministicChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.RepresentsChoice",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/DeterministicChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_2_pairs_triples",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/DeterministicChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.proposition_1_2",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/DeterministicChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_2_irrational",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/DeterministicChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.exists_top_strictPreference",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/DeterministicChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_2_menu_dependent",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/DeterministicChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_2_correspondence",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/DeterministicChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_2_utility_exists",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/DeterministicChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_2_lexicographic",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/DeterministicChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_2_monotone_transform",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/DeterministicChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.proposition_1_3",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/DeterministicChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_2_intensity",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/DeterministicChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_2_intensity_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/DeterministicChoice.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.maximizers",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.mem_maximizers",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.maximizers_nonempty",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.uniformChoice",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.UniformTieRep",
+      "kind": "structure",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.UniformTieRep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.UniformTieRep.isProb",
+      "kind": "projection",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.UniformTieRep.measurable",
+      "kind": "projection",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.UniformTieRep.prob_eq",
+      "kind": "projection",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.tieEvent",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.TieBreakerRep",
+      "kind": "structure",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.TieBreakerRep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.TieBreakerRep.isProb",
+      "kind": "projection",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.TieBreakerRep.isProb_tie",
+      "kind": "projection",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.TieBreakerRep.measurable",
+      "kind": "projection",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.TieBreakerRep.measurable_tie",
+      "kind": "projection",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.TieBreakerRep.proper",
+      "kind": "projection",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.TieBreakerRep.prob_eq",
+      "kind": "projection",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.measurableSet_maximizers",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.uniformChoice_nonneg",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.sum_uniformChoice",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.uniformChoice_le_one",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.measurable_uniformChoice",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.integrable_uniformChoice",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_6_uniform_well_defined",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.measurableSet_tieEvent",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.real_tieEvent",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_6_gp_well_defined",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.RURep.uniformTieRep",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_6_uniform_order",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.exists_uniform_tieBreaker",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.UniformTieRep.exists_tieBreaker",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.card_worse_le_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.TieBreakerRep.hasRU",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.proposition_1_10",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.proposition_1_10_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.proposition_1_10_improper_gp",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_6_double_count",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_6_tie_union",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_6_tie_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_6_continuous_not_injective",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_6_continuous_ties",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_6_linear_utilities",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/TieBreaking.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.absolutelyContinuous_of_map_equiv",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IndependentShocks.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.absolutelyContinuous_pi_fin",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IndependentShocks.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.absolutelyContinuous_pi",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IndependentShocks.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.map_restrict_independent",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IndependentShocks.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.isSmooth_of_independent",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IndependentShocks.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.hasPositiveDensity_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IndependentShocks.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.hasPositiveDensity_of_independent",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IndependentShocks.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.gumbel_absolutelyContinuous",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IndependentShocks.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.volume_absolutelyContinuous_gumbel",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IndependentShocks.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.orderCube",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.measurableSet_orderCube",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.volume_orderCube",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.le_iff_of_mem_orderCube",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.cubeMixture",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.cubeMixture_apply",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.cubeMixture_absolutelyContinuous",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.cubeMixture_real",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.isProbabilityMeasure_cubeMixture",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.proposition_1_12_moments",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.proposition_1_12",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_7_discrete_shocks",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.HasLogitRep",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.HasProbitRep",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.map_eq_gumbel",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_7_gumbel_smooth",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_7_logit_formula",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_7_logit_exists",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.HasPositiveDensity.real_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_7_positive_density",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_A_1_strict",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_7_positivity_approximation",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_7_likelihood_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_7_likelihood_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.exampleA1Order",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.exampleA1Law",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.example_A_1_law",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.exampleA1",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.example_A_1",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AdditiveUtility.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.normalCDF",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.normalCDF_eq_cdf",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.hasDerivAt_normalCDF",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.continuous_normalCDF",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.strictMono_normalCDF",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.normalCDF_neg",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.normalCDF_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.normalCDF_mem_Ioo",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.exists_normalCDF_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.IsThurstone",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.example_1_15_exists",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.example_1_15_probit",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.normal_difference",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.example_1_15",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.example_1_15_monotone",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.example_1_15_s_shape_linear",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.example_1_15_log",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.example_1_15_s_shape_log",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.jumpPerception",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.example_1_15_s_shape_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.example_1_15_diminishing",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.example_1_15_interquartile",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.example_1_15_unique",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.example_1_15_no_dependence",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.example_1_15_random_menu",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.weighingPayoff",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_7_probit_in_payoffs",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_7_probit_in_payoffs_monotone",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/ComparativeJudgment.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.socialSurplus",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/SocialSurplus.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.mistakeValue",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/SocialSurplus.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_8_integrable",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/SocialSurplus.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_8_aru",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/SocialSurplus.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_8_best_item",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/SocialSurplus.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_8_mono",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/SocialSurplus.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_8_mistakes",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/SocialSurplus.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_1_8_difference",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/SocialSurplus.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.Regularity",
+      "kind": "abbrev",
+      "module": "StrzaleckiRandomUtility/Regularity.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.regularity_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/Regularity.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.deterministicSCF",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/Regularity.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.deterministicSCF_eq_one",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/Regularity.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.deterministicSCF_eq_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/Regularity.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_2_deterministic",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/Regularity.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_2_deterministic_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/Regularity.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_2_event_antitone",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/Regularity.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.proposition_2_2",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/Regularity.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_2_footnote_2",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/Regularity.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_2_refutation",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/Regularity.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.example_2_4",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/Regularity.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.jamMenu",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/Regularity.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.jamChoice",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/Regularity.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.example_2_4_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/Regularity.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.example_2_5",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/Regularity.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.decoyChoice",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/Regularity.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.example_2_5_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/Regularity.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.bestEvent",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.mem_bestEvent",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_3_partition",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.PreferenceRep.eq_sum_bestEvent",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.Supermodularity",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_3_supermodular_form",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_3_supermodularity",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.moebiusSum",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.moebiusSum_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.sum_supersets_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.sum_moebiusSum",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.sum_supersets_split",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.eq_of_sum_supersets",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_3_moebius",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_3_moebius_poset",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.bmPolynomial",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.bmPolynomial_eq_blockMarschak",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.BlockMarschakAxiom",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.blockMarschakAxiom_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_3_recursive",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.starEvent",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.starEvent_eq_rankedAfter",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.mem_starEvent",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_3_star_events",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.equation_2_1",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_3_equation_2_1_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.theorem_2_9",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.blockMarschakAxiom_iff_hasRU",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.blockMarschak_card_le_one",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/SmallSets.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.blockMarschak_pair",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/SmallSets.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.bmPolynomial_singleton",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/SmallSets.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.blockMarschakAxiom_of_two_le",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/SmallSets.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.hasRU_iff_of_card_le_four",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/SmallSets.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_2_three",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/SmallSets.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.proposition_2_3",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/SmallSets.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.proposition_2_3_formula",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/SmallSets.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.proposition_2_3_distribution",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/SmallSets.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.proposition_2_13",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/SmallSets.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.proposition_2_7",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/SmallSets.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_2_not_sufficient",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/SmallSets.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.fiveWeight",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/SmallSets.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.sum_fiveWeight",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/SmallSets.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.fiveWeight_regular",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/SmallSets.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.fiveWeight_supermodular",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/SmallSets.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.fiveExample",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/SmallSets.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_3_five",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/SmallSets.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.choiceIndicator",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/AxiomsCoherency.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.ARSP",
+      "kind": "abbrev",
+      "module": "StrzaleckiRandomUtility/AxiomsCoherency.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.arsp_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsCoherency.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.Coherency",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/AxiomsCoherency.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.Coherency.of_fintype",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsCoherency.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_3_coherency_blockMarschak",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsCoherency.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.HasRUOn",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/AxiomsCoherency.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.exists_strictUtility_refining",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsCoherency.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.ae_unique_of_sum_eq_one",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsCoherency.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.HasRUOn.coherency",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsCoherency.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.Coherency.rationalizable",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsCoherency.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.rationalizable_iff_extension",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsCoherency.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.HasRU.hasRUOn",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsCoherency.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.theorem_2_12_domain",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsCoherency.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.hasRUOn_univ",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsCoherency.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.theorem_2_12",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsCoherency.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.theorem_2_12_domain_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsCoherency.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.ItemMenu",
+      "kind": "abbrev",
+      "module": "StrzaleckiRandomUtility/AxiomsCoherency.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_3_convex_hull",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsCoherency.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_3_natural_weights",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsCoherency.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.isCompact_convexHull_pi",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsConvexHull.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_3_hull_criterion",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsConvexHull.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_3_hull_criterion_finite",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsConvexHull.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_3_hull_criterion_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsConvexHull.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_3_natural_not_general",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/AxiomsConvexHull.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.ite_eq_ite_of_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_4_star_identified",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.kthBestEvent",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_4_kth_best",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.proposition_2_15",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.fishburnOrder",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.fishburnLaw\u2081",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.fishburnLaw\u2082",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.fishburnOrder_spec",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.example_2_14",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_4_pairs",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.Crossing",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.exists_splice",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.choiceIndicator_eq_of_top",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.choiceIndicator_eq_of_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.Crossing.exchange",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.preferenceRep_iff_choiceIndicator",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.exists_other_rep",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.card_strictlyAbove",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.rank_of_strictlyAbove_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.exists_isolating",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.mem_of_strictlyAbove",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.footnote_3_characterization",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.footnote_3_support",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.endSwap",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.endSwap_involutive",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.exists_crossing",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.footnote_3_full_support",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.footnote_3_full_support_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_3_no_isolation",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationPreferences.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.measure_eq_one_of_ae",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.RURep.add_common",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_4_utility_not_identified",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.IsSmooth.const_add",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_4_absorb",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.unitBox",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/IdentificationAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.unitBox_eq_pi",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.isProbabilityMeasure_unitInterval",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.isProbabilityMeasure_unitBox",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.ae_unitBox",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.integrable_unitBox",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.integral_unitBox",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.boxMixture",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/IdentificationAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.boxMixture_represents",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.proposition_2_16",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.proposition_2_16_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.ae_mem_of_real_eq_one",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.integral_add_shock",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.firstBest",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/IdentificationAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.proposition_2_16_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.pairsOrder",
+      "kind": "def",
+      "module": "StrzaleckiRandomUtility/IdentificationAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.proposition_2_16_pairs_not_enough",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.proposition_2_17_random_utility",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationCommonShock.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.proposition_2_17_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationCommonShock.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.IsSmooth.add_independent",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationCommonShock.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.proposition_2_17",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationCommonShock.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.proposition_2_17_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationCommonShock.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_4_covariance",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationCommonShock.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.ARURep.prod",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationCommonShock.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_4_common_shock",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationCommonShock.lean"
+    },
+    {
+      "name": "Strzalecki.RandomUtility.claim_2_4_common_shock_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiRandomUtility/IdentificationCommonShock.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Strzalecki.RandomUtility.Menu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.SCF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.SCF.ext_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.SCF.le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.SCF.singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.SCF.pair_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.SCF.mk'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.SCF.mk'_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.scfEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_3_zero_outside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.SCF.binary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.SCF.binary_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.SCF.binary_of_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.SCF.binary_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.Positivity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.StrictPreference": [],
+    "Strzalecki.RandomUtility.isStrictPreference_of_injective": [
+      "propext"
+    ],
+    "Strzalecki.RandomUtility.strictPreferenceEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.strictPreferenceEquiv_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.PreferenceRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.HasPreferenceRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.hasPreferenceRep_iff_relations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.utilityEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.HasUtilityRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.argmaxEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.RURep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.RURep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.RURep.isProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.RURep.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.RURep.prob_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.HasRU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.IsProper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.measurableSet_utilityEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.measurableSet_argmaxEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.RURep.hasUtilityRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.hasUtilityRep_iff_hasRU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.RURep.hasRU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.isProper_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.IsProper.ae_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.RURep.isProper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.IsProper.real_argmaxEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.IsProper.sum_real_argmaxEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.scfOfProper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.ruRep_scfOfProper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.IsSmooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.ARURep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.ARURep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.ARURep.ru": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.ARURep.smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.HasARU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.ARURep.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.HasARU.hasRU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.isSmooth_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.isSmooth_iff_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.HasPositiveDensity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.HasPositiveDensity.isSmooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.volume_hyperplane": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.IsSmooth.isProper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.exists_aruRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.finiteLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.finiteLaw_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.finiteLaw_real_setOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.isProbabilityMeasure_finiteLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.proposition_1_9_i_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.RURep.hasPreferenceRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.proposition_1_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.hasPreferenceRep_iff_hasRU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_5_event_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_5_open": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_5_discrete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.exists_top_strictUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.mixPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.sum_mixPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.isPreferenceDistribution_mixPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_5_one_menu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_5_menu_dependent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_5_invariance_has_content": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.nonempty_strictPreference": [
+      "propext"
+    ],
+    "Strzalecki.RandomUtility.claim_1_5_countable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.ChoiceFunction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.ChoiceFunction.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.ChoiceFunction.choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.ChoiceFunction.mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.SenAlpha": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.RepresentsChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_2_pairs_triples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.proposition_1_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_2_irrational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.exists_top_strictPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_2_menu_dependent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_2_correspondence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_2_utility_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_2_lexicographic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_2_monotone_transform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.proposition_1_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_2_intensity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_2_intensity_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.maximizers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.mem_maximizers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.maximizers_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.uniformChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.UniformTieRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.UniformTieRep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.UniformTieRep.isProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.UniformTieRep.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.UniformTieRep.prob_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.tieEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.TieBreakerRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.TieBreakerRep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.TieBreakerRep.isProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.TieBreakerRep.isProb_tie": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.TieBreakerRep.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.TieBreakerRep.measurable_tie": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.TieBreakerRep.proper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.TieBreakerRep.prob_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.measurableSet_maximizers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.uniformChoice_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.sum_uniformChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.uniformChoice_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.measurable_uniformChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.integrable_uniformChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_6_uniform_well_defined": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.measurableSet_tieEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.real_tieEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_6_gp_well_defined": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.RURep.uniformTieRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_6_uniform_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.exists_uniform_tieBreaker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.UniformTieRep.exists_tieBreaker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.card_worse_le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.TieBreakerRep.hasRU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.proposition_1_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.proposition_1_10_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.proposition_1_10_improper_gp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_6_double_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_6_tie_union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_6_tie_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_6_continuous_not_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_6_continuous_ties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_6_linear_utilities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.absolutelyContinuous_of_map_equiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.absolutelyContinuous_pi_fin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.absolutelyContinuous_pi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.map_restrict_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.isSmooth_of_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.hasPositiveDensity_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.hasPositiveDensity_of_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.gumbel_absolutelyContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.volume_absolutelyContinuous_gumbel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.orderCube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.measurableSet_orderCube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.volume_orderCube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.le_iff_of_mem_orderCube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.cubeMixture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.cubeMixture_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.cubeMixture_absolutelyContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.cubeMixture_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.isProbabilityMeasure_cubeMixture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.proposition_1_12_moments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.proposition_1_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_7_discrete_shocks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.HasLogitRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.HasProbitRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.map_eq_gumbel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_7_gumbel_smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_7_logit_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_7_logit_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.HasPositiveDensity.real_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_7_positive_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_A_1_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_7_positivity_approximation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_7_likelihood_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_7_likelihood_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.exampleA1Order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.exampleA1Law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.example_A_1_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.exampleA1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.example_A_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.normalCDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.normalCDF_eq_cdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.hasDerivAt_normalCDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.continuous_normalCDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.strictMono_normalCDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.normalCDF_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.normalCDF_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.normalCDF_mem_Ioo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.exists_normalCDF_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.IsThurstone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.example_1_15_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.example_1_15_probit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.normal_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.example_1_15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.example_1_15_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.example_1_15_s_shape_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.example_1_15_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.example_1_15_s_shape_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.jumpPerception": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.example_1_15_s_shape_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.example_1_15_diminishing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.example_1_15_interquartile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.example_1_15_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.example_1_15_no_dependence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.example_1_15_random_menu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.weighingPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_7_probit_in_payoffs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_7_probit_in_payoffs_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.socialSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.mistakeValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_8_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_8_aru": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_8_best_item": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_8_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_8_mistakes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_1_8_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.Regularity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.regularity_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.deterministicSCF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.deterministicSCF_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.deterministicSCF_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_2_deterministic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_2_deterministic_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_2_event_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.proposition_2_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_2_footnote_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_2_refutation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.example_2_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.jamMenu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.jamChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.example_2_4_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.example_2_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.decoyChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.example_2_5_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.bestEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.mem_bestEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_3_partition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.PreferenceRep.eq_sum_bestEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.Supermodularity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_3_supermodular_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_3_supermodularity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.moebiusSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.moebiusSum_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.sum_supersets_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.sum_moebiusSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.sum_supersets_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.eq_of_sum_supersets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_3_moebius": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_3_moebius_poset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.bmPolynomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.bmPolynomial_eq_blockMarschak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.BlockMarschakAxiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.blockMarschakAxiom_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_3_recursive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.starEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.starEvent_eq_rankedAfter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.mem_starEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_3_star_events": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.equation_2_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_3_equation_2_1_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.theorem_2_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.blockMarschakAxiom_iff_hasRU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.blockMarschak_card_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.blockMarschak_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.bmPolynomial_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.blockMarschakAxiom_of_two_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.hasRU_iff_of_card_le_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_2_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.proposition_2_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.proposition_2_3_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.proposition_2_3_distribution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.proposition_2_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.proposition_2_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_2_not_sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.fiveWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.sum_fiveWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.fiveWeight_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.fiveWeight_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.fiveExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_3_five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.choiceIndicator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.ARSP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.arsp_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.Coherency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.Coherency.of_fintype": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_3_coherency_blockMarschak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.HasRUOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.exists_strictUtility_refining": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.ae_unique_of_sum_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.HasRUOn.coherency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.Coherency.rationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.rationalizable_iff_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.HasRU.hasRUOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.theorem_2_12_domain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.hasRUOn_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.theorem_2_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.theorem_2_12_domain_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.ItemMenu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_3_convex_hull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_3_natural_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.isCompact_convexHull_pi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_3_hull_criterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_3_hull_criterion_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_3_hull_criterion_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_3_natural_not_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.ite_eq_ite_of_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_4_star_identified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.kthBestEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_4_kth_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.proposition_2_15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.fishburnOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.fishburnLaw\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.fishburnLaw\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.fishburnOrder_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.example_2_14": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_4_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.Crossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.exists_splice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.choiceIndicator_eq_of_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.choiceIndicator_eq_of_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.Crossing.exchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.preferenceRep_iff_choiceIndicator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.exists_other_rep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.card_strictlyAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.rank_of_strictlyAbove_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.exists_isolating": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.mem_of_strictlyAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.footnote_3_characterization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.footnote_3_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.endSwap": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.endSwap_involutive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.exists_crossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.footnote_3_full_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.footnote_3_full_support_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_3_no_isolation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.measure_eq_one_of_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.RURep.add_common": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_4_utility_not_identified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.IsSmooth.const_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_4_absorb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.unitBox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.unitBox_eq_pi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.isProbabilityMeasure_unitInterval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.isProbabilityMeasure_unitBox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.ae_unitBox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.integrable_unitBox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.integral_unitBox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.boxMixture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.boxMixture_represents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.proposition_2_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.proposition_2_16_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.ae_mem_of_real_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.integral_add_shock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.firstBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.proposition_2_16_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.pairsOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.proposition_2_16_pairs_not_enough": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.proposition_2_17_random_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.proposition_2_17_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.IsSmooth.add_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.proposition_2_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.proposition_2_17_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_4_covariance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.ARURep.prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_4_common_shock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.RandomUtility.claim_2_4_common_shock_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "StrzaleckiRandomUtility/StochasticChoice.lean": "5a26ffa53e1f07c5c49a3d19c93fd0f1ddf19833ffc3bb74b3c2ae94366cf93b",
+    "StrzaleckiRandomUtility/RandomUtilityForms.lean": "78f33a25b28d05148c39e08b0f11181339e7f4697e12f43230b22885a3860bf3",
+    "StrzaleckiRandomUtility/DeterministicChoice.lean": "bab82e8b57e10bc9bebad20dccc5171217dbdc76ca935702aedc536cd1f503f0",
+    "StrzaleckiRandomUtility/TieBreaking.lean": "fe20baba77b612af8477116f4927c24b4b20514998f51b17b91927a81aa7fda9",
+    "StrzaleckiRandomUtility/IndependentShocks.lean": "68bda6ccb969724b248696d352f2d2e6256b17c6a915d1cb72b4282ffef167b5",
+    "StrzaleckiRandomUtility/AdditiveUtility.lean": "a3628879bac1c0689de92869c35256d491238a95e970dc0718b8e03670e64cb1",
+    "StrzaleckiRandomUtility/ComparativeJudgment.lean": "1073e115a96af94e90ddc654cf98428285fb9502b690e57bc160e4a39e29a571",
+    "StrzaleckiRandomUtility/SocialSurplus.lean": "6cb10c849aabf3d255447488eeaf0deba8d04d33acc68d868aed7722647157e7",
+    "StrzaleckiRandomUtility/Regularity.lean": "c70b52a1219833df0c29d79425778b8672c12926735a2f6118691ac24c012e3a",
+    "StrzaleckiRandomUtility/AxiomsBlockMarschak.lean": "e1677211657395a5836e9a41146c776a3787bbd61db84632f6fb79a723f1e3f9",
+    "StrzaleckiRandomUtility/SmallSets.lean": "7b852b60dc9bd0daad3e1ab754b846b7cb9008bbd1cc012b5b8b860e34c28592",
+    "StrzaleckiRandomUtility/AxiomsCoherency.lean": "b023fe4343fca40d675e61dd0377a93ba3f3dfd7f9a7b86c942f315b0a7121a2",
+    "StrzaleckiRandomUtility/AxiomsConvexHull.lean": "9ebaa657a894367b52688649399fd5b7b31b6fa1aecc7c0f976fcba5b38c4cc5",
+    "StrzaleckiRandomUtility/IdentificationPreferences.lean": "3989c07f1b04e118545be96b8c580030efb7831f0da318478cef74a1fc8c30df",
+    "StrzaleckiRandomUtility/IdentificationAdditive.lean": "d9f394ac694d7bfe0d4737459428be191fb718871dd0934d730e177316d9f014",
+    "StrzaleckiRandomUtility/IdentificationCommonShock.lean": "45b75cea7bbdae8a3c894e39cc9676fde6add4da50aa7255c40793182185f863",
+    "StrzaleckiRandomUtility.lean": "35009e34eee73a2bfb3f1289c1e98e6324b96c8718d003171de07663b37ef08b",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "43cecae8a9513a230338a8630ac98e99f9f45306658428642c301bcd72f6d95f",
+    "lake-manifest.json": "82c9a59c732527355b68d40c3ea9365948e7d4822ad137aa502dcf167a0cc85f",
+    "proof-manifest.json": "4f7b106aa884a85dd1457726b5812f530e4e54e5d0bbd17c3810bd4c8f2e8203",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "b65b894e76a8c9bbd35385f2e942b53e5aabdf0ca51cb0ed47985661a2c1f73b",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Strzalecki, Stochastic Choice Theory, Chapters 1 and 2 and Appendix A.1: random utility, its characterisations and its identification.",
+  "source": "Tomasz Strzalecki, Stochastic Choice Theory, Cambridge University Press, 2025, Chapters 1-2, Appendix A.1 (pp. 3-28, 167). Exact scope: docs/source-map.md."
+}
