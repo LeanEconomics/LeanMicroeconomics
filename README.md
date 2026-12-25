@@ -266,8 +266,9 @@ decisions. Each project is an independent Lean/Mathlib project
 | [RevealedPreferenceTheory/05_StochasticChoice](RevealedPreferenceTheory/05_StochasticChoice/README.md) | Chapter 7 | 332 theorems / 457 declarations; fresh audit passed | [Project overview](RevealedPreferenceTheory/05_StochasticChoice/README.md) |
 | [RevealedPreferenceTheory/06_Uncertainty](RevealedPreferenceTheory/06_Uncertainty/README.md) | Chapter 8 | 173 theorems / 243 declarations; fresh audit passed | [Project overview](RevealedPreferenceTheory/06_Uncertainty/README.md) |
 | [RevealedPreferenceTheory/07_GeneralEquilibrium](RevealedPreferenceTheory/07_GeneralEquilibrium/README.md) | Chapter 9 | 242 theorems / 377 declarations; fresh audit passed | [Project overview](RevealedPreferenceTheory/07_GeneralEquilibrium/README.md) |
+| [RevealedPreferenceTheory/08_Games](RevealedPreferenceTheory/08_Games/README.md) | Chapter 10, Section 12.2 | 256 theorems / 406 declarations; fresh audit passed | [Project overview](RevealedPreferenceTheory/08_Games/README.md) |
 
-Implemented Chambers-Echenique projects: 01, 02, 03, 04, 05, 06, 07.
+Implemented Chambers-Echenique projects: 01, 02, 03, 04, 05, 06, 07, 08.
 
 ## Build and verify
 
