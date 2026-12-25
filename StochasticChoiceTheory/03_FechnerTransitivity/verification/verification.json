@@ -1,0 +1,2662 @@
+{
+  "checked_at_utc": "2026-12-25T22:00:39.167354+00:00",
+  "theorems": 198,
+  "module_theorems": {
+    "StrzaleckiFechnerTransitivity/Fechnerian.lean": 25,
+    "StrzaleckiFechnerTransitivity/StandardSequences.lean": 21,
+    "StrzaleckiFechnerTransitivity/DebreuTheorem.lean": 14,
+    "StrzaleckiFechnerTransitivity/ScottTheorem.lean": 10,
+    "StrzaleckiFechnerTransitivity/IdentificationIID.lean": 23,
+    "StrzaleckiFechnerTransitivity/FechnerExamples.lean": 24,
+    "StrzaleckiFechnerTransitivity/DifferenceDecomposition.lean": 11,
+    "StrzaleckiFechnerTransitivity/SameDifferences.lean": 4,
+    "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean": 21,
+    "StrzaleckiFechnerTransitivity/SimpleScalability.lean": 11,
+    "StrzaleckiFechnerTransitivity/ModerateUtility.lean": 23,
+    "StrzaleckiFechnerTransitivity/TriangleAxiom.lean": 11
+  },
+  "audited_declarations": 261,
+  "declarations": [
+    {
+      "name": "Strzalecki.FechnerTransitivity.binary_swap",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.binary_nonneg",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.binary_le_one",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.exists_scf_of_binary",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.utilityDifferences",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.sub_mem_utilityDifferences",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.neg_mem_utilityDifferences",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.FechnerRep",
+      "kind": "structure",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.FechnerRep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.FechnerRep.binary_eq",
+      "kind": "projection",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.FechnerRep.strictMonoOn",
+      "kind": "projection",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.FechnerRep.symm",
+      "kind": "projection",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.HasFechnerRep",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.HasContinuousFechnerRep",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.DifferenceRep",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.HasContinuousFechnerRep.hasFechnerRep",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.FechnerRep.differenceRep",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.DifferenceRep.lt_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.DifferenceRep.eq_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.DifferenceRep.half_le_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.DifferenceRep.half_lt_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.DifferenceRep.exists_fechnerRep",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.differenceRep_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.hasFechnerRep_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_6_binary",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.exists_fechnerian",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.QuadrupleCondition",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.Richness",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.Acyclicity",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_6_quadruple_necessary",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.FechnerRep.half_le_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.squash",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.squash_strictMono",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.squash_neg",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.squash_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.squash_lt_one",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.fechnerRep_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.FechnerRep.affine",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/Fechnerian.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.QuadrupleCondition.half_le_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StandardSequences.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.QuadrupleCondition.half_le_iff_right",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StandardSequences.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.QuadrupleCondition.half_le_trans",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StandardSequences.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.QuadrupleCondition.eq_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StandardSequences.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.half_le_total",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StandardSequences.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.Richness.right",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StandardSequences.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.Steps",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/StandardSequences.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.steps_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StandardSequences.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.steps_succ",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StandardSequences.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.Steps.half_le",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StandardSequences.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.Steps.of_succ",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StandardSequences.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.Steps.of_le",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StandardSequences.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.Steps.lower",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StandardSequences.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.Steps.raise",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StandardSequences.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.Steps.trans",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StandardSequences.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.Steps.split",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StandardSequences.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.Steps.congr",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StandardSequences.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.not_steps_of_near",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StandardSequences.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.exists_not_steps",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StandardSequences.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.steps_of_low",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StandardSequences.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.steps_le_mul",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StandardSequences.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.exists_level",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StandardSequences.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.stepCount",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/DebreuTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.steps_iff_le_stepCount",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/DebreuTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.stepCount_congr",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/DebreuTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.stepCount_add",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/DebreuTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.exists_stepCount_le",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/DebreuTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.tendsto_stepCount",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/DebreuTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.exists_distance",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/DebreuTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_A_3_3_debreu",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/DebreuTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.DifferenceRep.steps_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/DebreuTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_A_3_3_debreu_unique",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/DebreuTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_A_3_3_monotone_continuous",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/DebreuTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_A_3_3_interval",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/DebreuTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.FechnerRep.continuousOn",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/DebreuTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.theorem_3_21",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/DebreuTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.theorem_3_21_unique",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/DebreuTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.Acyclicity.of_fintype",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ScottTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.exists_perm_of_card_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ScottTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.Acyclicity.balanced",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ScottTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_6_acyclicity_quadruple",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ScottTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.acyclicity_of_group",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ScottTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_6_acyclicity_necessary",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ScottTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_A_3_4_scott",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ScottTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.theorem_3_23_acyclicity",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ScottTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.theorem_3_23",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ScottTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.theorem_3_23_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ScottTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.PositiveDensity",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/IdentificationIID.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.PositiveDensity.absolutelyContinuous",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/IdentificationIID.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.PositiveDensity.volume_absolutelyContinuous",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/IdentificationIID.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.positiveDensity_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/IdentificationIID.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.positiveDensity_gaussian",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/IdentificationIID.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.hasPositiveDensity_iff_law",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/IdentificationIID.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.differenceCDF_eq_gap",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/IdentificationIID.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.continuous_differenceCDF",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/IdentificationIID.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_A_3_2_strictMono",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/IdentificationIID.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.differenceLaw",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/IdentificationIID.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.isProbabilityMeasure_differenceLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/IdentificationIID.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.differenceLaw_real_Iic",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/IdentificationIID.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.differenceLaw_eq_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/IdentificationIID.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.tendsto_differenceCDF",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/IdentificationIID.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_6_iid_fechnerian",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/IdentificationIID.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_6_iid_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/IdentificationIID.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.FechnerRep.richness",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/IdentificationIID.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.proposition_3_10",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/IdentificationIID.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.proposition_3_10_scale",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/IdentificationIID.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.map_affine_absolutelyContinuous",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/IdentificationIID.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_2_affine",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/IdentificationIID.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.proposition_3_10_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/IdentificationIID.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_A_3_2_same_shocks",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/IdentificationIID.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_A_3_2_same_utility",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/IdentificationIID.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_A_3_2_finite_not_unique",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/IdentificationIID.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_6_s_shape",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.jndF",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.jndF_neg",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.jndF_of_abs_le",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.jndF_of_lt",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_6_jnd_exists",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.example_3_17",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.example_3_17_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.example_3_17_degenerate",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_6_semiorder",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_6_interval_order",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.constantErrorF",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.constantErrorF_neg",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.constantErrorF_of_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_6_constant_error_exists",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.example_3_18",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.example_3_18_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.example_3_18_two_levels",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_6_richness_infinite",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_6_richness_infinite_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.cyclicOrder",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_6_ru_not_fechnerian",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.difference_concentration",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.differenceCDF_concentration",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_6_finite_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_6_two_options",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_6_positive_density_needed",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/FechnerExamples.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.charFun_differenceLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/DifferenceDecomposition.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.differenceCDF_eq_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/DifferenceDecomposition.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.uniformLaw",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/DifferenceDecomposition.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.isProbabilityMeasure_uniformLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/DifferenceDecomposition.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.uniformLaw_real_Iic",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/DifferenceDecomposition.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_A_3_2_sinc",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/DifferenceDecomposition.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.sinc_neg",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/DifferenceDecomposition.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.uniform_scaled_not_difference",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/DifferenceDecomposition.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.footnote_7",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/DifferenceDecomposition.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.differenceRep_of_iid",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/DifferenceDecomposition.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.example_A_2",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/DifferenceDecomposition.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_2_normal",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/DifferenceDecomposition.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.exists_charFun_bounded_support",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/SameDifferences.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.exists_cosine_tilt",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/SameDifferences.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.positiveDensity_conv",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/SameDifferences.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_2_not_identified",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/SameDifferences.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.MST",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.SSTPlus",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.MSTPlus",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.stochPref_refl",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.stochPref_total",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.not_stochPref_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_7_wst_iff_transitive",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.SSTPlus.sst",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_7_sst_mstPlus",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_7_mstPlus_mst",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_7_mst_wst",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_7_sst_mst",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.threeTable",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.exists_scf_threeTable",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_7_sst_not_sstPlus",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_7_mstPlus_not_sst",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_7_mst_not_mstPlus",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_7_wst_not_mst",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.condorcetLaw",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.condorcetOrder_spec",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.exists_condorcet",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.example_3_24",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_7_ru_not_wst",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.diceSides",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.diceLaw",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.diceUtility",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.exists_dice",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.example_3_25",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.example_3_25_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.SimpleScalabilityRep",
+      "kind": "structure",
+      "module": "StrzaleckiFechnerTransitivity/SimpleScalability.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.SimpleScalabilityRep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiFechnerTransitivity/SimpleScalability.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.SimpleScalabilityRep.binary_eq",
+      "kind": "projection",
+      "module": "StrzaleckiFechnerTransitivity/SimpleScalability.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.SimpleScalabilityRep.strictMono_left",
+      "kind": "projection",
+      "module": "StrzaleckiFechnerTransitivity/SimpleScalability.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.SimpleScalabilityRep.strictAnti_right",
+      "kind": "projection",
+      "module": "StrzaleckiFechnerTransitivity/SimpleScalability.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.SimpleScalabilityRep.symm",
+      "kind": "projection",
+      "module": "StrzaleckiFechnerTransitivity/SimpleScalability.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.HasSimpleScalability",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/SimpleScalability.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.Substitutability",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/SimpleScalability.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.TverskyIIA",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/SimpleScalability.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.SSTPlus.substitutability",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/SimpleScalability.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.Substitutability.tverskyIIA",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/SimpleScalability.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.TverskyIIA.simpleScalability",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/SimpleScalability.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.SimpleScalabilityRep.half_le_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/SimpleScalability.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.SimpleScalabilityRep.sstPlus",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/SimpleScalability.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.proposition_3_30",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/SimpleScalability.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_7_fechner_scalable",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/SimpleScalability.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_7_fechner_wst",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/SimpleScalability.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_7_fechner_sst",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/SimpleScalability.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.scalableTable",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/SimpleScalability.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_7_wider_class",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/SimpleScalability.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_7_gnp_singleton",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/SimpleScalability.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.IsDistanceSemimetric",
+      "kind": "structure",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.IsDistanceSemimetric.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.IsDistanceSemimetric.nonneg",
+      "kind": "projection",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.IsDistanceSemimetric.eq_zero_iff",
+      "kind": "projection",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.IsDistanceSemimetric.symm",
+      "kind": "projection",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.IsDistanceMetric",
+      "kind": "structure",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.IsDistanceMetric.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.IsDistanceMetric.semimetric",
+      "kind": "projection",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.IsDistanceMetric.triangle",
+      "kind": "projection",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.isDistanceMetric_dist",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.IsDistanceSemimetric.pos",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.utilityRatios",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.RatioRep",
+      "kind": "structure",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.RatioRep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.RatioRep.binary_eq",
+      "kind": "projection",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.RatioRep.strictMonoOn",
+      "kind": "projection",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.RatioRep.symm",
+      "kind": "projection",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.ModerateUtilityRep",
+      "kind": "structure",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.ModerateUtilityRep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.ModerateUtilityRep.metric",
+      "kind": "projection",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.ModerateUtilityRep.ratio",
+      "kind": "projection",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.HasModerateUtilityRep",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.RatioRep.half_le_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.moderate_mediant",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.proposition_3_32_necessary",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.exists_stochPref_utility",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.exists_exp_scale",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.exists_ratio_transform",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.moderateScale",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.moderateScale_strictMono",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.moderateDist",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.moderateDist_symm",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.moderateDist_bounds",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.moderateDist_between",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.isDistanceMetric_moderateDist",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.exists_moderate_scale",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.ratio_antisymm",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.proposition_3_32_sufficient",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.proposition_3_32",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.exists_strictMono_extension",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.proposition_3_32_positive",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_7_domain_needed",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.proposition_3_32_infinite_fails",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_7_wst_semimetric",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.moderateUtilityRep_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/ModerateUtility.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.TriangleAxiom",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/TriangleAxiom.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.regularity_le_binary",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/TriangleAxiom.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_7_regularity_triangle",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/TriangleAxiom.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_7_triangle_necessary",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/TriangleAxiom.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_7_wst_not_ru",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/TriangleAxiom.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.fenceTable",
+      "kind": "def",
+      "module": "StrzaleckiFechnerTransitivity/TriangleAxiom.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.exists_fence",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/TriangleAxiom.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.fence_not_regularity",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/TriangleAxiom.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_7_triangle_not_sufficient",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/TriangleAxiom.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_7_regular_extension_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/TriangleAxiom.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.exists_trio_bounds",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/TriangleAxiom.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_7_regular_extension",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/TriangleAxiom.lean"
+    },
+    {
+      "name": "Strzalecki.FechnerTransitivity.claim_3_7_triangle_three",
+      "kind": "theorem",
+      "module": "StrzaleckiFechnerTransitivity/TriangleAxiom.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Strzalecki.FechnerTransitivity.binary_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.binary_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.binary_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.exists_scf_of_binary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.utilityDifferences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.sub_mem_utilityDifferences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.neg_mem_utilityDifferences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.FechnerRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.FechnerRep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.FechnerRep.binary_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.FechnerRep.strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.FechnerRep.symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.HasFechnerRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.HasContinuousFechnerRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.DifferenceRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.HasContinuousFechnerRep.hasFechnerRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.FechnerRep.differenceRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.DifferenceRep.lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.DifferenceRep.eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.DifferenceRep.half_le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.DifferenceRep.half_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.DifferenceRep.exists_fechnerRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.differenceRep_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.hasFechnerRep_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_6_binary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.exists_fechnerian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.QuadrupleCondition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.Richness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.Acyclicity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_6_quadruple_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.FechnerRep.half_le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.squash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.squash_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.squash_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.squash_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.squash_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.fechnerRep_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.FechnerRep.affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.QuadrupleCondition.half_le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.QuadrupleCondition.half_le_iff_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.QuadrupleCondition.half_le_trans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.QuadrupleCondition.eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.half_le_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.Richness.right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.Steps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.steps_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.steps_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.Steps.half_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.Steps.of_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.Steps.of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.Steps.lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.Steps.raise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.Steps.trans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.Steps.split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.Steps.congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.not_steps_of_near": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.exists_not_steps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.steps_of_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.steps_le_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.exists_level": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.stepCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.steps_iff_le_stepCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.stepCount_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.stepCount_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.exists_stepCount_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.tendsto_stepCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.exists_distance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_A_3_3_debreu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.DifferenceRep.steps_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_A_3_3_debreu_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_A_3_3_monotone_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_A_3_3_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.FechnerRep.continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.theorem_3_21": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.theorem_3_21_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.Acyclicity.of_fintype": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.exists_perm_of_card_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.Acyclicity.balanced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_6_acyclicity_quadruple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.acyclicity_of_group": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_6_acyclicity_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_A_3_4_scott": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.theorem_3_23_acyclicity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.theorem_3_23": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.theorem_3_23_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.PositiveDensity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.PositiveDensity.absolutelyContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.PositiveDensity.volume_absolutelyContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.positiveDensity_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.positiveDensity_gaussian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.hasPositiveDensity_iff_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.differenceCDF_eq_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.continuous_differenceCDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_A_3_2_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.differenceLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.isProbabilityMeasure_differenceLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.differenceLaw_real_Iic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.differenceLaw_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.tendsto_differenceCDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_6_iid_fechnerian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_6_iid_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.FechnerRep.richness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.proposition_3_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.proposition_3_10_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.map_affine_absolutelyContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_2_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.proposition_3_10_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_A_3_2_same_shocks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_A_3_2_same_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_A_3_2_finite_not_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_6_s_shape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.jndF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.jndF_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.jndF_of_abs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.jndF_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_6_jnd_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.example_3_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.example_3_17_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.example_3_17_degenerate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_6_semiorder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_6_interval_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.constantErrorF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.constantErrorF_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.constantErrorF_of_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_6_constant_error_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.example_3_18": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.example_3_18_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.example_3_18_two_levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_6_richness_infinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_6_richness_infinite_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.cyclicOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_6_ru_not_fechnerian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.difference_concentration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.differenceCDF_concentration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_6_finite_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_6_two_options": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_6_positive_density_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.charFun_differenceLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.differenceCDF_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.uniformLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.isProbabilityMeasure_uniformLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.uniformLaw_real_Iic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_A_3_2_sinc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.sinc_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.uniform_scaled_not_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.footnote_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.differenceRep_of_iid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.example_A_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_2_normal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.exists_charFun_bounded_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.exists_cosine_tilt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.positiveDensity_conv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_2_not_identified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.MST": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.SSTPlus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.MSTPlus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.stochPref_refl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.stochPref_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.not_stochPref_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_7_wst_iff_transitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.SSTPlus.sst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_7_sst_mstPlus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_7_mstPlus_mst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_7_mst_wst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_7_sst_mst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.threeTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.exists_scf_threeTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_7_sst_not_sstPlus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_7_mstPlus_not_sst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_7_mst_not_mstPlus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_7_wst_not_mst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.condorcetLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.condorcetOrder_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.exists_condorcet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.example_3_24": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_7_ru_not_wst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.diceSides": [
+      "propext"
+    ],
+    "Strzalecki.FechnerTransitivity.diceLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.diceUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.exists_dice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.example_3_25": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.example_3_25_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.SimpleScalabilityRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.SimpleScalabilityRep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.SimpleScalabilityRep.binary_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.SimpleScalabilityRep.strictMono_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.SimpleScalabilityRep.strictAnti_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.SimpleScalabilityRep.symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.HasSimpleScalability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.Substitutability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.TverskyIIA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.SSTPlus.substitutability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.Substitutability.tverskyIIA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.TverskyIIA.simpleScalability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.SimpleScalabilityRep.half_le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.SimpleScalabilityRep.sstPlus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.proposition_3_30": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_7_fechner_scalable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_7_fechner_wst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_7_fechner_sst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.scalableTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_7_wider_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_7_gnp_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.IsDistanceSemimetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.IsDistanceSemimetric.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.IsDistanceSemimetric.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.IsDistanceSemimetric.eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.IsDistanceSemimetric.symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.IsDistanceMetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.IsDistanceMetric.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.IsDistanceMetric.semimetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.IsDistanceMetric.triangle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.isDistanceMetric_dist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.IsDistanceSemimetric.pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.utilityRatios": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.RatioRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.RatioRep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.RatioRep.binary_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.RatioRep.strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.RatioRep.symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.ModerateUtilityRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.ModerateUtilityRep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.ModerateUtilityRep.metric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.ModerateUtilityRep.ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.HasModerateUtilityRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.RatioRep.half_le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.moderate_mediant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.proposition_3_32_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.exists_stochPref_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.exists_exp_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.exists_ratio_transform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.moderateScale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.moderateScale_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.moderateDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.moderateDist_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.moderateDist_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.moderateDist_between": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.isDistanceMetric_moderateDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.exists_moderate_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.ratio_antisymm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.proposition_3_32_sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.proposition_3_32": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.exists_strictMono_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.proposition_3_32_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_7_domain_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.proposition_3_32_infinite_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_7_wst_semimetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.moderateUtilityRep_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.TriangleAxiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.regularity_le_binary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_7_regularity_triangle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_7_triangle_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_7_wst_not_ru": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.fenceTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.exists_fence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.fence_not_regularity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_7_triangle_not_sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_7_regular_extension_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.exists_trio_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_7_regular_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.FechnerTransitivity.claim_3_7_triangle_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "StrzaleckiFechnerTransitivity/Fechnerian.lean": "ea6f34d8f4463924a2ab45e5a7c62765b9a8ffe592c6b89d3f34605ebe02973c",
+    "StrzaleckiFechnerTransitivity/StandardSequences.lean": "f04356385bf6dd4c8c42792dae707fe79bd6127eec7926efffff11ea98091ac4",
+    "StrzaleckiFechnerTransitivity/DebreuTheorem.lean": "20dfe777be2f584002523bb9c33ace9a74b827a22e426ad032e9d6e1e970c40b",
+    "StrzaleckiFechnerTransitivity/ScottTheorem.lean": "b1f498fd758002deeb6cf781a927d5fd771b8a06c7f8b9c5012be8a0da4cc079",
+    "StrzaleckiFechnerTransitivity/IdentificationIID.lean": "a144bca1554337cc855c37bd417134ffa39a3b1ebf2009916089c17eefa8de06",
+    "StrzaleckiFechnerTransitivity/FechnerExamples.lean": "9643821fb3504448b2f9ed4381b2b0dd7ebb0fe26f6b5aa8dd0afbe38c3bf32f",
+    "StrzaleckiFechnerTransitivity/DifferenceDecomposition.lean": "a4658386122445bee06c267b5639b59b65b8517857048eb06ee5a1c26b5e1e86",
+    "StrzaleckiFechnerTransitivity/SameDifferences.lean": "f04bb41c21094591becfe33c19d60668ea0d8b8f4ba949b0d52ed8bb92f918c1",
+    "StrzaleckiFechnerTransitivity/StochasticTransitivity.lean": "56b61badff143813812a74cb1fe105d49f1593e1792e035204a80830e556e39e",
+    "StrzaleckiFechnerTransitivity/SimpleScalability.lean": "743a5009eb8b05475fd02a26324af8cd73a357d9cc0060a820ed3c5fa21c28ba",
+    "StrzaleckiFechnerTransitivity/ModerateUtility.lean": "889b589ccc126619c7f285ae327292db493297b304ff02912eb64434f3ae82f7",
+    "StrzaleckiFechnerTransitivity/TriangleAxiom.lean": "73e8125eccb5116378745de9d0f5aad7d74264c40f252acd9c9646197d238fe7",
+    "StrzaleckiFechnerTransitivity.lean": "5b2d9f1e21fd777f37a3aa7f5033fca218a6ab3cc9c14e84865b51e9b8aaf05f",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "c032cf541c531a7e0dd49047e2e5cb3d9ab4ee2bed708bba4e20c46cad529390",
+    "lake-manifest.json": "d28d06547f868b15a2e9132f52ddd9d8890edd228ef51b6126633ba451c63fd2",
+    "proof-manifest.json": "90c0ee0354bd054263ec97350ae9b9aaa83813f04f3569ed2b600b65a41328d6",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "68041ee2c2d7a2658fc28dfae5805e56a893f83488ecdc2376dd272a231e0f52",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Strzalecki, Stochastic Choice Theory, Sections 3.2.2, 3.6 and 3.7 and Appendix A.3.2-A.3.4: identification with independent shocks, Fechnerian models, stochastic transitivity and moderate utility.",
+  "source": "Tomasz Strzalecki, Stochastic Choice Theory, Cambridge University Press, 2025, Sections 3.2.2, 3.6-3.7 (pp. 32-41) and Appendix A.3.2-A.3.4. Exact scope: docs/source-map.md."
+}
