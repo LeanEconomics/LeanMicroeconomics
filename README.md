@@ -312,10 +312,11 @@ independent Lean/Mathlib project `StochasticChoiceTheory/NN_Project/`, with Lake
 | [StochasticChoiceTheory/03_FechnerTransitivity](StochasticChoiceTheory/03_FechnerTransitivity/README.md) | Sections 3.6-3.7: Fechnerian models, transitivity | 198 theorems / 261 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/03_FechnerTransitivity/README.md) |
 | [StochasticChoiceTheory/04_PerturbedUtility](StochasticChoiceTheory/04_PerturbedUtility/README.md) | Sections 3.8-3.9: perturbed utility | 141 theorems / 194 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/04_PerturbedUtility/README.md) |
 | [StochasticChoiceTheory/05_StochasticRisk](StochasticChoiceTheory/05_StochasticRisk/README.md) | Chapter 4: risk | 388 theorems / 505 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/05_StochasticRisk/README.md) |
+| [StochasticChoiceTheory/06_BayesianChoice](StochasticChoiceTheory/06_BayesianChoice/README.md) | Chapter 5: Bayesian choice | 220 theorems / 331 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/06_BayesianChoice/README.md) |
 | [StochasticChoiceTheory/08_DynamicChoice](StochasticChoiceTheory/08_DynamicChoice/README.md) | Chapter 7: dynamic choice | 159 theorems / 240 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/08_DynamicChoice/README.md) |
 | [StochasticChoiceTheory/12_ConsiderationDynamic](StochasticChoiceTheory/12_ConsiderationDynamic/README.md) | Chapters 11-12: consideration sets and dynamic discrete choice | 255 theorems / 369 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/12_ConsiderationDynamic/README.md) |
 
-Implemented Strzalecki projects: 01, 02, 03, 04, 05, 08, 12.
+Implemented Strzalecki projects: 01, 02, 03, 04, 05, 06, 08, 12.
 
 ## Build and verify
 

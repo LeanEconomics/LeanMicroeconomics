@@ -1,0 +1,3366 @@
+{
+  "checked_at_utc": "2026-12-25T22:06:21.672408+00:00",
+  "theorems": 220,
+  "module_theorems": {
+    "StrzaleckiBayesianChoice/Experiments.lean": 36,
+    "StrzaleckiBayesianChoice/Blackwell.lean": 20,
+    "StrzaleckiBayesianChoice/BayesModel.lean": 27,
+    "StrzaleckiBayesianChoice/BayesEquivalence.lean": 9,
+    "StrzaleckiBayesianChoice/Obedience.lean": 17,
+    "StrzaleckiBayesianChoice/HiringExample.lean": 16,
+    "StrzaleckiBayesianChoice/Accuracy.lean": 13,
+    "StrzaleckiBayesianChoice/CharacterRecognition.lean": 9,
+    "StrzaleckiBayesianChoice/NormalUpdating.lean": 22,
+    "StrzaleckiBayesianChoice/PerceptionThurstone.lean": 19,
+    "StrzaleckiBayesianChoice/MenuInformation.lean": 12,
+    "StrzaleckiBayesianChoice/MenuInformationTheorem.lean": 14,
+    "StrzaleckiBayesianChoice/MenuInformationCounterexample.lean": 6
+  },
+  "audited_declarations": 331,
+  "declarations": [
+    {
+      "name": "Strzalecki.BayesianChoice.beliefSet",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.convex_beliefSet",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.beliefSet_le_one",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.certainty",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.certainty_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.uniform_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.IsExperiment",
+      "kind": "abbrev",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.messageProb",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.posterior",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.equation_5_1",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.posterior_of_eq_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.messageProb_nonneg",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.sum_messageProb",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.messageProb_mul_posterior",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.posterior_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_uninformative",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.IsBeliefLaw",
+      "kind": "structure",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.IsBeliefLaw.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.IsBeliefLaw.nonneg",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.IsBeliefLaw.sum_eq_one",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.IsBeliefLaw.mem",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.lawIntegral",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.lawMean",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.lawIntegral_eq_sum",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.lawIntegral_sum_single",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.isBeliefLaw_sum_single",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.IsBeliefLaw.lawMean_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.inducedLaw",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.stateLaw",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.lawIntegral_inducedLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.lawIntegral_stateLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.isBeliefLaw_inducedLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.isBeliefLaw_stateLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_average_law",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_martingale",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_martingale_sum",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_closer",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_every_law",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_prior_unique",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.expectedUtility",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.menuValue",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.experimentValue",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.lawValue",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.informationValue",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.experimentValue_eq_lawValue",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.expectedUtility_le_menuValue",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.exists_menuValue_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.expectedUtility_eq_menuValue_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.expectedUtility_combination",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.messageProb_mul_menuValue",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.convexOn_menuValue",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.continuous_menuValue",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.sum_messageProb_mul_expectedUtility",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.informationValue_nonneg",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.informationValue_const",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Experiments.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.IsGarbling",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/Blackwell.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.IsDilation",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/Blackwell.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.IsStrategy",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/Blackwell.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.strategyPayoff",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/Blackwell.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.achievablePayoffs",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/Blackwell.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_A_6_strategies_convex",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Blackwell.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.convex_achievablePayoffs",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Blackwell.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.exists_stochastic_matrix",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Blackwell.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.menuValue_equiv",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Blackwell.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.isGreatest_experimentValue",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Blackwell.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.IsDilation.lawIntegral_le",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Blackwell.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.isDilation_of_lawValue_le",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Blackwell.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.theorem_A_6_4_2",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Blackwell.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.IsGarbling.achievablePayoffs_subset",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Blackwell.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.isGarbling_of_experimentValue_le",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Blackwell.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.IsGarbling.experimentValue_le",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Blackwell.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.IsGarbling.isDilation",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Blackwell.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.sum_state_message",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Blackwell.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.theorem_A_6_4_1",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Blackwell.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.theorem_A_6_4_3",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Blackwell.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_A_6_no_information",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Blackwell.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_A_6_least",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Blackwell.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_A_6_full_information",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Blackwell.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_A_6_greatest",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Blackwell.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_A_6_extremes",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Blackwell.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.IsPosterior",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.exists_isPosterior",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.IsPosterior.ae_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.isPosterior_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.IsPosterior.integral_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.integrable_uncurry_snd",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.integrable_uncurry_fst",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.IsPosterior.ae_integrable",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.IsPosterior.integrable_expectation",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.IsPosterior.martingale",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_martingale_integral",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.isPosterior_of_density",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.isPosterior_id",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.isPosterior_const",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_bayes_rule",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.experimentKernel",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.experimentKernel_apply",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.isMarkovKernel_experimentKernel",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.finiteLaw_real_singleton",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.integral_finiteLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.isPosterior_finite",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.beliefKernel",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.isMarkovKernel_beliefKernel",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.posteriorBelief",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.measurable_posteriorBelief",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_every_measure",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesRep",
+      "kind": "structure",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesRep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesRep.prior",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesRep.experiment",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesRep.markov",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesRep.posterior",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesRep.measurable",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesRep.integrable",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesRep.choice",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.HasBayesRep",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.PosteriorRep",
+      "kind": "structure",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.PosteriorRep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.PosteriorRep.measurable",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.PosteriorRep.integrable",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.PosteriorRep.choice",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.HasPosteriorRep",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.IsAverage",
+      "kind": "structure",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.IsAverage.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.IsAverage.isProb",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.IsAverage.measurable",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.IsAverage.prob_eq",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.HasAverageBayesRep",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.HasRationalExpectationsRep",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.HasRationalExpectationsRep.hasAverageBayesRep",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.tieBreakerRep_ruRep",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_interim",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.integral_message",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_unconditional",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesModel.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesRep.hasRU",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesEquivalence.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.hasRU_average",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesEquivalence.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.proposition_5_4_ii_i",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesEquivalence.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.proposition_5_4_iv_i",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesEquivalence.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.ruRep_tieBreakerRep",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesEquivalence.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.proposition_5_4_i_iii",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesEquivalence.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.proposition_5_4_i_iv",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesEquivalence.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.proposition_5_4",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesEquivalence.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.stateTieUtility",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/BayesEquivalence.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.stateTieBreaker",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/BayesEquivalence.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.proposition_5_4_step_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/BayesEquivalence.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.Obedience",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.obedience_iff_max",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.obedience_iff_joint",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesMenuRep",
+      "kind": "structure",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesMenuRep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesMenuRep.prior",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesMenuRep.experiment",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesMenuRep.markov",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesMenuRep.posterior",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesMenuRep.measurable",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesMenuRep.integrable",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesMenuRep.measurable_strategy",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesMenuRep.nonneg",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesMenuRep.sum_eq_one",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesMenuRep.optimal",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesMenuRep.choice",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.HasBayesMenuRep",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.bayesMenuRep_of_common",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesMenuRep.strategy_le_one",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesMenuRep.integral_choice",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesMenuRep.ae_optimal",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesMenuRep.obedience_integral",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.ae_finiteLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.hasBayesMenuRep_of_obedience",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.BayesMenuRep.obedience",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.proposition_5_6",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.proposition_5_6_support",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_glued_posterior",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_glued_utility",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.proposition_5_6_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_message_ties",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.proposition_5_6_state_ties",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Obedience.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.hrPrior",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/HiringExample.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.hrExperiment",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/HiringExample.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.hrUtility",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/HiringExample.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.hrPrior_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/HiringExample.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.isExperiment_hrExperiment",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/HiringExample.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_hr_message",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/HiringExample.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_hr_posterior_good",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/HiringExample.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_hr_posterior_flop",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/HiringExample.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_hr_uninformative",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/HiringExample.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_hr_perfect",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/HiringExample.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_hr_inverted",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/HiringExample.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_hr_threshold",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/HiringExample.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_hr_choice",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/HiringExample.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_hr_state_law",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/HiringExample.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_hr_law",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/HiringExample.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.footnote_5",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/HiringExample.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.footnote_3",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/HiringExample.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.footnote_3_intervals",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/HiringExample.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.footnote_3_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/HiringExample.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.Accurate",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/Accuracy.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_accurate_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Accuracy.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.WeaklyMatchesState",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/Accuracy.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.MatchesState",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/Accuracy.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.matchThreshold",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/Accuracy.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.MatchesState.pos",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Accuracy.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_threshold",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Accuracy.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.thresholdUtility",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/Accuracy.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.matchesState_thresholdUtility",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Accuracy.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_obedience_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Accuracy.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.equation_5_3",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Accuracy.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.equation_5_3_strict",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Accuracy.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.uniform_choice_bayes",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Accuracy.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.equation_5_3_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Accuracy.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_accurate_iff_bayes",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Accuracy.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.StronglyAccurate",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/Accuracy.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.axiom_5_8_min_max",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Accuracy.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.proposition_5_9",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Accuracy.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.proposition_5_9_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/Accuracy.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.recognitionUtility",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/CharacterRecognition.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.density_posterior",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/CharacterRecognition.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.recognition_posterior",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/CharacterRecognition.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_odds",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/CharacterRecognition.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_rule",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/CharacterRecognition.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_choice_bounds",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/CharacterRecognition.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_choice",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/CharacterRecognition.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_nested",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/CharacterRecognition.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_frequency",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/CharacterRecognition.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.figure_5_2",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/CharacterRecognition.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.posteriorVar",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.posteriorMean",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.posteriorVar_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.posteriorVar_ne_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_weighted_average",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_noise_to_infinity",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_noise_to_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.noiseKernel",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.noiseKernel_apply",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.noiseKernel_eq_map",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.isMarkovKernel_noiseKernel",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.measurable_posteriorMean",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.normalPosterior",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.normalPosterior_apply",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.isMarkovKernel_normalPosterior",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.gaussianPDF_mul",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_normal_message_law",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_normal_posterior",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_normal_ae",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_normal_mean_law",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.normal_compare",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.noisePair",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.normalPairPosterior",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.noisePair_apply",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.normalPairPosterior_apply",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.isMarkovKernel_noisePair",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.isMarkovKernel_normalPairPosterior",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.isPosterior_normalPair",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/NormalUpdating.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.IsPosterior.map_state",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/PerceptionThurstone.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.heavierUtility",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/PerceptionThurstone.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.perceived",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/PerceptionThurstone.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.measurable_perceived",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/PerceptionThurstone.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.perceptionKernel",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/PerceptionThurstone.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.perceptionKernel_apply",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/PerceptionThurstone.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.isMarkovKernel_perceptionKernel",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/PerceptionThurstone.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.integral_heavierUtility",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/PerceptionThurstone.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.perception_ae",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/PerceptionThurstone.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.perception_no_ties",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/PerceptionThurstone.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.posteriorMean_lt_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/PerceptionThurstone.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_perceived_posterior",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/PerceptionThurstone.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_left_probability",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/PerceptionThurstone.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_choice_rule_means",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/PerceptionThurstone.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_choice_rule",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/PerceptionThurstone.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_choice_probability",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/PerceptionThurstone.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_thurstone",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/PerceptionThurstone.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_prior_independent",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/PerceptionThurstone.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_heavier_left",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/PerceptionThurstone.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_opt_out",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/PerceptionThurstone.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_2_model_exists",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/PerceptionThurstone.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_posteriorRep_example",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/PerceptionThurstone.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.MenuBayesRep",
+      "kind": "structure",
+      "module": "StrzaleckiBayesianChoice/MenuInformation.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.MenuBayesRep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiBayesianChoice/MenuInformation.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.MenuBayesRep.prior",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/MenuInformation.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.MenuBayesRep.measurable",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/MenuInformation.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.MenuBayesRep.integrable",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/MenuInformation.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.MenuBayesRep.choice",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/MenuInformation.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.HasMenuBayesRep",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/MenuInformation.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.SureOver",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/MenuInformation.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.integral_kernel_real",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformation.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.measurableSet_optimal",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformation.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.definition_5_26_finite",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformation.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.definition_5_26_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformation.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.MenuBayesRep.integral_lt",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformation.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.theorem_5_27_necessity",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformation.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.chefUtility",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/MenuInformation.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.chefOrder",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/MenuInformation.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.chefOrder_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformation.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.chefSCF",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/MenuInformation.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.chefAverage",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/MenuInformation.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.chefSCF_apply",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformation.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.chefAverage_apply",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformation.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.chefPrior",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/MenuInformation.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.chefPrior_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformation.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.example_5_25",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformation.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.claim_5_1_menus",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformation.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.FairCoins",
+      "kind": "structure",
+      "module": "StrzaleckiBayesianChoice/MenuInformationTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.FairCoins.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiBayesianChoice/MenuInformationTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.FairCoins.prob",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/MenuInformationTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.FairCoins.measurable",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/MenuInformationTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.FairCoins.abs_le",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/MenuInformationTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.FairCoins.mean",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/MenuInformationTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.FairCoins.square",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/MenuInformationTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.FairCoins.uncorrelated",
+      "kind": "projection",
+      "module": "StrzaleckiBayesianChoice/MenuInformationTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.coinValue",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/MenuInformationTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.exists_fairCoins",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformationTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.signalWeight",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/MenuInformationTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.FairCoins.integrable",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformationTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.FairCoins.integrable_mul",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformationTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.signalWeight_nonneg",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformationTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.sum_signalWeight",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformationTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.FairCoins.measurable_signalWeight",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformationTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.FairCoins.integral_signalWeight",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformationTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.FairCoins.integral_signalWeight_mul",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformationTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.FairCoins.menuBayesRep",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformationTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.exists_small",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformationTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.sureOver_or_lt",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformationTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.theorem_5_27_positivity",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformationTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.theorem_5_27_sufficiency",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformationTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.theorem_5_27",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformationTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.MenuBayesRep.exists_bound",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformationCounterexample.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.exists_small_integral",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformationCounterexample.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.slowSCF",
+      "kind": "def",
+      "module": "StrzaleckiBayesianChoice/MenuInformationCounterexample.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.slowSCF_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformationCounterexample.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.slowSCF_one",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformationCounterexample.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.sureOver_slowSCF",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformationCounterexample.lean"
+    },
+    {
+      "name": "Strzalecki.BayesianChoice.theorem_5_27_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiBayesianChoice/MenuInformationCounterexample.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Strzalecki.BayesianChoice.beliefSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.convex_beliefSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.beliefSet_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.certainty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.certainty_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.uniform_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.IsExperiment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.messageProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.posterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.equation_5_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.posterior_of_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.messageProb_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.sum_messageProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.messageProb_mul_posterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.posterior_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_uninformative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.IsBeliefLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.IsBeliefLaw.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.IsBeliefLaw.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.IsBeliefLaw.sum_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.IsBeliefLaw.mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.lawIntegral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.lawMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.lawIntegral_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.lawIntegral_sum_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.isBeliefLaw_sum_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.IsBeliefLaw.lawMean_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.inducedLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.stateLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.lawIntegral_inducedLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.lawIntegral_stateLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.isBeliefLaw_inducedLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.isBeliefLaw_stateLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_average_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_martingale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_martingale_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_closer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_every_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_prior_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.expectedUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.menuValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.experimentValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.lawValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.informationValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.experimentValue_eq_lawValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.expectedUtility_le_menuValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.exists_menuValue_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.expectedUtility_eq_menuValue_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.expectedUtility_combination": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.messageProb_mul_menuValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.convexOn_menuValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.continuous_menuValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.sum_messageProb_mul_expectedUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.informationValue_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.informationValue_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.IsGarbling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.IsDilation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.IsStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.strategyPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.achievablePayoffs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_A_6_strategies_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.convex_achievablePayoffs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.exists_stochastic_matrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.menuValue_equiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.isGreatest_experimentValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.IsDilation.lawIntegral_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.isDilation_of_lawValue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.theorem_A_6_4_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.IsGarbling.achievablePayoffs_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.isGarbling_of_experimentValue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.IsGarbling.experimentValue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.IsGarbling.isDilation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.sum_state_message": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.theorem_A_6_4_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.theorem_A_6_4_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_A_6_no_information": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_A_6_least": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_A_6_full_information": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_A_6_greatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_A_6_extremes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.IsPosterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.exists_isPosterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.IsPosterior.ae_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.isPosterior_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.IsPosterior.integral_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.integrable_uncurry_snd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.integrable_uncurry_fst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.IsPosterior.ae_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.IsPosterior.integrable_expectation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.IsPosterior.martingale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_martingale_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.isPosterior_of_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.isPosterior_id": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.isPosterior_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_bayes_rule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.experimentKernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.experimentKernel_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.isMarkovKernel_experimentKernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.finiteLaw_real_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.integral_finiteLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.isPosterior_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.beliefKernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.isMarkovKernel_beliefKernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.posteriorBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.measurable_posteriorBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_every_measure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesRep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesRep.prior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesRep.experiment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesRep.markov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesRep.posterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesRep.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesRep.integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesRep.choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.HasBayesRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.PosteriorRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.PosteriorRep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.PosteriorRep.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.PosteriorRep.integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.PosteriorRep.choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.HasPosteriorRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.IsAverage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.IsAverage.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.IsAverage.isProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.IsAverage.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.IsAverage.prob_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.HasAverageBayesRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.HasRationalExpectationsRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.HasRationalExpectationsRep.hasAverageBayesRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.tieBreakerRep_ruRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_interim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.integral_message": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_unconditional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesRep.hasRU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.hasRU_average": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.proposition_5_4_ii_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.proposition_5_4_iv_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.ruRep_tieBreakerRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.proposition_5_4_i_iii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.proposition_5_4_i_iv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.proposition_5_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.stateTieUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.stateTieBreaker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.proposition_5_4_step_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.Obedience": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.obedience_iff_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.obedience_iff_joint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesMenuRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesMenuRep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesMenuRep.prior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesMenuRep.experiment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesMenuRep.markov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesMenuRep.posterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesMenuRep.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesMenuRep.integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesMenuRep.measurable_strategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesMenuRep.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesMenuRep.sum_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesMenuRep.optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesMenuRep.choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.HasBayesMenuRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.bayesMenuRep_of_common": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesMenuRep.strategy_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesMenuRep.integral_choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesMenuRep.ae_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesMenuRep.obedience_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.ae_finiteLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.hasBayesMenuRep_of_obedience": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.BayesMenuRep.obedience": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.proposition_5_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.proposition_5_6_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_glued_posterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_glued_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.proposition_5_6_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_message_ties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.proposition_5_6_state_ties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.hrPrior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.hrExperiment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.hrUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.hrPrior_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.isExperiment_hrExperiment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_hr_message": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_hr_posterior_good": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_hr_posterior_flop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_hr_uninformative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_hr_perfect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_hr_inverted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_hr_threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_hr_choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_hr_state_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_hr_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.footnote_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.footnote_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.footnote_3_intervals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.footnote_3_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.Accurate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_accurate_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.WeaklyMatchesState": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.MatchesState": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.matchThreshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.MatchesState.pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.thresholdUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.matchesState_thresholdUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_obedience_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.equation_5_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.equation_5_3_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.uniform_choice_bayes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.equation_5_3_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_accurate_iff_bayes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.StronglyAccurate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.axiom_5_8_min_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.proposition_5_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.proposition_5_9_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.recognitionUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.density_posterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.recognition_posterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_odds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_rule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_choice_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_nested": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_frequency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.figure_5_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.posteriorVar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.posteriorMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.posteriorVar_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.posteriorVar_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_weighted_average": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_noise_to_infinity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_noise_to_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.noiseKernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.noiseKernel_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.noiseKernel_eq_map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.isMarkovKernel_noiseKernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.measurable_posteriorMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.normalPosterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.normalPosterior_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.isMarkovKernel_normalPosterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.gaussianPDF_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_normal_message_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_normal_posterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_normal_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_normal_mean_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.normal_compare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.noisePair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.normalPairPosterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.noisePair_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.normalPairPosterior_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.isMarkovKernel_noisePair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.isMarkovKernel_normalPairPosterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.isPosterior_normalPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.IsPosterior.map_state": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.heavierUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.perceived": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.measurable_perceived": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.perceptionKernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.perceptionKernel_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.isMarkovKernel_perceptionKernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.integral_heavierUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.perception_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.perception_no_ties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.posteriorMean_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_perceived_posterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_left_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_choice_rule_means": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_choice_rule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_choice_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_thurstone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_prior_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_heavier_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_opt_out": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_2_model_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_posteriorRep_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.MenuBayesRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.MenuBayesRep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.MenuBayesRep.prior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.MenuBayesRep.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.MenuBayesRep.integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.MenuBayesRep.choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.HasMenuBayesRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.SureOver": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.integral_kernel_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.measurableSet_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.definition_5_26_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.definition_5_26_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.MenuBayesRep.integral_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.theorem_5_27_necessity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.chefUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.chefOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.chefOrder_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.chefSCF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.chefAverage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.chefSCF_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.chefAverage_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.chefPrior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.chefPrior_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.example_5_25": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.claim_5_1_menus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.FairCoins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.FairCoins.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.FairCoins.prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.FairCoins.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.FairCoins.abs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.FairCoins.mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.FairCoins.square": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.FairCoins.uncorrelated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.coinValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.exists_fairCoins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.signalWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.FairCoins.integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.FairCoins.integrable_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.signalWeight_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.sum_signalWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.FairCoins.measurable_signalWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.FairCoins.integral_signalWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.FairCoins.integral_signalWeight_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.FairCoins.menuBayesRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.exists_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.sureOver_or_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.theorem_5_27_positivity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.theorem_5_27_sufficiency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.theorem_5_27": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.MenuBayesRep.exists_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.exists_small_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.slowSCF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.slowSCF_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.slowSCF_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.sureOver_slowSCF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.BayesianChoice.theorem_5_27_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "StrzaleckiBayesianChoice/Experiments.lean": "3c161e5a4f558aaef4e6a44ae49730adccf14a93e78a2f3e7277bc28c5776d9f",
+    "StrzaleckiBayesianChoice/Blackwell.lean": "d892b338a8af5a1d0d695c2e3bb56b962d0207ac494463caf256c83c13a2ea8e",
+    "StrzaleckiBayesianChoice/BayesModel.lean": "69810fcccd8a0634bec1c05c6d30be7510659be1d8d9a17bcf6cc907c6ff227b",
+    "StrzaleckiBayesianChoice/BayesEquivalence.lean": "bec06ef52a777b32beccc6159c34bd3ab3a822f0a4efec194868c00c0f3b93cd",
+    "StrzaleckiBayesianChoice/Obedience.lean": "1f31a17a70f19c72d7b1481896bf9d0eafa17dd30447df11071066625a1082b8",
+    "StrzaleckiBayesianChoice/HiringExample.lean": "cec864a9e1818ea526a38e577b1753c34a5e86d06f6813f6d2a0ad07c3dc1255",
+    "StrzaleckiBayesianChoice/Accuracy.lean": "cbb94d15fc45b7b05511240260355be66854d70c05bc68077e0de100a43ebaa7",
+    "StrzaleckiBayesianChoice/CharacterRecognition.lean": "076c20c3c5bc051f878cee3aede35e0e22a284d726fdd953deeec3dcfc4838ff",
+    "StrzaleckiBayesianChoice/NormalUpdating.lean": "5a96f357f6390d3d7cc11f4e3227a390647cff8d236435b606a9264f2bce9525",
+    "StrzaleckiBayesianChoice/PerceptionThurstone.lean": "42aa5452f365495f6b3e35bb4ce41a802cdafb1c73a618516a9d5f4e98fbc788",
+    "StrzaleckiBayesianChoice/MenuInformation.lean": "1b58aae84626c417f315c7723fd5b93f1b88491f9e3e8ca6bbe5d1ab4f368f10",
+    "StrzaleckiBayesianChoice/MenuInformationTheorem.lean": "dea5a14e1b9f6dcd18c9656bda5d4a9a803f93e66c4907da7a599324a54f49bf",
+    "StrzaleckiBayesianChoice/MenuInformationCounterexample.lean": "e33ad88a5e16b60457d0dbae0183c818e71a47905dbce70aed79536f7f6d94f8",
+    "StrzaleckiBayesianChoice.lean": "3e71ddc7478a02352ea020b137dd31326c674229e04a96e1f6ff6f38b81d695f",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "d4901103cad5ff8fae50ff228840ad5bbd400a63941a3ba167c25d3295698c11",
+    "lake-manifest.json": "8de70ac0383c542e1fc4aa129dc369a681642c1ebe2fff99762563aaeb89c8b4",
+    "proof-manifest.json": "e7e3800fca992c22968e297f13497735a833e6f4a885dd348ed3d4f093899dfb",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "05f493a58209087149e322ce1c8c24cee2d11a2221f1b721402d22724d9dd2be",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Strzalecki, Stochastic Choice Theory, Chapter 5 without Section 5.3, and Appendix A.6.4: Bayesian random utility, obedience, perceptual tasks, menu-dependent information and Blackwell's theorem.",
+  "source": "Tomasz Strzalecki, Stochastic Choice Theory, Cambridge University Press, 2025, Chapter 5 (pp. 62-82) and Appendices A.5-A.6. Exact scope: docs/source-map.md."
+}
