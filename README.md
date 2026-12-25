@@ -334,8 +334,9 @@ Lake library `Gilboa<Project>` and namespace `Gilboa.<Project>`.
 | Project | Source | Checked results | Start here |
 | --- | --- | --- | --- |
 | [DecisionTheory/01_UtilitySemiorders](DecisionTheory/01_UtilitySemiorders/README.md) | Chapter 7: utility and semi-orders | 130 theorems / 171 declarations; fresh audit passed | [Project overview](DecisionTheory/01_UtilitySemiorders/README.md) |
+| [DecisionTheory/02_LotteriesBets](DecisionTheory/02_LotteriesBets/README.md) | Chapters 9 and 10: expected utility, and probability from bets | 164 theorems / 212 declarations; fresh audit passed | [Project overview](DecisionTheory/02_LotteriesBets/README.md) |
 
-Implemented Gilboa projects: 01.
+Implemented Gilboa projects: 01, 02.
 
 ## Build and verify
 
