@@ -77,28 +77,8 @@ theorem last_quadratic_of_deriv {F H : ℝ → ℝ} {a σ : ℝ}
 theorem last_ratio_limit {F G : ℝ → ℝ} {a c d : ℝ} (hc : c ≠ 0)
     (hF : (fun s => F s - c * (s - a) ^ 2) =o[𝓝 a] fun s => (s - a) ^ 2)
     (hG : (fun s => G s - d * (s - a) ^ 2) =o[𝓝 a] fun s => (s - a) ^ 2) :
-    Tendsto (fun s => (G s - F s) / F s) (𝓝[≠] a) (𝓝 ((d - c) / c)) := by
-  have h1 := (hF.mono (nhdsWithin_le_nhds (s := {a}ᶜ))).tendsto_div_nhds_zero
-  have h2 := (hG.mono (nhdsWithin_le_nhds (s := {a}ᶜ))).tendsto_div_nhds_zero
-  have hF' : Tendsto (fun s => F s / (s - a) ^ 2) (𝓝[≠] a) (𝓝 c) := by
-    have := h1.add_const c
-    rw [zero_add] at this
-    refine this.congr' ?_
-    filter_upwards [self_mem_nhdsWithin] with s hs
-    have : (s - a) ^ 2 ≠ 0 := pow_ne_zero _ (sub_ne_zero.mpr hs)
-    rw [sub_div, mul_div_assoc, div_self this, mul_one, sub_add_cancel]
-  have hG' : Tendsto (fun s => G s / (s - a) ^ 2) (𝓝[≠] a) (𝓝 d) := by
-    have := h2.add_const d
-    rw [zero_add] at this
-    refine this.congr' ?_
-    filter_upwards [self_mem_nhdsWithin] with s hs
-    have : (s - a) ^ 2 ≠ 0 := pow_ne_zero _ (sub_ne_zero.mpr hs)
-    rw [sub_div, mul_div_assoc, div_self this, mul_one, sub_add_cancel]
-  refine ((hG'.sub hF').div hF' hc).congr' ?_
-  filter_upwards [self_mem_nhdsWithin] with s hs
-  have : (s - a) ^ 2 ≠ 0 := pow_ne_zero _ (sub_ne_zero.mpr hs)
-  change (G s / (s - a) ^ 2 - F s / (s - a) ^ 2) / (F s / (s - a) ^ 2) = _
-  rw [← sub_div, div_div_div_cancel_right₀ this]
+    Tendsto (fun s => (G s - F s) / F s) (𝓝[≠] a) (𝓝 ((d - c) / c)) :=
+  econ_ratio_limit_of_quadratic hc hF hG
 
 /-- The closed form of `DWL_EV(s) = -τ x₁(p¹, w) - EV` for Cobb-Douglas. -/
 noncomputable def lastDwlEV (a α w s : ℝ) : ℝ :=

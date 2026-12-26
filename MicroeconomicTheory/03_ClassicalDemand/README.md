@@ -8,8 +8,8 @@ Shephard's lemma, the Slutsky equation and Roy's identity (3.G), integrability (
 welfare evaluation (3.I), the strong axiom (3.J), Appendix 3.A on continuity and
 differentiability of Walrasian demand, the end-of-chapter exercises, and Mathematical
 Appendix Sections M.C, M.E, M.F, M.G, M.H, M.J, M.K and M.L. The audit passed
-**949 theorems and 1152 declarations across 78 modules**. Coverage is in the
-[source map](docs/source-map.md); its first section lists the items still OPEN.
+**1073 theorems and 1306 declarations across 84 modules**. Coverage is in the
+[source map](docs/source-map.md); its first section lists any items still OPEN (none remain).
 Departures from the printed text are in [corrections](docs/corrections.md).
 
 The chapter was built in parts. Part A (3.A-3.D, M.C, M.F, M.J, M.K) laid the shared
@@ -98,6 +98,7 @@ Walrasian demand correspondence `walrasianDemand` and the indirect utility `indi
 | [HardSecondOrder](MWGClassicalDemand/HardSecondOrder.lean) | 3 | Second-order necessary conditions, p. 958 |
 | [HardEnvelope](MWGClassicalDemand/HardEnvelope.lean) | 3 | Theorem M.L.1 with only v differentiable; the constraint qualification is needed |
 | [HardSard](MWGClassicalDemand/HardSard.lean) | 6 | Theorem M.E.2, the transversality theorem |
+| [ODEParameter](MWGClassicalDemand/ODEParameter.lean) | 2 | Uniform Taylor remainder on compact convex sets in normed spaces; differentiable ODE endpoint dependence on parameters over arbitrary closed intervals and proper normed state spaces |
 | [FrobeniusDependence](MWGClassicalDemand/FrobeniusDependence.lean) | 2 | Uniform first-order Taylor remainder on compact convex sets; differentiable dependence of an ODE solution on a parameter, given a solution of the variational equation (two Gronwall estimates) |
 | [FrobeniusTheorem](MWGClassicalDemand/FrobeniusTheorem.lean) | 8 | Frobenius' theorem (sufficiency) for `∂Z/∂q = f(q, Z)` on `ℝ^L × ℝ` by integration along rays: global existence, uniqueness, differentiability via the variational equation and the integrability condition; family strictly increasing, onto and continuous in the initial value |
 | [FrobeniusIntegrability](MWGClassicalDemand/FrobeniusIntegrability.lean) | 12 | (3.H.2) in logarithmic coordinates; symmetry of `S` as the integrability condition; existence of solutions of (3.H.2) for any `L` (`frob_3_H_2_exists`, `frob_expenditure_family`); the integrability theorem from primitive hypotheses (`integrability_general`) |
@@ -106,13 +107,18 @@ Walrasian demand correspondence `walrasianDemand` and the indirect utility `indi
 | [EconIntegrability](MWGClassicalDemand/EconIntegrability.lean) | 7 | Exercise 3.H.2 and p. 78: differentiable `e` ⇒ `K = V_ū` convex, generating preferences convex |
 | [EconGivenExpenditure](MWGClassicalDemand/EconGivenExpenditure.lean) | 5 | Exercise 3.G.16(c): Hicksian and Walrasian demands, Slutsky equation |
 | [EconBoundary](MWGClassicalDemand/EconBoundary.lean) | 4 | Exercise 3.AA.2: `e` not jointly continuous at boundary prices (counterexample) |
-| [EconWelfare](MWGClassicalDemand/EconWelfare.lean) | 7 | Footnote 28 (CV); relative errors of AV and EV (p. 89); (3.I.9) second-order accuracy; Peano second-order Taylor lemma |
+| [EconWelfare](MWGClassicalDemand/EconWelfare.lean) | 10 | Footnote 28 (CV); relative errors of AV and EV (p. 89); (3.I.9) second-order accuracy and deadweight-loss relative error; Peano Taylor and quadratic ratio lemmas |
 | [EconRevealed](MWGClassicalDemand/EconRevealed.lean) | 10 | Exercise 3.D.7(a)-(e): regions of permissible choices and rationalizing utilities |
 | [LastRevealed](MWGClassicalDemand/LastRevealed.lean) | 12 | Exercise 3.D.7(d): iff `t ≤ 11/2`; normal demand function for `x₂ + min(x₁, 3 + x₁/4, 3 + x¹₁/4)` on `ℝ²_+`; the earlier hypothesis is unsatisfiable |
 | [LastWelfare](MWGClassicalDemand/LastWelfare.lean) | 23 | Figure 3.I.8: Cobb-Douglas closed forms of (3.I.5), (3.I.6) and the AV deadweight loss, second-order expansions, relative error `→ α/(1-α)`; footnote 29 computation (`-α/(α+1)`, mixed measure) |
 | [LastQuasilinear](MWGClassicalDemand/LastQuasilinear.lean) | 5 | Exercise 3.I.8(a) "only if": `x_k + inf_p(p·x - x_k - E(p))` represents `u` on demanded bundles; constancy lemma; consistent instance |
 | [LastComposite](MWGClassicalDemand/LastComposite.lean) | 14 | Bridge `(x, z) ↦ Fin.snoc x z`; `ũ` attained, budget exhausted, continuous (Berge), locally nonsatiated, strictly quasiconcave |
 | [LastCompositeApps](MWGClassicalDemand/LastCompositeApps.lean) | 9 | Exercise 3.G.5(b)-(c): Propositions 3.D.2, 3.G.4, 3.E.3, 3.G.1-3.G.3 for the composite problem; consistent instance |
+| [Footnote29Utility](MWGClassicalDemand/Footnote29Utility.lean) | 15 | Footnote 29 utility on `ℝ³_+`: continuity, monotonicity, local nonsatiation, quasiconcavity and strict quasiconcavity on the positive-utility set |
+| [Footnote29Optimal](MWGClassicalDemand/Footnote29Optimal.lean) | 13 | Global piecewise Walrasian demand, feasibility, corner/interior regime, log-tangent inequality, UMP optimality |
+| [Footnote29Basic](MWGClassicalDemand/Footnote29Basic.lean) | 5 | Global UMP uniqueness, demand/indirect-utility closed forms, corner and interior log constants |
+| [Footnote29Dual](MWGClassicalDemand/Footnote29Dual.lean) | 18 | Global EMP and expenditure closed form, Hicksian demand, Shephard along price lines, critical-wealth gluing, `hicksianOf` bridge |
+| [Footnote29](MWGClassicalDemand/Footnote29.lean) | 68 | Footnote 29 equal-revenue taxes, EV/CV/AV deadweight-loss formulas, second-order expansions, strict small-tax misranking |
 
 From this directory, run:
 

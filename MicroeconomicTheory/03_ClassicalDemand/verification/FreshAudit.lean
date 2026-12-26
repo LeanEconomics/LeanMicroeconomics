@@ -102,6 +102,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Data.Prod.Lex
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Analysis.Convex.SpecificFunctions.Pow
+import Mathlib.Topology.Order.LeftRightNhds
 set_option autoImplicit false
 
 /-
@@ -21056,37 +21057,26 @@ Authors: KrepsFoundations contributors
 -/
 
 /-!
-# Frobenius' theorem, step 1: differentiable dependence of an ODE solution on parameters
+# Differentiable dependence of an ODE solution on a parameter
 
-MWG, Section 3.H, pp. 79-80. The sufficiency half of Frobenius' theorem needs the derivative of
-the solution of an ordinary differential equation with respect to a parameter. Mathlib v4.34.0
-has existence, uniqueness, Gronwall bounds and Lipschitz dependence for ODEs, but no
-differentiable dependence. This module proves the case needed:
+This module contains economics-independent results used by the Frobenius theorem.
 
-* `frob_uniform_taylor`: a `C¹` map has a first-order Taylor remainder that is `o(‖b - a‖)`
-  uniformly for `a, b` in a compact convex set (Heine-Cantor plus the mean value inequality).
-* `frob_hasFDerivAt_endpoint`: let `y' = G(s, q, y)` with `G` of class `C¹` on `ℝ × E × ℝ`
-  (`E` finite-dimensional, `q` a parameter), and let `Y q` solve it on `[0, 1]` from an initial
-  value that does not depend on `q`, with the solutions bounded for `q` near `q₁`. If a family of
-  linear maps `D s` solves the linearized (variational) equation
-  `d/ds (D s k) = ∂_{(q, y)} G(s, q₁, Y q₁ s) (k, D s k)`, `D 0 = 0`, then `q ↦ Y q 1` is
-  differentiable at `q₁` with derivative `D 1`. The proof bounds `Y q - Y q₁` by Gronwall's
-  inequality (Lipschitz dependence), and then bounds `Y q - Y q₁ - D · (q - q₁)` by Gronwall's
-  inequality again, with the uniform Taylor remainder as the forcing term.
-
-The candidate `D` is supplied by the caller: for (3.H.2) it is explicit (see
-`FrobeniusTheorem`), so no linear-ODE existence theorem is needed.
+* `uniform_taylor_on_compact_convex`: a `C¹` map has a uniform first-order Taylor remainder on
+  every compact convex set.
+* `hasFDerivAt_endpoint_of_parametric_ode`: for solutions of `y' = G(s, q, y)` on `[a, b]`,
+  the endpoint map `q ↦ Y q b` is differentiable if the variational equation has a solution `D`.
+  The state and parameter spaces are finite-dimensional (expressed by `ProperSpace`). The proof
+  uses Gronwall's inequality first for Lipschitz dependence and then for the first-order error.
 -/
 
-namespace MWG.ClassicalDemand
+namespace MWG
 
 open Filter Topology
 
-/-- A `C¹` map has a uniform first-order Taylor remainder on a compact convex set: for every
-`ε > 0` there is `ρ > 0` with `‖G b - G a - DG(a)(b - a)‖ ≤ ε ‖b - a‖` whenever `a, b ∈ K` and
-`‖b - a‖ ≤ ρ`. -/
-theorem frob_uniform_taylor {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    {G : V → ℝ} (hG : ContDiff ℝ 1 G) {K : Set V} (hK : IsCompact K) (hKc : Convex ℝ K)
+/-- A `C¹` map has a uniform first-order Taylor remainder on a compact convex set. -/
+theorem uniform_taylor_on_compact_convex {V W : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    {G : V → W} (hG : ContDiff ℝ 1 G) {K : Set V} (hK : IsCompact K) (hKc : Convex ℝ K)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ ρ > 0, ∀ a ∈ K, ∀ b ∈ K, ‖b - a‖ ≤ ρ →
       ‖G b - G a - fderiv ℝ G a (b - a)‖ ≤ ε * ‖b - a‖ := by
@@ -21094,7 +21084,7 @@ theorem frob_uniform_taylor {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ 
   obtain ⟨ρ, hρ, hu⟩ := Metric.uniformContinuousOn_iff.mp
     (hK.uniformContinuousOn_of_continuous hc.continuousOn) ε hε
   refine ⟨ρ / 2, half_pos hρ, fun a ha b hb hab => ?_⟩
-  set φ : V → ℝ := fun c => G c - fderiv ℝ G a c with hφ
+  set φ : V → W := fun c => G c - fderiv ℝ G a c with hφ
   have hd : ∀ c, HasFDerivAt φ (fderiv ℝ G c - fderiv ℝ G a) c := fun c =>
     ((hG.differentiable one_ne_zero c).hasFDerivAt).sub (fderiv ℝ G a).hasFDerivAt
   have hs : Convex ℝ (K ∩ Metric.closedBall a (ρ / 2)) := hKc.inter (convex_closedBall a _)
@@ -21111,27 +21101,28 @@ theorem frob_uniform_taylor {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ 
   simp only [hφ] at key
   rw [map_sub]
   convert key using 2
-  ring
+  abel
 
-/-- **Differentiable dependence on a parameter** (used for Frobenius' theorem, MWG pp. 79-80).
-Let `G : ℝ × E × ℝ → ℝ` be `C¹`, and for every parameter `q` let `Y q` solve `y' = G(s, q, y)` on
-`[0, 1]` with `Y q 0 = Y q₁ 0`, the solutions being bounded by `B` for `‖q - q₁‖ ≤ 1`. If
-`s ↦ D s k` solves the variational equation along `Y q₁` with `D 0 = 0`, then `q ↦ Y q 1` has
-derivative `D 1` at `q₁`. -/
-theorem frob_hasFDerivAt_endpoint {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [ProperSpace E] {G : ℝ × E × ℝ → ℝ} (hG : ContDiff ℝ 1 G) {Y : E → ℝ → ℝ} {q₁ : E}
-    {B : ℝ} (hY : ∀ q, ∀ s ∈ Set.Icc (0 : ℝ) 1, HasDerivAt (Y q) (G (s, q, Y q s)) s)
-    (hY0 : ∀ q, Y q 0 = Y q₁ 0)
-    (hB : ∀ q ∈ Metric.closedBall q₁ 1, ∀ s ∈ Set.Icc (0 : ℝ) 1, |Y q s| ≤ B)
-    {D : ℝ → E →L[ℝ] ℝ} (hD0 : D 0 = 0)
-    (hD : ∀ k, ∀ s ∈ Set.Icc (0 : ℝ) 1,
+/-- Differentiable dependence of an ODE endpoint on a parameter, given a solution of the
+variational equation along the base trajectory. -/
+theorem hasFDerivAt_endpoint_of_parametric_ode {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [ProperSpace F]
+    {G : ℝ × E × F → F} (hG : ContDiff ℝ 1 G) {Y : E → ℝ → F} {q₁ : E}
+    {a b B : ℝ} (hab : a ≤ b)
+    (hY : ∀ q, ∀ s ∈ Set.Icc a b, HasDerivAt (Y q) (G (s, q, Y q s)) s)
+    (hY0 : ∀ q, Y q a = Y q₁ a)
+    (hB : ∀ q ∈ Metric.closedBall q₁ 1, ∀ s ∈ Set.Icc a b, ‖Y q s‖ ≤ B)
+    {D : ℝ → E →L[ℝ] F} (hD0 : D a = 0)
+    (hD : ∀ k, ∀ s ∈ Set.Icc a b,
       HasDerivAt (fun t => D t k) (fderiv ℝ G (s, q₁, Y q₁ s) (0, k, D s k)) s) :
-    HasFDerivAt (fun q => Y q 1) (D 1) q₁ := by
-  set K : Set (ℝ × E × ℝ) := Set.Icc 0 1 ×ˢ (Metric.closedBall q₁ 1 ×ˢ Set.Icc (-B) B)
-    with hKdef
-  have hKc : IsCompact K := isCompact_Icc.prod ((isCompact_closedBall _ _).prod isCompact_Icc)
+    HasFDerivAt (fun q => Y q b) (D b) q₁ := by
+  set K : Set (ℝ × E × F) := Set.Icc a b ×ˢ
+    (Metric.closedBall q₁ 1 ×ˢ Metric.closedBall (0 : F) B) with hKdef
+  have hKc : IsCompact K :=
+    isCompact_Icc.prod ((isCompact_closedBall _ _).prod (isCompact_closedBall _ _))
   have hKv : Convex ℝ K :=
-    (convex_Icc _ _).prod ((convex_closedBall _ _).prod (convex_Icc _ _))
+    (convex_Icc _ _).prod ((convex_closedBall _ _).prod (convex_closedBall _ _))
   have hGd := hG.differentiable one_ne_zero
   obtain ⟨M₀, hM₀⟩ :=
     hKc.exists_bound_of_continuousOn (hG.continuous_fderiv one_ne_zero).continuousOn
@@ -21139,21 +21130,24 @@ theorem frob_hasFDerivAt_endpoint {E : Type*} [NormedAddCommGroup E] [NormedSpac
   have hMpos : 0 < M := by positivity
   have hMb : ∀ X ∈ K, ‖fderiv ℝ G X‖ ≤ M := fun X hX =>
     (hM₀ X hX).trans (by linarith [le_max_left M₀ 0])
-  have hlip : ∀ a ∈ K, ∀ b ∈ K, ‖G b - G a‖ ≤ M * ‖b - a‖ := fun a ha b hb =>
-    hKv.norm_image_sub_le_of_norm_fderiv_le (fun X _ => hGd X) hMb ha hb
-  have hmem : ∀ q ∈ Metric.closedBall q₁ 1, ∀ s ∈ Set.Icc (0 : ℝ) 1, (s, q, Y q s) ∈ K :=
-    fun q hq s hs => ⟨hs, hq, abs_le.mp (hB q hq s hs)⟩
+  have hlip : ∀ x ∈ K, ∀ y ∈ K, ‖G y - G x‖ ≤ M * ‖y - x‖ := fun x hx y hy =>
+    hKv.norm_image_sub_le_of_norm_fderiv_le (fun X _ => hGd X) hMb hx hy
+  have hmem : ∀ q ∈ Metric.closedBall q₁ 1, ∀ s ∈ Set.Icc a b, (s, q, Y q s) ∈ K :=
+    fun q hq s hs => ⟨hs, hq, by simpa [mem_ball_zero_iff] using hB q hq s hs⟩
   have hq₁ : q₁ ∈ Metric.closedBall q₁ 1 := Metric.mem_closedBall_self zero_le_one
-  set C := Real.exp M - 1 with hC
-  have hC0 : 0 ≤ C := by have := Real.add_one_le_exp M; linarith
-  -- Lipschitz dependence on the parameter
-  have hlipdep : ∀ q ∈ Metric.closedBall q₁ 1, ∀ s ∈ Set.Icc (0 : ℝ) 1,
-      |Y q s - Y q₁ s| ≤ C * ‖q - q₁‖ := by
+  set C := Real.exp (M * (b - a)) - 1 with hC
+  have hC0 : 0 ≤ C := by
+    have hexp := Real.add_one_le_exp (M * (b - a))
+    have hnon : 0 ≤ M * (b - a) := mul_nonneg hMpos.le (sub_nonneg.mpr hab)
+    rw [hC]
+    linarith
+  have hlipdep : ∀ q ∈ Metric.closedBall q₁ 1, ∀ s ∈ Set.Icc a b,
+      ‖Y q s - Y q₁ s‖ ≤ C * ‖q - q₁‖ := by
     intro q hq
     have hgr := norm_le_gronwallBound_of_norm_deriv_right_le
       (f := fun s => Y q s - Y q₁ s)
       (f' := fun s => G (s, q, Y q s) - G (s, q₁, Y q₁ s)) (δ := 0) (K := M)
-      (ε := M * ‖q - q₁‖) (a := 0) (b := 1)
+      (ε := M * ‖q - q₁‖) (a := a) (b := b)
       (fun s hs => ((hY q s hs).continuousAt.sub (hY q₁ s hs).continuousAt).continuousWithinAt)
       (fun s hs => ((hY q s (Set.Ico_subset_Icc_self hs)).sub
         (hY q₁ s (Set.Ico_subset_Icc_self hs))).hasDerivWithinAt)
@@ -21163,7 +21157,8 @@ theorem frob_hasFDerivAt_endpoint {E : Type*} [NormedAddCommGroup E] [NormedSpac
         have h0 := hlip _ (hmem q₁ hq₁ s hs') _ (hmem q hq s hs')
         refine h0.trans ?_
         simp only [Prod.mk_sub_mk, Prod.norm_mk, sub_self, norm_zero]
-        have h1 : max 0 (max ‖q - q₁‖ ‖Y q s - Y q₁ s‖) ≤ ‖Y q s - Y q₁ s‖ + ‖q - q₁‖ :=
+        have h1 : max 0 (max ‖q - q₁‖ ‖Y q s - Y q₁ s‖) ≤
+            ‖Y q s - Y q₁ s‖ + ‖q - q₁‖ :=
           max_le (by positivity) (max_le (by linarith [norm_nonneg (Y q s - Y q₁ s)])
             (by linarith [norm_nonneg (q - q₁)]))
         calc M * max 0 (max ‖q - q₁‖ ‖Y q s - Y q₁ s‖)
@@ -21172,21 +21167,20 @@ theorem frob_hasFDerivAt_endpoint {E : Type*} [NormedAddCommGroup E] [NormedSpac
     intro s hs
     have h2 := hgr s hs
     rw [gronwallBound_of_K_ne_0 hMpos.ne'] at h2
-    simp only [zero_mul, zero_add, sub_zero, Real.norm_eq_abs] at h2
+    simp only [zero_mul, zero_add] at h2
     refine h2.trans ?_
-    have hexp : Real.exp (M * s) ≤ Real.exp M :=
-      Real.exp_le_exp.mpr (by nlinarith [hs.2])
+    have hexp : Real.exp (M * (s - a)) ≤ Real.exp (M * (b - a)) :=
+      Real.exp_le_exp.mpr (by nlinarith [hs.2, hMpos.le])
     rw [mul_div_cancel_left₀ _ hMpos.ne']
     nlinarith [norm_nonneg (q - q₁)]
-  -- the first-order estimate
   rw [hasFDerivAt_iff_isLittleO_nhds_zero, Asymptotics.isLittleO_iff]
   intro ε hε
-  set c₁ := (Real.exp M - 1) / M with hc₁def
+  set c₁ := (Real.exp (M * (b - a)) - 1) / M with hc₁def
   have hc₁ : 0 ≤ c₁ := div_nonneg hC0 hMpos.le
   set ε' := ε / ((1 + C) * c₁ + 1) with hε'def
   have hden : 0 < (1 + C) * c₁ + 1 := by positivity
   have hε' : 0 < ε' := div_pos hε hden
-  obtain ⟨ρ, hρ, hT⟩ := frob_uniform_taylor hG hKc hKv hε'
+  obtain ⟨ρ, hρ, hT⟩ := uniform_taylor_on_compact_convex hG hKc hKv hε'
   have hball : Metric.ball (0 : E) (min 1 (ρ / (1 + C))) ∈ 𝓝 (0 : E) :=
     Metric.ball_mem_nhds _ (lt_min one_pos (div_pos hρ (by linarith)))
   filter_upwards [hball] with k hk
@@ -21202,7 +21196,7 @@ theorem frob_hasFDerivAt_endpoint {E : Type*} [NormedAddCommGroup E] [NormedSpac
     (f := fun s => Y (q₁ + k) s - Y q₁ s - D s k)
     (f' := fun s => G (s, q₁ + k, Y (q₁ + k) s) - G (s, q₁, Y q₁ s) -
       fderiv ℝ G (s, q₁, Y q₁ s) (0, k, D s k)) (δ := 0) (K := M)
-    (ε := ε' * ((1 + C) * ‖k‖)) (a := 0) (b := 1)
+    (ε := ε' * ((1 + C) * ‖k‖)) (a := a) (b := b)
     (fun s hs => (((hY _ s hs).continuousAt.sub (hY q₁ s hs).continuousAt).sub
       (hD k s hs).continuousAt).continuousWithinAt)
     (fun s hs => (((hY _ s (Set.Ico_subset_Icc_self hs)).sub
@@ -21211,43 +21205,46 @@ theorem frob_hasFDerivAt_endpoint {E : Type*} [NormedAddCommGroup E] [NormedSpac
     (by simp [hY0 (q₁ + k), hD0])
     (fun s hs => by
       have hs' := Set.Ico_subset_Icc_self hs
-      set a : ℝ × E × ℝ := (s, q₁, Y q₁ s) with ha
-      set b : ℝ × E × ℝ := (s, q₁ + k, Y (q₁ + k) s) with hb
+      set x : ℝ × E × F := (s, q₁, Y q₁ s) with hx
+      set y : ℝ × E × F := (s, q₁ + k, Y (q₁ + k) s) with hy
       set e := Y (q₁ + k) s - Y q₁ s - D s k with he
-      have hba : b - a = (0, k, D s k) + (0, 0, e) := by
-        simp only [ha, hb, he, Prod.mk_sub_mk, Prod.mk_add_mk, sub_self, add_zero,
+      have hba : y - x = (0, k, D s k) + (0, 0, e) := by
+        simp only [hx, hy, he, Prod.mk_sub_mk, Prod.mk_add_mk, sub_self, add_zero,
           add_sub_cancel_left]
         congr 2
-        ring
-      have hsplit : G b - G a - fderiv ℝ G a (0, k, D s k) =
-          (G b - G a - fderiv ℝ G a (b - a)) + fderiv ℝ G a (0, 0, e) := by
+        abel
+      have hsplit : G y - G x - fderiv ℝ G x (0, k, D s k) =
+          (G y - G x - fderiv ℝ G x (y - x)) + fderiv ℝ G x (0, 0, e) := by
         rw [hba, map_add]
-        ring
-      have hnba : ‖b - a‖ ≤ (1 + C) * ‖k‖ := by
+        abel
+      have hnba : ‖y - x‖ ≤ (1 + C) * ‖k‖ := by
         have hd := hlipdep _ hq s hs'
         rw [add_sub_cancel_left] at hd
-        simp only [ha, hb, Prod.mk_sub_mk, Prod.norm_mk, sub_self, norm_zero,
-          add_sub_cancel_left, Real.norm_eq_abs]
-        refine max_le (by positivity)
+        simp only [hx, hy, Prod.mk_sub_mk, Prod.norm_mk, sub_self, norm_zero,
+          add_sub_cancel_left]
+        exact max_le (by positivity)
           (max_le (by nlinarith [norm_nonneg k]) (by linarith [norm_nonneg k]))
-      have hTa := hT a (hmem q₁ hq₁ s hs') b (hmem _ hq s hs') (hnba.trans hkρ)
-      have hlin : ‖fderiv ℝ G a (0, 0, e)‖ ≤ M * ‖e‖ := by
-        refine ((fderiv ℝ G a).le_opNorm _).trans ?_
+      have hTx := hT x (hmem q₁ hq₁ s hs') y (hmem _ hq s hs') (hnba.trans hkρ)
+      have hlin : ‖fderiv ℝ G x (0, 0, e)‖ ≤ M * ‖e‖ := by
+        refine ((fderiv ℝ G x).le_opNorm _).trans ?_
         have h3 : ‖((0 : ℝ), (0 : E), e)‖ = ‖e‖ := by
           simp only [Prod.norm_mk, norm_zero, max_eq_right (norm_nonneg e)]
         rw [h3]
-        exact mul_le_mul_of_nonneg_right (hMb a (hmem q₁ hq₁ s hs')) (norm_nonneg e)
-      change ‖G b - G a - fderiv ℝ G a (0, k, D s k)‖ ≤ M * ‖e‖ + ε' * ((1 + C) * ‖k‖)
+        exact mul_le_mul_of_nonneg_right (hMb x (hmem q₁ hq₁ s hs')) (norm_nonneg e)
+      change ‖G y - G x - fderiv ℝ G x (0, k, D s k)‖ ≤
+        M * ‖e‖ + ε' * ((1 + C) * ‖k‖)
       rw [hsplit]
       refine (norm_add_le _ _).trans ?_
-      have h4 : ε' * ‖b - a‖ ≤ ε' * ((1 + C) * ‖k‖) := mul_le_mul_of_nonneg_left hnba hε'.le
+      have h4 : ε' * ‖y - x‖ ≤ ε' * ((1 + C) * ‖k‖) :=
+        mul_le_mul_of_nonneg_left hnba hε'.le
       linarith)
-  have h5 := hgr 1 ⟨zero_le_one, le_rfl⟩
+  have h5 := hgr b ⟨hab, le_rfl⟩
   rw [gronwallBound_of_K_ne_0 hMpos.ne'] at h5
-  simp only [zero_mul, zero_add, sub_zero, mul_one] at h5
-  change ‖Y (q₁ + k) 1 - Y q₁ 1 - D 1 k‖ ≤ ε * ‖k‖
+  simp only [zero_mul, zero_add] at h5
+  change ‖Y (q₁ + k) b - Y q₁ b - D b k‖ ≤ ε * ‖k‖
   refine h5.trans ?_
-  have h6 : ε' * ((1 + C) * ‖k‖) / M * (Real.exp M - 1) = ε' * ((1 + C) * c₁) * ‖k‖ := by
+  have h6 : ε' * ((1 + C) * ‖k‖) / M * (Real.exp (M * (b - a)) - 1) =
+      ε' * ((1 + C) * c₁) * ‖k‖ := by
     rw [hc₁def]
     field_simp
   rw [h6]
@@ -21255,6 +21252,47 @@ theorem frob_hasFDerivAt_endpoint {E : Type*} [NormedAddCommGroup E] [NormedSpac
     rw [hε'def, div_mul_eq_mul_div, div_le_iff₀ hden]
     nlinarith [hε.le, mul_nonneg (by linarith : (0 : ℝ) ≤ 1 + C) hc₁]
   exact mul_le_mul_of_nonneg_right h7 (norm_nonneg k)
+
+end MWG
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Frobenius' theorem: parameter-differentiability interface
+
+The economics-independent analysis lives in `ODEParameter`. This module retains the original
+Frobenius-facing names as thin scalar-interval wrappers, so the variational-equation construction
+in `FrobeniusTheorem` is unchanged.
+-/
+
+namespace MWG.ClassicalDemand
+
+open Filter Topology
+
+/-- Scalar-valued form of `uniform_taylor_on_compact_convex` retained for the Frobenius modules. -/
+theorem frob_uniform_taylor {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {G : V → ℝ} (hG : ContDiff ℝ 1 G) {K : Set V} (hK : IsCompact K) (hKc : Convex ℝ K)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ ρ > 0, ∀ a ∈ K, ∀ b ∈ K, ‖b - a‖ ≤ ρ →
+      ‖G b - G a - fderiv ℝ G a (b - a)‖ ≤ ε * ‖b - a‖ :=
+  uniform_taylor_on_compact_convex hG hK hKc hε
+
+/-- Scalar-state, unit-interval specialization of the general ODE parameter-dependence theorem. -/
+theorem frob_hasFDerivAt_endpoint {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [ProperSpace E] {G : ℝ × E × ℝ → ℝ} (hG : ContDiff ℝ 1 G) {Y : E → ℝ → ℝ} {q₁ : E}
+    {B : ℝ} (hY : ∀ q, ∀ s ∈ Set.Icc (0 : ℝ) 1, HasDerivAt (Y q) (G (s, q, Y q s)) s)
+    (hY0 : ∀ q, Y q 0 = Y q₁ 0)
+    (hB : ∀ q ∈ Metric.closedBall q₁ 1, ∀ s ∈ Set.Icc (0 : ℝ) 1, |Y q s| ≤ B)
+    {D : ℝ → E →L[ℝ] ℝ} (hD0 : D 0 = 0)
+    (hD : ∀ k, ∀ s ∈ Set.Icc (0 : ℝ) 1,
+      HasDerivAt (fun t => D t k) (fderiv ℝ G (s, q₁, Y q₁ s) (0, k, D s k)) s) :
+    HasFDerivAt (fun q => Y q 1) (D 1) q₁ :=
+  hasFDerivAt_endpoint_of_parametric_ode hG zero_le_one hY hY0
+    (fun q hq s hs => by simpa only [Real.norm_eq_abs] using hB q hq s hs) hD0 hD
 
 end MWG.ClassicalDemand
 
@@ -23265,7 +23303,9 @@ MWG, Section 3.I, pp. 89-91, footnote 28.
   `h̃` of the Hicksian demand is a second-order expansion of the expenditure function:
   `e(p¹, u⁰) - e(p⁰, u⁰) - [h_l (s - p⁰_l) + ½ ∂h_l/∂p_l (s - p⁰_l)²] = o((s - p⁰_l)²)`
   (`equation_3_I_9_second_order`), from a general second-order Taylor lemma
-  (`econ_second_order_taylor`).
+  (`econ_second_order_taylor`). The corresponding deadweight losses have the same nonzero
+  second-order leading term, so the relative error of the `h̃` approximation tends to zero
+  (`equation_3_I_9_dwl_relative_error`).
 -/
 
 namespace MWG.ClassicalDemand
@@ -23547,6 +23587,86 @@ theorem equation_3_I_9_second_order {u : (Fin L → ℝ) → ℝ}
   refine this.congr_left fun s => ?_
   simp only [hself]
   ring
+
+/-- If `E` has the second-order expansion determined by `H` and `H' = σ`, then the
+Hicksian deadweight loss `E s - E a - (s - a) * H s` has leading term `-σ / 2`. -/
+theorem econ_dwl_second_order {E H : ℝ → ℝ} {a σ : ℝ}
+    (hE : (fun s => E s - E a - H a * (s - a) - σ / 2 * (s - a) ^ 2) =o[𝓝 a]
+      fun s => (s - a) ^ 2) (hH : HasDerivAt H σ a) :
+    (fun s => (E s - E a - (s - a) * H s) - (-σ / 2) * (s - a) ^ 2) =o[𝓝 a]
+      fun s => (s - a) ^ 2 := by
+  have hr : (fun s => H s - H a - σ * (s - a)) =o[𝓝 a] fun s => s - a := by
+    simpa [smul_eq_mul, mul_comm] using (hasDerivAt_iff_isLittleO.mp hH)
+  have hr2 := hr.mul_isBigO (isBigO_refl (fun s : ℝ => s - a) (𝓝 a))
+  have hr2' : (fun s => (H s - H a - σ * (s - a)) * (s - a)) =o[𝓝 a]
+      fun s => (s - a) ^ 2 := by
+    simpa only [pow_two] using hr2
+  exact (hE.sub hr2').congr_left fun s => by ring
+
+/-- If `F ≈ c(s - a)²` with `c ≠ 0` and `G ≈ d(s - a)²`, then `(G - F)/F → (d - c)/c`. -/
+theorem econ_ratio_limit_of_quadratic {F G : ℝ → ℝ} {a c d : ℝ} (hc : c ≠ 0)
+    (hF : (fun s => F s - c * (s - a) ^ 2) =o[𝓝 a] fun s => (s - a) ^ 2)
+    (hG : (fun s => G s - d * (s - a) ^ 2) =o[𝓝 a] fun s => (s - a) ^ 2) :
+    Tendsto (fun s => (G s - F s) / F s) (𝓝[≠] a) (𝓝 ((d - c) / c)) := by
+  have h1 := (hF.mono (nhdsWithin_le_nhds (s := {a}ᶜ))).tendsto_div_nhds_zero
+  have h2 := (hG.mono (nhdsWithin_le_nhds (s := {a}ᶜ))).tendsto_div_nhds_zero
+  have hF' : Tendsto (fun s => F s / (s - a) ^ 2) (𝓝[≠] a) (𝓝 c) := by
+    have := h1.add_const c
+    rw [zero_add] at this
+    refine this.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with s hs
+    have : (s - a) ^ 2 ≠ 0 := pow_ne_zero _ (sub_ne_zero.mpr hs)
+    rw [sub_div, mul_div_assoc, div_self this, mul_one, sub_add_cancel]
+  have hG' : Tendsto (fun s => G s / (s - a) ^ 2) (𝓝[≠] a) (𝓝 d) := by
+    have := h2.add_const d
+    rw [zero_add] at this
+    refine this.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with s hs
+    have : (s - a) ^ 2 ≠ 0 := pow_ne_zero _ (sub_ne_zero.mpr hs)
+    rw [sub_div, mul_div_assoc, div_self this, mul_one, sub_add_cancel]
+  refine ((hG'.sub hF').div hF' hc).congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with s hs
+  have : (s - a) ^ 2 ≠ 0 := pow_ne_zero _ (sub_ne_zero.mpr hs)
+  change (G s / (s - a) ^ 2 - F s / (s - a) ^ 2) / (F s / (s - a) ^ 2) = _
+  rw [← sub_div, div_div_div_cancel_right₀ this]
+
+/-- **Equation (3.I.9)** (MWG, p. 91), adequacy for the deadweight loss. The deadweight
+loss computed with the first-order Hicksian approximation `h̃` has the same nonzero
+second-order leading term as the true deadweight loss, so its relative error tends to zero. -/
+theorem equation_3_I_9_dwl_relative_error {u : (Fin L → ℝ) → ℝ}
+    {r : (Fin L → ℝ) → (Fin L → ℝ) → Prop} (hrep : RepresentsOn (nonnegOrthant L) u r)
+    (hu : ContinuousOn u (nonnegOrthant L)) (hlns : LocallyNonsatiated (nonnegOrthant L) r)
+    (hq : StrictlyQuasiconcaveOn (nonnegOrthant L) u) {xs : DemandFunction L}
+    (hxs : ∀ q w, StrictlyPositive q → 0 ≤ w → xs q w ∈ walrasianDemand u q w)
+    {p₀ : Fin L → ℝ} (hp₀ : StrictlyPositive p₀) (l : Fin L) {ub : ℝ} (hub : u 0 < ub)
+    (hne : ∃ x ∈ nonnegOrthant L, ub ≤ u x) {σ : ℝ}
+    (hσ : HasDerivAt (fun t => hicksianOf u xs (priceLine p₀ l t) ub l) σ (p₀ l))
+    (hσ0 : σ ≠ 0) :
+    Tendsto (fun s =>
+      let t := s - p₀ l
+      let h₀ := hicksianOf u xs p₀ ub l
+      let ht := h₀ + σ * t
+      let approx := h₀ * t + σ / 2 * t ^ 2 - t * ht
+      let actual := expenditure u (priceLine p₀ l s) ub - expenditure u p₀ ub -
+        t * hicksianOf u xs (priceLine p₀ l s) ub l
+      (approx - actual) / actual) (𝓝[≠] (p₀ l)) (𝓝 0) := by
+  have hself : priceLine p₀ l (p₀ l) = p₀ := by simp [priceLine]
+  have hE := equation_3_I_9_second_order hrep hu hlns hq hxs hp₀ l hub hne hσ
+  have hE' : (fun s => expenditure u (priceLine p₀ l s) ub - expenditure u p₀ ub -
+      hicksianOf u xs p₀ ub l * (s - p₀ l) - σ / 2 * (s - p₀ l) ^ 2) =o[𝓝 (p₀ l)]
+      fun s => (s - p₀ l) ^ 2 := hE.congr_left fun s => by ring
+  have hF := econ_dwl_second_order
+    (E := fun s => expenditure u (priceLine p₀ l s) ub)
+    (H := fun s => hicksianOf u xs (priceLine p₀ l s) ub l)
+    (by simpa only [hself] using hE') hσ
+  have hG : (fun s =>
+      (hicksianOf u xs p₀ ub l * (s - p₀ l) + σ / 2 * (s - p₀ l) ^ 2 -
+        (s - p₀ l) * (hicksianOf u xs p₀ ub l + σ * (s - p₀ l))) -
+        (-σ / 2) * (s - p₀ l) ^ 2) =o[𝓝 (p₀ l)] fun s => (s - p₀ l) ^ 2 :=
+    (isLittleO_zero _ _).congr_left fun s => by ring
+  have hr := econ_ratio_limit_of_quadratic (div_ne_zero (neg_ne_zero.mpr hσ0) (by norm_num))
+    hF hG
+  simpa only [hself, sub_self, zero_div] using hr
 
 end MWG.ClassicalDemand
 
@@ -24316,28 +24436,8 @@ theorem last_quadratic_of_deriv {F H : ℝ → ℝ} {a σ : ℝ}
 theorem last_ratio_limit {F G : ℝ → ℝ} {a c d : ℝ} (hc : c ≠ 0)
     (hF : (fun s => F s - c * (s - a) ^ 2) =o[𝓝 a] fun s => (s - a) ^ 2)
     (hG : (fun s => G s - d * (s - a) ^ 2) =o[𝓝 a] fun s => (s - a) ^ 2) :
-    Tendsto (fun s => (G s - F s) / F s) (𝓝[≠] a) (𝓝 ((d - c) / c)) := by
-  have h1 := (hF.mono (nhdsWithin_le_nhds (s := {a}ᶜ))).tendsto_div_nhds_zero
-  have h2 := (hG.mono (nhdsWithin_le_nhds (s := {a}ᶜ))).tendsto_div_nhds_zero
-  have hF' : Tendsto (fun s => F s / (s - a) ^ 2) (𝓝[≠] a) (𝓝 c) := by
-    have := h1.add_const c
-    rw [zero_add] at this
-    refine this.congr' ?_
-    filter_upwards [self_mem_nhdsWithin] with s hs
-    have : (s - a) ^ 2 ≠ 0 := pow_ne_zero _ (sub_ne_zero.mpr hs)
-    rw [sub_div, mul_div_assoc, div_self this, mul_one, sub_add_cancel]
-  have hG' : Tendsto (fun s => G s / (s - a) ^ 2) (𝓝[≠] a) (𝓝 d) := by
-    have := h2.add_const d
-    rw [zero_add] at this
-    refine this.congr' ?_
-    filter_upwards [self_mem_nhdsWithin] with s hs
-    have : (s - a) ^ 2 ≠ 0 := pow_ne_zero _ (sub_ne_zero.mpr hs)
-    rw [sub_div, mul_div_assoc, div_self this, mul_one, sub_add_cancel]
-  refine ((hG'.sub hF').div hF' hc).congr' ?_
-  filter_upwards [self_mem_nhdsWithin] with s hs
-  have : (s - a) ^ 2 ≠ 0 := pow_ne_zero _ (sub_ne_zero.mpr hs)
-  change (G s / (s - a) ^ 2 - F s / (s - a) ^ 2) / (F s / (s - a) ^ 2) = _
-  rw [← sub_div, div_div_div_cancel_right₀ this]
+    Tendsto (fun s => (G s - F s) / F s) (𝓝[≠] a) (𝓝 ((d - c) / c)) :=
+  econ_ratio_limit_of_quadratic hc hF hG
 
 /-- The closed form of `DWL_EV(s) = -τ x₁(p¹, w) - EV` for Cobb-Douglas. -/
 noncomputable def lastDwlEV (a α w s : ℝ) : ℝ :=
@@ -25661,6 +25761,3076 @@ theorem last_composite_instance :
 
 end MWG.ClassicalDemand
 
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-!
+# Footnote 29: the area variation can misrank equal-revenue taxes for small taxes
+
+MWG, Section 3.I, p. 90, footnote 29. We construct an explicit three-good example on the whole
+nonnegative orthant `ℝ³_+` and prove that the area-variation deadweight loss strictly reverses
+the welfare ranking of two equal-revenue taxes for all sufficiently small revenues `T > 0`.
+
+* Utility `u(x) = x₁^α (x₃ + 2β √x₂)^(1-α)` (`fn29Utility`), `α ∈ (0, 1)`, `β > 0`. It is
+  continuous, monotone, locally nonsatiated and quasiconcave on `ℝ³_+`, and strictly quasiconcave
+  on the positive-utility set `{x ∈ ℝ³_+ | 0 < u x}` (as for Cobb-Douglas, zero-utility faces
+  preclude strict quasiconcavity on the whole closed orthant).
+* Global piecewise Walrasian demand (`fn29Demand`), indirect utility (`fn29Indirect`), Hicksian
+  demand (`fn29Hicks`) and expenditure (`fn29Exp`), with the corner `x₃ = 0` below the critical
+  wealth `w*(p) = (1+α)/(1-α) · β²p₃²/p₂` and the interior regime above it. Both regimes agree
+  at the boundary, and the indirect utility is `C¹` in wealth there.
+* Explicit rational witness `α = 1/10`, `β = 1`, `p⁰ = (1, 1, 1)`, initial wealth `w = 15/4`
+  (full income `W = w + 1 = 19/4`). Tax 1 on good 1 at rate `t(T) = 40T/(19 - 40T)` and tax 2 on
+  good 2 (small-tax branch) at rate `s(T) = 2T/(1 - 2T + √(1 - 4T))` raise the same revenue `T`.
+* Second-order expansions in `T`: both book deadweight losses (3.I.5) and (3.I.6) satisfy
+  `DWL₁(T) = (18/19)T² + o(T²) < T² + o(T²) = DWL₂(T)`, whereas the area-variation deadweight
+  losses satisfy `DWL_AV,₁(T) = (20/19)T² + o(T²) > T² + o(T²) = DWL_AV,₂(T)`.
+-/
+
+namespace MWG.ClassicalDemand
+
+open MWG.ConsumerChoice Kreps.PreferenceProperties Filter Topology Asymptotics
+
+/-- Full income `W(p, w) = w + β² p₃² / p₂`. -/
+noncomputable def fn29FullIncome (β : ℝ) (p : Fin 3 → ℝ) (w : ℝ) : ℝ :=
+  w + β ^ 2 * p 2 ^ 2 / p 1
+
+/-- Cobb-Douglas price constant `C(p₁, p₃) = (α/p₁)^α ((1-α)/p₃)^(1-α)`. -/
+noncomputable def fn29Const (α : ℝ) (p : Fin 3 → ℝ) : ℝ :=
+  (α / p 0) ^ α * ((1 - α) / p 2) ^ (1 - α)
+
+/-- Candidate utility `u(x) = x₁^α (x₃ + 2β √x₂)^(1-α)`. -/
+noncomputable def fn29Utility (α β : ℝ) (x : Fin 3 → ℝ) : ℝ :=
+  x 0 ^ α * (x 2 + 2 * β * Real.sqrt (x 1)) ^ (1 - α)
+
+/-- Critical wealth `w*(p) = (1+α)/(1-α) · β²p₃²/p₂` separating the corner `x₃ = 0` from the
+interior regime. -/
+noncomputable def fn29CritWealth (α β : ℝ) (p : Fin 3 → ℝ) : ℝ :=
+  (1 + α) / (1 - α) * (β ^ 2 * p 2 ^ 2 / p 1)
+
+/-- Global Walrasian demand on `ℝ³_+` (for `p ≫ 0`, `w ≥ 0`). At `w = 0` the corner branch is
+`0`; at `w = w*(p)` both branches coincide. -/
+noncomputable def fn29Demand (α β : ℝ) (p : Fin 3 → ℝ) (w : ℝ) : Fin 3 → ℝ :=
+  if w ≤ fn29CritWealth α β p then
+    ![2 * α * w / ((1 + α) * p 0), (1 - α) * w / ((1 + α) * p 1), 0]
+  else
+    ![α * fn29FullIncome β p w / p 0, β ^ 2 * p 2 ^ 2 / p 1 ^ 2,
+      (1 - α) * fn29FullIncome β p w / p 2 - 2 * β ^ 2 * p 2 / p 1]
+
+/-- Corner indirect utility `K_c w^((1+α)/2) / (p₁^α p₂^((1-α)/2))`. -/
+noncomputable def fn29IndirectCorner (α β : ℝ) (p : Fin 3 → ℝ) (w : ℝ) : ℝ :=
+  (2 * α ^ α * β ^ (1 - α) * (1 - α) ^ ((1 - α) / 2) / (1 + α) ^ ((1 + α) / 2)) *
+    w ^ ((1 + α) / 2) / (p 0 ^ α * p 1 ^ ((1 - α) / 2))
+
+/-- Global indirect utility on `ℝ³_+`. -/
+noncomputable def fn29Indirect (α β : ℝ) (p : Fin 3 → ℝ) (w : ℝ) : ℝ :=
+  if w ≤ fn29CritWealth α β p then fn29IndirectCorner α β p w
+  else fn29Const α p * fn29FullIncome β p w
+
+/-- Critical utility `ū*(p) = v(p, w*(p))`. -/
+noncomputable def fn29CritUtil (α β : ℝ) (p : Fin 3 → ℝ) : ℝ :=
+  2 * β ^ 2 * p 2 ^ 2 / ((1 - α) * p 1) * fn29Const α p
+
+/-- Global expenditure function on `ℝ³_+` (for `p ≫ 0`). -/
+noncomputable def fn29Exp (α β : ℝ) (p : Fin 3 → ℝ) (ub : ℝ) : ℝ :=
+  if ub ≤ 0 then 0
+  else if ub ≤ fn29CritUtil α β p then
+    (ub * p 0 ^ α * p 1 ^ ((1 - α) / 2) /
+      (2 * α ^ α * β ^ (1 - α) * (1 - α) ^ ((1 - α) / 2) / (1 + α) ^ ((1 + α) / 2))) ^
+      (2 / (1 + α))
+  else ub / fn29Const α p - β ^ 2 * p 2 ^ 2 / p 1
+
+/-- Global Hicksian demand on `ℝ³_+` (for `p ≫ 0`). -/
+noncomputable def fn29Hicks (α β : ℝ) (p : Fin 3 → ℝ) (ub : ℝ) : Fin 3 → ℝ :=
+  fn29Demand α β p (fn29Exp α β p ub)
+
+/-- `C(p₁, p₃) > 0` for `α ∈ (0, 1)` and `p ≫ 0`. -/
+theorem fn29Const_pos {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1) {p : Fin 3 → ℝ}
+    (hp : StrictlyPositive p) : 0 < fn29Const α p := by
+  have h1 : 0 < 1 - α := by linarith
+  exact mul_pos (Real.rpow_pos_of_pos (div_pos hα0 (hp 0)) _)
+    (Real.rpow_pos_of_pos (div_pos h1 (hp 2)) _)
+
+/-- The constant `K_c` is positive. -/
+theorem fn29Kc_pos {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β) :
+    0 < 2 * α ^ α * β ^ (1 - α) * (1 - α) ^ ((1 - α) / 2) / (1 + α) ^ ((1 + α) / 2) := by
+  have h1 : 0 < 1 - α := by linarith
+  have h2 : 0 < 1 + α := by linarith
+  positivity
+
+/-- `w*(p) > 0` for `α ∈ (0, 1)`, `β > 0`, `p ≫ 0`. -/
+theorem fn29CritWealth_pos {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) : 0 < fn29CritWealth α β p := by
+  have h1 : 0 < 1 - α := by linarith
+  have h2 : 0 < 1 + α := by linarith
+  have h0 := hp 0
+  have h1' := hp 1
+  have h2' := hp 2
+  unfold fn29CritWealth
+  positivity
+
+/-- `ū*(p) > 0` for `α ∈ (0, 1)`, `β > 0`, `p ≫ 0`. -/
+theorem fn29CritUtil_pos {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) : 0 < fn29CritUtil α β p := by
+  have h1 : 0 < 1 - α := by linarith
+  have hC := fn29Const_pos hα0 hα1 hp
+  have h1' := hp 1
+  have h2' := hp 2
+  unfold fn29CritUtil
+  positivity
+
+/-- The utility is nonnegative on `ℝ³_+`. -/
+theorem fn29Utility_nonneg {α β : ℝ} (_hα0 : 0 ≤ α) (_hα1 : α ≤ 1) (hβ : 0 ≤ β)
+    {x : Fin 3 → ℝ} (hx : x ∈ nonnegOrthant 3) : 0 ≤ fn29Utility α β x := by
+  have h0 : 0 ≤ x 0 := hx 0
+  have h1 : 0 ≤ x 1 := hx 1
+  have h2 : 0 ≤ x 2 := hx 2
+  have hs : 0 ≤ Real.sqrt (x 1) := Real.sqrt_nonneg _
+  have hy : 0 ≤ x 2 + 2 * β * Real.sqrt (x 1) := by positivity
+  exact mul_nonneg (Real.rpow_nonneg h0 _) (Real.rpow_nonneg hy _)
+
+/-- The utility is continuous on all of `ℝ³` for `0 ≤ α ≤ 1`. -/
+theorem fn29Utility_continuous {α β : ℝ} (hα0 : 0 ≤ α) (hα1 : α ≤ 1) :
+    Continuous (fn29Utility α β) := by
+  have h1 : 0 ≤ 1 - α := by linarith
+  exact ((Real.continuous_rpow_const hα0).comp (continuous_apply 0)).mul
+    ((Real.continuous_rpow_const h1).comp
+      ((continuous_apply 2).add (continuous_const.mul (Real.continuous_sqrt.comp
+        (continuous_apply 1)))))
+
+/-- The utility is continuous on `ℝ³_+`. -/
+theorem fn29Utility_continuousOn {α β : ℝ} (hα0 : 0 ≤ α) (hα1 : α ≤ 1) :
+    ContinuousOn (fn29Utility α β) (nonnegOrthant 3) :=
+  (fn29Utility_continuous hα0 hα1).continuousOn
+
+/-- The utility is weakly monotone on `ℝ³_+`. -/
+theorem fn29Utility_monotone {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β) :
+    PrefMonotone (nonnegOrthant 3) (utilityPref (fn29Utility α β)) := by
+  intro x hx y hy hxy
+  have h1 : 0 < 1 - α := by linarith
+  have hx0 : 0 ≤ x 0 := hx 0
+  have hx1 : 0 ≤ x 1 := hx 1
+  have hx2 : 0 ≤ x 2 := hx 2
+  have hy0 : 0 ≤ y 0 := hy 0
+  have hy1 : 0 ≤ y 1 := hy 1
+  have hy2 : 0 ≤ y 2 := hy 2
+  have hs : Real.sqrt (x 1) ≤ Real.sqrt (y 1) := Real.sqrt_le_sqrt (hxy 1).le
+  have hA : x 0 ^ α < y 0 ^ α := Real.rpow_lt_rpow hx0 (hxy 0) hα0
+  have hB : x 2 + 2 * β * Real.sqrt (x 1) ≤ y 2 + 2 * β * Real.sqrt (y 1) := by
+    have := mul_le_mul_of_nonneg_left hs (show 0 ≤ 2 * β by positivity)
+    linarith [hxy 2]
+  have hC : (x 2 + 2 * β * Real.sqrt (x 1)) ^ (1 - α) ≤
+      (y 2 + 2 * β * Real.sqrt (y 1)) ^ (1 - α) :=
+    Real.rpow_le_rpow (by positivity) hB h1.le
+  have hy0' : 0 < y 0 := lt_of_le_of_lt hx0 (hxy 0)
+  have hyg : 0 < y 2 + 2 * β * Real.sqrt (y 1) := by
+    have hsy : 0 ≤ Real.sqrt (y 1) := Real.sqrt_nonneg _
+    have hy2' : 0 < y 2 := lt_of_le_of_lt hx2 (hxy 2)
+    positivity
+  have hlt : fn29Utility α β x < fn29Utility α β y := by
+    rcases (show 0 ≤ x 2 + 2 * β * Real.sqrt (x 1) by positivity).lt_or_eq with hxg | hxg
+    · have hD : 0 < (x 2 + 2 * β * Real.sqrt (x 1)) ^ (1 - α) :=
+        Real.rpow_pos_of_pos hxg _
+      exact mul_lt_mul hA hC hD (Real.rpow_nonneg hy0'.le _)
+    · simp only [fn29Utility, ← hxg, Real.zero_rpow h1.ne', mul_zero]
+      exact mul_pos (Real.rpow_pos_of_pos hy0' _) (Real.rpow_pos_of_pos hyg _)
+  exact ⟨hlt.le, not_le.mpr hlt⟩
+
+/-- The utility preference is locally nonsatiated on `ℝ³_+`. -/
+theorem fn29Utility_lns {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β) :
+    LocallyNonsatiated (nonnegOrthant 3) (utilityPref (fn29Utility α β)) := by
+  intro x hx ε hε
+  set c := ε / 4 with hc
+  have hc0 : 0 < c := by positivity
+  refine ⟨x + fun _ => c, fun l => add_nonneg (hx l) hc0.le, ?_, ?_⟩
+  · rw [euclidDist_add_const, abs_of_pos hc0]
+    have hsqrt : Real.sqrt 3 ≤ 2 := by
+      rw [Real.sqrt_le_left (by norm_num)]
+      norm_num
+    have hcast : Real.sqrt ((3 : ℕ) : ℝ) * c ≤ 2 * c :=
+      mul_le_mul_of_nonneg_right (by exact_mod_cast hsqrt) hc0.le
+    simp only [c] at hcast ⊢
+    linarith
+  · have hlt : fn29Utility α β x < fn29Utility α β (x + fun _ => c) := by
+      have hx0 := hx 0
+      have hx1 := hx 1
+      have hx2 := hx 2
+      have hs : 0 ≤ Real.sqrt (x 1) := Real.sqrt_nonneg _
+      have hs' : Real.sqrt (x 1) ≤ Real.sqrt (x 1 + c) :=
+        Real.sqrt_le_sqrt (by linarith)
+      have h1 : 0 < 1 - α := by linarith
+      rcases hx0.lt_or_eq with hpos | hzero
+      · have hA : x 0 ^ α < (x 0 + c) ^ α := Real.rpow_lt_rpow hx0 (by linarith) hα0
+        have hB : (x 2 + 2 * β * Real.sqrt (x 1)) ^ (1 - α) ≤
+            (x 2 + c + 2 * β * Real.sqrt (x 1 + c)) ^ (1 - α) := by
+          apply Real.rpow_le_rpow (by positivity) _ h1.le
+          nlinarith
+        have hnew : 0 < x 2 + c + 2 * β * Real.sqrt (x 1 + c) := by
+          have hs'' : 0 ≤ Real.sqrt (x 1 + c) := Real.sqrt_nonneg _
+          positivity
+        simp only [fn29Utility, Pi.add_apply]
+        rcases (show 0 ≤ x 2 + 2 * β * Real.sqrt (x 1) by positivity).lt_or_eq with hxg | hxg
+        · have hC : 0 < (x 2 + 2 * β * Real.sqrt (x 1)) ^ (1 - α) :=
+            Real.rpow_pos_of_pos hxg _
+          exact mul_lt_mul hA hB hC (Real.rpow_nonneg (by positivity) _)
+        · rw [← hxg, Real.zero_rpow h1.ne', mul_zero]
+          exact mul_pos (Real.rpow_pos_of_pos (by linarith) _) (Real.rpow_pos_of_pos hnew _)
+      · have hzero' : x 0 = 0 := hzero.symm
+        simp only [fn29Utility, Pi.add_apply, hzero', zero_add, Real.zero_rpow hα0.ne', zero_mul]
+        exact mul_pos (Real.rpow_pos_of_pos hc0 _) (Real.rpow_pos_of_pos (by positivity) _)
+    exact ⟨hlt.le, not_le.mpr hlt⟩
+
+/-- The square-root map is concave on `[0, ∞)`. -/
+theorem fn29_sqrt_concave {a b θ : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hθ0 : 0 ≤ θ)
+    (hθ1 : θ ≤ 1) :
+    θ * Real.sqrt a + (1 - θ) * Real.sqrt b ≤
+      Real.sqrt (θ * a + (1 - θ) * b) := by
+  have h1 : 0 ≤ 1 - θ := by linarith
+  have hsq : (θ * Real.sqrt a + (1 - θ) * Real.sqrt b) ^ 2 ≤
+      θ * a + (1 - θ) * b := by
+    have hsa := Real.sq_sqrt ha
+    have hsb := Real.sq_sqrt hb
+    have hθa : 0 ≤ θ * (1 - θ) := mul_nonneg hθ0 h1
+    nlinarith [sq_nonneg (Real.sqrt a - Real.sqrt b),
+      mul_nonneg hθa (sq_nonneg (Real.sqrt a - Real.sqrt b))]
+  have hnn : 0 ≤ θ * Real.sqrt a + (1 - θ) * Real.sqrt b := by positivity
+  nlinarith [Real.sq_sqrt (show 0 ≤ θ * a + (1 - θ) * b by positivity),
+    Real.sqrt_nonneg (θ * a + (1 - θ) * b)]
+
+/-- Strict concavity of the square-root map on `[0, ∞)` for distinct points. -/
+theorem fn29_sqrt_strictConcave {a b θ : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a ≠ b)
+    (hθ0 : 0 < θ) (hθ1 : θ < 1) :
+    θ * Real.sqrt a + (1 - θ) * Real.sqrt b <
+      Real.sqrt (θ * a + (1 - θ) * b) := by
+  have h1 : 0 < 1 - θ := by linarith
+  have hsq : (θ * Real.sqrt a + (1 - θ) * Real.sqrt b) ^ 2 <
+      θ * a + (1 - θ) * b := by
+    have hsa := Real.sq_sqrt ha
+    have hsb := Real.sq_sqrt hb
+    have hne : Real.sqrt a ≠ Real.sqrt b := fun h =>
+      hab (by nlinarith [Real.sqrt_nonneg a, Real.sqrt_nonneg b])
+    have hθa : 0 < θ * (1 - θ) := mul_pos hθ0 h1
+    nlinarith [sq_pos_of_ne_zero (sub_ne_zero.mpr hne)]
+  have hnn : 0 ≤ θ * Real.sqrt a + (1 - θ) * Real.sqrt b := by
+    have := Real.sqrt_nonneg a
+    have := Real.sqrt_nonneg b
+    positivity
+  nlinarith [Real.sq_sqrt (show 0 ≤ θ * a + (1 - θ) * b by positivity),
+    Real.sqrt_nonneg (θ * a + (1 - θ) * b)]
+
+/-- Auxiliary facts for a bundle in the positive-utility set. -/
+theorem fn29_pos_parts {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β) {x : Fin 3 → ℝ}
+    (hx : x ∈ nonnegOrthant 3) (hu : 0 < fn29Utility α β x) :
+    0 < x 0 ∧ 0 < x 2 + 2 * β * Real.sqrt (x 1) := by
+  have h1 : 0 < 1 - α := by linarith
+  have hx1 : 0 ≤ x 1 := hx 1
+  have hx2 : 0 ≤ x 2 := hx 2
+  have hs : 0 ≤ Real.sqrt (x 1) := Real.sqrt_nonneg _
+  constructor
+  · by_contra h
+    push Not at h
+    have hx0 : x 0 = 0 := le_antisymm h (hx 0)
+    simp [fn29Utility, hx0, Real.zero_rpow hα0.ne'] at hu
+  · by_contra h
+    push Not at h
+    have hxg : x 2 + 2 * β * Real.sqrt (x 1) = 0 := le_antisymm h (by positivity)
+    simp [fn29Utility, hxg, Real.zero_rpow h1.ne'] at hu
+
+/-- On the positive-utility set, the utility is strictly quasiconcave. -/
+theorem fn29Utility_strictlyQuasiconcaveOn_pos {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
+    (hβ : 0 < β) :
+    StrictlyQuasiconcaveOn {x ∈ nonnegOrthant 3 | 0 < fn29Utility α β x}
+      (fn29Utility α β) := by
+  have h1 : 0 < 1 - α := by linarith
+  constructor
+  · intro x hx y hy a b ha hb hab
+    obtain rfl : b = 1 - a := by linarith
+    obtain ⟨hx0, hxg⟩ := fn29_pos_parts hα0 hα1 hβ hx.1 hx.2
+    obtain ⟨hy0, hyg⟩ := fn29_pos_parts hα0 hα1 hβ hy.1 hy.2
+    have hb' : 0 ≤ 1 - a := by linarith
+    have hsc := fn29_sqrt_concave (hx.1 1) (hy.1 1) ha (show a ≤ 1 by linarith)
+    refine ⟨?_, ?_⟩
+    · intro l
+      fin_cases l <;> simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      · exact add_nonneg (mul_nonneg ha (hx.1 0)) (mul_nonneg hb' (hy.1 0))
+      · exact add_nonneg (mul_nonneg ha (hx.1 1)) (mul_nonneg hb' (hy.1 1))
+      · exact add_nonneg (mul_nonneg ha (hx.1 2)) (mul_nonneg hb' (hy.1 2))
+    · have hg : 0 < (a • x + (1 - a) • y) 2 + 2 * β * Real.sqrt ((a • x + (1 - a) • y) 1) := by
+        simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+        have hS := mul_le_mul_of_nonneg_left hsc (show 0 ≤ 2 * β by positivity)
+        have h1 : 0 ≤ a * (x 2 + 2 * β * Real.sqrt (x 1)) := mul_nonneg ha hxg.le
+        have e : a * x 2 + (1 - a) * y 2 +
+            2 * β * (a * Real.sqrt (x 1) + (1 - a) * Real.sqrt (y 1)) =
+            a * (x 2 + 2 * β * Real.sqrt (x 1)) +
+              (1 - a) * (y 2 + 2 * β * Real.sqrt (y 1)) := by ring
+        have hpos : 0 < a * x 2 + (1 - a) * y 2 +
+            2 * β * (a * Real.sqrt (x 1) + (1 - a) * Real.sqrt (y 1)) := by
+          rw [e]
+          rcases ha.lt_or_eq with ha' | ha'
+          · rcases lt_or_eq_of_le (show a ≤ 1 by linarith) with ha1 | ha1
+            · exact add_pos_of_nonneg_of_pos h1
+                (mul_pos (show (0 : ℝ) < 1 - a by linarith) hyg)
+            · simpa [ha1] using hxg
+          · rw [ha'.symm, zero_mul, zero_add, sub_zero, one_mul]
+            exact hyg
+        linarith
+      have h0 : 0 < (a • x + (1 - a) • y) 0 := by
+        simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+        rcases ha.lt_or_eq with ha' | ha'
+        · exact add_pos_of_pos_of_nonneg (mul_pos ha' hx0) (mul_nonneg hb' hy0.le)
+        · rw [ha'.symm, zero_mul, zero_add, sub_zero, one_mul]
+          exact hy0
+      exact mul_pos (Real.rpow_pos_of_pos h0 _) (Real.rpow_pos_of_pos hg _)
+  · intro x hx y hy hxy θ hθ0 hθ1 t htx hty
+    obtain ⟨hx0, hxg⟩ := fn29_pos_parts hα0 hα1 hβ hx.1 hx.2
+    obtain ⟨hy0, hyg⟩ := fn29_pos_parts hα0 hα1 hβ hy.1 hy.2
+    have hθ1' : 0 < 1 - θ := by linarith
+    set z := θ • x + (1 - θ) • y with hz
+    have hz0 : 0 < z 0 := by
+      simp only [hz, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      positivity
+    have hsc := fn29_sqrt_concave (hx.1 1) (hy.1 1) hθ0.le hθ1.le
+    have hzg : θ * (x 2 + 2 * β * Real.sqrt (x 1)) +
+        (1 - θ) * (y 2 + 2 * β * Real.sqrt (y 1)) ≤
+        z 2 + 2 * β * Real.sqrt (z 1) := by
+      simp only [hz, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      have hS := mul_le_mul_of_nonneg_left hsc (show 0 ≤ 2 * β by positivity)
+      have e : θ * (x 2 + 2 * β * Real.sqrt (x 1)) +
+          (1 - θ) * (y 2 + 2 * β * Real.sqrt (y 1)) =
+          θ * x 2 + (1 - θ) * y 2 +
+            2 * β * (θ * Real.sqrt (x 1) + (1 - θ) * Real.sqrt (y 1)) := by ring
+      rw [e]
+      linarith
+    have hzg0 : 0 < z 2 + 2 * β * Real.sqrt (z 1) := by
+      have hpos : 0 < θ * (x 2 + 2 * β * Real.sqrt (x 1)) +
+          (1 - θ) * (y 2 + 2 * β * Real.sqrt (y 1)) :=
+        add_pos_of_pos_of_nonneg (mul_pos hθ0 hxg) (mul_nonneg hθ1'.le hyg.le)
+      linarith
+    have hzpos : 0 < fn29Utility α β z :=
+      mul_pos (Real.rpow_pos_of_pos hz0 _) (Real.rpow_pos_of_pos hzg0 _)
+    rcases le_total t 0 with ht | ht0
+    · exact ht.trans_lt hzpos
+    · rcases ht0.lt_or_eq with htpos | htzero
+      swap
+      · rw [← htzero]
+        exact hzpos
+      have ht0 : 0 < t := htpos
+      by_cases hpair : x 0 = y 0 ∧ x 2 + 2 * β * Real.sqrt (x 1) =
+            y 2 + 2 * β * Real.sqrt (y 1)
+      · -- Same `(x₁, x₃ + 2β√x₂)` but `x ≠ y` forces `x₂ ≠ y₂`; strict √ concavity applies.
+        have h1ne : x 1 ≠ y 1 := by
+          intro h1eq
+          apply hxy
+          funext l
+          fin_cases l
+          · simpa using hpair.1
+          · simpa using h1eq
+          · have h := hpair.2
+            rw [h1eq] at h
+            simpa using sub_eq_zero.mp (by linarith : x 2 - y 2 = 0)
+        have hstrict := fn29_sqrt_strictConcave (hx.1 1) (hy.1 1) h1ne hθ0 hθ1
+        have hz0' : z 0 = x 0 := by
+          simp only [hz, Pi.add_apply, Pi.smul_apply, smul_eq_mul, hpair.1]
+          ring
+        have hzg' : z 2 + 2 * β * Real.sqrt (z 1) >
+            x 2 + 2 * β * Real.sqrt (x 1) := by
+          simp only [hz, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+          have hS := mul_lt_mul_of_pos_left hstrict (show 0 < 2 * β by positivity)
+          have heq : θ * (x 2 + 2 * β * Real.sqrt (x 1)) +
+              (1 - θ) * (y 2 + 2 * β * Real.sqrt (y 1)) =
+              x 2 + 2 * β * Real.sqrt (x 1) := by
+            rw [← hpair.2]
+            ring
+          linarith
+        have hux : t ≤ x 0 ^ α * (x 2 + 2 * β * Real.sqrt (x 1)) ^ (1 - α) := htx
+        have hpow : (x 2 + 2 * β * Real.sqrt (x 1)) ^ (1 - α) <
+            (z 2 + 2 * β * Real.sqrt (z 1)) ^ (1 - α) :=
+          Real.rpow_lt_rpow hxg.le hzg' h1
+        have hmul := mul_lt_mul_of_pos_left hpow (Real.rpow_pos_of_pos hx0 α)
+        unfold fn29Utility
+        rw [hz0']
+        linarith
+      · -- Distinct `(x₁, x₃ + 2β√x₂)`: strict quasiconcavity of Cobb-Douglas via `log`.
+        have hlogx : Real.log t ≤ α * Real.log (x 0) +
+            (1 - α) * Real.log (x 2 + 2 * β * Real.sqrt (x 1)) := by
+          have hux : t ≤ x 0 ^ α * (x 2 + 2 * β * Real.sqrt (x 1)) ^ (1 - α) := htx
+          have hlog := (Real.log_le_log_iff ht0 (by positivity)).2 hux
+          rwa [Real.log_mul (Real.rpow_pos_of_pos hx0 _).ne'
+            (Real.rpow_pos_of_pos hxg _).ne', Real.log_rpow hx0, Real.log_rpow hxg] at hlog
+        have hlogy : Real.log t ≤ α * Real.log (y 0) +
+            (1 - α) * Real.log (y 2 + 2 * β * Real.sqrt (y 1)) := by
+          have huy : t ≤ y 0 ^ α * (y 2 + 2 * β * Real.sqrt (y 1)) ^ (1 - α) := hty
+          have hlog := (Real.log_le_log_iff ht0 (by positivity)).2 huy
+          rwa [Real.log_mul (Real.rpow_pos_of_pos hy0 _).ne'
+            (Real.rpow_pos_of_pos hyg _).ne', Real.log_rpow hy0, Real.log_rpow hyg] at hlog
+        have hma : 0 < θ * x 0 + (1 - θ) * y 0 := by positivity
+        have hmb : 0 < θ * (x 2 + 2 * β * Real.sqrt (x 1)) +
+            (1 - θ) * (y 2 + 2 * β * Real.sqrt (y 1)) := by positivity
+        have hlogz : α * Real.log (θ * x 0 + (1 - θ) * y 0) +
+            (1 - α) * Real.log (θ * (x 2 + 2 * β * Real.sqrt (x 1)) +
+              (1 - θ) * (y 2 + 2 * β * Real.sqrt (y 1))) > Real.log t := by
+          by_cases h0ne : x 0 = y 0
+          · have hgne : x 2 + 2 * β * Real.sqrt (x 1) ≠
+                y 2 + 2 * β * Real.sqrt (y 1) := fun h => hpair ⟨h0ne, h⟩
+            have hstrict_g := strictConcaveOn_log_Ioi.2 hxg hyg hgne hθ0 hθ1' (by ring)
+            simp only [smul_eq_mul] at hstrict_g
+            have hlogx' : Real.log t ≤ α * Real.log (y 0) +
+                (1 - α) * Real.log (x 2 + 2 * β * Real.sqrt (x 1)) := by
+              rwa [h0ne] at hlogx
+            have hx' := mul_le_mul_of_nonneg_left hlogx' hθ0.le
+            have hy' := mul_le_mul_of_nonneg_left hlogy hθ1'.le
+            have hmul := mul_lt_mul_of_pos_left hstrict_g h1
+            rw [h0ne, show θ * y 0 + (1 - θ) * y 0 = y 0 by ring]
+            linarith only [hx', hy', hmul]
+          · have hstrict_0 := strictConcaveOn_log_Ioi.2 hx0 hy0 h0ne hθ0 hθ1' (by ring)
+            have hconc_g := strictConcaveOn_log_Ioi.concaveOn.2 hxg hyg hθ0.le hθ1'.le
+              (by ring)
+            simp only [smul_eq_mul] at hstrict_0 hconc_g
+            have hx' := mul_le_mul_of_nonneg_left hlogx hθ0.le
+            have hy' := mul_le_mul_of_nonneg_left hlogy hθ1'.le
+            have h1' := mul_lt_mul_of_pos_left hstrict_0 hα0
+            have h2' := mul_le_mul_of_nonneg_left hconc_g h1.le
+            linarith only [hx', hy', h1', h2']
+        have hlogz' : Real.log t < Real.log (z 0 ^ α *
+            (z 2 + 2 * β * Real.sqrt (z 1)) ^ (1 - α)) := by
+          rw [Real.log_mul (Real.rpow_pos_of_pos hz0 _).ne'
+            (Real.rpow_pos_of_pos hzg0 _).ne', Real.log_rpow hz0, Real.log_rpow hzg0]
+          have h0le : θ * x 0 + (1 - θ) * y 0 ≤ z 0 := by
+            simp only [hz, Pi.add_apply, Pi.smul_apply, smul_eq_mul]; linarith
+          have h0log := (Real.log_le_log_iff hma hz0).2 h0le
+          have hglog := (Real.log_le_log_iff hmb hzg0).2 hzg
+          have h0log' := mul_le_mul_of_nonneg_left h0log hα0.le
+          have hglog' := mul_le_mul_of_nonneg_left hglog h1.le
+          linarith only [hlogz, h0log', hglog']
+        exact (Real.log_lt_log_iff ht0 hzpos).mp hlogz'
+
+/-- The utility is quasiconcave on the whole `ℝ³_+`. -/
+theorem fn29Utility_quasiconcaveOn {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β) :
+    QuasiconcaveOn ℝ (nonnegOrthant 3) (fn29Utility α β) := by
+  intro r
+  rcases le_total r 0 with hr | hr
+  · have hset : {x ∈ nonnegOrthant 3 | r ≤ fn29Utility α β x} = nonnegOrthant 3 := by
+      ext x
+      simp only [Set.mem_ofPred_eq]
+      exact ⟨fun h => h.1, fun h => ⟨h, hr.trans (fn29Utility_nonneg hα0.le hα1.le hβ.le h)⟩⟩
+    rw [hset]
+    exact convex_nonnegOrthant 3
+  · rcases hr.lt_or_eq with hrpos | hrzero
+    · intro x hx y hy a b ha hb hab
+      obtain rfl : b = 1 - a := by linarith
+      have hx' : x ∈ {x ∈ nonnegOrthant 3 | 0 < fn29Utility α β x} :=
+        ⟨hx.1, lt_of_lt_of_le hrpos hx.2⟩
+      have hy' : y ∈ {x ∈ nonnegOrthant 3 | 0 < fn29Utility α β x} :=
+        ⟨hy.1, lt_of_lt_of_le hrpos hy.2⟩
+      refine ⟨(convex_nonnegOrthant 3) hx.1 hy.1 ha hb hab, ?_⟩
+      by_cases hxy : x = y
+      · subst y
+        have hax : a • x + (1 - a) • x = x := by
+          rw [← add_smul, show a + (1 - a) = (1 : ℝ) by ring, one_smul]
+        rw [hax]
+        exact hx.2
+      · rcases ha.lt_or_eq with ha' | ha'
+        · rcases hb.lt_or_eq with hb' | hb'
+          · exact ((fn29Utility_strictlyQuasiconcaveOn_pos hα0 hα1 hβ).2 x hx' y hy' hxy a ha'
+              (show a < 1 by linarith) r hx.2 hy.2).le
+          · have ha1 : a = 1 := by linarith
+            rw [hb'.symm, ha1, one_smul, zero_smul, add_zero]
+            exact hx.2
+        · rw [ha'.symm, zero_smul, sub_zero, one_smul, zero_add]
+          exact hy.2
+    · subst r
+      have hset : {x ∈ nonnegOrthant 3 | (0 : ℝ) ≤ fn29Utility α β x} = nonnegOrthant 3 := by
+        ext x
+        simp only [Set.mem_ofPred_eq]
+        exact ⟨fun h => h.1, fun h =>
+          ⟨h, fn29Utility_nonneg hα0.le hα1.le hβ.le h⟩⟩
+      rw [hset]
+      exact convex_nonnegOrthant 3
+
+/-- The preference represented by `fn29Utility` is convex on `ℝ³_+`. -/
+theorem fn29_prefConvex {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β) :
+    PrefConvex (nonnegOrthant 3) (utilityPref (fn29Utility α β)) :=
+  (prefConvex_iff_quasiconcaveOn (convex_nonnegOrthant 3)
+    (representsOn_utilityPref _ _)).mpr (fn29Utility_quasiconcaveOn hα0 hα1 hβ)
+
+end MWG.ClassicalDemand
+
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-! Global Walrasian demand for the Footnote 29 example. -/
+
+namespace MWG.ClassicalDemand
+
+open MWG.ConsumerChoice Kreps.PreferenceProperties Filter Topology Asymptotics
+
+theorem fn29_dotProduct (p x : Fin 3 → ℝ) :
+    p ⬝ᵥ x = p 0 * x 0 + p 1 * x 1 + p 2 * x 2 := by
+  simp [dotProduct, Fin.sum_univ_three]
+
+@[simp] theorem fn29_vec3_zero (a b c : ℝ) : (![a, b, c] : Fin 3 → ℝ) 0 = a := rfl
+@[simp] theorem fn29_vec3_one (a b c : ℝ) : (![a, b, c] : Fin 3 → ℝ) 1 = b := rfl
+@[simp] theorem fn29_vec3_two (a b c : ℝ) : (![a, b, c] : Fin 3 → ℝ) 2 = c := rfl
+
+/-- In the corner regime (`w ≤ w*(p)`), the demand is the corner bundle. -/
+theorem fn29Demand_corner {α β : ℝ} {p : Fin 3 → ℝ} {w : ℝ}
+    (hw : w ≤ fn29CritWealth α β p) :
+    fn29Demand α β p w =
+      ![2 * α * w / ((1 + α) * p 0), (1 - α) * w / ((1 + α) * p 1), 0] := by
+  simp [fn29Demand, hw]
+
+/-- In the interior regime (`w*(p) ≤ w`), the demand is the interior bundle. -/
+theorem fn29Demand_interior {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) {w : ℝ}
+    (hw : fn29CritWealth α β p ≤ w) :
+    fn29Demand α β p w =
+      ![α * fn29FullIncome β p w / p 0, β ^ 2 * p 2 ^ 2 / p 1 ^ 2,
+        (1 - α) * fn29FullIncome β p w / p 2 - 2 * β ^ 2 * p 2 / p 1] := by
+  rcases hw.lt_or_eq with hlt | heq
+  · simp [fn29Demand, not_le.mpr hlt]
+  · subst w
+    have h1 : 0 < 1 - α := by linarith
+    have h2 : 0 < 1 + α := by linarith
+    have hp1 := hp 1
+    have hp2 := hp 2
+    have hw0 := fn29CritWealth_pos hα0 hα1 hβ hp
+    rw [fn29Demand_corner le_rfl]
+    funext l
+    fin_cases l <;> simp [fn29FullIncome, fn29CritWealth]
+    all_goals field_simp [h1.ne', h2.ne', hp1.ne', hp2.ne'] <;> ring
+
+/-- At `w = 0`, the demand is `0`. -/
+theorem fn29Demand_zero_wealth {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) : fn29Demand α β p 0 = 0 := by
+  rw [fn29Demand_corner (le_of_lt (fn29CritWealth_pos hα0 hα1 hβ hp))]
+  funext l
+  fin_cases l <;> simp
+
+/-- The demanded bundle is nonnegative and exhausts wealth (`p ≫ 0`, `w ≥ 0`). -/
+theorem fn29Demand_mem_budgetSet {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) {w : ℝ} (hw : 0 ≤ w) :
+    fn29Demand α β p w ∈ budgetSet p w ∧
+      p ⬝ᵥ fn29Demand α β p w = w := by
+  have h1 : 0 < 1 - α := by linarith
+  have h2 : 0 < 1 + α := by linarith
+  have hp0 := hp 0
+  have hp1 := hp 1
+  have hp2 := hp 2
+  by_cases hc : w ≤ fn29CritWealth α β p
+  · rw [fn29Demand_corner hc]
+    have hdot : p ⬝ᵥ ![2 * α * w / ((1 + α) * p 0), (1 - α) * w / ((1 + α) * p 1), 0] = w := by
+      rw [fn29_dotProduct]
+      simp only [fn29_vec3_zero, fn29_vec3_one, fn29_vec3_two]
+      field_simp [h2.ne', hp0.ne', hp1.ne']
+      ring
+    refine ⟨⟨fun l => ?_, hdot.le⟩, hdot⟩
+    fin_cases l
+    · simp only [Fin.zero_eta, Fin.isValue, fn29_vec3_zero]
+      exact div_nonneg (mul_nonneg (by positivity) hw) (mul_nonneg (by positivity) hp0.le)
+    · simp only [Fin.mk_one, Fin.isValue, fn29_vec3_one]
+      exact div_nonneg (mul_nonneg h1.le hw) (mul_nonneg (by positivity) hp1.le)
+    · simp only [Fin.isValue]
+      exact le_rfl
+  · rw [fn29Demand_interior hα0 hα1 hβ hp (le_of_not_ge hc)]
+    have hw' : (1 + α) / (1 - α) * (β ^ 2 * p 2 ^ 2 / p 1) ≤ w := le_of_not_ge hc
+    have hx2 : 0 ≤ (1 - α) * fn29FullIncome β p w / p 2 - 2 * β ^ 2 * p 2 / p 1 := by
+      rw [sub_nonneg, div_le_div_iff₀ hp1 hp2]
+      unfold fn29FullIncome
+      have hβ2 : 0 ≤ β ^ 2 * p 2 ^ 2 / p 1 :=
+        div_nonneg (mul_nonneg (sq_nonneg _) (sq_nonneg _)) hp1.le
+      have hmul := mul_le_mul_of_nonneg_right hw' (mul_nonneg hp1.le hp2.le)
+      field_simp [h1.ne', h2.ne', hp1.ne', hp2.ne'] at hmul ⊢
+      nlinarith
+    have hdot : p ⬝ᵥ ![α * fn29FullIncome β p w / p 0, β ^ 2 * p 2 ^ 2 / p 1 ^ 2,
+        (1 - α) * fn29FullIncome β p w / p 2 - 2 * β ^ 2 * p 2 / p 1] = w := by
+      rw [fn29_dotProduct]
+      simp only [fn29_vec3_zero, fn29_vec3_one, fn29_vec3_two, fn29FullIncome]
+      field_simp [hα0.ne', h1.ne', hp0.ne', hp1.ne', hp2.ne']
+      ring
+    refine ⟨⟨fun l => ?_, hdot.le⟩, hdot⟩
+    fin_cases l
+    · simp only [Fin.zero_eta, Fin.isValue, fn29_vec3_zero]
+      exact div_nonneg (mul_nonneg hα0.le
+        (add_nonneg hw (div_nonneg (mul_nonneg (sq_nonneg _) (sq_nonneg _)) hp1.le))) hp0.le
+    · simp only [Fin.mk_one, Fin.isValue, fn29_vec3_one]
+      exact div_nonneg (mul_nonneg (sq_nonneg _) (sq_nonneg _)) (sq_nonneg _)
+    · simp only [Fin.isValue]
+      exact hx2
+
+/-- For `w > 0`, the demanded bundle has `x₀ > 0`, `x₁ > 0` and `x̃ = x₂ + 2β√x₁ > 0`. -/
+theorem fn29Demand_pos_parts {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) {w : ℝ} (hw : 0 < w) :
+    0 < fn29Demand α β p w 0 ∧ 0 < fn29Demand α β p w 1 ∧
+      0 < fn29Demand α β p w 2 + 2 * β * Real.sqrt (fn29Demand α β p w 1) := by
+  have h1 : 0 < 1 - α := by linarith
+  have h2 : 0 < 1 + α := by linarith
+  have hp0 := hp 0
+  have hp1 := hp 1
+  have hp2 := hp 2
+  by_cases hc : w ≤ fn29CritWealth α β p
+  · rw [fn29Demand_corner hc]
+    simp only [fn29_vec3_zero, fn29_vec3_one, fn29_vec3_two]
+    refine ⟨div_pos (mul_pos (by positivity) hw) (mul_pos (by positivity) hp0),
+      div_pos (mul_pos h1 hw) (mul_pos (by positivity) hp1), ?_⟩
+    have hs : 0 < Real.sqrt ((1 - α) * w / ((1 + α) * p 1)) :=
+      Real.sqrt_pos.2 (div_pos (mul_pos h1 hw) (mul_pos (by positivity) hp1))
+    exact add_pos_of_nonneg_of_pos (by simp) (mul_pos (by positivity) hs)
+  · rw [fn29Demand_interior hα0 hα1 hβ hp (le_of_not_ge hc)]
+    have hw' : (1 + α) / (1 - α) * (β ^ 2 * p 2 ^ 2 / p 1) ≤ w := le_of_not_ge hc
+    have hW : 0 < fn29FullIncome β p w := by
+      unfold fn29FullIncome
+      exact add_pos_of_pos_of_nonneg hw
+        (div_nonneg (mul_nonneg (sq_nonneg _) (sq_nonneg _)) hp1.le)
+    have hx2 : 0 ≤ (1 - α) * fn29FullIncome β p w / p 2 - 2 * β ^ 2 * p 2 / p 1 := by
+      rw [sub_nonneg, div_le_div_iff₀ hp1 hp2]
+      unfold fn29FullIncome
+      have hmul := mul_le_mul_of_nonneg_right hw' (mul_nonneg hp1.le hp2.le)
+      field_simp [h1.ne', h2.ne', hp1.ne', hp2.ne'] at hmul ⊢
+      nlinarith
+    simp only [fn29_vec3_zero, fn29_vec3_one, fn29_vec3_two]
+    refine ⟨div_pos (mul_pos hα0 hW) hp0,
+      div_pos (mul_pos (sq_pos_of_pos hβ) (sq_pos_of_pos hp2)) (sq_pos_of_pos hp1), ?_⟩
+    have hs : 0 < Real.sqrt (β ^ 2 * p 2 ^ 2 / p 1 ^ 2) :=
+      Real.sqrt_pos.2 (div_pos (mul_pos (sq_pos_of_pos hβ) (sq_pos_of_pos hp2)) (sq_pos_of_pos hp1))
+    have hpos : 0 < 2 * β * Real.sqrt (β ^ 2 * p 2 ^ 2 / p 1 ^ 2) := mul_pos (by positivity) hs
+    linarith
+
+/-- Square root of the second coordinate of the demanded bundle. -/
+theorem fn29Demand_sqrt_one {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) {w : ℝ} (_hw : 0 < w) :
+    Real.sqrt (fn29Demand α β p w 1) =
+      if w ≤ fn29CritWealth α β p then
+        Real.sqrt ((1 - α) * w / ((1 + α) * p 1))
+      else β * p 2 / p 1 := by
+  have hp1 := hp 1
+  have hp2 := hp 2
+  by_cases hc : w ≤ fn29CritWealth α β p
+  · rw [ite_eq_left hc, fn29Demand_corner hc]
+    simp only [fn29_vec3_one]
+  · rw [ite_eq_right hc, fn29Demand_interior hα0 hα1 hβ hp (le_of_not_ge hc)]
+    simp only [fn29_vec3_one]
+    rw [Real.sqrt_eq_iff_eq_sq (by positivity)
+      (div_nonneg (mul_nonneg hβ.le hp2.le) hp1.le)]
+    field_simp [hp1.ne']
+
+/-- Unified logarithmic tangent inequality at the candidate optimum `x* = fn29Demand p w`:
+for any `y ∈ ℝ³_+` with `y₀ > 0` and `ỹ = y₂ + 2β√y₁ > 0`,
+`log u(y) - log u(x*) ≤ α/x₀* (y₀ - x₀*) + (1-α)/x̃* (y₂ - x₂*) +
+  ((1-α)β)/(x̃* √x₁*) (y₁ - x₁*)`. -/
+theorem fn29_log_sub_log_le {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) {w : ℝ} (hw : 0 < w)
+    {y : Fin 3 → ℝ} (hy : y ∈ nonnegOrthant 3) (hy0 : 0 < y 0)
+    (hyg : 0 < y 2 + 2 * β * Real.sqrt (y 1)) :
+    Real.log (fn29Utility α β y) - Real.log (fn29Utility α β (fn29Demand α β p w)) ≤
+      α / fn29Demand α β p w 0 * (y 0 - fn29Demand α β p w 0) +
+        (1 - α) / (fn29Demand α β p w 2 + 2 * β * Real.sqrt (fn29Demand α β p w 1)) *
+          (y 2 - fn29Demand α β p w 2) +
+        ((1 - α) * β) /
+          ((fn29Demand α β p w 2 + 2 * β * Real.sqrt (fn29Demand α β p w 1)) *
+            Real.sqrt (fn29Demand α β p w 1)) *
+          (y 1 - fn29Demand α β p w 1) := by
+  obtain ⟨hx0, hx1, hxg⟩ := fn29Demand_pos_parts hα0 hα1 hβ hp hw
+  have h1 : 0 < 1 - α := by linarith
+  have hsx : 0 < Real.sqrt (fn29Demand α β p w 1) := Real.sqrt_pos.2 hx1
+  have hsy : 0 ≤ Real.sqrt (y 1) := Real.sqrt_nonneg _
+  have ht0 : 0 < fn29Utility α β (fn29Demand α β p w) := by
+    exact mul_pos (Real.rpow_pos_of_pos hx0 _) (Real.rpow_pos_of_pos hxg _)
+  have hlogx : Real.log (fn29Utility α β (fn29Demand α β p w)) =
+      α * Real.log (fn29Demand α β p w 0) +
+        (1 - α) * Real.log (fn29Demand α β p w 2 +
+          2 * β * Real.sqrt (fn29Demand α β p w 1)) := by
+    unfold fn29Utility
+    rw [Real.log_mul (Real.rpow_pos_of_pos hx0 _).ne' (Real.rpow_pos_of_pos hxg _).ne',
+      Real.log_rpow hx0, Real.log_rpow hxg]
+  have hlogy : Real.log (fn29Utility α β y) =
+      α * Real.log (y 0) + (1 - α) * Real.log (y 2 + 2 * β * Real.sqrt (y 1)) := by
+    unfold fn29Utility
+    rw [Real.log_mul (Real.rpow_pos_of_pos hy0 _).ne' (Real.rpow_pos_of_pos hyg _).ne',
+      Real.log_rpow hy0, Real.log_rpow hyg]
+  have h0 := Real.log_le_sub_one_of_pos (div_pos hy0 hx0)
+  rw [Real.log_div hy0.ne' hx0.ne'] at h0
+  have hg := Real.log_le_sub_one_of_pos (div_pos hyg hxg)
+  rw [Real.log_div hyg.ne' hxg.ne'] at hg
+  have htan := (sq_tangent (a := Real.sqrt (fn29Demand α β p w 1))
+    (b := y 1) (hy 1)).1
+  rw [Real.sq_sqrt hx1.le] at htan
+  have htan' : 2 * β * Real.sqrt (y 1) - 2 * β * Real.sqrt (fn29Demand α β p w 1) ≤
+      β / Real.sqrt (fn29Demand α β p w 1) * (y 1 - fn29Demand α β p w 1) := by
+    rw [div_mul_eq_mul_div, le_div_iff₀ hsx]
+    nlinarith [Real.sq_sqrt hx1.le]
+  have e0 : α / fn29Demand α β p w 0 * (y 0 - fn29Demand α β p w 0) =
+      α * (y 0 / fn29Demand α β p w 0 - 1) := by
+    field_simp
+  have eg : (1 - α) / (fn29Demand α β p w 2 + 2 * β * Real.sqrt (fn29Demand α β p w 1)) *
+      (y 2 - fn29Demand α β p w 2) +
+      ((1 - α) * β) /
+        ((fn29Demand α β p w 2 + 2 * β * Real.sqrt (fn29Demand α β p w 1)) *
+          Real.sqrt (fn29Demand α β p w 1)) *
+        (y 1 - fn29Demand α β p w 1) =
+      (1 - α) / (fn29Demand α β p w 2 + 2 * β * Real.sqrt (fn29Demand α β p w 1)) *
+        ((y 2 - fn29Demand α β p w 2) +
+          β / Real.sqrt (fn29Demand α β p w 1) * (y 1 - fn29Demand α β p w 1)) := by
+    field_simp [hxg.ne', hsx.ne']
+  have hstep : (y 2 + 2 * β * Real.sqrt (y 1)) /
+      (fn29Demand α β p w 2 + 2 * β * Real.sqrt (fn29Demand α β p w 1)) - 1 ≤
+      ((y 2 - fn29Demand α β p w 2) +
+        β / Real.sqrt (fn29Demand α β p w 1) * (y 1 - fn29Demand α β p w 1)) /
+        (fn29Demand α β p w 2 + 2 * β * Real.sqrt (fn29Demand α β p w 1)) := by
+    rw [div_sub' hxg.ne', mul_one, div_le_div_iff_of_pos_right hxg]
+    linarith [htan']
+  rw [hlogx, hlogy, e0]
+  have hmul0 := mul_le_mul_of_nonneg_left h0 hα0.le
+  have hmulg := mul_le_mul_of_nonneg_left (hg.trans hstep) h1.le
+  rw [← mul_div_assoc] at hmulg
+  have hsum := add_le_add hmul0 hmulg
+  calc
+    α * Real.log (y 0) + (1 - α) * Real.log (y 2 + 2 * β * Real.sqrt (y 1)) -
+        (α * Real.log (fn29Demand α β p w 0) +
+          (1 - α) * Real.log (fn29Demand α β p w 2 +
+            2 * β * Real.sqrt (fn29Demand α β p w 1))) =
+        α * (Real.log (y 0) - Real.log (fn29Demand α β p w 0)) +
+          (1 - α) * (Real.log (y 2 + 2 * β * Real.sqrt (y 1)) -
+            Real.log (fn29Demand α β p w 2 +
+              2 * β * Real.sqrt (fn29Demand α β p w 1))) := by ring
+    _ ≤ α * (y 0 / fn29Demand α β p w 0 - 1) +
+          (1 - α) / (fn29Demand α β p w 2 +
+              2 * β * Real.sqrt (fn29Demand α β p w 1)) *
+            (y 2 - fn29Demand α β p w 2) +
+          (1 - α) * β / ((fn29Demand α β p w 2 +
+              2 * β * Real.sqrt (fn29Demand α β p w 1)) *
+              Real.sqrt (fn29Demand α β p w 1)) *
+            (y 1 - fn29Demand α β p w 1) := by
+      have hmd :
+          α * (y 0 / fn29Demand α β p w 0 - 1) +
+            (1 - α) * ((y 2 - fn29Demand α β p w 2) +
+              β / Real.sqrt (fn29Demand α β p w 1) *
+                (y 1 - fn29Demand α β p w 1)) /
+              (fn29Demand α β p w 2 +
+                2 * β * Real.sqrt (fn29Demand α β p w 1)) =
+          α * (y 0 / fn29Demand α β p w 0 - 1) +
+            (1 - α) / (fn29Demand α β p w 2 +
+                2 * β * Real.sqrt (fn29Demand α β p w 1)) *
+              (y 2 - fn29Demand α β p w 2) +
+            (1 - α) * β / ((fn29Demand α β p w 2 +
+                2 * β * Real.sqrt (fn29Demand α β p w 1)) *
+                Real.sqrt (fn29Demand α β p w 1)) *
+              (y 1 - fn29Demand α β p w 1) := by
+        field_simp [hxg.ne', hsx.ne']
+        ring
+      exact hsum.trans_eq hmd
+
+/-- Corner coefficient bound: for `0 < w ≤ w*(p)`, the coefficient of `y₂` in the tangent
+inequality is at most `(1+α)p₂/(2w)`. -/
+theorem fn29_corner_coeff_le {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) {w : ℝ} (hw : 0 < w)
+    (hc : w ≤ fn29CritWealth α β p) :
+    (1 - α) / (2 * β * Real.sqrt ((1 - α) * w / ((1 + α) * p 1))) ≤
+      (1 + α) * p 2 / (2 * w) := by
+  have h1 : 0 < 1 - α := by linarith
+  have h2 : 0 < 1 + α := by linarith
+  have hp1 := hp 1
+  have hp2 := hp 2
+  set s := Real.sqrt ((1 - α) * w / ((1 + α) * p 1)) with hs
+  have hs0 : 0 < s :=
+    Real.sqrt_pos.2 (div_pos (mul_pos h1 hw) (mul_pos (by positivity) hp1))
+  have hsq : s ^ 2 = (1 - α) * w / ((1 + α) * p 1) :=
+    Real.sq_sqrt (div_nonneg (mul_nonneg h1.le hw.le) (mul_nonneg (by positivity) hp1.le))
+  rw [div_le_div_iff₀ (by positivity : 0 < 2 * β * s) (by positivity : 0 < 2 * w)]
+  have hstep : (1 - α) * w ≤ (1 + α) * β * p 2 * s := by
+    rw [← sq_le_sq₀ (mul_nonneg h1.le hw.le)
+      (mul_nonneg (mul_nonneg (mul_nonneg h2.le hβ.le) hp2.le) hs0.le)]
+    have hsq' : ((1 + α) * β * p 2 * s) ^ 2 =
+        (1 + α) ^ 2 * β ^ 2 * p 2 ^ 2 * ((1 - α) * w / ((1 + α) * p 1)) := by
+      rw [mul_pow, hsq]
+      ring
+    rw [hsq']
+    have hws : w ≤ (1 + α) / (1 - α) * (β ^ 2 * p 2 ^ 2 / p 1) := hc
+    have hcancel : (1 + α) ^ 2 * β ^ 2 * p 2 ^ 2 * ((1 - α) * w / ((1 + α) * p 1)) =
+        ((1 + α) * (1 - α) * β ^ 2 * p 2 ^ 2 / p 1) * w := by
+      field_simp [h1.ne', h2.ne', hp1.ne']
+    rw [hcancel]
+    have hmul := mul_le_mul_of_nonneg_right hws (mul_nonneg h1.le hp1.le)
+    field_simp [h1.ne', h2.ne', hp1.ne'] at hmul ⊢
+    nlinarith
+  linarith
+
+/-- Global optimality of `fn29Demand` in the UMP. -/
+theorem fn29Utility_le_demand {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) {w : ℝ} (hw : 0 ≤ w)
+    {y : Fin 3 → ℝ} (hy : y ∈ budgetSet p w) :
+    fn29Utility α β y ≤ fn29Utility α β (fn29Demand α β p w) := by
+  have h1 : 0 < 1 - α := by linarith
+  have h2 : 0 < 1 + α := by linarith
+  have hp0 := hp 0
+  have hp1 := hp 1
+  have hp2 := hp 2
+  have hy0nn := hy.1 0
+  have hy1nn := hy.1 1
+  have hy2nn := hy.1 2
+  rcases hw.lt_or_eq with hw0 | hw0
+  · obtain ⟨hx0, hx1, hxg⟩ := fn29Demand_pos_parts hα0 hα1 hβ hp hw0
+    have ht0 : 0 < fn29Utility α β (fn29Demand α β p w) :=
+      mul_pos (Real.rpow_pos_of_pos hx0 _) (Real.rpow_pos_of_pos hxg _)
+    by_cases hy0 : y 0 = 0
+    · have : fn29Utility α β y = 0 := by
+        simp [fn29Utility, hy0, Real.zero_rpow hα0.ne']
+      rw [this]
+      exact ht0.le
+    · have hy0' : 0 < y 0 := lt_of_le_of_ne hy0nn (Ne.symm hy0)
+      by_cases hyg : y 2 + 2 * β * Real.sqrt (y 1) = 0
+      · have : fn29Utility α β y = 0 := by
+          simp [fn29Utility, hyg, Real.zero_rpow h1.ne']
+        rw [this]
+        exact ht0.le
+      · have hyg' : 0 < y 2 + 2 * β * Real.sqrt (y 1) :=
+          lt_of_le_of_ne (add_nonneg hy2nn (mul_nonneg (by positivity) (Real.sqrt_nonneg _)))
+            (Ne.symm hyg)
+        have htan := fn29_log_sub_log_le hα0 hα1 hβ hp hw0 hy.1 hy0' hyg'
+        have hpy : p 0 * y 0 + p 1 * y 1 + p 2 * y 2 ≤ w := by
+          simpa [fn29_dotProduct] using hy.2
+        have hty : 0 < fn29Utility α β y :=
+          mul_pos (Real.rpow_pos_of_pos hy0' _) (Real.rpow_pos_of_pos hyg' _)
+        by_cases hc : w ≤ fn29CritWealth α β p
+        · -- Corner regime: multiply the tangent inequality by `2w > 0` to clear denominators.
+          simp only [fn29Demand_corner hc, fn29_vec3_zero, fn29_vec3_one, fn29_vec3_two] at htan
+          have hc2 := fn29_corner_coeff_le hα0 hα1 hβ hp hw0 hc
+          set s := Real.sqrt ((1 - α) * w / ((1 + α) * p 1)) with hs
+          have hs0 : 0 < s :=
+            Real.sqrt_pos.2 (div_pos (mul_pos h1 hw0) (mul_pos (by positivity) hp1))
+          have hsq : s * s = (1 - α) * w / ((1 + α) * p 1) :=
+            Real.mul_self_sqrt
+              (div_nonneg (mul_nonneg h1.le hw0.le) (mul_nonneg (by positivity) hp1.le))
+          have hc0 : α / (2 * α * w / ((1 + α) * p 0)) * (y 0 - 2 * α * w / ((1 + α) * p 0)) =
+              (1 + α) * p 0 / (2 * w) * y 0 - α := by
+            field_simp [hα0.ne', hw0.ne', h2.ne']
+          have hden : 2 * β * s * s = 2 * β * ((1 - α) * w / ((1 + α) * p 1)) := by
+            rw [mul_assoc, hsq]
+          have hc1 : (1 - α) * β / (2 * β * s * s) * (y 1 - (1 - α) * w / ((1 + α) * p 1)) =
+              (1 + α) * p 1 / (2 * w) * y 1 - (1 - α) / 2 := by
+            rw [hden]
+            field_simp [hw0.ne', h1.ne', h2.ne', hβ.ne', hp1.ne']
+          have hc2' : (1 - α) / (2 * β * s) * y 2 ≤ (1 + α) * p 2 / (2 * w) * y 2 :=
+            mul_le_mul_of_nonneg_right hc2 hy2nn
+          have hsum : Real.log (fn29Utility α β y) -
+              Real.log (fn29Utility α β
+                ![2 * α * w / ((1 + α) * p 0),
+                  (1 - α) * w / ((1 + α) * p 1), 0]) ≤ 0 := by
+            have hbudget := mul_le_mul_of_nonneg_left hpy
+              (show 0 ≤ (1 + α) / (2 * w) by positivity)
+            have hbound : (1 + α) / (2 * w) * w = (1 + α) / 2 := by
+              field_simp [hw0.ne']
+            have hstep1 : Real.log (fn29Utility α β y) -
+                Real.log (fn29Utility α β
+                  ![2 * α * w / ((1 + α) * p 0),
+                    (1 - α) * w / ((1 + α) * p 1), 0]) ≤
+                α / (2 * α * w / ((1 + α) * p 0)) *
+                    (y 0 - 2 * α * w / ((1 + α) * p 0)) +
+                  (1 - α) / (2 * β * s) * y 2 +
+                  (1 - α) * β / (2 * β * s * s) *
+                    (y 1 - (1 - α) * w / ((1 + α) * p 1)) := by
+              simpa only [zero_add, sub_zero] using htan
+            have hstep2 : α / (2 * α * w / ((1 + α) * p 0)) *
+                    (y 0 - 2 * α * w / ((1 + α) * p 0)) +
+                  (1 - α) / (2 * β * s) * y 2 +
+                  (1 - α) * β / (2 * β * s * s) *
+                    (y 1 - (1 - α) * w / ((1 + α) * p 1)) =
+                ((1 + α) * p 0 / (2 * w) * y 0 - α) +
+                  (1 - α) / (2 * β * s) * y 2 +
+                  ((1 + α) * p 1 / (2 * w) * y 1 - (1 - α) / 2) := by
+              rw [hc0, hc1]
+            have hstep3 : ((1 + α) * p 0 / (2 * w) * y 0 - α) +
+                  (1 - α) / (2 * β * s) * y 2 +
+                  ((1 + α) * p 1 / (2 * w) * y 1 - (1 - α) / 2) ≤
+                ((1 + α) * p 0 / (2 * w) * y 0 - α) +
+                  (1 + α) * p 2 / (2 * w) * y 2 +
+                  ((1 + α) * p 1 / (2 * w) * y 1 - (1 - α) / 2) := by
+              linarith only [hc2']
+            have hstep4 : ((1 + α) * p 0 / (2 * w) * y 0 - α) +
+                  (1 + α) * p 2 / (2 * w) * y 2 +
+                  ((1 + α) * p 1 / (2 * w) * y 1 - (1 - α) / 2) =
+                (1 + α) / (2 * w) * (p 0 * y 0 + p 1 * y 1 + p 2 * y 2) -
+                  (1 + α) / 2 := by ring
+            have hzerole : (1 + α) / (2 * w) *
+                  (p 0 * y 0 + p 1 * y 1 + p 2 * y 2) - (1 + α) / 2 ≤ 0 := by
+              linarith [hbudget, hbound]
+            calc
+              Real.log (fn29Utility α β y) -
+                  Real.log (fn29Utility α β
+                    ![2 * α * w / ((1 + α) * p 0),
+                      (1 - α) * w / ((1 + α) * p 1), 0]) ≤ _ := hstep1
+              _ = _ := hstep2
+              _ ≤ _ := hstep3
+              _ = _ := hstep4
+              _ ≤ 0 := hzerole
+          have hsum' : Real.log (fn29Utility α β y) -
+              Real.log (fn29Utility α β (fn29Demand α β p w)) ≤ 0 := by
+            simpa only [fn29Demand_corner hc] using hsum
+          exact (Real.log_le_log_iff hty ht0).mp (by linarith)
+        · -- Interior regime: all three coefficients equal `p_l / W`.
+          have hw' : fn29CritWealth α β p ≤ w := le_of_not_ge hc
+          simp only [fn29Demand_interior hα0 hα1 hβ hp hw', fn29_vec3_zero, fn29_vec3_one,
+            fn29_vec3_two] at htan
+          have hW : 0 < fn29FullIncome β p w := by
+            unfold fn29FullIncome
+            exact add_pos_of_pos_of_nonneg hw0
+              (div_nonneg (mul_nonneg (sq_nonneg _) (sq_nonneg _)) hp1.le)
+          have hWne : fn29FullIncome β p w ≠ 0 := hW.ne'
+          have hs : Real.sqrt (β ^ 2 * p 2 ^ 2 / p 1 ^ 2) = β * p 2 / p 1 := by
+            rw [Real.sqrt_eq_iff_eq_sq (by positivity)
+              (div_nonneg (mul_nonneg hβ.le hp2.le) hp1.le)]
+            field_simp [hp1.ne']
+          rw [hs] at htan
+          have hg : (1 - α) * fn29FullIncome β p w / p 2 - 2 * β ^ 2 * p 2 / p 1 +
+              2 * β * (β * p 2 / p 1) = (1 - α) * fn29FullIncome β p w / p 2 := by
+            field_simp [hp1.ne', hp2.ne']
+            ring
+          rw [hg] at htan
+          have hc0 : α / (α * fn29FullIncome β p w / p 0) *
+              (y 0 - α * fn29FullIncome β p w / p 0) =
+              p 0 / fn29FullIncome β p w * y 0 - α := by
+            field_simp [hα0.ne', hWne, hp0.ne']
+          have hc1 : (1 - α) * β / ((1 - α) * fn29FullIncome β p w / p 2 * (β * p 2 / p 1)) *
+              (y 1 - β ^ 2 * p 2 ^ 2 / p 1 ^ 2) =
+              p 1 / fn29FullIncome β p w * y 1 -
+                β ^ 2 * p 2 ^ 2 / (p 1 * fn29FullIncome β p w) := by
+            field_simp [h1.ne', hβ.ne', hWne, hp1.ne', hp2.ne']
+          have hc2 : (1 - α) / ((1 - α) * fn29FullIncome β p w / p 2) *
+              (y 2 - ((1 - α) * fn29FullIncome β p w / p 2 - 2 * β ^ 2 * p 2 / p 1)) =
+              p 2 / fn29FullIncome β p w * y 2 - (1 - α) +
+                2 * β ^ 2 * p 2 ^ 2 / (p 1 * fn29FullIncome β p w) := by
+            field_simp [h1.ne', hWne, hp1.ne', hp2.ne']
+            ring
+          have hsum : Real.log (fn29Utility α β y) -
+              Real.log (fn29Utility α β
+                ![α * fn29FullIncome β p w / p 0, β ^ 2 * p 2 ^ 2 / p 1 ^ 2,
+                  (fn29FullIncome β p w * p 1 * (1 - α) - β ^ 2 * p 2 ^ 2 * 2) /
+                    (p 2 * p 1)]) ≤ 0 := by
+            have ht' := htan
+            rw [hc0, hc1, hc2] at ht'
+            have htW := mul_le_mul_of_nonneg_right ht' hW.le
+            field_simp [hWne] at htW
+            have hkey : fn29FullIncome β p w = w + β ^ 2 * p 2 ^ 2 / p 1 := by
+              unfold fn29FullIncome
+              ring
+            have hWdiff : fn29FullIncome β p w *
+                (Real.log (fn29Utility α β y) -
+                  Real.log (fn29Utility α β
+                    ![α * fn29FullIncome β p w / p 0, β ^ 2 * p 2 ^ 2 / p 1 ^ 2,
+                      (fn29FullIncome β p w * p 1 * (1 - α) - β ^ 2 * p 2 ^ 2 * 2) /
+                        (p 2 * p 1)])) ≤ 0 := by
+              have hpy1 := mul_le_mul_of_nonneg_left hpy hp1.le
+              have hkeyp : fn29FullIncome β p w * p 1 = w * p 1 + β ^ 2 * p 2 ^ 2 := by
+                rw [hkey]
+                field_simp [hp1.ne']
+              have hWp : fn29FullIncome β p w * p 1 *
+                  (Real.log (fn29Utility α β y) -
+                    Real.log (fn29Utility α β
+                      ![α * fn29FullIncome β p w / p 0, β ^ 2 * p 2 ^ 2 / p 1 ^ 2,
+                        (fn29FullIncome β p w * p 1 * (1 - α) - β ^ 2 * p 2 ^ 2 * 2) /
+                          (p 2 * p 1)])) ≤ 0 := by
+                have hR : p 1 * (p 0 * y 0 - α * fn29FullIncome β p w) +
+                    (p 1 * (p 2 * y 2 - fn29FullIncome β p w * (1 - α)) +
+                      β ^ 2 * p 2 ^ 2 * 2) +
+                    (p 1 ^ 2 * y 1 - β ^ 2 * p 2 ^ 2) =
+                    p 1 * (p 0 * y 0 + p 1 * y 1 + p 2 * y 2) +
+                      β ^ 2 * p 2 ^ 2 - p 1 * fn29FullIncome β p w := by ring
+                rw [hR] at htW
+                have hWpLe : fn29FullIncome β p w * p 1 *
+                    (Real.log (fn29Utility α β y) -
+                      Real.log (fn29Utility α β
+                        ![α * fn29FullIncome β p w / p 0, β ^ 2 * p 2 ^ 2 / p 1 ^ 2,
+                          (fn29FullIncome β p w * p 1 * (1 - α) -
+                            β ^ 2 * p 2 ^ 2 * 2) / (p 2 * p 1)])) ≤
+                      p 1 * (p 0 * y 0 + p 1 * y 1 + p 2 * y 2) +
+                        β ^ 2 * p 2 ^ 2 - p 1 * fn29FullIncome β p w := htW
+                calc
+                  fn29FullIncome β p w * p 1 *
+                      (Real.log (fn29Utility α β y) -
+                        Real.log (fn29Utility α β
+                          ![α * fn29FullIncome β p w / p 0, β ^ 2 * p 2 ^ 2 / p 1 ^ 2,
+                            (fn29FullIncome β p w * p 1 * (1 - α) -
+                              β ^ 2 * p 2 ^ 2 * 2) / (p 2 * p 1)])) ≤
+                      p 1 * (p 0 * y 0 + p 1 * y 1 + p 2 * y 2) +
+                        β ^ 2 * p 2 ^ 2 - p 1 * fn29FullIncome β p w := hWpLe
+                  _ ≤ p 1 * w + β ^ 2 * p 2 ^ 2 - p 1 * fn29FullIncome β p w := by
+                    linarith [hpy1]
+                  _ = 0 := by
+                    have hwp : p 1 * fn29FullIncome β p w =
+                        fn29FullIncome β p w * p 1 := by ring
+                    rw [hwp, hkeyp]
+                    ring
+              have hre : p 1 * (fn29FullIncome β p w *
+                  (Real.log (fn29Utility α β y) -
+                    Real.log (fn29Utility α β
+                      ![α * fn29FullIncome β p w / p 0, β ^ 2 * p 2 ^ 2 / p 1 ^ 2,
+                        (fn29FullIncome β p w * p 1 * (1 - α) -
+                          β ^ 2 * p 2 ^ 2 * 2) / (p 2 * p 1)]))) =
+                  fn29FullIncome β p w * p 1 *
+                    (Real.log (fn29Utility α β y) -
+                      Real.log (fn29Utility α β
+                        ![α * fn29FullIncome β p w / p 0, β ^ 2 * p 2 ^ 2 / p 1 ^ 2,
+                          (fn29FullIncome β p w * p 1 * (1 - α) -
+                            β ^ 2 * p 2 ^ 2 * 2) / (p 2 * p 1)])) := by ring
+              have hle : p 1 * (fn29FullIncome β p w *
+                  (Real.log (fn29Utility α β y) -
+                    Real.log (fn29Utility α β
+                      ![α * fn29FullIncome β p w / p 0, β ^ 2 * p 2 ^ 2 / p 1 ^ 2,
+                        (fn29FullIncome β p w * p 1 * (1 - α) -
+                          β ^ 2 * p 2 ^ 2 * 2) / (p 2 * p 1)]))) ≤ p 1 * 0 := by
+                rw [mul_zero, hre]
+                exact hWp
+              exact le_of_mul_le_mul_left hle hp1
+            exact le_of_mul_le_mul_left (by simpa using hWdiff) hW
+          have hsum' : Real.log (fn29Utility α β y) -
+              Real.log (fn29Utility α β (fn29Demand α β p w)) ≤ 0 := by
+            have hxvec :
+                ![α * fn29FullIncome β p w / p 0, β ^ 2 * p 2 ^ 2 / p 1 ^ 2,
+                    (fn29FullIncome β p w * p 1 * (1 - α) - β ^ 2 * p 2 ^ 2 * 2) /
+                      (p 2 * p 1)] =
+                  ![α * fn29FullIncome β p w / p 0, β ^ 2 * p 2 ^ 2 / p 1 ^ 2,
+                    (1 - α) * fn29FullIncome β p w / p 2 - 2 * β ^ 2 * p 2 / p 1] := by
+              funext i
+              fin_cases i <;> simp
+              field_simp [hp1.ne', hp2.ne']
+            have hsumExpanded := hsum
+            rw [hxvec] at hsumExpanded
+            simpa only [fn29Demand_interior hα0 hα1 hβ hp hw'] using hsumExpanded
+          exact (Real.log_le_log_iff hty ht0).mp (by linarith)
+  · -- Zero wealth: the budget set is `{0}`.
+    subst w
+    rw [budgetSet_zero_wealth hp, Set.mem_singleton_iff] at hy
+    subst hy
+    rw [fn29Demand_zero_wealth hα0 hα1 hβ hp]
+
+end MWG.ClassicalDemand
+
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-! Global UMP uniqueness and indirect utility for the Footnote 29 example. -/
+
+namespace MWG.ClassicalDemand
+
+open MWG.ConsumerChoice Kreps.PreferenceProperties Filter Topology Asymptotics
+
+/-- Global uniqueness of the Walrasian demand: `x(p, w) = {fn29Demand p w}` for `p ≫ 0`,
+`w ≥ 0`. -/
+theorem fn29_walrasianDemand_eq {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) {w : ℝ} (hw : 0 ≤ w) :
+    walrasianDemand (fn29Utility α β) p w = {fn29Demand α β p w} := by
+  ext y
+  rw [mem_walrasianDemand_iff, Set.mem_singleton_iff]
+  constructor
+  · rintro ⟨hy, hmax⟩
+    obtain ⟨hxB, hxw⟩ := fn29Demand_mem_budgetSet hα0 hα1 hβ hp hw
+    have hle := hmax _ hxB
+    have hge := fn29Utility_le_demand hα0 hα1 hβ hp hw hy
+    have heq : fn29Utility α β y = fn29Utility α β (fn29Demand α β p w) :=
+      le_antisymm hge hle
+    rcases hw.lt_or_eq with hw0 | hw0
+    · -- Positive wealth: strict quasiconcavity forces uniqueness.
+      have h1 : 0 < 1 - α := by linarith
+      obtain ⟨hx0, hx1, hxg⟩ := fn29Demand_pos_parts hα0 hα1 hβ hp hw0
+      have ht0 : 0 < fn29Utility α β (fn29Demand α β p w) :=
+        mul_pos (Real.rpow_pos_of_pos hx0 _) (Real.rpow_pos_of_pos hxg _)
+      have hy0 : 0 < y 0 := by
+        rcases (hy.1 0).lt_or_eq with hpos | hzero
+        · exact hpos
+        · have hz : fn29Utility α β y = 0 := by
+            unfold fn29Utility
+            rw [← hzero]
+            simp [Real.zero_rpow hα0.ne']
+          rw [hz] at heq
+          linarith
+      have hyg0 : 0 ≤ y 2 + 2 * β * Real.sqrt (y 1) :=
+        add_nonneg (hy.1 2) (mul_nonneg (by positivity) (Real.sqrt_nonneg _))
+      have hyg : 0 < y 2 + 2 * β * Real.sqrt (y 1) := by
+        rcases hyg0.lt_or_eq with hpos | hzero
+        · exact hpos
+        · have hz : fn29Utility α β y = 0 := by
+            unfold fn29Utility
+            rw [← hzero]
+            simp [Real.zero_rpow h1.ne']
+          rw [hz] at heq
+          linarith
+      have hyposU : 0 < fn29Utility α β y := by
+        unfold fn29Utility
+        exact mul_pos (Real.rpow_pos_of_pos hy0 _) (Real.rpow_pos_of_pos hyg _)
+      have hxS : fn29Demand α β p w ∈ {x ∈ nonnegOrthant 3 | 0 < fn29Utility α β x} :=
+        ⟨hxB.1, ht0⟩
+      have hyS : y ∈ {x ∈ nonnegOrthant 3 | 0 < fn29Utility α β x} :=
+        ⟨hy.1, hyposU⟩
+      by_contra hne
+      have hstrict := (fn29Utility_strictlyQuasiconcaveOn_pos hα0 hα1 hβ).2
+        (fn29Demand α β p w) hxS y hyS (Ne.symm hne) (1 / 2 : ℝ)
+        (by norm_num) (by norm_num) (fn29Utility α β (fn29Demand α β p w))
+        le_rfl heq.ge
+      have hmidB : (1 / 2 : ℝ) • fn29Demand α β p w +
+          (1 - 1 / 2 : ℝ) • y ∈ budgetSet p w :=
+        convex_budgetSet (a := (1 / 2 : ℝ)) (b := (1 - 1 / 2 : ℝ)) p w hxB hy
+          (by norm_num) (by norm_num) (by norm_num)
+      have hle := hmax _ hmidB
+      linarith
+    · -- Zero wealth: both bundles are `0`.
+      subst w
+      rw [budgetSet_zero_wealth hp, Set.mem_singleton_iff] at hy
+      rw [hy, fn29Demand_zero_wealth hα0 hα1 hβ hp]
+  · rintro rfl
+    exact ⟨fn29Demand_mem_budgetSet hα0 hα1 hβ hp hw |>.1,
+      fun y hy => fn29Utility_le_demand hα0 hα1 hβ hp hw hy⟩
+
+/-- Logarithm of the corner constant `K_c`. -/
+theorem fn29_log_Kc {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β) :
+    Real.log (2 * α ^ α * β ^ (1 - α) * (1 - α) ^ ((1 - α) / 2) / (1 + α) ^ ((1 + α) / 2)) =
+      Real.log 2 + α * Real.log α + (1 - α) * Real.log β +
+        (1 - α) / 2 * Real.log (1 - α) - (1 + α) / 2 * Real.log (1 + α) := by
+  have h1 : 0 < 1 - α := by linarith
+  have h2 : 0 < 1 + α := by linarith
+  have h2α : (2 : ℝ) * α ^ α ≠ 0 := by positivity
+  have h2αβ : (2 : ℝ) * α ^ α * β ^ (1 - α) ≠ 0 := by positivity
+  have hnum : (2 : ℝ) * α ^ α * β ^ (1 - α) * (1 - α) ^ ((1 - α) / 2) ≠ 0 := by positivity
+  have hden : (1 + α) ^ ((1 + α) / 2) ≠ 0 := by positivity
+  rw [Real.log_div hnum hden, Real.log_rpow h2]
+  rw [Real.log_mul h2αβ (by positivity), Real.log_rpow h1]
+  rw [Real.log_mul h2α (by positivity), Real.log_rpow hβ]
+  rw [Real.log_mul (by norm_num : (2 : ℝ) ≠ 0) (by positivity), Real.log_rpow hα0]
+
+/-- Logarithm of the interior constant `C(p₁, p₃)`. -/
+theorem fn29_log_const {α : ℝ} (hα0 : 0 < α) (hα1 : α < 1) {p : Fin 3 → ℝ}
+    (hp : StrictlyPositive p) :
+    Real.log (fn29Const α p) =
+      α * Real.log α - α * Real.log (p 0) +
+        (1 - α) * Real.log (1 - α) - (1 - α) * Real.log (p 2) := by
+  have h1 : 0 < 1 - α := by linarith
+  have h0 := hp 0
+  have h2 := hp 2
+  rw [fn29Const, Real.log_mul (Real.rpow_pos_of_pos (div_pos hα0 h0) _).ne'
+    (Real.rpow_pos_of_pos (div_pos h1 h2) _).ne',
+    Real.log_rpow (div_pos hα0 h0), Real.log_rpow (div_pos h1 h2),
+    Real.log_div hα0.ne' h0.ne', Real.log_div h1.ne' h2.ne']
+  ring
+
+/-- The demanded bundle attains the closed-form indirect utility `fn29Indirect`. -/
+theorem fn29Utility_demand_eq_indirect {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) {w : ℝ} (hw : 0 ≤ w) :
+    fn29Utility α β (fn29Demand α β p w) = fn29Indirect α β p w := by
+  have h1 : 0 < 1 - α := by linarith
+  have h2 : 0 < 1 + α := by linarith
+  have hp0 := hp 0
+  have hp1 := hp 1
+  have hp2 := hp 2
+  rcases hw.lt_or_eq with hw0 | hw0
+  · by_cases hc : w ≤ fn29CritWealth α β p
+    · simp only [fn29Demand_corner hc, fn29Indirect, ite_eq_left hc, fn29IndirectCorner,
+        fn29Utility, fn29_vec3_zero, fn29_vec3_one, fn29_vec3_two, zero_add]
+      have hx0 : 0 < 2 * α * w / ((1 + α) * p 0) :=
+        div_pos (mul_pos (by positivity) hw0) (mul_pos (by positivity) hp0)
+      have hx1 : 0 < (1 - α) * w / ((1 + α) * p 1) :=
+        div_pos (mul_pos h1 hw0) (mul_pos (by positivity) hp1)
+      have hs : 0 < Real.sqrt ((1 - α) * w / ((1 + α) * p 1)) := Real.sqrt_pos.2 hx1
+      have hKc := fn29Kc_pos hα0 hα1 hβ
+      have hden : 0 < p 0 ^ α * p 1 ^ ((1 - α) / 2) :=
+        mul_pos (Real.rpow_pos_of_pos hp0 _) (Real.rpow_pos_of_pos hp1 _)
+      have hLHS : 0 < (2 * α * w / ((1 + α) * p 0)) ^ α *
+          (2 * β * Real.sqrt ((1 - α) * w / ((1 + α) * p 1))) ^ (1 - α) :=
+        mul_pos (Real.rpow_pos_of_pos hx0 _) (Real.rpow_pos_of_pos (mul_pos (by positivity) hs) _)
+      have hRHS : 0 < (2 * α ^ α * β ^ (1 - α) * (1 - α) ^ ((1 - α) / 2) /
+          (1 + α) ^ ((1 + α) / 2)) * w ^ ((1 + α) / 2) / (p 0 ^ α * p 1 ^ ((1 - α) / 2)) :=
+        div_pos (mul_pos hKc (Real.rpow_pos_of_pos hw0 _)) hden
+      apply Real.log_injOn_pos hLHS hRHS
+      rw [Real.log_mul (Real.rpow_pos_of_pos hx0 _).ne'
+        (Real.rpow_pos_of_pos (mul_pos (by positivity) hs) _).ne',
+        Real.log_rpow hx0, Real.log_rpow (mul_pos (by positivity) hs),
+        Real.log_mul (by positivity : (2 : ℝ) * β ≠ 0) hs.ne',
+        Real.log_mul (by norm_num : (2 : ℝ) ≠ 0) hβ.ne',
+        Real.log_sqrt hx1.le,
+        Real.log_div (mul_pos (mul_pos (by norm_num : (0 : ℝ) < 2) hα0) hw0).ne'
+          (mul_ne_zero h2.ne' hp0.ne'),
+        Real.log_div (mul_pos h1 hw0).ne' (mul_ne_zero h2.ne' hp1.ne'),
+        Real.log_mul (by positivity : (2 : ℝ) * α ≠ 0) hw0.ne',
+        Real.log_mul (by norm_num : (2 : ℝ) ≠ 0) hα0.ne',
+        Real.log_mul h1.ne' hw0.ne', Real.log_mul h2.ne' hp0.ne', Real.log_mul h2.ne' hp1.ne',
+        Real.log_div (mul_pos hKc (Real.rpow_pos_of_pos hw0 _)).ne' hden.ne',
+        Real.log_mul hKc.ne' (Real.rpow_pos_of_pos hw0 _).ne',
+        Real.log_rpow hw0, fn29_log_Kc hα0 hα1 hβ,
+        Real.log_mul (Real.rpow_pos_of_pos hp0 _).ne' (Real.rpow_pos_of_pos hp1 _).ne',
+        Real.log_rpow hp0, Real.log_rpow hp1]
+      ring
+    · simp only [fn29Demand_interior hα0 hα1 hβ hp (le_of_not_ge hc), fn29Indirect,
+        ite_eq_right hc, fn29Utility, fn29_vec3_zero, fn29_vec3_one, fn29_vec3_two]
+      have hW : 0 < fn29FullIncome β p w := by
+        unfold fn29FullIncome
+        exact add_pos_of_pos_of_nonneg hw0
+          (div_nonneg (mul_nonneg (sq_nonneg _) (sq_nonneg _)) hp1.le)
+      have hs : Real.sqrt (β ^ 2 * p 2 ^ 2 / p 1 ^ 2) = β * p 2 / p 1 := by
+        rw [Real.sqrt_eq_iff_eq_sq (by positivity)
+          (div_nonneg (mul_nonneg hβ.le hp2.le) hp1.le)]
+        field_simp [hp1.ne']
+      rw [hs]
+      have hg : (1 - α) * fn29FullIncome β p w / p 2 - 2 * β ^ 2 * p 2 / p 1 +
+          2 * β * (β * p 2 / p 1) = (1 - α) * fn29FullIncome β p w / p 2 := by
+        field_simp [hp1.ne', hp2.ne']
+        ring
+      rw [hg]
+      have hx0 : 0 < α * fn29FullIncome β p w / p 0 := div_pos (mul_pos hα0 hW) hp0
+      have hx2 : 0 < (1 - α) * fn29FullIncome β p w / p 2 := div_pos (mul_pos h1 hW) hp2
+      have hC := fn29Const_pos hα0 hα1 hp
+      apply Real.log_injOn_pos (mul_pos (Real.rpow_pos_of_pos hx0 _)
+        (Real.rpow_pos_of_pos hx2 _)) (mul_pos hC hW)
+      rw [Real.log_mul (Real.rpow_pos_of_pos hx0 _).ne' (Real.rpow_pos_of_pos hx2 _).ne',
+        Real.log_rpow hx0, Real.log_rpow hx2,
+        Real.log_mul hC.ne' hW.ne', fn29_log_const hα0 hα1 hp,
+        Real.log_div (mul_pos hα0 hW).ne' hp0.ne',
+        Real.log_div (mul_pos h1 hW).ne' hp2.ne',
+        Real.log_mul hα0.ne' hW.ne', Real.log_mul h1.ne' hW.ne']
+      ring
+  · subst w
+    rw [fn29Demand_zero_wealth hα0 hα1 hβ hp]
+    have hc : (0 : ℝ) ≤ fn29CritWealth α β p := le_of_lt (fn29CritWealth_pos hα0 hα1 hβ hp)
+    simp only [fn29Indirect, ite_eq_left hc, fn29IndirectCorner,
+      Real.zero_rpow (by positivity : (1 + α) / 2 ≠ 0), mul_zero, zero_div]
+    simp [fn29Utility, Real.zero_rpow hα0.ne']
+
+/-- Global closed form of the indirect utility for `p ≫ 0`, `w ≥ 0`. -/
+theorem fn29_indirectUtility_eq {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) {w : ℝ} (hw : 0 ≤ w) :
+    indirectUtility (fn29Utility α β) p w = fn29Indirect α β p w := by
+  have hx : fn29Demand α β p w ∈ walrasianDemand (fn29Utility α β) p w := by
+    rw [fn29_walrasianDemand_eq hα0 hα1 hβ hp hw]
+    rfl
+  rw [indirectUtility_eq_of_mem hx, fn29Utility_demand_eq_indirect hα0 hα1 hβ hp hw]
+
+/-! ## Global EMP: inversion of indirect utility, uniqueness and expenditure -/
+
+end MWG.ClassicalDemand
+
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-! Global duality and expenditure formulas for the Footnote 29 example. -/
+
+namespace MWG.ClassicalDemand
+
+open MWG.ConsumerChoice Kreps.PreferenceProperties Filter Topology Asymptotics
+
+
+/-- At the critical wealth, the corner indirect utility equals `ū*(p)`. -/
+theorem fn29IndirectCorner_critWealth {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) :
+    fn29IndirectCorner α β p (fn29CritWealth α β p) = fn29CritUtil α β p := by
+  have h1 : 0 < 1 - α := by linarith
+  have h2 : 0 < 1 + α := by linarith
+  have hp0 := hp 0
+  have hp1 := hp 1
+  have hp2 := hp 2
+  have hw := fn29CritWealth_pos hα0 hα1 hβ hp
+  have hKc := fn29Kc_pos hα0 hα1 hβ
+  have hC := fn29Const_pos hα0 hα1 hp
+  have hnum : 0 < 2 * β ^ 2 * p 2 ^ 2 := by positivity
+  have hD : 0 < p 0 ^ α * p 1 ^ ((1 - α) / 2) :=
+    mul_pos (Real.rpow_pos_of_pos hp0 _) (Real.rpow_pos_of_pos hp1 _)
+  have hLHS : 0 < fn29IndirectCorner α β p (fn29CritWealth α β p) :=
+    div_pos (mul_pos hKc (Real.rpow_pos_of_pos hw _)) hD
+  have hRHS : 0 < fn29CritUtil α β p := by
+    unfold fn29CritUtil
+    exact mul_pos (div_pos hnum (mul_pos h1 hp1)) hC
+  have hwlog : Real.log (fn29CritWealth α β p) =
+      Real.log (1 + α) - Real.log (1 - α) + 2 * Real.log β + 2 * Real.log (p 2) -
+        Real.log (p 1) := by
+    rw [fn29CritWealth, Real.log_mul (div_pos h2 h1).ne'
+        (div_pos (mul_pos (pow_pos hβ 2) (pow_pos hp2 2)) hp1).ne',
+      Real.log_div h2.ne' h1.ne',
+      Real.log_div (mul_pos (pow_pos hβ 2) (pow_pos hp2 2)).ne' hp1.ne',
+      Real.log_mul (pow_pos hβ 2).ne' (pow_pos hp2 2).ne', Real.log_pow β 2,
+      Real.log_pow (p 2) 2]
+    push_cast
+    ring
+  have hlogL : Real.log (fn29IndirectCorner α β p (fn29CritWealth α β p)) =
+      Real.log (2 * α ^ α * β ^ (1 - α) * (1 - α) ^ ((1 - α) / 2) /
+          (1 + α) ^ ((1 + α) / 2)) +
+        (1 + α) / 2 * (Real.log (1 + α) - Real.log (1 - α) + 2 * Real.log β +
+          2 * Real.log (p 2) - Real.log (p 1)) -
+        (α * Real.log (p 0) + (1 - α) / 2 * Real.log (p 1)) := by
+    rw [fn29IndirectCorner,
+      Real.log_div (mul_pos hKc (Real.rpow_pos_of_pos hw _)).ne' hD.ne',
+      Real.log_mul hKc.ne' (Real.rpow_pos_of_pos hw _).ne', Real.log_rpow hw, hwlog,
+      Real.log_mul (Real.rpow_pos_of_pos hp0 _).ne' (Real.rpow_pos_of_pos hp1 _).ne',
+      Real.log_rpow hp0, Real.log_rpow hp1]
+  have hlogR : Real.log (fn29CritUtil α β p) =
+      Real.log 2 + 2 * Real.log β + 2 * Real.log (p 2) - Real.log (1 - α) -
+          Real.log (p 1) +
+        (α * Real.log α - α * Real.log (p 0) + (1 - α) * Real.log (1 - α) -
+          (1 - α) * Real.log (p 2)) := by
+    rw [fn29CritUtil, Real.log_mul (div_pos hnum (mul_pos h1 hp1)).ne' hC.ne',
+      Real.log_div hnum.ne' (mul_pos h1 hp1).ne',
+      Real.log_mul (mul_pos (by norm_num : (0 : ℝ) < 2) (pow_pos hβ 2)).ne' (pow_pos hp2 2).ne',
+      Real.log_mul (by norm_num : (2 : ℝ) ≠ 0) (pow_pos hβ 2).ne', Real.log_pow β 2,
+      Real.log_pow (p 2) 2, Real.log_mul h1.ne' hp1.ne', fn29_log_const hα0 hα1 hp]
+    push_cast
+    ring
+  apply Real.log_injOn_pos hLHS hRHS
+  rw [hlogL, hlogR, fn29_log_Kc hα0 hα1 hβ]
+  ring
+
+/-- At the critical wealth, the interior indirect utility also equals `ū*(p)`. -/
+theorem fn29IndirectInterior_critWealth {α β : ℝ} (_hα0 : 0 < α) (hα1 : α < 1) (_hβ : 0 < β)
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) :
+    fn29Const α p * fn29FullIncome β p (fn29CritWealth α β p) = fn29CritUtil α β p := by
+  have h1 : 0 < 1 - α := by linarith
+  have hp1 := hp 1
+  have hW : fn29FullIncome β p (fn29CritWealth α β p) =
+      2 * β ^ 2 * p 2 ^ 2 / ((1 - α) * p 1) := by
+    unfold fn29FullIncome fn29CritWealth
+    field_simp [h1.ne', hp1.ne']
+    ring
+  rw [hW, fn29CritUtil]
+  exact mul_comm _ _
+
+/-- The corner expenditure base raised to `(1+α)/2` recovers the numerator. -/
+theorem fn29ExpCorner_rpow {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) {ub : ℝ} (hub : 0 < ub) :
+    ((ub * p 0 ^ α * p 1 ^ ((1 - α) / 2) /
+      (2 * α ^ α * β ^ (1 - α) * (1 - α) ^ ((1 - α) / 2) /
+        (1 + α) ^ ((1 + α) / 2))) ^ (2 / (1 + α))) ^ ((1 + α) / 2) =
+      ub * p 0 ^ α * p 1 ^ ((1 - α) / 2) /
+        (2 * α ^ α * β ^ (1 - α) * (1 - α) ^ ((1 - α) / 2) /
+          (1 + α) ^ ((1 + α) / 2)) := by
+  have h1 : 0 < 1 - α := by linarith
+  have h2 : 0 < 1 + α := by linarith
+  have hp0 := hp 0
+  have hp1 := hp 1
+  have hbase : 0 < ub * p 0 ^ α * p 1 ^ ((1 - α) / 2) /
+      (2 * α ^ α * β ^ (1 - α) * (1 - α) ^ ((1 - α) / 2) / (1 + α) ^ ((1 + α) / 2)) := by
+    positivity
+  rw [← Real.rpow_mul hbase.le]
+  have hexp : 2 / (1 + α) * ((1 + α) / 2) = 1 := by
+    field_simp [h2.ne']
+  rw [hexp, Real.rpow_one]
+
+/-- For `0 < ub ≤ ū*(p)`, the expenditure lies in the corner regime `0 < e ≤ w*(p)`. -/
+theorem fn29Exp_corner_spec {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) {ub : ℝ} (hub : 0 < ub)
+    (hub' : ub ≤ fn29CritUtil α β p) :
+    0 < fn29Exp α β p ub ∧ fn29Exp α β p ub ≤ fn29CritWealth α β p ∧
+      fn29IndirectCorner α β p (fn29Exp α β p ub) = ub := by
+  have h1 : 0 < 1 - α := by linarith
+  have h2 : 0 < 1 + α := by linarith
+  have hp0 := hp 0
+  have hp1 := hp 1
+  have hKc := fn29Kc_pos hα0 hα1 hβ
+  have hw := fn29CritWealth_pos hα0 hα1 hβ hp
+  have hD : 0 < p 0 ^ α * p 1 ^ ((1 - α) / 2) :=
+    mul_pos (Real.rpow_pos_of_pos hp0 _) (Real.rpow_pos_of_pos hp1 _)
+  have hbase : 0 < ub * p 0 ^ α * p 1 ^ ((1 - α) / 2) /
+      (2 * α ^ α * β ^ (1 - α) * (1 - α) ^ ((1 - α) / 2) / (1 + α) ^ ((1 + α) / 2)) := by
+    positivity
+  rw [fn29Exp, ite_eq_right (not_le.mpr hub), ite_eq_left hub']
+  refine ⟨Real.rpow_pos_of_pos hbase _, ?_, ?_⟩
+  · have hcorner : fn29IndirectCorner α β p (fn29CritWealth α β p) =
+        (2 * α ^ α * β ^ (1 - α) * (1 - α) ^ ((1 - α) / 2) / (1 + α) ^ ((1 + α) / 2)) *
+          (fn29CritWealth α β p) ^ ((1 + α) / 2) /
+            (p 0 ^ α * p 1 ^ ((1 - α) / 2)) := rfl
+    rw [← fn29IndirectCorner_critWealth hα0 hα1 hβ hp, hcorner, le_div_iff₀ hD] at hub'
+    have hAle : ub * p 0 ^ α * p 1 ^ ((1 - α) / 2) /
+        (2 * α ^ α * β ^ (1 - α) * (1 - α) ^ ((1 - α) / 2) / (1 + α) ^ ((1 + α) / 2)) ≤
+          (fn29CritWealth α β p) ^ ((1 + α) / 2) := by
+      rw [div_le_iff₀ hKc]
+      calc ub * p 0 ^ α * p 1 ^ ((1 - α) / 2)
+          = ub * (p 0 ^ α * p 1 ^ ((1 - α) / 2)) := by ring
+        _ ≤ (2 * α ^ α * β ^ (1 - α) * (1 - α) ^ ((1 - α) / 2) /
+              (1 + α) ^ ((1 + α) / 2)) * (fn29CritWealth α β p) ^ ((1 + α) / 2) := hub'
+        _ = (fn29CritWealth α β p) ^ ((1 + α) / 2) *
+              (2 * α ^ α * β ^ (1 - α) * (1 - α) ^ ((1 - α) / 2) /
+                (1 + α) ^ ((1 + α) / 2)) := by ring
+    exact (Real.rpow_le_rpow_iff (Real.rpow_pos_of_pos hbase _).le hw.le
+      (by positivity : (0 : ℝ) < (1 + α) / 2)).mp (by
+        rw [fn29ExpCorner_rpow hα0 hα1 hβ hp hub]
+        exact hAle)
+  · rw [fn29IndirectCorner, fn29ExpCorner_rpow hα0 hα1 hβ hp hub]
+    field_simp [hKc.ne', hD.ne']
+
+/-- The corner indirect utility is strictly increasing in wealth on `[0, ∞)`. -/
+theorem fn29IndirectCorner_strictMono {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) :
+    StrictMonoOn (fn29IndirectCorner α β p) (Set.Ici 0) := by
+  have h2 : 0 < 1 + α := by linarith
+  have hp0 := hp 0
+  have hp1 := hp 1
+  have hKc := fn29Kc_pos hα0 hα1 hβ
+  intro a ha b hb hab
+  unfold fn29IndirectCorner
+  have hden : 0 < p 0 ^ α * p 1 ^ ((1 - α) / 2) :=
+    mul_pos (Real.rpow_pos_of_pos hp0 _) (Real.rpow_pos_of_pos hp1 _)
+  apply div_lt_div_of_pos_right _ hden
+  apply mul_lt_mul_of_pos_left _ hKc
+  exact Real.rpow_lt_rpow ha hab (by positivity)
+
+/-- The interior indirect utility is strictly increasing in wealth. -/
+theorem fn29IndirectInterior_strictMono {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (_hβ : 0 < β)
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) :
+    StrictMono (fun w => fn29Const α p * fn29FullIncome β p w) := by
+  have hC := fn29Const_pos hα0 hα1 hp
+  intro a b hab
+  unfold fn29FullIncome
+  exact mul_lt_mul_of_pos_left (by linarith) hC
+
+/-- For `ū*(p) ≤ ub`, the expenditure lies in the interior regime `w*(p) ≤ e`. -/
+theorem fn29Exp_interior_spec {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) {ub : ℝ} (hub : 0 < ub)
+    (hub' : fn29CritUtil α β p ≤ ub) :
+    fn29CritWealth α β p ≤ fn29Exp α β p ub ∧
+      fn29Const α p * fn29FullIncome β p (fn29Exp α β p ub) = ub := by
+  by_cases heq : ub = fn29CritUtil α β p
+  · have hle : ub ≤ fn29CritUtil α β p := le_of_eq heq
+    obtain ⟨hE0, hEle, hEqu⟩ := fn29Exp_corner_spec hα0 hα1 hβ hp hub hle
+    rw [fn29Exp, ite_eq_right (not_le.mpr hub), ite_eq_left hle] at hE0 hEle hEqu ⊢
+    have hw := fn29CritWealth_pos hα0 hα1 hβ hp
+    have hcorner_w : fn29IndirectCorner α β p (fn29CritWealth α β p) = ub := by
+      rw [fn29IndirectCorner_critWealth hα0 hα1 hβ hp, heq]
+    have hEinj : (ub * p 0 ^ α * p 1 ^ ((1 - α) / 2) /
+        (2 * α ^ α * β ^ (1 - α) * (1 - α) ^ ((1 - α) / 2) /
+          (1 + α) ^ ((1 + α) / 2))) ^ (2 / (1 + α)) = fn29CritWealth α β p :=
+      (fn29IndirectCorner_strictMono hα0 hα1 hβ hp).injOn hE0.le hw.le
+        (hEqu.trans hcorner_w.symm)
+    constructor
+    · rw [hEinj]
+    · rw [hEinj, heq]
+      exact fn29IndirectInterior_critWealth hα0 hα1 hβ hp
+  · have hlt : fn29CritUtil α β p < ub := lt_of_le_of_ne hub' fun h => heq h.symm
+    rw [fn29Exp, ite_eq_right (not_le.mpr hub), ite_eq_right (not_le.mpr hlt)]
+    constructor
+    · have hC := fn29Const_pos hα0 hα1 hp
+      have h1 : fn29FullIncome β p (fn29CritWealth α β p) ≤ ub / fn29Const α p := by
+        rw [le_div_iff₀ hC, mul_comm, fn29IndirectInterior_critWealth hα0 hα1 hβ hp]
+        exact hub'
+      unfold fn29FullIncome at h1
+      linarith
+    · have hC := fn29Const_pos hα0 hα1 hp
+      unfold fn29FullIncome
+      field_simp [hC.ne']
+      ring
+
+/-- Global strict monotonicity of the closed-form indirect utility on `[0, ∞)`. -/
+theorem fn29Indirect_strictMonoOn {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) :
+    StrictMonoOn (fn29Indirect α β p) (Set.Ici 0) := by
+  have hw := fn29CritWealth_pos hα0 hα1 hβ hp
+  have hc := fn29IndirectCorner_strictMono hα0 hα1 hβ hp
+  have hi := fn29IndirectInterior_strictMono hα0 hα1 hβ hp
+  have heq := fn29IndirectCorner_critWealth hα0 hα1 hβ hp
+  have heq' := fn29IndirectInterior_critWealth hα0 hα1 hβ hp
+  intro a ha b hb hab
+  by_cases hac : a ≤ fn29CritWealth α β p
+  · by_cases hbc : b ≤ fn29CritWealth α β p
+    · rw [fn29Indirect, fn29Indirect, ite_eq_left hac, ite_eq_left hbc]
+      exact hc ha hb hab
+    · rw [fn29Indirect, fn29Indirect, ite_eq_left hac, ite_eq_right hbc]
+      have h1 : fn29IndirectCorner α β p a ≤ fn29CritUtil α β p := by
+        rw [← heq]
+        exact hc.monotoneOn ha hw.le hac
+      have h2 : fn29CritUtil α β p < fn29Const α p * fn29FullIncome β p b := by
+        rw [← heq']
+        exact hi (lt_of_not_ge hbc)
+      linarith
+  · have hbc : ¬ b ≤ fn29CritWealth α β p := fun h => hac (hab.le.trans h)
+    rw [fn29Indirect, fn29Indirect, ite_eq_right hac, ite_eq_right hbc]
+    exact hi hab
+
+/-- For `ub > 0`, `fn29Exp` inverts `fn29Indirect` and is nonnegative. -/
+theorem fn29Indirect_exp {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) {ub : ℝ} (hub : 0 < ub) :
+    0 < fn29Exp α β p ub ∧ fn29Indirect α β p (fn29Exp α β p ub) = ub := by
+  by_cases hc : ub ≤ fn29CritUtil α β p
+  · obtain ⟨hpos, hle, heq⟩ := fn29Exp_corner_spec hα0 hα1 hβ hp hub hc
+    exact ⟨hpos, by rw [fn29Indirect, ite_eq_left hle, heq]⟩
+  · obtain ⟨hge, heq⟩ := fn29Exp_interior_spec hα0 hα1 hβ hp hub (le_of_not_ge hc)
+    have hw := fn29CritWealth_pos hα0 hα1 hβ hp
+    have hne : fn29Exp α β p ub ≠ fn29CritWealth α β p := by
+      intro hEq
+      have heq' := heq
+      rw [hEq] at heq'
+      have hcu : fn29CritUtil α β p = ub :=
+        (fn29IndirectInterior_critWealth hα0 hα1 hβ hp).symm.trans heq'
+      exact hc (le_of_eq hcu.symm)
+    have hstrict : fn29CritWealth α β p < fn29Exp α β p ub :=
+      lt_of_le_of_ne hge (Ne.symm hne)
+    exact ⟨lt_of_lt_of_le hw hge,
+      by rw [fn29Indirect, ite_eq_right (not_le.mpr hstrict), heq]⟩
+
+/-- Global single-valuedness of the Hicksian demand for `p ≫ 0`, `ub > 0`. -/
+theorem fn29_hicksianDemand_eq {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) {ub : ℝ} (hub : 0 < ub) :
+    hicksianDemand (fn29Utility α β) p ub = {fn29Hicks α β p ub} := by
+  have hu0 : fn29Utility α β 0 = 0 := by
+    simp [fn29Utility, Real.zero_rpow hα0.ne']
+  obtain ⟨hW0, hWv⟩ := fn29Indirect_exp hα0 hα1 hβ hp hub
+  have hxU : fn29Demand α β p (fn29Exp α β p ub) ∈
+      walrasianDemand (fn29Utility α β) p (fn29Exp α β p ub) := by
+    rw [fn29_walrasianDemand_eq hα0 hα1 hβ hp hW0.le]
+    rfl
+  have hxval : fn29Utility α β (fn29Demand α β p (fn29Exp α β p ub)) = ub := by
+    rw [fn29Utility_demand_eq_indirect hα0 hα1 hβ hp hW0.le, hWv]
+  have hxE : fn29Hicks α β p ub ∈ hicksianDemand (fn29Utility α β) p ub := by
+    unfold fn29Hicks
+    have hxdem := (proposition_3_E_1_i (representsOn_utilityPref _ _)
+      (fn29Utility_lns hα0 hα1 hβ) hxU).1
+    simpa only [hxval] using hxdem
+  ext y
+  rw [Set.mem_singleton_iff]
+  constructor
+  · intro hy
+    have hyU := proposition_3_E_1_ii (fn29Utility_continuousOn hα0.le hα1.le) hp
+      (by rw [hu0]; exact hub) hy
+    have hynonneg : 0 ≤ p ⬝ᵥ y := by
+      rw [fn29_dotProduct]
+      have hy0 := hy.1.1 0
+      have hy1 := hy.1.1 1
+      have hy2 := hy.1.1 2
+      have hp0 := hp 0
+      have hp1 := hp 1
+      have hp2 := hp 2
+      positivity
+    have hv : fn29Indirect α β p (p ⬝ᵥ y) = ub := by
+      rw [← fn29_indirectUtility_eq hα0 hα1 hβ hp hynonneg]
+      exact hyU.2
+    have hpy_eq : p ⬝ᵥ y = fn29Exp α β p ub :=
+      (fn29Indirect_strictMonoOn hα0 hα1 hβ hp).injOn hynonneg hW0.le (hv.trans hWv.symm)
+    have hmem : y ∈ walrasianDemand (fn29Utility α β) p (fn29Exp α β p ub) := by
+      rw [← hpy_eq]
+      exact hyU.1
+    rw [fn29_walrasianDemand_eq hα0 hα1 hβ hp hW0.le, Set.mem_singleton_iff] at hmem
+    exact hmem
+  · rintro rfl
+    exact hxE
+
+/-- Global closed form of the expenditure function for `p ≫ 0`. -/
+theorem fn29_expenditure_eq {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) {ub : ℝ} :
+    expenditure (fn29Utility α β) p ub = fn29Exp α β p ub := by
+  have hu0 : fn29Utility α β 0 = 0 := by
+    simp [fn29Utility, Real.zero_rpow hα0.ne']
+  by_cases hub : ub ≤ 0
+  · have hz : p ⬝ᵥ (0 : Fin 3 → ℝ) = 0 := by
+      rw [fn29_dotProduct]
+      simp
+    have hzero : (0 : Fin 3 → ℝ) ∈ hicksianDemand (fn29Utility α β) p ub := by
+      refine ⟨⟨fun _ => le_rfl, ?_⟩, fun y hy => ?_⟩
+      · rw [hu0]
+        exact hub
+      · rw [hz, fn29_dotProduct]
+        have hy0 := hy.1 0
+        have hy1 := hy.1 1
+        have hy2 := hy.1 2
+        have hp0 := hp 0
+        have hp1 := hp 1
+        have hp2 := hp 2
+        positivity
+    rw [expenditure_eq_of_mem hzero, hz, fn29Exp, ite_eq_left hub]
+  · have hub' : 0 < ub := lt_of_not_ge hub
+    have hx : fn29Hicks α β p ub ∈ hicksianDemand (fn29Utility α β) p ub := by
+      rw [fn29_hicksianDemand_eq hα0 hα1 hβ hp hub']
+      rfl
+    have hW0 := (fn29Indirect_exp hα0 hα1 hβ hp hub').1
+    have hxU : fn29Hicks α β p ub ∈
+        walrasianDemand (fn29Utility α β) p (fn29Exp α β p ub) := by
+      unfold fn29Hicks
+      rw [fn29_walrasianDemand_eq hα0 hα1 hβ hp hW0.le]
+      rfl
+    rw [expenditure_eq_of_mem hx]
+    exact proposition_3_D_2_ii (representsOn_utilityPref _ _)
+      (fn29Utility_lns hα0 hα1 hβ) hxU
+
+/-- Bridge to the project's Hicksian demand induced by a Walrasian demand selection (3.E.4):
+`hicksianOf (fn29Utility α β) (fn29Demand α β) p ub = fn29Hicks α β p ub`. -/
+theorem fn29_hicksianOf_eq {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) {ub : ℝ} :
+    hicksianOf (fn29Utility α β) (fn29Demand α β) p ub = fn29Hicks α β p ub := by
+  rw [hicksianOf, fn29_expenditure_eq hα0 hα1 hβ hp, fn29Hicks]
+
+/-- The EMP constraint set is convex on `ℝ³_+`. -/
+theorem fn29_convex_empConstraintSet {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    (ub : ℝ) : Convex ℝ (empConstraintSet (fn29Utility α β) ub) :=
+  fn29Utility_quasiconcaveOn hα0 hα1 hβ ub
+
+/-- Shephard's lemma along a price line for the global closed-form expenditure function. -/
+theorem fn29_shephard_line {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    {pb : Fin 3 → ℝ} (hpb : StrictlyPositive pb) (l : Fin 3) {ub : ℝ} (hub : 0 < ub)
+    {t : ℝ} (ht : 0 < t) :
+    HasDerivAt (fun s => expenditure (fn29Utility α β) (priceLine pb l s) ub)
+      (fn29Hicks α β (priceLine pb l t) ub l) t := by
+  have hpt := priceLine_pos hpb l ht
+  have hx : fn29Hicks α β (priceLine pb l t) ub ∈
+      hicksianDemand (fn29Utility α β) (priceLine pb l t) ub := by
+    rw [fn29_hicksianDemand_eq hα0 hα1 hβ hpt hub]
+    rfl
+  have huniq : ∀ y ∈ hicksianDemand (fn29Utility α β) (priceLine pb l t) ub,
+      y = fn29Hicks α β (priceLine pb l t) ub := by
+    rw [fn29_hicksianDemand_eq hα0 hα1 hβ hpt hub]
+    intro y hy
+    exact Set.mem_singleton_iff.mp hy
+  have hdiff := (duality_differentiable_of_unique
+    (isClosed_empConstraintSet (fn29Utility_continuousOn hα0.le hα1.le) ub)
+    (fn29_convex_empConstraintSet hα0 hα1 hβ ub) hx huniq).2
+  have hcomp := hdiff.comp_hasDerivAt (x := t) (priceLine_hasDerivAt pb l t)
+  rw [dualityDotCLM_apply, dotProduct_single, mul_one] at hcomp
+  exact hcomp
+
+/-- Shephard's lemma along a price line stated with the project's `hicksianOf`. -/
+theorem fn29_shephard_line_hicksianOf {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    {pb : Fin 3 → ℝ} (hpb : StrictlyPositive pb) (l : Fin 3) {ub : ℝ} (hub : 0 < ub)
+    {t : ℝ} (ht : 0 < t) :
+    HasDerivAt (fun s => expenditure (fn29Utility α β) (priceLine pb l s) ub)
+      (hicksianOf (fn29Utility α β) (fn29Demand α β) (priceLine pb l t) ub l) t := by
+  rw [fn29_hicksianOf_eq hα0 hα1 hβ (priceLine_pos hpb l ht)]
+  exact fn29_shephard_line hα0 hα1 hβ hpb l hub ht
+
+/-- At the critical wealth, the two branches of the demand coincide. -/
+theorem fn29Demand_corner_eq_interior {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hβ : 0 < β)
+    {p : Fin 3 → ℝ} (hp : StrictlyPositive p) :
+    (![2 * α * fn29CritWealth α β p / ((1 + α) * p 0),
+      (1 - α) * fn29CritWealth α β p / ((1 + α) * p 1), 0] : Fin 3 → ℝ) =
+      ![α * fn29FullIncome β p (fn29CritWealth α β p) / p 0,
+        β ^ 2 * p 2 ^ 2 / p 1 ^ 2,
+        (1 - α) * fn29FullIncome β p (fn29CritWealth α β p) / p 2 -
+          2 * β ^ 2 * p 2 / p 1] := by
+  have h := fn29Demand_interior hα0 hα1 hβ hp (le_of_eq rfl)
+  rw [fn29Demand_corner le_rfl] at h
+  exact h
+
+/-- Continuity of the closed-form indirect utility in wealth at the critical wealth. -/
+theorem fn29Indirect_continuousAt_critWealth {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
+    (hβ : 0 < β) {p : Fin 3 → ℝ} (hp : StrictlyPositive p) :
+    ContinuousAt (fn29Indirect α β p) (fn29CritWealth α β p) := by
+  have hw := fn29CritWealth_pos hα0 hα1 hβ hp
+  have heq := fn29IndirectCorner_critWealth hα0 hα1 hβ hp
+  have heq' := fn29IndirectInterior_critWealth hα0 hα1 hβ hp
+  have hp0 := hp 0
+  have hp1 := hp 1
+  have hleft : ContinuousAt (fn29IndirectCorner α β p) (fn29CritWealth α β p) := by
+    unfold fn29IndirectCorner
+    exact (continuousAt_const.mul
+        ((continuousAt_id' (fn29CritWealth α β p)).rpow_const (Or.inl hw.ne'))).div
+      continuousAt_const (by positivity)
+  have hright : ContinuousAt (fun w => fn29Const α p * fn29FullIncome β p w)
+      (fn29CritWealth α β p) := by
+    unfold fn29FullIncome
+    exact continuousAt_const.mul (continuousAt_id.add continuousAt_const)
+  have hval : fn29Indirect α β p (fn29CritWealth α β p) = fn29CritUtil α β p := by
+    rw [fn29Indirect, ite_eq_left le_rfl, heq]
+  have h1 : Tendsto (fn29Indirect α β p) (𝓝[≤] (fn29CritWealth α β p))
+      (𝓝 (fn29CritUtil α β p)) := by
+    have hc : Tendsto (fn29IndirectCorner α β p) (𝓝[≤] (fn29CritWealth α β p))
+        (𝓝 (fn29IndirectCorner α β p (fn29CritWealth α β p))) :=
+      hleft.tendsto.mono_left nhdsWithin_le_nhds
+    rw [heq] at hc
+    refine hc.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with w hwm
+    have hwle : w ≤ fn29CritWealth α β p := hwm
+    rw [fn29Indirect, ite_eq_left hwle]
+  have h2 : Tendsto (fn29Indirect α β p) (𝓝[>] (fn29CritWealth α β p))
+      (𝓝 (fn29CritUtil α β p)) := by
+    have hc : Tendsto (fun w => fn29Const α p * fn29FullIncome β p w)
+        (𝓝[>] (fn29CritWealth α β p))
+        (𝓝 (fn29Const α p * fn29FullIncome β p (fn29CritWealth α β p))) :=
+      hright.tendsto.mono_left nhdsWithin_le_nhds
+    rw [heq'] at hc
+    refine hc.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with w hwm
+    rw [fn29Indirect, ite_eq_right (not_le.mpr hwm)]
+  have hlim : Tendsto (fn29Indirect α β p) (𝓝 (fn29CritWealth α β p))
+      (𝓝 (fn29CritUtil α β p)) := by
+    rw [← nhdsLE_sup_nhdsGT (fn29CritWealth α β p), tendsto_sup]
+    exact ⟨h1, h2⟩
+  rwa [ContinuousAt, hval]
+
+/-- `C¹` gluing of the closed-form indirect utility in wealth at the critical wealth. -/
+theorem fn29Indirect_hasDerivAt_critWealth {α β : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
+    (hβ : 0 < β) {p : Fin 3 → ℝ} (hp : StrictlyPositive p) :
+    HasDerivAt (fn29Indirect α β p) (fn29Const α p) (fn29CritWealth α β p) := by
+  have h1 : 0 < 1 - α := by linarith
+  have h2 : 0 < 1 + α := by linarith
+  have hw := fn29CritWealth_pos hα0 hα1 hβ hp
+  have hp1 := hp 1
+  have hp2 := hp 2
+  have heq := fn29IndirectCorner_critWealth hα0 hα1 hβ hp
+  have heq' := fn29IndirectInterior_critWealth hα0 hα1 hβ hp
+  have hval : fn29Indirect α β p (fn29CritWealth α β p) = fn29CritUtil α β p := by
+    rw [fn29Indirect, ite_eq_left le_rfl, heq]
+  have hcorner_val : (2 * α ^ α * β ^ (1 - α) * (1 - α) ^ ((1 - α) / 2) /
+      (1 + α) ^ ((1 + α) / 2)) * (fn29CritWealth α β p) ^ ((1 + α) / 2) /
+        (p 0 ^ α * p 1 ^ ((1 - α) / 2)) = fn29CritUtil α β p :=
+    fn29IndirectCorner_critWealth hα0 hα1 hβ hp
+  have hratio : fn29FullIncome β p (fn29CritWealth α β p) / fn29CritWealth α β p =
+      2 / (1 + α) := by
+    have hW : fn29FullIncome β p (fn29CritWealth α β p) =
+        2 * β ^ 2 * p 2 ^ 2 / ((1 - α) * p 1) := by
+      unfold fn29FullIncome fn29CritWealth
+      field_simp [h1.ne', hp1.ne']
+      ring
+    rw [hW, fn29CritWealth]
+    field_simp [h1.ne', h2.ne', hp1.ne', hp2.ne']
+  have hdeq : (2 * α ^ α * β ^ (1 - α) * (1 - α) ^ ((1 - α) / 2) /
+      (1 + α) ^ ((1 + α) / 2)) * ((1 + α) / 2 * (fn29CritWealth α β p) ^ ((1 + α) / 2 - 1)) /
+        (p 0 ^ α * p 1 ^ ((1 - α) / 2)) = fn29Const α p := by
+    rw [Real.rpow_sub hw, Real.rpow_one]
+    have hstep : (2 * α ^ α * β ^ (1 - α) * (1 - α) ^ ((1 - α) / 2) /
+        (1 + α) ^ ((1 + α) / 2)) * ((1 + α) / 2 *
+          ((fn29CritWealth α β p) ^ ((1 + α) / 2) / fn29CritWealth α β p)) /
+            (p 0 ^ α * p 1 ^ ((1 - α) / 2)) =
+        fn29CritUtil α β p * ((1 + α) / 2) / fn29CritWealth α β p := by
+      rw [← hcorner_val]
+      ring
+    have hstep2 : fn29CritUtil α β p * ((1 + α) / 2) / fn29CritWealth α β p =
+        fn29Const α p * (fn29FullIncome β p (fn29CritWealth α β p) /
+          fn29CritWealth α β p) * ((1 + α) / 2) := by
+      rw [← heq']
+      ring
+    rw [hstep, hstep2, hratio]
+    field_simp
+  have hleft : HasDerivAt (fn29IndirectCorner α β p) (fn29Const α p) (fn29CritWealth α β p) := by
+    have hderiv := ((Real.hasDerivAt_rpow_const (x := fn29CritWealth α β p) (p := (1 + α) / 2)
+      (Or.inl hw.ne')).const_mul (2 * α ^ α * β ^ (1 - α) * (1 - α) ^ ((1 - α) / 2) /
+        (1 + α) ^ ((1 + α) / 2))).div_const (p 0 ^ α * p 1 ^ ((1 - α) / 2))
+    have hfun : fn29IndirectCorner α β p =
+        fun w => (2 * α ^ α * β ^ (1 - α) * (1 - α) ^ ((1 - α) / 2) /
+          (1 + α) ^ ((1 + α) / 2)) * w ^ ((1 + α) / 2) /
+            (p 0 ^ α * p 1 ^ ((1 - α) / 2)) := rfl
+    rw [hfun, ← hdeq]
+    exact hderiv
+  have hright : HasDerivAt (fun w => fn29Const α p * fn29FullIncome β p w)
+      (fn29Const α p) (fn29CritWealth α β p) := by
+    have hderiv := ((hasDerivAt_id' (fn29CritWealth α β p)).add_const
+      (β ^ 2 * p 2 ^ 2 / p 1)).const_mul (fn29Const α p)
+    simpa [fn29FullIncome] using hderiv
+  rw [hasDerivAt_iff_tendsto_slope_left_right]
+  constructor
+  · refine Tendsto.congr' ?_ ((hasDerivAt_iff_tendsto_slope.mp hleft).mono_left
+      (nhdsLT_le_nhdsNE (fn29CritWealth α β p)))
+    filter_upwards [self_mem_nhdsWithin] with w hwm
+    rw [slope_def_field, slope_def_field, hval, fn29Indirect, ite_eq_left hwm.le, heq]
+  · refine Tendsto.congr' ?_ ((hasDerivAt_iff_tendsto_slope.mp hright).mono_left
+      (nhdsGT_le_nhdsNE (fn29CritWealth α β p)))
+    filter_upwards [self_mem_nhdsWithin] with w hwm
+    rw [slope_def_field, slope_def_field, hval, fn29Indirect, ite_eq_right (not_le.mpr hwm), heq']
+
+/-! ## The explicit rational witness and equal-revenue taxes -/
+
+end MWG.ClassicalDemand
+
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+
+/-! Equal-revenue tax misranking for MWG Footnote 29. -/
+
+namespace MWG.ClassicalDemand
+
+open MWG.ConsumerChoice Kreps.PreferenceProperties Filter Topology Asymptotics MeasureTheory
+
+/-! ## The rational witness and its elementary arithmetic -/
+
+/-- Exponent `α = 1/10`. -/
+noncomputable def fn29α : ℝ := 1 / 10
+
+/-- Parameter `β = 1`. -/
+noncomputable def fn29β : ℝ := 1
+
+/-- Base prices `p⁰ = (1, 1, 1)`. -/
+noncomputable def fn29p0 : Fin 3 → ℝ := ![1, 1, 1]
+
+/-- Initial wealth `w = 15/4` (full income `W = w + 1 = 19/4`). -/
+noncomputable def fn29w : ℝ := 15 / 4
+
+/-- Price path for tax 1 on good 1: `p¹(t) = (1 + t, 1, 1)`. -/
+noncomputable def fn29p1 (t : ℝ) : Fin 3 → ℝ := priceLine fn29p0 0 (1 + t)
+
+/-- Price path for tax 2 on good 2: `p²(s) = (1, 1 + s, 1)`. -/
+noncomputable def fn29p2 (s : ℝ) : Fin 3 → ℝ := priceLine fn29p0 1 (1 + s)
+
+/-- Equal-revenue tax rate on good 1 for revenue `T`. -/
+noncomputable def fn29τ1 (T : ℝ) : ℝ := 40 * T / (19 - 40 * T)
+
+/-- Equal-revenue tax rate on good 2 (small-tax branch) for revenue `T`. -/
+noncomputable def fn29τ2 (T : ℝ) : ℝ := 2 * T / (1 - 2 * T + Real.sqrt (1 - 4 * T))
+
+theorem fn29α_pos : 0 < fn29α := by norm_num [fn29α]
+theorem fn29α_lt : fn29α < 1 := by norm_num [fn29α]
+theorem fn29β_pos : 0 < fn29β := by norm_num [fn29β]
+theorem fn29w_pos : 0 < fn29w := by norm_num [fn29w]
+
+theorem fn29p0_one : fn29p0 1 = 1 := by simp [fn29p0]
+theorem fn29p0_two : fn29p0 2 = 1 := by simp [fn29p0]
+
+theorem fn29p0_pos : StrictlyPositive fn29p0 := by
+  intro l
+  fin_cases l <;> norm_num [fn29p0]
+
+theorem fn29p1_pos {t : ℝ} (ht : 0 ≤ t) : StrictlyPositive (fn29p1 t) := by
+  intro l
+  fin_cases l <;> simp [fn29p1, fn29p0, priceLine]
+  linarith
+
+theorem fn29p2_pos {s : ℝ} (hs : 0 ≤ s) : StrictlyPositive (fn29p2 s) := by
+  intro l
+  fin_cases l <;> simp [fn29p2, fn29p0, priceLine]
+  linarith
+
+theorem fn29_fullIncome_p0 : fn29FullIncome fn29β fn29p0 fn29w = 19 / 4 := by
+  norm_num [fn29FullIncome, fn29β, fn29p0, fn29w]
+
+theorem fn29_critWealth_p0 : fn29CritWealth fn29α fn29β fn29p0 = 11 / 9 := by
+  norm_num [fn29CritWealth, fn29α, fn29β, fn29p0]
+
+theorem fn29_w_gt_crit : fn29CritWealth fn29α fn29β fn29p0 < fn29w := by
+  rw [fn29_critWealth_p0, fn29w]
+  norm_num
+
+/-- For `0 < T ≤ 1/8`, the tax rate on good 1 is positive. -/
+theorem fn29τ1_pos {T : ℝ} (hT : 0 < T) (hT' : T ≤ 1 / 8) : 0 < fn29τ1 T := by
+  unfold fn29τ1
+  exact div_pos (by linarith) (by linarith)
+
+/-- For `0 < T ≤ 1/8`, the tax rate on good 1 is at most `1`. -/
+theorem fn29τ1_le {T : ℝ} (hT : 0 < T) (hT' : T ≤ 1 / 8) : fn29τ1 T ≤ 1 := by
+  unfold fn29τ1
+  rw [div_le_iff₀ (by linarith : (0 : ℝ) < 19 - 40 * T)]
+  linarith
+
+/-- For `0 < T ≤ 1/8`, the tax rate on good 2 is positive. -/
+theorem fn29τ2_pos {T : ℝ} (hT : 0 < T) (hT' : T ≤ 1 / 8) : 0 < fn29τ2 T := by
+  unfold fn29τ2
+  have hs : 0 ≤ Real.sqrt (1 - 4 * T) := Real.sqrt_nonneg _
+  exact div_pos (by linarith) (by linarith)
+
+/-- For `0 < T ≤ 1/8`, the tax rate on good 2 is at most `1/3`. -/
+theorem fn29τ2_le {T : ℝ} (hT : 0 < T) (hT' : T ≤ 1 / 8) : fn29τ2 T ≤ 1 / 3 := by
+  unfold fn29τ2
+  have hs : 0 ≤ Real.sqrt (1 - 4 * T) := Real.sqrt_nonneg _
+  rw [div_le_iff₀ (by linarith : (0 : ℝ) < 1 - 2 * T + Real.sqrt (1 - 4 * T))]
+  linarith
+
+/-- Rationalized form of `fn29τ2`. -/
+theorem fn29τ2_rationalized {T : ℝ} (hT : T ≠ 0) (hT' : T ≤ 1 / 4) :
+    fn29τ2 T = (1 - 2 * T - Real.sqrt (1 - 4 * T)) / (2 * T) := by
+  have hnn : 0 ≤ 1 - 4 * T := by linarith
+  have hs : Real.sqrt (1 - 4 * T) ^ 2 = 1 - 4 * T := Real.sq_sqrt hnn
+  have hden : 1 - 2 * T + Real.sqrt (1 - 4 * T) ≠ 0 := by
+    intro h
+    have h' : Real.sqrt (1 - 4 * T) = 2 * T - 1 := by linarith
+    nlinarith [Real.sqrt_nonneg (1 - 4 * T)]
+  unfold fn29τ2
+  rw [div_eq_div_iff hden (mul_ne_zero (by norm_num : (2 : ℝ) ≠ 0) hT)]
+  nlinarith [hs]
+
+/-- `1 + τ₁(T) = 19/(19 - 40T)`. -/
+theorem fn29_one_add_τ1 {T : ℝ} (hT' : T ≤ 1 / 8) :
+    1 + fn29τ1 T = 19 / (19 - 40 * T) := by
+  have hd : (19 - 40 * T) ≠ 0 := by linarith
+  unfold fn29τ1
+  field_simp [hd]
+  ring
+
+/-- `1/(1 + τ₂(T)) = (1 + √(1 - 4T))/2`. -/
+theorem fn29_one_add_τ2_inv {T : ℝ} (hT : 0 < T) (hT' : T ≤ 1 / 8) :
+    1 / (1 + fn29τ2 T) = (1 + Real.sqrt (1 - 4 * T)) / 2 := by
+  have hs : Real.sqrt (1 - 4 * T) ^ 2 = 1 - 4 * T := Real.sq_sqrt (by linarith)
+  have hS : 0 ≤ Real.sqrt (1 - 4 * T) := Real.sqrt_nonneg _
+  have hden : 0 < 1 - 2 * T + Real.sqrt (1 - 4 * T) := by linarith
+  have hnum : 0 < 1 + Real.sqrt (1 - 4 * T) := by linarith
+  have hstep : 1 + fn29τ2 T =
+      (1 + Real.sqrt (1 - 4 * T)) / (1 - 2 * T + Real.sqrt (1 - 4 * T)) := by
+    unfold fn29τ2
+    calc
+      1 + 2 * T / (1 - 2 * T + Real.sqrt (1 - 4 * T)) =
+          (1 - 2 * T + Real.sqrt (1 - 4 * T)) /
+              (1 - 2 * T + Real.sqrt (1 - 4 * T)) +
+            2 * T / (1 - 2 * T + Real.sqrt (1 - 4 * T)) := by
+        rw [div_self hden.ne']
+      _ = ((1 - 2 * T + Real.sqrt (1 - 4 * T)) + 2 * T) /
+            (1 - 2 * T + Real.sqrt (1 - 4 * T)) := by
+        rw [← add_div]
+      _ = (1 + Real.sqrt (1 - 4 * T)) /
+            (1 - 2 * T + Real.sqrt (1 - 4 * T)) := by
+        congr 1
+        ring
+  rw [hstep, one_div_div, div_eq_iff hnum.ne']
+  nlinarith [hs]
+
+/-! ## The two interior-regime checks along the price paths -/
+
+/-- Interior-regime check along tax 1's price path. -/
+theorem fn29_crit_p1 (t : ℝ) : fn29CritWealth fn29α fn29β (fn29p1 t) = 11 / 9 := by
+  norm_num [fn29CritWealth, fn29α, fn29β, fn29p1, fn29p0, priceLine]
+
+/-- Critical wealth along tax 2's price path. -/
+theorem fn29_crit_p2_eq (s : ℝ) :
+    fn29CritWealth fn29α fn29β (fn29p2 s) = (11 / 9) * (1 / (1 + s)) := by
+  norm_num [fn29CritWealth, fn29α, fn29β, fn29p2, fn29p0, priceLine]
+
+/-- Interior-regime check along tax 2's price path for `0 < T ≤ 1/8`. -/
+theorem fn29_crit_p2 {T : ℝ} (hT : 0 < T) (hT' : T ≤ 1 / 8) :
+    fn29CritWealth fn29α fn29β (fn29p2 (fn29τ2 T)) < fn29w := by
+  have hτ0 := fn29τ2_pos hT hT'
+  have hx : (0 : ℝ) < 1 + fn29τ2 T := by linarith
+  rw [fn29_crit_p2_eq (fn29τ2 T), fn29w]
+  have hle : 1 / (1 + fn29τ2 T) ≤ 1 := by
+    rw [div_le_iff₀ hx]
+    linarith
+  linarith
+
+/-- Along tax 1's line, the demand for good 1 is `19/(40 s)`. -/
+theorem fn29_demand1_line {s : ℝ} (hs : 0 < s) :
+    fn29Demand fn29α fn29β (priceLine fn29p0 0 s) fn29w 0 = 19 / (40 * s) := by
+  have hcrit : fn29CritWealth fn29α fn29β (priceLine fn29p0 0 s) = 11 / 9 := by
+    norm_num [fn29CritWealth, fn29α, fn29β, fn29p0, priceLine]
+  have hc : fn29CritWealth fn29α fn29β (priceLine fn29p0 0 s) ≤ fn29w := by
+    rw [hcrit, fn29w]
+    norm_num
+  have hW : fn29FullIncome fn29β (priceLine fn29p0 0 s) fn29w = 19 / 4 := by
+    norm_num [fn29FullIncome, fn29β, fn29p0, priceLine, fn29w]
+  rw [fn29Demand_interior fn29α_pos fn29α_lt fn29β_pos (priceLine_pos fn29p0_pos 0 hs) hc, hW]
+  have h0 : (priceLine fn29p0 0 s) 0 = s := by simp [priceLine]
+  rw [h0]
+  simp only [fn29_vec3_zero, fn29α]
+  field_simp
+  ring
+
+/-- Along tax 2's line, the demand for good 2 is `1/s²`. -/
+theorem fn29_demand2_line {s : ℝ} (hs1 : 1 ≤ s) :
+    fn29Demand fn29α fn29β (priceLine fn29p0 1 s) fn29w 1 = 1 / s ^ 2 := by
+  have hs : (0 : ℝ) < s := by linarith
+  have hcrit : fn29CritWealth fn29α fn29β (priceLine fn29p0 1 s) = (11 / 9) * (1 / s) := by
+    norm_num [fn29CritWealth, fn29α, fn29β, fn29p0, priceLine]
+  have hc : fn29CritWealth fn29α fn29β (priceLine fn29p0 1 s) ≤ fn29w := by
+    rw [hcrit, fn29w]
+    have hle : 1 / s ≤ 1 := by
+      rw [div_le_iff₀ hs]
+      linarith
+    linarith
+  rw [fn29Demand_interior fn29α_pos fn29α_lt fn29β_pos (priceLine_pos fn29p0_pos 1 hs) hc]
+  have h1 : (priceLine fn29p0 1 s) 1 = s := by simp [priceLine]
+  have h2 : (priceLine fn29p0 1 s) 2 = 1 := by simp [fn29p0, priceLine]
+  have hb : fn29β = 1 := rfl
+  simp only [fn29_vec3_one]
+  rw [h1, h2, hb]
+  norm_num
+
+/-- The demand vector along tax 1's price path. -/
+theorem fn29_demand1 {t : ℝ} (ht : 0 ≤ t) :
+    fn29Demand fn29α fn29β (fn29p1 t) fn29w = ![19 / (40 * (1 + t)), 1, 91 / 40] := by
+  have hc : fn29CritWealth fn29α fn29β (fn29p1 t) ≤ fn29w := by
+    rw [fn29_crit_p1 t, fn29w]
+    norm_num
+  have hW : fn29FullIncome fn29β (fn29p1 t) fn29w = 19 / 4 := by
+    norm_num [fn29FullIncome, fn29β, fn29p1, fn29p0, priceLine, fn29w]
+  rw [fn29Demand_interior fn29α_pos fn29α_lt fn29β_pos (fn29p1_pos ht) hc, hW]
+  simp only [fn29α, fn29β, fn29p1, fn29p0, priceLine]
+  funext l
+  fin_cases l
+  · simp
+    field_simp
+    ring_nf
+  · simp
+  · simp [fn29_vec3_two]
+    norm_num
+
+/-- Demand on good 1 along tax 1's price path. -/
+theorem fn29_demand1_zero {t : ℝ} (ht : 0 ≤ t) :
+    fn29Demand fn29α fn29β (fn29p1 t) fn29w 0 = 19 / (40 * (1 + t)) :=
+  fn29_demand1_line (s := 1 + t) (by linarith)
+
+/-- Demand on good 2 along tax 2's price path. -/
+theorem fn29_demand2_one {T : ℝ} (hT : 0 < T) (hT' : T ≤ 1 / 8) :
+    fn29Demand fn29α fn29β (fn29p2 (fn29τ2 T)) fn29w 1 = 1 / (1 + fn29τ2 T) ^ 2 :=
+  fn29_demand2_line (s := 1 + fn29τ2 T) (by have := fn29τ2_pos hT hT'; linarith)
+
+/-- Equal-revenue identity for tax 1: `τ₁(T) x₁(p¹(τ₁(T)), w) = T`. -/
+theorem fn29_revenue1 {T : ℝ} (hT : 0 < T) (hT' : T ≤ 1 / 8) :
+    fn29τ1 T * fn29Demand fn29α fn29β (fn29p1 (fn29τ1 T)) fn29w 0 = T := by
+  have hτ := fn29τ1_pos hT hT'
+  rw [fn29_demand1_zero hτ.le, fn29_one_add_τ1 hT']
+  have hd : (19 - 40 * T) ≠ 0 := by linarith
+  unfold fn29τ1
+  field_simp [hd]
+
+/-- Equal-revenue identity for tax 2: `τ₂(T) x₂(p²(τ₂(T)), w) = T`. -/
+theorem fn29_revenue2 {T : ℝ} (hT : 0 < T) (hT' : T ≤ 1 / 8) :
+    fn29τ2 T * fn29Demand fn29α fn29β (fn29p2 (fn29τ2 T)) fn29w 1 = T := by
+  have hs : Real.sqrt (1 - 4 * T) ^ 2 = 1 - 4 * T := Real.sq_sqrt (by linarith)
+  have hinv := fn29_one_add_τ2_inv hT hT'
+  have hden : (0 : ℝ) < 1 - 2 * T + Real.sqrt (1 - 4 * T) := by
+    have hS : 0 ≤ Real.sqrt (1 - 4 * T) := Real.sqrt_nonneg _
+    linarith
+  rw [fn29_demand2_one hT hT']
+  have hnum : 1 + Real.sqrt (1 - 4 * T) ≠ 0 := by
+    have hS : 0 ≤ Real.sqrt (1 - 4 * T) := Real.sqrt_nonneg _
+    linarith
+  have hkey : fn29τ2 T * (1 / (1 + fn29τ2 T)) ^ 2 = T := by
+    have hstep := fn29_one_add_τ2_inv hT hT'
+    have hsquare : (1 + Real.sqrt (1 - 4 * T)) ^ 2 =
+        2 * (1 - 2 * T + Real.sqrt (1 - 4 * T)) := by
+      calc
+        (1 + Real.sqrt (1 - 4 * T)) ^ 2 =
+            1 + 2 * Real.sqrt (1 - 4 * T) + Real.sqrt (1 - 4 * T) ^ 2 := by ring
+        _ = 1 + 2 * Real.sqrt (1 - 4 * T) + (1 - 4 * T) := by rw [hs]
+        _ = 2 * (1 - 2 * T + Real.sqrt (1 - 4 * T)) := by ring
+    have hrecip : 1 / (1 + fn29τ2 T) =
+        (1 - 2 * T + Real.sqrt (1 - 4 * T)) / (1 + Real.sqrt (1 - 4 * T)) := by
+      rw [hstep]
+      field_simp [hnum, hden.ne']
+      simpa only [mul_comm T 2] using hsquare
+    calc
+      fn29τ2 T * (1 / (1 + fn29τ2 T)) ^ 2 =
+          (2 * T / (1 - 2 * T + Real.sqrt (1 - 4 * T))) *
+            ((1 - 2 * T + Real.sqrt (1 - 4 * T)) /
+              (1 + Real.sqrt (1 - 4 * T))) ^ 2 := by
+        rw [hrecip, fn29τ2]
+      _ = 2 * T * (1 - 2 * T + Real.sqrt (1 - 4 * T)) /
+          (1 + Real.sqrt (1 - 4 * T)) ^ 2 := by
+        field_simp [hnum, hden.ne']
+      _ = T := by
+        rw [hsquare]
+        rw [mul_div_mul_right (2 * T) 2 hden.ne']
+        norm_num
+  have hsq : (1 / (1 + fn29τ2 T)) ^ 2 = 1 / (1 + fn29τ2 T) ^ 2 := by
+    rw [div_pow, one_pow]
+  rw [← hsq]
+  exact hkey
+
+/-! ## Closed forms of the three deadweight losses in the tax rate -/
+
+/-- `DWL₁^{EV}(t) = -t x₁(p¹, w) - EV(p⁰, p¹, w)`. -/
+noncomputable def fn29DwlEV1 (t : ℝ) : ℝ :=
+  19 / 4 * (1 - t / (10 * (1 + t)) - (1 + t) ^ (-(1 / 10 : ℝ)))
+
+/-- `DWL₁^{CV}(t) = -CV(p⁰, p¹, w) - t h₁(p¹, u⁰)`. -/
+noncomputable def fn29DwlCV1 (t : ℝ) : ℝ :=
+  19 / 4 * ((1 + t) ^ (1 / 10 : ℝ) - 1) - 19 * t / 40 * (1 + t) ^ (-(9 / 10 : ℝ))
+
+/-- `DWL₁^{AV}(t) = -AV(p⁰, p¹, w) - t x₁(p¹, w)`. -/
+noncomputable def fn29DwlAV1 (t : ℝ) : ℝ :=
+  19 / 40 * Real.log (1 + t) - 19 * t / (40 * (1 + t))
+
+/-- `DWL₂^{EV}(s) = -s x₂(p², w) - EV(p⁰, p², w)`. -/
+noncomputable def fn29DwlEV2 (s : ℝ) : ℝ := (s / (1 + s)) ^ 2
+
+/-- `DWL₂^{CV}(s) = -CV(p⁰, p², w) - s h₂(p², u⁰)`. -/
+noncomputable def fn29DwlCV2 (s : ℝ) : ℝ := (s / (1 + s)) ^ 2
+
+/-- `DWL₂^{AV}(s) = -AV(p⁰, p², w) - s x₂(p², w)`. -/
+noncomputable def fn29DwlAV2 (s : ℝ) : ℝ := (s / (1 + s)) ^ 2
+
+/-! ## The closed-form indirect utility and expenditure along the two price paths -/
+
+/-- Self-expenditure at `p⁰` is `w` (equation (3.E.1)). -/
+theorem fn29_exp_self_p0 :
+    expenditure (fn29Utility fn29α fn29β) fn29p0
+      (indirectUtility (fn29Utility fn29α fn29β) fn29p0 fn29w) = fn29w :=
+  equation_3_E_1_left (representsOn_utilityPref _ _)
+    (fn29Utility_continuousOn fn29α_pos.le fn29α_lt.le)
+    (fn29Utility_lns fn29α_pos fn29α_lt fn29β_pos) fn29p0_pos fn29w_pos.le
+
+/-- The interior constant along tax 1's price path. -/
+theorem fn29_const_p1 {t : ℝ} (ht : 0 ≤ t) :
+    fn29Const fn29α (fn29p1 t) = fn29Const fn29α fn29p0 * (1 + t) ^ (-(1 / 10 : ℝ)) := by
+  have hx : (0 : ℝ) < 1 + t := by linarith
+  have hp0 : fn29p1 t 0 = 1 + t := by simp [fn29p1, priceLine]
+  have hp2 : fn29p1 t 2 = 1 := by simp [fn29p1, fn29p0, priceLine]
+  have hq0 : fn29p0 0 = 1 := by simp [fn29p0]
+  have hq2 : fn29p0 2 = 1 := fn29p0_two
+  unfold fn29Const
+  unfold fn29α
+  rw [hp0, hp2, hq0, hq2]
+  rw [Real.div_rpow (by norm_num : (0 : ℝ) ≤ 1 / 10) (by linarith : (0 : ℝ) ≤ 1 + t),
+    Real.rpow_neg hx.le]
+  simp only [div_one]
+  ring
+
+/-- Indirect utility at `p⁰` (interior regime). -/
+theorem fn29_indirect_p0 :
+    fn29Indirect fn29α fn29β fn29p0 fn29w = fn29Const fn29α fn29p0 * (19 / 4) := by
+  rw [fn29Indirect, ite_eq_right (not_le.mpr fn29_w_gt_crit), fn29_fullIncome_p0]
+
+/-- Indirect utility along tax 1's price path. -/
+theorem fn29_indirect_p1 {t : ℝ} (ht : 0 ≤ t) :
+    fn29Indirect fn29α fn29β (fn29p1 t) fn29w =
+      fn29Const fn29α fn29p0 * (19 / 4) * (1 + t) ^ (-(1 / 10 : ℝ)) := by
+  have hc : ¬ fn29w ≤ fn29CritWealth fn29α fn29β (fn29p1 t) := by
+    rw [fn29_crit_p1 t, fn29w]
+    norm_num
+  have hW : fn29FullIncome fn29β (fn29p1 t) fn29w = 19 / 4 := by
+    norm_num [fn29FullIncome, fn29β, fn29p1, fn29p0, priceLine, fn29w]
+  rw [fn29Indirect, ite_eq_right hc, fn29_const_p1 ht, hW]
+  ring
+
+/-- Indirect utility along tax 2's price path. -/
+theorem fn29_indirect_p2 {T : ℝ} (hT : 0 < T) (hT' : T ≤ 1 / 8) :
+    fn29Indirect fn29α fn29β (fn29p2 (fn29τ2 T)) fn29w =
+      fn29Const fn29α fn29p0 * (fn29w + 1 / (1 + fn29τ2 T)) := by
+  have hc : ¬ fn29w ≤ fn29CritWealth fn29α fn29β (fn29p2 (fn29τ2 T)) :=
+    not_le.mpr (fn29_crit_p2 hT hT')
+  have hC : fn29Const fn29α (fn29p2 (fn29τ2 T)) = fn29Const fn29α fn29p0 := by
+    norm_num [fn29Const, fn29α, fn29p2, fn29p0, priceLine]
+  have hF : fn29FullIncome fn29β (fn29p2 (fn29τ2 T)) fn29w = fn29w + 1 / (1 + fn29τ2 T) := by
+    have hp1 : (fn29p2 (fn29τ2 T)) 1 = 1 + fn29τ2 T := by simp [fn29p2, priceLine]
+    have hp2 : (fn29p2 (fn29τ2 T)) 2 = 1 := by simp [fn29p2, fn29p0, priceLine]
+    have hb : fn29β = 1 := rfl
+    unfold fn29FullIncome
+    rw [hp1, hp2, hb]
+    ring
+  rw [fn29Indirect, ite_eq_right hc, hC, hF]
+
+/-- Expenditure at `p⁰` for utility levels attained along tax 2's path. -/
+theorem fn29_exp_p0_of_p2 {T : ℝ} (hT : 0 < T) (hT' : T ≤ 1 / 8) :
+    expenditure (fn29Utility fn29α fn29β) fn29p0
+      (indirectUtility (fn29Utility fn29α fn29β) (fn29p2 (fn29τ2 T)) fn29w) =
+      fn29w - 1 + 1 / (1 + fn29τ2 T) := by
+  have hτ := fn29τ2_pos hT hT'
+  have hx : (0 : ℝ) < 1 + fn29τ2 T := by linarith
+  have hw0 : (0 : ℝ) < fn29w := fn29w_pos
+  have hC := fn29Const_pos fn29α_pos fn29α_lt fn29p0_pos
+  rw [fn29_indirectUtility_eq fn29α_pos fn29α_lt fn29β_pos (fn29p2_pos hτ.le) fn29w_pos.le,
+    fn29_indirect_p2 hT hT', fn29_expenditure_eq fn29α_pos fn29α_lt fn29β_pos fn29p0_pos]
+  have hpos : (0 : ℝ) < fn29Const fn29α fn29p0 * (fn29w + 1 / (1 + fn29τ2 T)) := by positivity
+  have hcrit : fn29CritUtil fn29α fn29β fn29p0 <
+      fn29Const fn29α fn29p0 * (fn29w + 1 / (1 + fn29τ2 T)) := by
+    have hU : fn29CritUtil fn29α fn29β fn29p0 = (20 / 9) * fn29Const fn29α fn29p0 := by
+      norm_num [fn29CritUtil, fn29α, fn29β, fn29p0]
+    have hinv : (0 : ℝ) < 1 / (1 + fn29τ2 T) := by positivity
+    rw [hU, fn29w]
+    nlinarith [hC]
+  rw [fn29Exp, ite_eq_right (not_le.mpr hpos), ite_eq_right (not_le.mpr hcrit)]
+  have hp1 : fn29p0 1 = 1 := fn29p0_one
+  have hp2 : fn29p0 2 = 1 := fn29p0_two
+  have hb : fn29β = 1 := rfl
+  rw [hp1, hp2, hb, fn29w]
+  field_simp
+  ring
+
+/-- Expenditure at `p⁰` for utility levels attained along tax 1's path. -/
+theorem fn29_exp_p0_of_p1 {t : ℝ} (ht : 0 ≤ t) (ht1 : t ≤ 1) :
+    expenditure (fn29Utility fn29α fn29β) fn29p0
+      (indirectUtility (fn29Utility fn29α fn29β) (fn29p1 t) fn29w) =
+      19 / 4 * (1 + t) ^ (-(1 / 10 : ℝ)) - 1 := by
+  have hx : (0 : ℝ) < 1 + t := by linarith
+  have hpow_pos : (0 : ℝ) < (1 + t) ^ (-(1 / 10 : ℝ)) := Real.rpow_pos_of_pos hx _
+  have hC := fn29Const_pos fn29α_pos fn29α_lt fn29p0_pos
+  rw [fn29_indirectUtility_eq fn29α_pos fn29α_lt fn29β_pos (fn29p1_pos ht) fn29w_pos.le,
+    fn29_indirect_p1 ht, fn29_expenditure_eq fn29α_pos fn29α_lt fn29β_pos fn29p0_pos]
+  have hpos : (0 : ℝ) < fn29Const fn29α fn29p0 * (19 / 4) * (1 + t) ^ (-(1 / 10 : ℝ)) := by
+    positivity
+  have hcrit : fn29CritUtil fn29α fn29β fn29p0 <
+      fn29Const fn29α fn29p0 * (19 / 4) * (1 + t) ^ (-(1 / 10 : ℝ)) := by
+    have hU : fn29CritUtil fn29α fn29β fn29p0 = (20 / 9) * fn29Const fn29α fn29p0 := by
+      norm_num [fn29CritUtil, fn29α, fn29β, fn29p0]
+    have hge : (1 / 2 : ℝ) ≤ (1 + t) ^ (-(1 / 10 : ℝ)) := by
+      have hA : (1 + t) ^ (1 / 10 : ℝ) ≤ 2 := by
+        have h1 : (1 + t) ^ (1 / 10 : ℝ) ≤ (2 : ℝ) ^ (1 / 10 : ℝ) :=
+          Real.rpow_le_rpow (by linarith : (0 : ℝ) ≤ 1 + t) (by linarith) (by norm_num)
+        have h2 : (2 : ℝ) ^ (1 / 10 : ℝ) ≤ (2 : ℝ) ^ (1 : ℝ) :=
+          Real.rpow_le_rpow_of_exponent_le (by norm_num) (by norm_num)
+        rw [Real.rpow_one] at h2
+        linarith
+      have hApos : (0 : ℝ) < (1 + t) ^ (1 / 10 : ℝ) := Real.rpow_pos_of_pos hx _
+      rw [Real.rpow_neg hx.le, inv_eq_one_div, le_div_iff₀ hApos]
+      linarith
+    rw [hU]
+    have hmul := mul_le_mul_of_nonneg_left hge
+      (show (0 : ℝ) ≤ fn29Const fn29α fn29p0 * (19 / 4) by positivity)
+    nlinarith [hmul, hC]
+  rw [fn29Exp, ite_eq_right (not_le.mpr hpos), ite_eq_right (not_le.mpr hcrit)]
+  have hp1 : fn29p0 1 = 1 := fn29p0_one
+  have hp2 : fn29p0 2 = 1 := fn29p0_two
+  have hb : fn29β = 1 := rfl
+  rw [hp1, hp2, hb]
+  field_simp
+
+/-- Expenditure at `p¹(t)` for `u⁰ = v(p⁰, w)`. -/
+theorem fn29_exp_p1_u0 {t : ℝ} (ht : 0 ≤ t) :
+    expenditure (fn29Utility fn29α fn29β) (fn29p1 t)
+      (indirectUtility (fn29Utility fn29α fn29β) fn29p0 fn29w) =
+      19 / 4 * (1 + t) ^ (1 / 10 : ℝ) - 1 := by
+  have hx : (0 : ℝ) < 1 + t := by linarith
+  have hC := fn29Const_pos fn29α_pos fn29α_lt fn29p0_pos
+  have hp1' : fn29p1 t 1 = 1 := by simp [fn29p1, fn29p0, priceLine]
+  have hp2' : fn29p1 t 2 = 1 := by simp [fn29p1, fn29p0, priceLine]
+  rw [fn29_indirectUtility_eq fn29α_pos fn29α_lt fn29β_pos fn29p0_pos fn29w_pos.le,
+    fn29_indirect_p0, fn29_expenditure_eq fn29α_pos fn29α_lt fn29β_pos (fn29p1_pos ht)]
+  have hCne : fn29Const fn29α fn29p0 ≠ 0 := hC.ne'
+  have hpos : (0 : ℝ) < fn29Const fn29α fn29p0 * (19 / 4) := by positivity
+  have hcrit : fn29CritUtil fn29α fn29β (fn29p1 t) <
+      fn29Const fn29α fn29p0 * (19 / 4) := by
+    have hbase : fn29CritUtil fn29α fn29β (fn29p1 t) =
+        (20 / 9) * fn29Const fn29α (fn29p1 t) := by
+      norm_num [fn29CritUtil, fn29α, fn29β, fn29p1, fn29p0, priceLine]
+    have hpow_le : (1 + t) ^ (-(1 / 10 : ℝ)) ≤ 1 := by
+      have h1 : (1 : ℝ) ≤ (1 + t) ^ (1 / 10 : ℝ) := by
+        simpa using Real.rpow_le_rpow (by norm_num : (0 : ℝ) ≤ 1)
+          (by linarith : (1 : ℝ) ≤ 1 + t) (by norm_num : (0 : ℝ) ≤ 1 / 10)
+      rw [Real.rpow_neg hx.le, inv_eq_one_div, div_le_one (Real.rpow_pos_of_pos hx _)]
+      exact h1
+    rw [hbase, fn29_const_p1 ht]
+    have hmul := mul_le_mul_of_nonneg_left hpow_le
+      (show (0 : ℝ) ≤ (20 / 9) * fn29Const fn29α fn29p0 by positivity)
+    nlinarith [hmul, hC]
+  rw [fn29Exp, ite_eq_right (not_le.mpr hpos), ite_eq_right (not_le.mpr hcrit),
+    fn29_const_p1 ht]
+  have hb : fn29β = 1 := rfl
+  rw [hp1', hp2', hb]
+  have hinv : ((1 + t) ^ (-(1 / 10 : ℝ)))⁻¹ = (1 + t) ^ (1 / 10 : ℝ) := by
+    rw [Real.rpow_neg hx.le, inv_inv]
+  rw [← hinv]
+  field_simp
+
+/-- The `fn29Exp` form of the expenditure at `p¹(t)` for `u⁰ = v(p⁰, w)`. -/
+theorem fn29_exp_p1_u0_exp {t : ℝ} (ht : 0 ≤ t) :
+    fn29Exp fn29α fn29β (fn29p1 t)
+      (indirectUtility (fn29Utility fn29α fn29β) fn29p0 fn29w) =
+      19 / 4 * (1 + t) ^ (1 / 10 : ℝ) - 1 := by
+  rw [← fn29_expenditure_eq fn29α_pos fn29α_lt fn29β_pos (fn29p1_pos ht)]
+  exact fn29_exp_p1_u0 ht
+
+/-- Equation (3.I.5) for tax 1: `-t x₁(p¹, w) - EV(p⁰, p¹, w) = fn29DwlEV1 t`. -/
+theorem fn29_dwl_ev1_eq {t : ℝ} (ht : 0 ≤ t) (ht1 : t ≤ 1) :
+    -(t * fn29Demand fn29α fn29β (fn29p1 t) fn29w 0) -
+      equivalentVariation (fn29Utility fn29α fn29β) fn29p0 (fn29p1 t) fn29w =
+      fn29DwlEV1 t := by
+  rw [equivalentVariation, fn29_exp_p0_of_p1 ht ht1, fn29_exp_self_p0,
+    fn29_demand1_zero ht, fn29DwlEV1, fn29w]
+  have h10 : 10 + t * 10 ≠ 0 := by positivity
+  have h40 : 40 + t * 40 ≠ 0 := by positivity
+  field_simp [h10, h40]
+  ring
+
+/-- Hicksian demand on good 1 at `p¹(t)`, `u⁰`. -/
+theorem fn29_hicks1_zero {t : ℝ} (ht : 0 ≤ t) :
+    fn29Hicks fn29α fn29β (fn29p1 t)
+      (indirectUtility (fn29Utility fn29α fn29β) fn29p0 fn29w) 0 =
+      19 / 40 * (1 + t) ^ (-(9 / 10 : ℝ)) := by
+  have hx : (0 : ℝ) < 1 + t := by linarith
+  have hW' : fn29Exp fn29α fn29β (fn29p1 t)
+      (indirectUtility (fn29Utility fn29α fn29β) fn29p0 fn29w) =
+      19 / 4 * (1 + t) ^ (1 / 10 : ℝ) - 1 := fn29_exp_p1_u0_exp ht
+  have hle : fn29CritWealth fn29α fn29β (fn29p1 t) ≤
+      fn29Exp fn29α fn29β (fn29p1 t)
+        (indirectUtility (fn29Utility fn29α fn29β) fn29p0 fn29w) := by
+    rw [fn29_crit_p1 t, hW']
+    have h1 : (1 : ℝ) ≤ (1 + t) ^ (1 / 10 : ℝ) := by
+      simpa using Real.rpow_le_rpow (by norm_num : (0 : ℝ) ≤ 1)
+        (by linarith : (1 : ℝ) ≤ 1 + t) (by norm_num : (0 : ℝ) ≤ 1 / 10)
+    linarith
+  unfold fn29Hicks
+  rw [fn29Demand_interior fn29α_pos fn29α_lt fn29β_pos (fn29p1_pos ht) hle, hW']
+  have hfull : fn29FullIncome fn29β (fn29p1 t)
+      (19 / 4 * (1 + t) ^ (1 / 10 : ℝ) - 1) = 19 / 4 * (1 + t) ^ (1 / 10 : ℝ) := by
+    have h1 : fn29p1 t 1 = 1 := by simp [fn29p1, fn29p0, priceLine]
+    have h2 : fn29p1 t 2 = 1 := by simp [fn29p1, fn29p0, priceLine]
+    have hb : fn29β = 1 := rfl
+    unfold fn29FullIncome
+    rw [h1, h2, hb]
+    ring
+  rw [hfull]
+  have h0 : fn29p1 t 0 = 1 + t := by simp [fn29p1, priceLine]
+  rw [h0]
+  simp only [fn29_vec3_zero, fn29α]
+  have hpow : (1 + t) ^ (1 / 10 : ℝ) / (1 + t) = (1 + t) ^ (-(9 / 10 : ℝ)) := by
+    have hexp : -(9 / 10 : ℝ) = (1 / 10 : ℝ) - 1 := by norm_num
+    rw [hexp, Real.rpow_sub hx, Real.rpow_one]
+  calc (1 / 10 : ℝ) * (19 / 4 * (1 + t) ^ (1 / 10 : ℝ)) / (1 + t)
+      = 19 / 40 * ((1 + t) ^ (1 / 10 : ℝ) / (1 + t)) := by ring
+    _ = 19 / 40 * (1 + t) ^ (-(9 / 10 : ℝ)) := by rw [hpow]
+
+/-- Equation (3.I.6) for tax 1: `-CV(p⁰, p¹, w) - t h₁(p¹, u⁰) = fn29DwlCV1 t`. -/
+theorem fn29_dwl_cv1_eq {t : ℝ} (ht : 0 ≤ t) :
+    -compensatingVariation (fn29Utility fn29α fn29β) fn29p0 (fn29p1 t) fn29w -
+      t * hicksianOf (fn29Utility fn29α fn29β) (fn29Demand fn29α fn29β) (fn29p1 t)
+        (indirectUtility (fn29Utility fn29α fn29β) fn29p0 fn29w) 0 =
+      fn29DwlCV1 t := by
+  have hself : expenditure (fn29Utility fn29α fn29β) (fn29p1 t)
+      (indirectUtility (fn29Utility fn29α fn29β) (fn29p1 t) fn29w) = fn29w :=
+    equation_3_E_1_left (representsOn_utilityPref _ _)
+      (fn29Utility_continuousOn fn29α_pos.le fn29α_lt.le)
+      (fn29Utility_lns fn29α_pos fn29α_lt fn29β_pos) (fn29p1_pos ht) fn29w_pos.le
+  rw [compensatingVariation, hself, fn29_exp_p1_u0 ht,
+    fn29_hicksianOf_eq fn29α_pos fn29α_lt fn29β_pos (fn29p1_pos ht),
+    fn29_hicks1_zero ht, fn29DwlCV1, fn29w]
+  ring
+
+/-- Area variation along tax 1's price path: `AV = -19/40 log(1 + t)`. -/
+theorem fn29_av1_eq {t : ℝ} (ht : 0 ≤ t) :
+    areaVariation (fn29Demand fn29α fn29β) fn29p0 0 1 (1 + t) fn29w =
+      -19 / 40 * Real.log (1 + t) := by
+  have hx : (0 : ℝ) < 1 + t := by linarith
+  unfold areaVariation
+  have hcongr : ∀ s ∈ Set.uIcc (1 + t) 1,
+      fn29Demand fn29α fn29β (priceLine fn29p0 0 s) fn29w 0 = (19 / 40 : ℝ) * s⁻¹ := by
+    intro s hs
+    have hs0 : 0 < s := by
+      rcases le_total (1 + t) 1 with h | h
+      · rw [Set.uIcc_of_le h] at hs
+        linarith [hs.1]
+      · rw [Set.uIcc_of_ge h] at hs
+        linarith [hs.1]
+    rw [fn29_demand1_line hs0]
+    have hdiv : (19 : ℝ) / (40 * s) = (19 / 40) * s⁻¹ := by
+      rw [div_eq_mul_inv, div_eq_mul_inv, mul_inv, ← mul_assoc]
+    exact hdiv
+  rw [intervalIntegral.integral_congr hcongr, intervalIntegral.integral_const_mul]
+  have hinv := integral_inv_of_pos hx (by norm_num : (0 : ℝ) < 1)
+  rw [hinv, Real.log_div (by norm_num : (1 : ℝ) ≠ 0) hx.ne', Real.log_one]
+  ring
+
+/-- AV-based deadweight loss for tax 1. -/
+theorem fn29_dwl_av1_eq {t : ℝ} (ht : 0 ≤ t) :
+    -areaVariation (fn29Demand fn29α fn29β) fn29p0 0 1 (1 + t) fn29w -
+      t * fn29Demand fn29α fn29β (fn29p1 t) fn29w 0 = fn29DwlAV1 t := by
+  rw [fn29_av1_eq ht, fn29_demand1_zero ht, fn29DwlAV1]
+  ring
+
+/-- Equation (3.I.5) for tax 2: `-s x₂(p², w) - EV(p⁰, p², w) = fn29DwlEV2 s`. -/
+theorem fn29_dwl_ev2_eq {T : ℝ} (hT : 0 < T) (hT' : T ≤ 1 / 8) :
+    -(fn29τ2 T * fn29Demand fn29α fn29β (fn29p2 (fn29τ2 T)) fn29w 1) -
+      equivalentVariation (fn29Utility fn29α fn29β) fn29p0 (fn29p2 (fn29τ2 T)) fn29w =
+      fn29DwlEV2 (fn29τ2 T) := by
+  have hτ := fn29τ2_pos hT hT'
+  have hτ1 : (1 : ℝ) + fn29τ2 T ≠ 0 := by linarith
+  rw [equivalentVariation, fn29_exp_p0_of_p2 hT hT', fn29_exp_self_p0,
+    fn29_demand2_one hT hT', fn29DwlEV2]
+  field_simp [hτ1]
+  ring
+
+/-- Expenditure at `p²(s)` for `u⁰ = v(p⁰, w)`. -/
+theorem fn29_exp_p2_u0 {T : ℝ} (hT : 0 < T) (hT' : T ≤ 1 / 8) :
+    expenditure (fn29Utility fn29α fn29β) (fn29p2 (fn29τ2 T))
+      (indirectUtility (fn29Utility fn29α fn29β) fn29p0 fn29w) =
+      19 / 4 - 1 / (1 + fn29τ2 T) := by
+  have hτ := fn29τ2_pos hT hT'
+  have hx : (0 : ℝ) < 1 + fn29τ2 T := by linarith
+  have hC := fn29Const_pos fn29α_pos fn29α_lt fn29p0_pos
+  rw [fn29_indirectUtility_eq fn29α_pos fn29α_lt fn29β_pos fn29p0_pos fn29w_pos.le,
+    fn29_indirect_p0, fn29_expenditure_eq fn29α_pos fn29α_lt fn29β_pos (fn29p2_pos hτ.le)]
+  have hCeq : fn29Const fn29α (fn29p2 (fn29τ2 T)) = fn29Const fn29α fn29p0 := by
+    norm_num [fn29Const, fn29α, fn29p2, fn29p0, priceLine]
+  have hCne : fn29Const fn29α fn29p0 ≠ 0 := hC.ne'
+  have hpos : (0 : ℝ) < fn29Const fn29α fn29p0 * (19 / 4) := by positivity
+  have hcrit : fn29CritUtil fn29α fn29β (fn29p2 (fn29τ2 T)) <
+      fn29Const fn29α fn29p0 * (19 / 4) := by
+    have hbase : fn29CritUtil fn29α fn29β (fn29p2 (fn29τ2 T)) =
+        (20 / 9) * (1 / (1 + fn29τ2 T)) * fn29Const fn29α (fn29p2 (fn29τ2 T)) := by
+      rw [fn29CritUtil, fn29α, fn29β]
+      rw [show (fn29p2 (fn29τ2 T)) 1 = 1 + fn29τ2 T by simp [fn29p2, priceLine],
+        show (fn29p2 (fn29τ2 T)) 2 = 1 by simp [fn29p2, fn29p0, priceLine]]
+      field_simp
+      ring
+    have hinv : 1 / (1 + fn29τ2 T) ≤ 1 := by
+      rw [div_le_iff₀ hx]
+      linarith
+    rw [hbase, hCeq]
+    have hC' := fn29Const_pos fn29α_pos fn29α_lt fn29p0_pos
+    have hmul := mul_le_mul_of_nonneg_left hinv
+      (show (0 : ℝ) ≤ (20 / 9) * fn29Const fn29α fn29p0 by positivity)
+    nlinarith [hmul, hC']
+  rw [fn29Exp, ite_eq_right (not_le.mpr hpos), ite_eq_right (not_le.mpr hcrit), hCeq]
+  have hp1 : fn29p2 (fn29τ2 T) 1 = 1 + fn29τ2 T := by simp [fn29p2, priceLine]
+  have hp2 : fn29p2 (fn29τ2 T) 2 = 1 := by simp [fn29p2, fn29p0, priceLine]
+  have hb : fn29β = 1 := rfl
+  rw [hp1, hp2, hb]
+  field_simp [hCne, hx.ne']
+
+/-- Hicksian demand on good 2 at `p²(s)`, `u⁰`. -/
+theorem fn29_hicks2_one {T : ℝ} (hT : 0 < T) (hT' : T ≤ 1 / 8) :
+    fn29Hicks fn29α fn29β (fn29p2 (fn29τ2 T))
+      (indirectUtility (fn29Utility fn29α fn29β) fn29p0 fn29w) 1 =
+      1 / (1 + fn29τ2 T) ^ 2 := by
+  have hτ := fn29τ2_pos hT hT'
+  have hx : (0 : ℝ) < 1 + fn29τ2 T := by linarith
+  have hW' : fn29Exp fn29α fn29β (fn29p2 (fn29τ2 T))
+      (indirectUtility (fn29Utility fn29α fn29β) fn29p0 fn29w) =
+      19 / 4 - 1 / (1 + fn29τ2 T) := by
+    rw [← fn29_expenditure_eq fn29α_pos fn29α_lt fn29β_pos (fn29p2_pos hτ.le)]
+    exact fn29_exp_p2_u0 hT hT'
+  have hle : fn29CritWealth fn29α fn29β (fn29p2 (fn29τ2 T)) ≤
+      fn29Exp fn29α fn29β (fn29p2 (fn29τ2 T))
+        (indirectUtility (fn29Utility fn29α fn29β) fn29p0 fn29w) := by
+    rw [fn29_crit_p2_eq (fn29τ2 T), hW']
+    have hinv : 1 / (1 + fn29τ2 T) ≤ 1 := by
+      rw [div_le_iff₀ hx]
+      linarith
+    linarith
+  unfold fn29Hicks
+  rw [fn29Demand_interior fn29α_pos fn29α_lt fn29β_pos (fn29p2_pos hτ.le) hle, hW']
+  have hp1 : (fn29p2 (fn29τ2 T)) 1 = 1 + fn29τ2 T := by simp [fn29p2, priceLine]
+  have hp2 : (fn29p2 (fn29τ2 T)) 2 = 1 := by simp [fn29p2, fn29p0, priceLine]
+  have hb : fn29β = 1 := rfl
+  simp only [fn29_vec3_one]
+  rw [hp1, hp2, hb]
+  norm_num
+
+/-- Equation (3.I.6) for tax 2: `-CV(p⁰, p², w) - s h₂(p², u⁰) = fn29DwlCV2 s`. -/
+theorem fn29_dwl_cv2_eq {T : ℝ} (hT : 0 < T) (hT' : T ≤ 1 / 8) :
+    -compensatingVariation (fn29Utility fn29α fn29β) fn29p0 (fn29p2 (fn29τ2 T)) fn29w -
+      fn29τ2 T * hicksianOf (fn29Utility fn29α fn29β) (fn29Demand fn29α fn29β)
+        (fn29p2 (fn29τ2 T)) (indirectUtility (fn29Utility fn29α fn29β) fn29p0 fn29w) 1 =
+      fn29DwlCV2 (fn29τ2 T) := by
+  have hτ := fn29τ2_pos hT hT'
+  have hτ1 : (1 : ℝ) + fn29τ2 T ≠ 0 := by linarith
+  have hself : expenditure (fn29Utility fn29α fn29β) (fn29p2 (fn29τ2 T))
+      (indirectUtility (fn29Utility fn29α fn29β) (fn29p2 (fn29τ2 T)) fn29w) = fn29w :=
+    equation_3_E_1_left (representsOn_utilityPref _ _)
+      (fn29Utility_continuousOn fn29α_pos.le fn29α_lt.le)
+      (fn29Utility_lns fn29α_pos fn29α_lt fn29β_pos) (fn29p2_pos hτ.le) fn29w_pos.le
+  rw [compensatingVariation, hself, fn29_exp_p2_u0 hT hT',
+    fn29_hicksianOf_eq fn29α_pos fn29α_lt fn29β_pos (fn29p2_pos hτ.le),
+    fn29_hicks2_one hT hT', fn29DwlCV2, fn29w]
+  field_simp [hτ1]
+  ring
+
+/-- Area variation along tax 2's price path: `AV = -s/(1 + s)`. -/
+theorem fn29_av2_eq {T : ℝ} (hT : 0 < T) (hT' : T ≤ 1 / 8) :
+    areaVariation (fn29Demand fn29α fn29β) fn29p0 1 1 (1 + fn29τ2 T) fn29w =
+      -(fn29τ2 T / (1 + fn29τ2 T)) := by
+  have hτ := fn29τ2_pos hT hT'
+  have hpos : (0 : ℝ) < 1 + fn29τ2 T := by linarith
+  unfold areaVariation
+  have hmem : ∀ s ∈ Set.uIcc (1 + fn29τ2 T) 1, (1 : ℝ) ≤ s := by
+    intro s hs
+    rcases le_total (1 + fn29τ2 T) 1 with h | h
+    · linarith
+    · rw [Set.uIcc_of_ge h] at hs
+      linarith [hs.1]
+  have hcongr : ∀ s ∈ Set.uIcc (1 + fn29τ2 T) 1,
+      fn29Demand fn29α fn29β (priceLine fn29p0 1 s) fn29w 1 = s ^ (-2 : ℤ) := by
+    intro s hs
+    rw [fn29_demand2_line (hmem s hs)]
+    have hneg : s ^ (-2 : ℤ) = (s ^ 2)⁻¹ := by
+      rw [zpow_neg]
+      rfl
+    rw [hneg, one_div]
+  rw [intervalIntegral.integral_congr hcongr]
+  have hderiv : ∀ s ∈ Set.uIcc (1 + fn29τ2 T) 1,
+      HasDerivAt (fun x : ℝ => -x⁻¹) (s ^ (-2 : ℤ)) s := by
+    intro s hs
+    have hs0 : s ≠ 0 := by linarith [hmem s hs]
+    have hd1 : HasDerivAt (fun x : ℝ => -x⁻¹) (-(-(s ^ 2)⁻¹)) s :=
+      (hasDerivAt_inv hs0).neg
+    refine hd1.congr_deriv ?_
+    have hval : s ^ (-2 : ℤ) = (s ^ 2)⁻¹ := by
+      rw [zpow_neg]
+      rfl
+    rw [hval]
+    ring
+  have hint : IntervalIntegrable (fun s : ℝ => s ^ (-2 : ℤ)) volume (1 + fn29τ2 T) 1 := by
+    apply ContinuousOn.intervalIntegrable
+    refine ContinuousOn.zpow₀ continuousOn_id (-2) ?_
+    intro s hs
+    exact Or.inl (ne_of_gt (lt_of_lt_of_le zero_lt_one (hmem s hs)))
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hint]
+  field_simp
+  ring
+
+/-- AV-based deadweight loss for tax 2. -/
+theorem fn29_dwl_av2_eq {T : ℝ} (hT : 0 < T) (hT' : T ≤ 1 / 8) :
+    -areaVariation (fn29Demand fn29α fn29β) fn29p0 1 1 (1 + fn29τ2 T) fn29w -
+      fn29τ2 T * fn29Demand fn29α fn29β (fn29p2 (fn29τ2 T)) fn29w 1 =
+      fn29DwlAV2 (fn29τ2 T) := by
+  have hτ := fn29τ2_pos hT hT'
+  have hτ1 : (1 : ℝ) + fn29τ2 T ≠ 0 := by linarith
+  rw [fn29_av2_eq hT hT', fn29_demand2_one hT hT', fn29DwlAV2]
+  field_simp [hτ1]
+  ring
+
+/-! ## Closed forms in the revenue `T` -/
+
+/-- `DWL₁^{EV}` as a function of revenue `T`. -/
+noncomputable def fn29DwlEV1T (T : ℝ) : ℝ :=
+  19 / 4 * (1 - (40 * T / 19) / 10 - (1 - 40 * T / 19) ^ (1 / 10 : ℝ))
+
+/-- `DWL₁^{CV}` as a function of revenue `T`. -/
+noncomputable def fn29DwlCV1T (T : ℝ) : ℝ :=
+  (19 / 4 - T) * (1 - 40 * T / 19) ^ (-(1 / 10 : ℝ)) - 19 / 4
+
+/-- `DWL₁^{AV}` as a function of revenue `T`. -/
+noncomputable def fn29DwlAV1T (T : ℝ) : ℝ :=
+  -19 / 40 * Real.log (1 - 40 * T / 19) - T
+
+/-- `DWL₂^{CV}` as a function of revenue `T`. -/
+noncomputable def fn29DwlCV2T (T : ℝ) : ℝ := (1 - 2 * T - Real.sqrt (1 - 4 * T)) / 2
+
+/-- `DWL₂^{EV}` as a function of revenue `T`; equal to the CV measure here. -/
+noncomputable def fn29DwlEV2T (T : ℝ) : ℝ := fn29DwlCV2T T
+
+/-- `DWL₂^{AV}` as a function of revenue `T`; equal to the CV measure here. -/
+noncomputable def fn29DwlAV2T (T : ℝ) : ℝ := fn29DwlCV2T T
+
+theorem fn29_one_sub_z_pos {T : ℝ} (hT' : T ≤ 1 / 8) : 0 < 1 - 40 * T / 19 := by linarith
+
+theorem fn29DwlEV1T_eq {T : ℝ} (hT : 0 < T) (hT' : T ≤ 1 / 8) :
+    fn29DwlEV1 (fn29τ1 T) = fn29DwlEV1T T := by
+  have hz : 0 < 1 - 40 * T / 19 := fn29_one_sub_z_pos hT'
+  have hd : (19 - 40 * T) ≠ 0 := by linarith
+  have h1 := fn29_one_add_τ1 hT'
+  have hpow : (1 + fn29τ1 T) ^ (-(1 / 10 : ℝ)) = (1 - 40 * T / 19) ^ (1 / 10 : ℝ) := by
+    have h4 : (0 : ℝ) ≤ 19 - 40 * T := by linarith
+    have h3 : (0 : ℝ) ≤ 19 / (19 - 40 * T) := by positivity
+    rw [h1, show (1 : ℝ) - 40 * T / 19 = (19 - 40 * T) / 19 by ring,
+      Real.rpow_neg h3, Real.div_rpow (by norm_num : (0 : ℝ) ≤ 19) h4,
+      Real.div_rpow h4 (by norm_num : (0 : ℝ) ≤ 19), inv_div]
+  have hcoef : (40 * T / (19 - 40 * T)) / (10 * (19 / (19 - 40 * T))) = (40 * T / 19) / 10 := by
+    field_simp [hd]
+  rw [fn29DwlEV1, fn29DwlEV1T, hpow, h1]
+  unfold fn29τ1
+  rw [hcoef]
+
+theorem fn29DwlCV1T_eq {T : ℝ} (hT : 0 < T) (hT' : T ≤ 1 / 8) :
+    fn29DwlCV1 (fn29τ1 T) = fn29DwlCV1T T := by
+  have hz : 0 < 1 - 40 * T / 19 := fn29_one_sub_z_pos hT'
+  have hd : (19 - 40 * T) ≠ 0 := by linarith
+  have hz1 : 1 + fn29τ1 T = (1 - 40 * T / 19)⁻¹ := by
+    rw [fn29_one_add_τ1 hT', show (1 : ℝ) - 40 * T / 19 = (19 - 40 * T) / 19 by ring,
+      inv_div]
+  have hA : (1 + fn29τ1 T) ^ (1 / 10 : ℝ) = (1 - 40 * T / 19) ^ (-(1 / 10 : ℝ)) := by
+    rw [hz1, Real.inv_rpow hz.le, Real.rpow_neg hz.le]
+  have hB : (1 + fn29τ1 T) ^ (-(9 / 10 : ℝ)) = (1 - 40 * T / 19) ^ (9 / 10 : ℝ) := by
+    rw [hz1, Real.inv_rpow hz.le, Real.rpow_neg hz.le, inv_inv]
+  have hτ : fn29τ1 T = (40 * T / 19) / (1 - 40 * T / 19) := by
+    unfold fn29τ1
+    rw [show (1 : ℝ) - 40 * T / 19 = (19 - 40 * T) / 19 by ring]
+    field_simp [hd]
+  have hdiv : (1 - 40 * T / 19) ^ (9 / 10 : ℝ) / (1 - 40 * T / 19) =
+      (1 - 40 * T / 19) ^ (-(1 / 10 : ℝ)) := by
+    have hexp : -(1 / 10 : ℝ) = (9 / 10 : ℝ) - 1 := by norm_num
+    rw [hexp, Real.rpow_sub hz, Real.rpow_one]
+  have hC : 19 * fn29τ1 T / 40 * (1 - 40 * T / 19) ^ (9 / 10 : ℝ) =
+      T * (1 - 40 * T / 19) ^ (-(1 / 10 : ℝ)) := by
+    rw [hτ]
+    calc 19 * ((40 * T / 19) / (1 - 40 * T / 19)) / 40 * (1 - 40 * T / 19) ^ (9 / 10 : ℝ)
+        = (19 / 40 * (40 * T / 19)) *
+            ((1 - 40 * T / 19) ^ (9 / 10 : ℝ) / (1 - 40 * T / 19)) := by ring
+      _ = (19 / 40 * (40 * T / 19)) * (1 - 40 * T / 19) ^ (-(1 / 10 : ℝ)) := by rw [hdiv]
+      _ = T * (1 - 40 * T / 19) ^ (-(1 / 10 : ℝ)) := by
+        rw [show (19 / 40 : ℝ) * (40 * T / 19) = T by ring]
+  rw [fn29DwlCV1, fn29DwlCV1T, hA, hB, hC]
+  ring
+
+theorem fn29DwlAV1T_eq {T : ℝ} (hT : 0 < T) (hT' : T ≤ 1 / 8) :
+    fn29DwlAV1 (fn29τ1 T) = fn29DwlAV1T T := by
+  have hz : 0 < 1 - 40 * T / 19 := fn29_one_sub_z_pos hT'
+  have hd : (19 - 40 * T) ≠ 0 := by linarith
+  have hz1 : 1 + fn29τ1 T = (1 - 40 * T / 19)⁻¹ := by
+    rw [fn29_one_add_τ1 hT', show (1 : ℝ) - 40 * T / 19 = (19 - 40 * T) / 19 by ring,
+      inv_div]
+  have hlog : Real.log (1 + fn29τ1 T) = -Real.log (1 - 40 * T / 19) := by
+    rw [hz1, Real.log_inv]
+  have hfrac : 19 * fn29τ1 T / (40 * (1 + fn29τ1 T)) = T := by
+    have hτ' : fn29τ1 T = 40 * T / (19 - 40 * T) := rfl
+    have h1' : 1 + fn29τ1 T = 19 / (19 - 40 * T) := fn29_one_add_τ1 hT'
+    rw [h1', hτ']
+    field_simp [hd]
+  rw [fn29DwlAV1, fn29DwlAV1T, hlog, hfrac]
+  ring
+
+theorem fn29DwlEV2T_eq {T : ℝ} (hT : 0 < T) (hT' : T ≤ 1 / 8) :
+    fn29DwlEV2 (fn29τ2 T) = fn29DwlEV2T T := by
+  have hs : Real.sqrt (1 - 4 * T) ^ 2 = 1 - 4 * T := Real.sq_sqrt (by linarith)
+  have hinv := fn29_one_add_τ2_inv hT hT'
+  have hpos := fn29τ2_pos hT hT'
+  have hτ1 : (1 : ℝ) + fn29τ2 T ≠ 0 := by linarith
+  have hq : fn29τ2 T / (1 + fn29τ2 T) = 1 - 1 / (1 + fn29τ2 T) := by
+    field_simp [hτ1]
+    ring
+  rw [fn29DwlEV2, fn29DwlEV2T, fn29DwlCV2T, hq, hinv]
+  nlinarith [hs]
+
+theorem fn29DwlCV2T_eq {T : ℝ} (hT : 0 < T) (hT' : T ≤ 1 / 8) :
+    fn29DwlCV2 (fn29τ2 T) = fn29DwlCV2T T := by
+  have hs : Real.sqrt (1 - 4 * T) ^ 2 = 1 - 4 * T := Real.sq_sqrt (by linarith)
+  have hinv := fn29_one_add_τ2_inv hT hT'
+  have hpos := fn29τ2_pos hT hT'
+  have hτ1 : (1 : ℝ) + fn29τ2 T ≠ 0 := by linarith
+  have hq : fn29τ2 T / (1 + fn29τ2 T) = 1 - 1 / (1 + fn29τ2 T) := by
+    field_simp [hτ1]
+    ring
+  rw [fn29DwlCV2, fn29DwlCV2T, hq, hinv]
+  nlinarith [hs]
+
+theorem fn29DwlAV2T_eq {T : ℝ} (hT : 0 < T) (hT' : T ≤ 1 / 8) :
+    fn29DwlAV2 (fn29τ2 T) = fn29DwlAV2T T :=
+  fn29DwlCV2T_eq hT hT'
+
+/-! ## Second-order expansions in the revenue `T` -/
+
+/-- Derivative of `u(T) = 1 - 40T/19`. -/
+theorem fn29_u_hasDerivAt (T : ℝ) : HasDerivAt (fun T : ℝ => 1 - 40 * T / 19) (-(40 / 19)) T := by
+  have h := ((hasDerivAt_id' T).const_mul (40 : ℝ)).div_const 19 |>.const_sub 1
+  convert h using 1
+  ring
+
+/-- Derivative of `v(T) = 1 - 4T`. -/
+theorem fn29_v_hasDerivAt (T : ℝ) : HasDerivAt (fun T : ℝ => 1 - 4 * T) (-4) T := by
+  have h := ((hasDerivAt_id' T).const_mul (4 : ℝ)).const_sub 1
+  convert h using 1
+  ring
+
+/-- Expansion of `DWL₁^{EV}(T)`: `(18/19) T² + o(T²)`. -/
+theorem fn29DwlEV1T_expansion :
+    (fun T => fn29DwlEV1T T - (18 / 19 : ℝ) * T ^ 2) =o[𝓝 0] fun T => T ^ 2 := by
+  have hF : fn29DwlEV1T = fun T : ℝ =>
+      19 / 4 - T - 19 / 4 * (1 - 40 * T / 19) ^ (1 / 10 : ℝ) := by
+    funext T
+    simp only [fn29DwlEV1T]
+    ring
+  set H : ℝ → ℝ := fun T => -1 + (1 - 40 * T / 19) ^ (-(9 / 10 : ℝ)) with hH
+  have hD : ∀ᶠ T in 𝓝 (0 : ℝ), HasDerivAt fn29DwlEV1T (H T) T := by
+    filter_upwards [gt_mem_nhds (show (0 : ℝ) < 19 / 40 by norm_num)] with T hT
+    have hu : (0 : ℝ) < 1 - 40 * T / 19 := by linarith
+    have h1 : HasDerivAt (fun s : ℝ => (1 - 40 * s / 19) ^ (1 / 10 : ℝ))
+        (-(40 / 19) * (1 / 10 : ℝ) * (1 - 40 * T / 19) ^ (-(9 / 10 : ℝ))) T := by
+      have h := (fn29_u_hasDerivAt T).rpow_const (p := (1 / 10 : ℝ)) (Or.inl hu.ne')
+      refine h.congr_deriv ?_
+      have hexp : (1 / 10 : ℝ) - 1 = -(9 / 10 : ℝ) := by norm_num
+      rw [hexp]
+    have h2 : HasDerivAt (fun s : ℝ => 19 / 4 - s - 19 / 4 * (1 - 40 * s / 19) ^ (1 / 10 : ℝ))
+        (-1 - 19 / 4 * (-(40 / 19) * (1 / 10 : ℝ) * (1 - 40 * T / 19) ^ (-(9 / 10 : ℝ)))) T :=
+      ((hasDerivAt_id' T).const_sub (19 / 4 : ℝ)).sub (h1.const_mul (19 / 4 : ℝ))
+    rw [hF]
+    refine h2.congr_deriv ?_
+    simp only [hH]
+    ring
+  have hH' : HasDerivAt H ((36 / 19 : ℝ)) 0 := by
+    have h1 : HasDerivAt (fun s : ℝ => (1 - 40 * s / 19) ^ (-(9 / 10 : ℝ)))
+        (-(40 / 19) * (-(9 / 10 : ℝ)) * (1 - 40 * 0 / 19) ^ ((-(9 / 10 : ℝ)) - 1)) 0 :=
+      (fn29_u_hasDerivAt 0).rpow_const (p := -(9 / 10 : ℝ)) (Or.inl (by norm_num))
+    have h2 := h1.const_add (-1)
+    have hH0 : H = fun s : ℝ => -1 + (1 - 40 * s / 19) ^ (-(9 / 10 : ℝ)) := by
+      simp only [hH]
+    rw [hH0]
+    refine h2.congr_deriv ?_
+    have hbase : (1 : ℝ) - 40 * 0 / 19 = 1 := by norm_num
+    rw [hbase, Real.one_rpow]
+    norm_num
+  have hF0 : fn29DwlEV1T 0 = 0 := by
+    rw [hF]
+    norm_num
+  have hH0 : H 0 = 0 := by
+    simp only [hH]
+    have hbase : (1 : ℝ) - 40 * 0 / 19 = 1 := by norm_num
+    rw [hbase, Real.one_rpow]
+    norm_num
+  have h := last_quadratic_of_deriv hD hH' hF0 hH0
+  have hσ : (36 / 19 : ℝ) / 2 = 18 / 19 := by norm_num
+  simpa [hσ] using h
+
+/-- Expansion of `DWL₁^{CV}(T)`: `(18/19) T² + o(T²)`. -/
+theorem fn29DwlCV1T_expansion :
+    (fun T => fn29DwlCV1T T - (18 / 19 : ℝ) * T ^ 2) =o[𝓝 0] fun T => T ^ 2 := by
+  have hF : fn29DwlCV1T = fun T : ℝ =>
+      (19 / 4 - T) * (1 - 40 * T / 19) ^ (-(1 / 10 : ℝ)) - 19 / 4 := by
+    funext T
+    simp only [fn29DwlCV1T]
+  set H : ℝ → ℝ := fun T => -(1 - 40 * T / 19) ^ (-(1 / 10 : ℝ)) +
+    (1 - 4 * T / 19) * (1 - 40 * T / 19) ^ (-(11 / 10 : ℝ)) with hH
+  have hD : ∀ᶠ T in 𝓝 (0 : ℝ), HasDerivAt fn29DwlCV1T (H T) T := by
+    filter_upwards [gt_mem_nhds (show (0 : ℝ) < 19 / 40 by norm_num)] with T hT
+    have hu : (0 : ℝ) < 1 - 40 * T / 19 := by linarith
+    have h1 : HasDerivAt (fun s : ℝ => (1 - 40 * s / 19) ^ (-(1 / 10 : ℝ)))
+        (-(40 / 19) * (-(1 / 10 : ℝ)) * (1 - 40 * T / 19) ^ (-(11 / 10 : ℝ))) T := by
+      have h := (fn29_u_hasDerivAt T).rpow_const (p := -(1 / 10 : ℝ)) (Or.inl hu.ne')
+      refine h.congr_deriv ?_
+      have hexp : (-(1 / 10 : ℝ)) - 1 = -(11 / 10 : ℝ) := by norm_num
+      rw [hexp]
+    have h2 : HasDerivAt
+        (fun s : ℝ => (19 / 4 - s) * (1 - 40 * s / 19) ^ (-(1 / 10 : ℝ)) - 19 / 4)
+        (-1 * (1 - 40 * T / 19) ^ (-(1 / 10 : ℝ)) +
+          (19 / 4 - T) * (-(40 / 19) * (-(1 / 10 : ℝ)) *
+            (1 - 40 * T / 19) ^ (-(11 / 10 : ℝ)))) T :=
+      (((hasDerivAt_id' T).const_sub (19 / 4 : ℝ)).mul h1).sub_const (19 / 4 : ℝ)
+    rw [hF]
+    refine h2.congr_deriv ?_
+    simp only [hH]
+    have hcoef : (19 / 4 - T) * (-(40 / 19) * (-(1 / 10 : ℝ))) = 1 - 4 * T / 19 := by ring
+    rw [← mul_assoc, hcoef]
+    ring
+  have hH' : HasDerivAt H ((36 / 19 : ℝ)) 0 := by
+    have h2 : HasDerivAt (fun s : ℝ => (1 - 40 * s / 19) ^ (-(1 / 10 : ℝ)))
+        (-(40 / 19) * (-(1 / 10 : ℝ)) * (1 - 40 * 0 / 19) ^ (-(11 / 10 : ℝ))) 0 := by
+      have h := (fn29_u_hasDerivAt 0).rpow_const (p := -(1 / 10 : ℝ)) (Or.inl (by norm_num))
+      refine h.congr_deriv ?_
+      have hexp : (-(1 / 10 : ℝ)) - 1 = -(11 / 10 : ℝ) := by norm_num
+      rw [hexp]
+    have h3 : HasDerivAt (fun s : ℝ => (1 - 40 * s / 19) ^ (-(11 / 10 : ℝ)))
+        (-(40 / 19) * (-(11 / 10 : ℝ)) * (1 - 40 * 0 / 19) ^ (-(21 / 10 : ℝ))) 0 := by
+      have h := (fn29_u_hasDerivAt 0).rpow_const (p := -(11 / 10 : ℝ)) (Or.inl (by norm_num))
+      refine h.congr_deriv ?_
+      have hexp : (-(11 / 10 : ℝ)) - 1 = -(21 / 10 : ℝ) := by norm_num
+      rw [hexp]
+    have h4 : HasDerivAt (fun s : ℝ => 1 - 4 * s / 19) (-(4 / 19)) 0 := by
+      have h := ((hasDerivAt_id' (0 : ℝ)).const_mul (4 : ℝ)).div_const 19 |>.const_sub 1
+      convert h using 1
+      ring
+    have h5 := h4.mul h3
+    have h6 := h2.neg.add h5
+    have hH0 : H = fun s : ℝ => -(1 - 40 * s / 19) ^ (-(1 / 10 : ℝ)) +
+        (1 - 4 * s / 19) * (1 - 40 * s / 19) ^ (-(11 / 10 : ℝ)) := by
+      simp only [hH]
+    rw [hH0]
+    refine h6.congr_deriv ?_
+    have hbase1 : (1 : ℝ) - 40 * 0 / 19 = 1 := by norm_num
+    have hbase2 : (1 : ℝ) - 4 * 0 / 19 = 1 := by norm_num
+    rw [hbase1, hbase2, Real.one_rpow, Real.one_rpow]
+    norm_num
+  have hF0 : fn29DwlCV1T 0 = 0 := by
+    rw [hF]
+    norm_num
+  have hH0 : H 0 = 0 := by
+    simp only [hH]
+    have hbase1 : (1 : ℝ) - 40 * 0 / 19 = 1 := by norm_num
+    have hbase2 : (1 : ℝ) - 4 * 0 / 19 = 1 := by norm_num
+    rw [hbase1, hbase2, Real.one_rpow, Real.one_rpow]
+    norm_num
+  have h := last_quadratic_of_deriv hD hH' hF0 hH0
+  have hσ : (36 / 19 : ℝ) / 2 = 18 / 19 := by norm_num
+  simpa [hσ] using h
+
+/-- Expansion of `DWL₁^{AV}(T)`: `(20/19) T² + o(T²)`. -/
+theorem fn29DwlAV1T_expansion :
+    (fun T => fn29DwlAV1T T - (20 / 19 : ℝ) * T ^ 2) =o[𝓝 0] fun T => T ^ 2 := by
+  have hF : fn29DwlAV1T = fun T : ℝ => -(19 / 40) * Real.log (1 - 40 * T / 19) - T := by
+    funext T
+    simp only [fn29DwlAV1T]
+    ring
+  set H : ℝ → ℝ := fun T => (1 - 40 * T / 19)⁻¹ - 1 with hH
+  have hD : ∀ᶠ T in 𝓝 (0 : ℝ), HasDerivAt fn29DwlAV1T (H T) T := by
+    filter_upwards [gt_mem_nhds (show (0 : ℝ) < 19 / 40 by norm_num)] with T hT
+    have hu : (0 : ℝ) < 1 - 40 * T / 19 := by linarith
+    have h1 : HasDerivAt (fun s : ℝ => Real.log (1 - 40 * s / 19))
+        (-(40 / 19) / (1 - 40 * T / 19)) T :=
+      (fn29_u_hasDerivAt T).log hu.ne'
+    have h2 : HasDerivAt (fun s : ℝ => -(19 / 40) * Real.log (1 - 40 * s / 19) - id s)
+        (-(19 / 40) * (-(40 / 19) / (1 - 40 * T / 19)) - 1) T :=
+      (h1.const_mul (-(19 / 40))).sub (hasDerivAt_id' T)
+    rw [hF]
+    refine h2.congr_deriv ?_
+    simp only [hH]
+    have hcoef : -(19 / 40 : ℝ) * (-(40 / 19) / (1 - 40 * T / 19)) =
+        (1 - 40 * T / 19)⁻¹ := by
+      field_simp [hu.ne']
+    rw [hcoef]
+  have hH' : HasDerivAt H ((40 / 19 : ℝ)) 0 := by
+    have h1 : HasDerivAt (fun s : ℝ => (1 - 40 * s / 19)⁻¹) (40 / 19) 0 := by
+      have h := (fn29_u_hasDerivAt 0).inv (by norm_num : (1 : ℝ) - 40 * 0 / 19 ≠ 0)
+      refine h.congr_deriv ?_
+      have hbase : (1 : ℝ) - 40 * 0 / 19 = 1 := by norm_num
+      rw [hbase]
+      norm_num
+    simpa only [hH] using h1.sub_const 1
+  have hF0 : fn29DwlAV1T 0 = 0 := by
+    rw [hF]
+    norm_num
+  have hH0 : H 0 = 0 := by
+    simp only [hH]
+    have hbase : (1 : ℝ) - 40 * 0 / 19 = 1 := by norm_num
+    rw [hbase]
+    norm_num
+  have h := last_quadratic_of_deriv hD hH' hF0 hH0
+  have hσ : (40 / 19 : ℝ) / 2 = 20 / 19 := by norm_num
+  simpa [hσ] using h
+
+/-- Expansion of `DWL₂^{CV}(T)`: `T² + o(T²)`. -/
+theorem fn29DwlCV2T_expansion :
+    (fun T => fn29DwlCV2T T - (1 : ℝ) * T ^ 2) =o[𝓝 0] fun T => T ^ 2 := by
+  have hF : fn29DwlCV2T = fun T : ℝ =>
+      (1 : ℝ) / 2 - T - Real.sqrt (1 - 4 * T) / 2 := by
+    funext T
+    simp only [fn29DwlCV2T]
+    ring
+  set H : ℝ → ℝ := fun T => -1 + (Real.sqrt (1 - 4 * T))⁻¹ with hH
+  have hD : ∀ᶠ T in 𝓝 (0 : ℝ), HasDerivAt fn29DwlCV2T (H T) T := by
+    filter_upwards [gt_mem_nhds (show (0 : ℝ) < 1 / 4 by norm_num)] with T hT
+    have hvT : (0 : ℝ) < 1 - 4 * T := by linarith
+    have hsq : (0 : ℝ) < Real.sqrt (1 - 4 * T) := Real.sqrt_pos.2 hvT
+    have h1 : HasDerivAt (fun s : ℝ => Real.sqrt (1 - 4 * s))
+        (-4 / (2 * Real.sqrt (1 - 4 * T))) T :=
+      (fn29_v_hasDerivAt T).sqrt hvT.ne'
+    have h2 : HasDerivAt (fun s : ℝ => (1 : ℝ) / 2 - id s - Real.sqrt (1 - 4 * s) / 2)
+        (0 - 1 - (-4 / (2 * Real.sqrt (1 - 4 * T))) / 2) T :=
+      ((hasDerivAt_const (x := T) (c := (1 / 2 : ℝ))).sub (hasDerivAt_id' T)).sub (h1.div_const 2)
+    rw [hF]
+    refine h2.congr_deriv ?_
+    simp only [hH]
+    field_simp [hsq.ne']
+    ring
+  have hH' : HasDerivAt H ((2 : ℝ)) 0 := by
+    have hv0 : (1 : ℝ) - 4 * 0 = 1 := by norm_num
+    have h1 : HasDerivAt (fun s : ℝ => Real.sqrt (1 - 4 * s)) (-4 / (2 * Real.sqrt 1)) 0 := by
+      have h := (fn29_v_hasDerivAt 0).sqrt (by rw [hv0]; norm_num)
+      rw [hv0] at h
+      exact h
+    have h2 : HasDerivAt (fun s : ℝ => (Real.sqrt (1 - 4 * s))⁻¹)
+        (-(-4 / (2 * Real.sqrt 1)) / (Real.sqrt 1) ^ 2) 0 := by
+      have hbase : (1 : ℝ) - 4 * 0 = 1 := by norm_num
+      have hinvfun : (fun s : ℝ => Real.sqrt (1 - 4 * s))⁻¹ =
+          fun s : ℝ => (Real.sqrt (1 - 4 * s))⁻¹ := by
+        funext s
+        rw [Pi.inv_apply]
+      simpa only [hinvfun, hbase, Real.sqrt_one] using
+        h1.inv (by rw [hbase, Real.sqrt_one]; norm_num)
+    have h3 : HasDerivAt (fun s : ℝ => -1 + (Real.sqrt (1 - 4 * s))⁻¹)
+        (-(-4 / (2 * Real.sqrt 1)) / (Real.sqrt 1) ^ 2) 0 := h2.const_add (-1)
+    have hH0 : H = fun s : ℝ => -1 + (Real.sqrt (1 - 4 * s))⁻¹ := by
+      simp only [hH]
+    rw [hH0]
+    refine h3.congr_deriv ?_
+    rw [Real.sqrt_one]
+    norm_num
+  have hF0 : fn29DwlCV2T 0 = 0 := by
+    rw [hF]
+    norm_num
+  have hH0 : H 0 = 0 := by
+    simp only [hH]
+    have hbase : (1 : ℝ) - 4 * 0 = 1 := by norm_num
+    rw [hbase, Real.sqrt_one]
+    norm_num
+  have h := last_quadratic_of_deriv hD hH' hF0 hH0
+  have hσ : (2 : ℝ) / 2 = 1 := by norm_num
+  simpa [hσ] using h
+
+/-- Expansion of `DWL₂^{EV}(T)`: `T² + o(T²)`. -/
+theorem fn29DwlEV2T_expansion :
+    (fun T => fn29DwlEV2T T - (1 : ℝ) * T ^ 2) =o[𝓝 0] fun T => T ^ 2 :=
+  fn29DwlCV2T_expansion
+
+/-- Expansion of `DWL₂^{AV}(T)`: `T² + o(T²)`. -/
+theorem fn29DwlAV2T_expansion :
+    (fun T => fn29DwlAV2T T - (1 : ℝ) * T ^ 2) =o[𝓝 0] fun T => T ^ 2 :=
+  fn29DwlCV2T_expansion
+
+/-! ## Asymptotic strict ranking and the Footnote 29 reversal -/
+
+/-- If `F(T) = c₁ T + d₁ T² + o(T²)` and `G(T) = c₂ T + d₂ T² + o(T²)` at `0`, and either
+`c₁ < c₂` or `c₁ = c₂` with `d₁ < d₂`, then `F(T) < G(T)` for all sufficiently small `T > 0`. -/
+theorem eventually_lt_of_taylor2 {F G : ℝ → ℝ} {c₁ d₁ c₂ d₂ : ℝ}
+    (hlt : c₁ < c₂ ∨ (c₁ = c₂ ∧ d₁ < d₂))
+    (hF : (fun T => F T - c₁ * T - d₁ * T ^ 2) =o[𝓝 0] fun T => T ^ 2)
+    (hG : (fun T => G T - c₂ * T - d₂ * T ^ 2) =o[𝓝 0] fun T => T ^ 2) :
+    ∀ᶠ T in 𝓝[>] (0 : ℝ), F T < G T := by
+  have hle : 𝓝[>] (0 : ℝ) ≤ 𝓝 (0 : ℝ) := nhdsWithin_le_nhds
+  have hF' := hF.mono hle
+  have hG' := hG.mono hle
+  have hT1 : ∀ᶠ T in 𝓝[>] (0 : ℝ), T < 1 :=
+    (gt_mem_nhds (show (0 : ℝ) < 1 by norm_num)).filter_mono hle
+  rcases hlt with hc | ⟨hc, hd⟩
+  · set ε := (c₂ - c₁) / 4 with hε
+    have hε0 : 0 < ε := by rw [hε]; linarith
+    have hden : 0 < 4 * (|d₁ - d₂| + 1) := by positivity
+    have hbound : 0 < (c₂ - c₁) / (4 * (|d₁ - d₂| + 1)) := div_pos (by linarith) hden
+    have hgt : ∀ᶠ T in 𝓝[>] (0 : ℝ), T < (c₂ - c₁) / (4 * (|d₁ - d₂| + 1)) :=
+      (gt_mem_nhds hbound).filter_mono hle
+    filter_upwards [hF'.def hε0, hG'.def hε0, self_mem_nhdsWithin, hT1, hgt]
+      with T hFT hGT hT0 hTlt hTb
+    have hT : 0 < T := hT0
+    have hTsq : T ^ 2 ≤ T := by nlinarith
+    have hFabs : |F T - c₁ * T - d₁ * T ^ 2| ≤ ε * T := by
+      have h := hFT
+      rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_pow, abs_of_pos hT] at h
+      exact h.trans (mul_le_mul_of_nonneg_left hTsq hε0.le)
+    have hGabs : |G T - c₂ * T - d₂ * T ^ 2| ≤ ε * T := by
+      have h := hGT
+      rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_pow, abs_of_pos hT] at h
+      exact h.trans (mul_le_mul_of_nonneg_left hTsq hε0.le)
+    have hquad : |d₁ - d₂| * T ≤ (c₂ - c₁) / 4 := by
+      have h1 : T * (4 * (|d₁ - d₂| + 1)) < (c₂ - c₁) := by
+        rw [lt_div_iff₀ hden] at hTb
+        linarith [hTb]
+      have h2 : |d₁ - d₂| * T ≤ (|d₁ - d₂| + 1) * T := by
+        nlinarith [abs_nonneg (d₁ - d₂), hT]
+      nlinarith [h1, h2]
+    have hFe := (abs_le.mp hFabs).2
+    have hGe := (abs_le.mp hGabs).1
+    have hD : d₁ * T ^ 2 - d₂ * T ^ 2 ≤ |d₁ - d₂| * T ^ 2 := by
+      have := le_abs_self (d₁ - d₂)
+      nlinarith [sq_nonneg T]
+    have hD' : |d₁ - d₂| * T ^ 2 ≤ (c₂ - c₁) / 4 * T := by
+      have := mul_le_mul_of_nonneg_right hquad hT.le
+      nlinarith
+    nlinarith
+  · set ε := (d₂ - d₁) / 4 with hε
+    have hε0 : 0 < ε := by rw [hε]; linarith
+    filter_upwards [hF'.def hε0, hG'.def hε0, self_mem_nhdsWithin] with T hFT hGT hT0
+    have hT : 0 < T := hT0
+    have hFabs : |F T - c₁ * T - d₁ * T ^ 2| ≤ ε * T ^ 2 := by
+      have h := hFT
+      rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_pow, abs_of_pos hT] at h
+      exact h
+    have hGabs : |G T - c₂ * T - d₂ * T ^ 2| ≤ ε * T ^ 2 := by
+      have h := hGT
+      rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_pow, abs_of_pos hT] at h
+      exact h
+    have hFe := (abs_le.mp hFabs).2
+    have hGe := (abs_le.mp hGabs).1
+    have hTsq : 0 < T ^ 2 := sq_pos_of_pos hT
+    nlinarith
+
+/-- Convert an eventual inequality on `𝓝[>] 0` into an explicit interval `(0, δ)`. -/
+theorem exists_pos_forall_Ioo_of_eventually {P : ℝ → Prop}
+    (h : ∀ᶠ T in 𝓝[>] (0 : ℝ), P T) :
+    ∃ δ > 0, ∀ T ∈ Set.Ioo 0 δ, P T := by
+  obtain ⟨δ, hδ, hsub⟩ := (nhdsGT_basis (0 : ℝ)).mem_iff.mp h
+  exact ⟨δ, hδ, fun T hT => hsub hT⟩
+
+/-- **Footnote 29** (MWG, p. 90), measure (3.I.5). For the three-good utility
+`u(x) = x₁^(1/10) (x₃ + 2√x₂)^(9/10)` on `ℝ³_+`, base prices `p⁰ = (1, 1, 1)` and wealth
+`w = 15/4` (full income `W = 19/4`), there is `δ > 0` such that for every revenue `0 < T < δ`,
+the tax on good 1 at rate `t(T)` and the tax on good 2 at rate `s(T)` both raise revenue `T`,
+the true deadweight loss (3.I.5) of tax 1 is strictly smaller than that of tax 2 (equivalently
+the consumer strictly prefers tax 1), while the area-variation deadweight loss strictly ranks
+tax 2 better than tax 1. -/
+theorem footnote_3_I_29_ev :
+    ∃ δ > 0, ∀ T ∈ Set.Ioo 0 δ,
+      0 < fn29τ1 T ∧ 0 < fn29τ2 T ∧
+      fn29τ1 T * fn29Demand fn29α fn29β (fn29p1 (fn29τ1 T)) fn29w 0 = T ∧
+      fn29τ2 T * fn29Demand fn29α fn29β (fn29p2 (fn29τ2 T)) fn29w 1 = T ∧
+      (-T - equivalentVariation (fn29Utility fn29α fn29β) fn29p0 (fn29p1 (fn29τ1 T)) fn29w <
+        -T - equivalentVariation (fn29Utility fn29α fn29β) fn29p0 (fn29p2 (fn29τ2 T)) fn29w) ∧
+      (-areaVariation (fn29Demand fn29α fn29β) fn29p0 1 1 (1 + fn29τ2 T) fn29w -
+          fn29τ2 T * fn29Demand fn29α fn29β (fn29p2 (fn29τ2 T)) fn29w 1 <
+        -areaVariation (fn29Demand fn29α fn29β) fn29p0 0 1 (1 + fn29τ1 T) fn29w -
+          fn29τ1 T * fn29Demand fn29α fn29β (fn29p1 (fn29τ1 T)) fn29w 0) ∧
+      indirectUtility (fn29Utility fn29α fn29β) (fn29p2 (fn29τ2 T)) fn29w <
+        indirectUtility (fn29Utility fn29α fn29β) (fn29p1 (fn29τ1 T)) fn29w := by
+  have hEV1 : (fun T => fn29DwlEV1T T - (0 : ℝ) * T - (18 / 19 : ℝ) * T ^ 2) =o[𝓝 0]
+      fun T => T ^ 2 := by
+    simpa using fn29DwlEV1T_expansion
+  have hEV2 : (fun T => fn29DwlEV2T T - (0 : ℝ) * T - (1 : ℝ) * T ^ 2) =o[𝓝 0]
+      fun T => T ^ 2 := by
+    simpa using fn29DwlEV2T_expansion
+  have hltEV := exists_pos_forall_Ioo_of_eventually
+    (eventually_lt_of_taylor2 (Or.inr ⟨rfl, by norm_num⟩) hEV1 hEV2)
+  have hAV1 : (fun T => fn29DwlAV1T T - (0 : ℝ) * T - (20 / 19 : ℝ) * T ^ 2) =o[𝓝 0]
+      fun T => T ^ 2 := by
+    simpa using fn29DwlAV1T_expansion
+  have hAV2 : (fun T => fn29DwlAV2T T - (0 : ℝ) * T - (1 : ℝ) * T ^ 2) =o[𝓝 0]
+      fun T => T ^ 2 := by
+    simpa using fn29DwlAV2T_expansion
+  have hltAV := exists_pos_forall_Ioo_of_eventually
+    (eventually_lt_of_taylor2 (Or.inr ⟨rfl, by norm_num⟩) hAV2 hAV1)
+  obtain ⟨δ₁, hδ₁, hEV⟩ := hltEV
+  obtain ⟨δ₂, hδ₂, hAV⟩ := hltAV
+  refine ⟨min (1 / 8) (min δ₁ δ₂), lt_min (by norm_num) (lt_min hδ₁ hδ₂), fun T hT => ?_⟩
+  have hT0 : 0 < T := hT.1
+  have hT8 : T ≤ 1 / 8 := le_of_lt (lt_of_lt_of_le hT.2 (min_le_left _ _))
+  have hTδ₁ : T < δ₁ := lt_of_lt_of_le hT.2 (le_trans (min_le_right _ _) (min_le_left _ _))
+  have hTδ₂ : T < δ₂ := lt_of_lt_of_le hT.2 (le_trans (min_le_right _ _) (min_le_right _ _))
+  have hτ1 := fn29τ1_pos hT0 hT8
+  have hτ1le := fn29τ1_le hT0 hT8
+  have hτ2 := fn29τ2_pos hT0 hT8
+  have hrev1 := fn29_revenue1 hT0 hT8
+  have hrev2 := fn29_revenue2 hT0 hT8
+  have hev1 : -T - equivalentVariation (fn29Utility fn29α fn29β) fn29p0
+      (fn29p1 (fn29τ1 T)) fn29w = fn29DwlEV1T T := by
+    rw [← fn29DwlEV1T_eq hT0 hT8, ← fn29_dwl_ev1_eq hτ1.le hτ1le]
+    linarith [hrev1]
+  have hev2 : -T - equivalentVariation (fn29Utility fn29α fn29β) fn29p0
+      (fn29p2 (fn29τ2 T)) fn29w = fn29DwlEV2T T := by
+    rw [← fn29DwlEV2T_eq hT0 hT8, ← fn29_dwl_ev2_eq hT0 hT8]
+    linarith [hrev2]
+  have hav1 : -areaVariation (fn29Demand fn29α fn29β) fn29p0 0 1 (1 + fn29τ1 T) fn29w -
+      fn29τ1 T * fn29Demand fn29α fn29β (fn29p1 (fn29τ1 T)) fn29w 0 = fn29DwlAV1T T := by
+    rw [← fn29DwlAV1T_eq hT0 hT8, ← fn29_dwl_av1_eq hτ1.le]
+  have hav2 : -areaVariation (fn29Demand fn29α fn29β) fn29p0 1 1 (1 + fn29τ2 T) fn29w -
+      fn29τ2 T * fn29Demand fn29α fn29β (fn29p2 (fn29τ2 T)) fn29w 1 = fn29DwlAV2T T := by
+    rw [← fn29DwlAV2T_eq hT0 hT8, ← fn29_dwl_av2_eq hT0 hT8]
+  have hdwl : -T - equivalentVariation (fn29Utility fn29α fn29β) fn29p0
+      (fn29p1 (fn29τ1 T)) fn29w < -T - equivalentVariation (fn29Utility fn29α fn29β) fn29p0
+      (fn29p2 (fn29τ2 T)) fn29w := by
+    rw [hev1, hev2]
+    exact hEV T ⟨hT0, hTδ₁⟩
+  have hcmp := two_taxes_compare (representsOn_utilityPref (nonnegOrthant 3) _)
+    (fn29Utility_continuousOn fn29α_pos.le fn29α_lt.le)
+    (fn29Utility_lns fn29α_pos fn29α_lt fn29β_pos) fn29p0_pos
+    (fn29p1_pos hτ1.le) (fn29p2_pos hτ2.le) fn29w_pos T
+  refine ⟨hτ1, hτ2, hrev1, hrev2, hdwl, ?_, hcmp.mpr hdwl⟩
+  rw [hav1, hav2]
+  exact hAV T ⟨hT0, hTδ₂⟩
+
+/-- **Footnote 29** (MWG, p. 90), measure (3.I.6). The same strict reversal holds for the
+deadweight loss measured at the pretax utility `u⁰`: `-CV - τ h_l(p^l, u⁰)`, with `h` given by
+the project's `hicksianOf`. -/
+theorem footnote_3_I_29_cv :
+    ∃ δ > 0, ∀ T ∈ Set.Ioo 0 δ,
+      0 < fn29τ1 T ∧ 0 < fn29τ2 T ∧
+      fn29τ1 T * fn29Demand fn29α fn29β (fn29p1 (fn29τ1 T)) fn29w 0 = T ∧
+      fn29τ2 T * fn29Demand fn29α fn29β (fn29p2 (fn29τ2 T)) fn29w 1 = T ∧
+      (-compensatingVariation (fn29Utility fn29α fn29β) fn29p0 (fn29p1 (fn29τ1 T)) fn29w -
+          fn29τ1 T * hicksianOf (fn29Utility fn29α fn29β) (fn29Demand fn29α fn29β)
+            (fn29p1 (fn29τ1 T)) (indirectUtility (fn29Utility fn29α fn29β) fn29p0 fn29w) 0 <
+        -compensatingVariation (fn29Utility fn29α fn29β) fn29p0 (fn29p2 (fn29τ2 T)) fn29w -
+          fn29τ2 T * hicksianOf (fn29Utility fn29α fn29β) (fn29Demand fn29α fn29β)
+            (fn29p2 (fn29τ2 T)) (indirectUtility (fn29Utility fn29α fn29β) fn29p0 fn29w) 1) ∧
+      (-areaVariation (fn29Demand fn29α fn29β) fn29p0 1 1 (1 + fn29τ2 T) fn29w -
+          fn29τ2 T * fn29Demand fn29α fn29β (fn29p2 (fn29τ2 T)) fn29w 1 <
+        -areaVariation (fn29Demand fn29α fn29β) fn29p0 0 1 (1 + fn29τ1 T) fn29w -
+          fn29τ1 T * fn29Demand fn29α fn29β (fn29p1 (fn29τ1 T)) fn29w 0) := by
+  have hCV1 : (fun T => fn29DwlCV1T T - (0 : ℝ) * T - (18 / 19 : ℝ) * T ^ 2) =o[𝓝 0]
+      fun T => T ^ 2 := by
+    simpa using fn29DwlCV1T_expansion
+  have hCV2 : (fun T => fn29DwlCV2T T - (0 : ℝ) * T - (1 : ℝ) * T ^ 2) =o[𝓝 0]
+      fun T => T ^ 2 := by
+    simpa using fn29DwlCV2T_expansion
+  have hltCV := exists_pos_forall_Ioo_of_eventually
+    (eventually_lt_of_taylor2 (Or.inr ⟨rfl, by norm_num⟩) hCV1 hCV2)
+  have hAV1 : (fun T => fn29DwlAV1T T - (0 : ℝ) * T - (20 / 19 : ℝ) * T ^ 2) =o[𝓝 0]
+      fun T => T ^ 2 := by
+    simpa using fn29DwlAV1T_expansion
+  have hAV2 : (fun T => fn29DwlAV2T T - (0 : ℝ) * T - (1 : ℝ) * T ^ 2) =o[𝓝 0]
+      fun T => T ^ 2 := by
+    simpa using fn29DwlAV2T_expansion
+  have hltAV := exists_pos_forall_Ioo_of_eventually
+    (eventually_lt_of_taylor2 (Or.inr ⟨rfl, by norm_num⟩) hAV2 hAV1)
+  obtain ⟨δ₁, hδ₁, hCV⟩ := hltCV
+  obtain ⟨δ₂, hδ₂, hAV⟩ := hltAV
+  refine ⟨min (1 / 8) (min δ₁ δ₂), lt_min (by norm_num) (lt_min hδ₁ hδ₂), fun T hT => ?_⟩
+  have hT0 : 0 < T := hT.1
+  have hT8 : T ≤ 1 / 8 := le_of_lt (lt_of_lt_of_le hT.2 (min_le_left _ _))
+  have hTδ₁ : T < δ₁ := lt_of_lt_of_le hT.2 (le_trans (min_le_right _ _) (min_le_left _ _))
+  have hTδ₂ : T < δ₂ := lt_of_lt_of_le hT.2 (le_trans (min_le_right _ _) (min_le_right _ _))
+  have hτ1 := fn29τ1_pos hT0 hT8
+  have hτ2 := fn29τ2_pos hT0 hT8
+  have hrev1 := fn29_revenue1 hT0 hT8
+  have hrev2 := fn29_revenue2 hT0 hT8
+  have hdcv : -compensatingVariation (fn29Utility fn29α fn29β) fn29p0
+      (fn29p1 (fn29τ1 T)) fn29w -
+      fn29τ1 T * hicksianOf (fn29Utility fn29α fn29β) (fn29Demand fn29α fn29β)
+        (fn29p1 (fn29τ1 T)) (indirectUtility (fn29Utility fn29α fn29β) fn29p0 fn29w) 0 <
+      -compensatingVariation (fn29Utility fn29α fn29β) fn29p0 (fn29p2 (fn29τ2 T)) fn29w -
+      fn29τ2 T * hicksianOf (fn29Utility fn29α fn29β) (fn29Demand fn29α fn29β)
+        (fn29p2 (fn29τ2 T)) (indirectUtility (fn29Utility fn29α fn29β) fn29p0 fn29w) 1 := by
+    rw [fn29_dwl_cv1_eq hτ1.le, fn29_dwl_cv2_eq hT0 hT8, fn29DwlCV1T_eq hT0 hT8,
+      fn29DwlCV2T_eq hT0 hT8]
+    exact hCV T ⟨hT0, hTδ₁⟩
+  refine ⟨hτ1, hτ2, hrev1, hrev2, hdcv, ?_⟩
+  rw [fn29_dwl_av1_eq hτ1.le, fn29_dwl_av2_eq hT0 hT8, fn29DwlAV1T_eq hT0 hT8,
+    fn29DwlAV2T_eq hT0 hT8]
+  exact hAV T ⟨hT0, hTδ₂⟩
+
+end MWG.ClassicalDemand
+
 set_option linter.style.longLine false
 #print axioms MWG.ClassicalDemand.euclidDist
 #print axioms MWG.ClassicalDemand.euclidDist_nonneg
@@ -26638,6 +29808,8 @@ set_option linter.style.longLine false
 #print axioms MWG.ClassicalDemand.theorem_M_E_2
 #print axioms MWG.ClassicalDemand.theorem_M_E_2_ae
 #print axioms MWG.ClassicalDemand.theorem_M_E_2_regular
+#print axioms MWG.uniform_taylor_on_compact_convex
+#print axioms MWG.hasFDerivAt_endpoint_of_parametric_ode
 #print axioms MWG.ClassicalDemand.frob_uniform_taylor
 #print axioms MWG.ClassicalDemand.frob_hasFDerivAt_endpoint
 #print axioms MWG.ClassicalDemand.frob_hasDerivAt_dotProduct
@@ -26723,6 +29895,9 @@ set_option linter.style.longLine false
 #print axioms MWG.ClassicalDemand.welfare_ev_relative_error
 #print axioms MWG.ClassicalDemand.econ_second_order_taylor
 #print axioms MWG.ClassicalDemand.equation_3_I_9_second_order
+#print axioms MWG.ClassicalDemand.econ_dwl_second_order
+#print axioms MWG.ClassicalDemand.econ_ratio_limit_of_quadratic
+#print axioms MWG.ClassicalDemand.equation_3_I_9_dwl_relative_error
 #print axioms MWG.ClassicalDemand.econP0
 #print axioms MWG.ClassicalDemand.econP1
 #print axioms MWG.ClassicalDemand.econX0
@@ -26814,3 +29989,152 @@ set_option linter.style.longLine false
 #print axioms MWG.ClassicalDemand.exercise_3_G_5c_G2
 #print axioms MWG.ClassicalDemand.exercise_3_G_5c_G3
 #print axioms MWG.ClassicalDemand.last_composite_instance
+#print axioms MWG.ClassicalDemand.fn29FullIncome
+#print axioms MWG.ClassicalDemand.fn29Const
+#print axioms MWG.ClassicalDemand.fn29Utility
+#print axioms MWG.ClassicalDemand.fn29CritWealth
+#print axioms MWG.ClassicalDemand.fn29Demand
+#print axioms MWG.ClassicalDemand.fn29IndirectCorner
+#print axioms MWG.ClassicalDemand.fn29Indirect
+#print axioms MWG.ClassicalDemand.fn29CritUtil
+#print axioms MWG.ClassicalDemand.fn29Exp
+#print axioms MWG.ClassicalDemand.fn29Hicks
+#print axioms MWG.ClassicalDemand.fn29Const_pos
+#print axioms MWG.ClassicalDemand.fn29Kc_pos
+#print axioms MWG.ClassicalDemand.fn29CritWealth_pos
+#print axioms MWG.ClassicalDemand.fn29CritUtil_pos
+#print axioms MWG.ClassicalDemand.fn29Utility_nonneg
+#print axioms MWG.ClassicalDemand.fn29Utility_continuous
+#print axioms MWG.ClassicalDemand.fn29Utility_continuousOn
+#print axioms MWG.ClassicalDemand.fn29Utility_monotone
+#print axioms MWG.ClassicalDemand.fn29Utility_lns
+#print axioms MWG.ClassicalDemand.fn29_sqrt_concave
+#print axioms MWG.ClassicalDemand.fn29_sqrt_strictConcave
+#print axioms MWG.ClassicalDemand.fn29_pos_parts
+#print axioms MWG.ClassicalDemand.fn29Utility_strictlyQuasiconcaveOn_pos
+#print axioms MWG.ClassicalDemand.fn29Utility_quasiconcaveOn
+#print axioms MWG.ClassicalDemand.fn29_prefConvex
+#print axioms MWG.ClassicalDemand.fn29_dotProduct
+#print axioms MWG.ClassicalDemand.fn29_vec3_zero
+#print axioms MWG.ClassicalDemand.fn29_vec3_one
+#print axioms MWG.ClassicalDemand.fn29_vec3_two
+#print axioms MWG.ClassicalDemand.fn29Demand_corner
+#print axioms MWG.ClassicalDemand.fn29Demand_interior
+#print axioms MWG.ClassicalDemand.fn29Demand_zero_wealth
+#print axioms MWG.ClassicalDemand.fn29Demand_mem_budgetSet
+#print axioms MWG.ClassicalDemand.fn29Demand_pos_parts
+#print axioms MWG.ClassicalDemand.fn29Demand_sqrt_one
+#print axioms MWG.ClassicalDemand.fn29_log_sub_log_le
+#print axioms MWG.ClassicalDemand.fn29_corner_coeff_le
+#print axioms MWG.ClassicalDemand.fn29Utility_le_demand
+#print axioms MWG.ClassicalDemand.fn29_walrasianDemand_eq
+#print axioms MWG.ClassicalDemand.fn29_log_Kc
+#print axioms MWG.ClassicalDemand.fn29_log_const
+#print axioms MWG.ClassicalDemand.fn29Utility_demand_eq_indirect
+#print axioms MWG.ClassicalDemand.fn29_indirectUtility_eq
+#print axioms MWG.ClassicalDemand.fn29IndirectCorner_critWealth
+#print axioms MWG.ClassicalDemand.fn29IndirectInterior_critWealth
+#print axioms MWG.ClassicalDemand.fn29ExpCorner_rpow
+#print axioms MWG.ClassicalDemand.fn29Exp_corner_spec
+#print axioms MWG.ClassicalDemand.fn29IndirectCorner_strictMono
+#print axioms MWG.ClassicalDemand.fn29IndirectInterior_strictMono
+#print axioms MWG.ClassicalDemand.fn29Exp_interior_spec
+#print axioms MWG.ClassicalDemand.fn29Indirect_strictMonoOn
+#print axioms MWG.ClassicalDemand.fn29Indirect_exp
+#print axioms MWG.ClassicalDemand.fn29_hicksianDemand_eq
+#print axioms MWG.ClassicalDemand.fn29_expenditure_eq
+#print axioms MWG.ClassicalDemand.fn29_hicksianOf_eq
+#print axioms MWG.ClassicalDemand.fn29_convex_empConstraintSet
+#print axioms MWG.ClassicalDemand.fn29_shephard_line
+#print axioms MWG.ClassicalDemand.fn29_shephard_line_hicksianOf
+#print axioms MWG.ClassicalDemand.fn29Demand_corner_eq_interior
+#print axioms MWG.ClassicalDemand.fn29Indirect_continuousAt_critWealth
+#print axioms MWG.ClassicalDemand.fn29Indirect_hasDerivAt_critWealth
+#print axioms MWG.ClassicalDemand.fn29α
+#print axioms MWG.ClassicalDemand.fn29β
+#print axioms MWG.ClassicalDemand.fn29p0
+#print axioms MWG.ClassicalDemand.fn29w
+#print axioms MWG.ClassicalDemand.fn29p1
+#print axioms MWG.ClassicalDemand.fn29p2
+#print axioms MWG.ClassicalDemand.fn29τ1
+#print axioms MWG.ClassicalDemand.fn29τ2
+#print axioms MWG.ClassicalDemand.fn29α_pos
+#print axioms MWG.ClassicalDemand.fn29α_lt
+#print axioms MWG.ClassicalDemand.fn29β_pos
+#print axioms MWG.ClassicalDemand.fn29w_pos
+#print axioms MWG.ClassicalDemand.fn29p0_one
+#print axioms MWG.ClassicalDemand.fn29p0_two
+#print axioms MWG.ClassicalDemand.fn29p0_pos
+#print axioms MWG.ClassicalDemand.fn29p1_pos
+#print axioms MWG.ClassicalDemand.fn29p2_pos
+#print axioms MWG.ClassicalDemand.fn29_fullIncome_p0
+#print axioms MWG.ClassicalDemand.fn29_critWealth_p0
+#print axioms MWG.ClassicalDemand.fn29_w_gt_crit
+#print axioms MWG.ClassicalDemand.fn29τ1_pos
+#print axioms MWG.ClassicalDemand.fn29τ1_le
+#print axioms MWG.ClassicalDemand.fn29τ2_pos
+#print axioms MWG.ClassicalDemand.fn29τ2_le
+#print axioms MWG.ClassicalDemand.fn29τ2_rationalized
+#print axioms MWG.ClassicalDemand.fn29_one_add_τ1
+#print axioms MWG.ClassicalDemand.fn29_one_add_τ2_inv
+#print axioms MWG.ClassicalDemand.fn29_crit_p1
+#print axioms MWG.ClassicalDemand.fn29_crit_p2_eq
+#print axioms MWG.ClassicalDemand.fn29_crit_p2
+#print axioms MWG.ClassicalDemand.fn29_demand1_line
+#print axioms MWG.ClassicalDemand.fn29_demand2_line
+#print axioms MWG.ClassicalDemand.fn29_demand1
+#print axioms MWG.ClassicalDemand.fn29_demand1_zero
+#print axioms MWG.ClassicalDemand.fn29_demand2_one
+#print axioms MWG.ClassicalDemand.fn29_revenue1
+#print axioms MWG.ClassicalDemand.fn29_revenue2
+#print axioms MWG.ClassicalDemand.fn29DwlEV1
+#print axioms MWG.ClassicalDemand.fn29DwlCV1
+#print axioms MWG.ClassicalDemand.fn29DwlAV1
+#print axioms MWG.ClassicalDemand.fn29DwlEV2
+#print axioms MWG.ClassicalDemand.fn29DwlCV2
+#print axioms MWG.ClassicalDemand.fn29DwlAV2
+#print axioms MWG.ClassicalDemand.fn29_exp_self_p0
+#print axioms MWG.ClassicalDemand.fn29_const_p1
+#print axioms MWG.ClassicalDemand.fn29_indirect_p0
+#print axioms MWG.ClassicalDemand.fn29_indirect_p1
+#print axioms MWG.ClassicalDemand.fn29_indirect_p2
+#print axioms MWG.ClassicalDemand.fn29_exp_p0_of_p2
+#print axioms MWG.ClassicalDemand.fn29_exp_p0_of_p1
+#print axioms MWG.ClassicalDemand.fn29_exp_p1_u0
+#print axioms MWG.ClassicalDemand.fn29_exp_p1_u0_exp
+#print axioms MWG.ClassicalDemand.fn29_dwl_ev1_eq
+#print axioms MWG.ClassicalDemand.fn29_hicks1_zero
+#print axioms MWG.ClassicalDemand.fn29_dwl_cv1_eq
+#print axioms MWG.ClassicalDemand.fn29_av1_eq
+#print axioms MWG.ClassicalDemand.fn29_dwl_av1_eq
+#print axioms MWG.ClassicalDemand.fn29_dwl_ev2_eq
+#print axioms MWG.ClassicalDemand.fn29_exp_p2_u0
+#print axioms MWG.ClassicalDemand.fn29_hicks2_one
+#print axioms MWG.ClassicalDemand.fn29_dwl_cv2_eq
+#print axioms MWG.ClassicalDemand.fn29_av2_eq
+#print axioms MWG.ClassicalDemand.fn29_dwl_av2_eq
+#print axioms MWG.ClassicalDemand.fn29DwlEV1T
+#print axioms MWG.ClassicalDemand.fn29DwlCV1T
+#print axioms MWG.ClassicalDemand.fn29DwlAV1T
+#print axioms MWG.ClassicalDemand.fn29DwlCV2T
+#print axioms MWG.ClassicalDemand.fn29DwlEV2T
+#print axioms MWG.ClassicalDemand.fn29DwlAV2T
+#print axioms MWG.ClassicalDemand.fn29_one_sub_z_pos
+#print axioms MWG.ClassicalDemand.fn29DwlEV1T_eq
+#print axioms MWG.ClassicalDemand.fn29DwlCV1T_eq
+#print axioms MWG.ClassicalDemand.fn29DwlAV1T_eq
+#print axioms MWG.ClassicalDemand.fn29DwlEV2T_eq
+#print axioms MWG.ClassicalDemand.fn29DwlCV2T_eq
+#print axioms MWG.ClassicalDemand.fn29DwlAV2T_eq
+#print axioms MWG.ClassicalDemand.fn29_u_hasDerivAt
+#print axioms MWG.ClassicalDemand.fn29_v_hasDerivAt
+#print axioms MWG.ClassicalDemand.fn29DwlEV1T_expansion
+#print axioms MWG.ClassicalDemand.fn29DwlCV1T_expansion
+#print axioms MWG.ClassicalDemand.fn29DwlAV1T_expansion
+#print axioms MWG.ClassicalDemand.fn29DwlCV2T_expansion
+#print axioms MWG.ClassicalDemand.fn29DwlEV2T_expansion
+#print axioms MWG.ClassicalDemand.fn29DwlAV2T_expansion
+#print axioms MWG.ClassicalDemand.eventually_lt_of_taylor2
+#print axioms MWG.ClassicalDemand.exists_pos_forall_Ioo_of_eventually
+#print axioms MWG.ClassicalDemand.footnote_3_I_29_ev
+#print axioms MWG.ClassicalDemand.footnote_3_I_29_cv
