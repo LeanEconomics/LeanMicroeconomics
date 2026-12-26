@@ -336,13 +336,14 @@ Lake library `Gilboa<Project>` and namespace `Gilboa.<Project>`.
 | [DecisionTheory/01_UtilitySemiorders](DecisionTheory/01_UtilitySemiorders/README.md) | Chapter 7: utility and semi-orders | 130 theorems / 171 declarations; fresh audit passed | [Project overview](DecisionTheory/01_UtilitySemiorders/README.md) |
 | [DecisionTheory/02_LotteriesBets](DecisionTheory/02_LotteriesBets/README.md) | Chapters 9 and 10: expected utility, and probability from bets | 164 theorems / 212 declarations; fresh audit passed | [Project overview](DecisionTheory/02_LotteriesBets/README.md) |
 | [DecisionTheory/03_QualitativeProbability](DecisionTheory/03_QualitativeProbability/README.md) | Sections 11.4 and 11.7: finitely additive measures and qualitative probability | 236 theorems / 326 declarations; fresh audit passed | [Project overview](DecisionTheory/03_QualitativeProbability/README.md) |
+| [DecisionTheory/04_Savage](DecisionTheory/04_Savage/README.md) | Chapter 11 and Sections 13.1 and 13.2: Savage's theorem | 213 theorems / 258 declarations; fresh audit passed | [Project overview](DecisionTheory/04_Savage/README.md) |
 | [DecisionTheory/05_ChoquetUtility](DecisionTheory/05_ChoquetUtility/README.md) | Chapters 15 and 16, Sections 17.3 and 17.4: Anscombe-Aumann and Choquet expected utility | 173 theorems / 256 declarations; fresh audit passed | [Project overview](DecisionTheory/05_ChoquetUtility/README.md) |
 | [DecisionTheory/06_MaxminUtility](DecisionTheory/06_MaxminUtility/README.md) | Chapter 18 and Section 13.3: maxmin expected utility and Ellsberg's paradox | 217 theorems / 313 declarations; fresh audit passed | [Project overview](DecisionTheory/06_MaxminUtility/README.md) |
 | [DecisionTheory/07_CaseBased](DecisionTheory/07_CaseBased/README.md) | Chapters 19 and 20: case-based beliefs and similarity-weighted frequencies | 157 theorems / 240 declarations; fresh audit passed | [Project overview](DecisionTheory/07_CaseBased/README.md) |
 | [DecisionTheory/08_StatesEvidence](DecisionTheory/08_StatesEvidence/README.md) | Chapters 4, 5, 12 and most of 6: indifference, frequencies, evidence and states | 323 theorems / 438 declarations; fresh audit passed | [Project overview](DecisionTheory/08_StatesEvidence/README.md) |
 | [DecisionTheory/09_Exchangeability](DecisionTheory/09_Exchangeability/README.md) | Section 6.3.3: exchangeability and the law of large numbers | 101 theorems / 119 declarations; fresh audit passed | [Project overview](DecisionTheory/09_Exchangeability/README.md) |
 
-Implemented Gilboa projects: 01, 02, 03, 05, 06, 07, 08, 09.
+Implemented Gilboa projects: 01, 02, 03, 04, 05, 06, 07, 08, 09.
 
 ## Build and verify
 
