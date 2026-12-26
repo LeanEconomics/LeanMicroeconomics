@@ -1,0 +1,4273 @@
+{
+  "checked_at_utc": "2026-12-26T00:16:17.590101+00:00",
+  "theorems": 323,
+  "module_theorems": {
+    "GilboaStatesEvidence/FinitePrior.lean": 10,
+    "GilboaStatesEvidence/Indifference.lean": 13,
+    "GilboaStatesEvidence/ChangeOfVariable.lean": 11,
+    "GilboaStatesEvidence/BinarySequences.lean": 30,
+    "GilboaStatesEvidence/CoinMeasures.lean": 28,
+    "GilboaStatesEvidence/SmoothBeliefs.lean": 14,
+    "GilboaStatesEvidence/RelativeFrequencies.lean": 13,
+    "GilboaStatesEvidence/ComplexityLanguages.lean": 12,
+    "GilboaStatesEvidence/UniversalLanguage.lean": 26,
+    "GilboaStatesEvidence/Patterns.lean": 9,
+    "GilboaStatesEvidence/GrueBleen.lean": 15,
+    "GilboaStatesEvidence/Simplicity.lean": 9,
+    "GilboaStatesEvidence/SubjectiveProbability.lean": 13,
+    "GilboaStatesEvidence/BayesianCoin.lean": 16,
+    "GilboaStatesEvidence/GamblersFallacy.lean": 18,
+    "GilboaStatesEvidence/ConfidenceIntervals.lean": 15,
+    "GilboaStatesEvidence/UniformInterval.lean": 20,
+    "GilboaStatesEvidence/HypothesisTests.lean": 5,
+    "GilboaStatesEvidence/Newcomb.lean": 15,
+    "GilboaStatesEvidence/Hempel.lean": 18,
+    "GilboaStatesEvidence/MontyHall.lean": 13
+  },
+  "audited_declarations": 438,
+  "declarations": [
+    {
+      "name": "Gilboa.StatesEvidence.Prior",
+      "kind": "structure",
+      "module": "GilboaStatesEvidence/FinitePrior.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.Prior.mk",
+      "kind": "constructor",
+      "module": "GilboaStatesEvidence/FinitePrior.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.Prior.weight",
+      "kind": "projection",
+      "module": "GilboaStatesEvidence/FinitePrior.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.Prior.weight_nonneg",
+      "kind": "projection",
+      "module": "GilboaStatesEvidence/FinitePrior.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.Prior.weight_sum",
+      "kind": "projection",
+      "module": "GilboaStatesEvidence/FinitePrior.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.Prior.prob",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/FinitePrior.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.Prior.condProb",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/FinitePrior.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.Prior.expect",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/FinitePrior.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.Prior.prior_prob_eq_sum_ite",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/FinitePrior.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.Prior.prior_prob_nonneg",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/FinitePrior.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.Prior.prior_prob_mono",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/FinitePrior.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.Prior.prior_prob_true",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/FinitePrior.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.Prior.prior_prob_le_one",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/FinitePrior.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.Prior.prior_prob_congr",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/FinitePrior.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.Prior.prior_prob_split",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/FinitePrior.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.Prior.prior_prob_not",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/FinitePrior.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.Prior.prior_condProb_nonneg",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/FinitePrior.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.Prior.claim_12_1_2_zero_stays_zero",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/FinitePrior.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.AssignedByIndifference",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/Indifference.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.uniformPrior",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/Indifference.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_indifference",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Indifference.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.uniformPrior_prob",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Indifference.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_two_heads_half",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Indifference.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_same_argument_for_each_outcome",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Indifference.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_three_outcomes_more_likely_than_one",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Indifference.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_rain",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Indifference.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.indifference_of_embeddings",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Indifference.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_any_rational_probability",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Indifference.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_practically_any_probability",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Indifference.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_never_irrational",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Indifference.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_2_1_symmetry",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Indifference.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_2_1_negation",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Indifference.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_2_1_half_turn",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Indifference.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.uniformUnit",
+      "kind": "abbrev",
+      "module": "GilboaStatesEvidence/ChangeOfVariable.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.uniformUnit_Iic",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ChangeOfVariable.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_2_increasing_change",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ChangeOfVariable.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_2_one_to_one",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ChangeOfVariable.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_2_at_most_one_uniform",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ChangeOfVariable.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_2_square",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ChangeOfVariable.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_2_square_law",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ChangeOfVariable.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_2_each_can_be_uniform",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ChangeOfVariable.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_bertrand_endpoints",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ChangeOfVariable.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.bertrand_chord_iff",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ChangeOfVariable.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_bertrand_distance",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ChangeOfVariable.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_bertrand_midpoint",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ChangeOfVariable.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.bitReal",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.binaryValue",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.prefixValue",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.dropFirst",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.bitReal_nonneg",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.bitReal_le_one",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.binaryValue_term",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.binaryValue_eq_tsum",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.binaryValue_summable",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.binaryValue_nonneg",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.binaryValue_le_one",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.binaryValue_mem",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.continuous_binaryValue",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.binaryValue_split",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.binaryValue_true",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.binaryValue_eq_zero_iff",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.binaryValue_not",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.binaryValue_eq_one_iff",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.binaryValue_eq_at_first_difference",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_1_two_expansions",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_1_one_half",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.eventuallyConstant",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.eventuallyConstant_countable",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_1_injective_off_countable",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_1_range",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_1_cantor",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_1_continuum",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.HasFrequency",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.frequencySet",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.HasFrequency.unique",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.HasFrequency.congr_of_eventually",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.hasFrequency_const",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.hasFrequency_of_eventually_const",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_2_disjoint_sequences",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_2_disjoint",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_2_zero_inter_one",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_2_disjoint_printed_false",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BinarySequences.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.coinMeasure",
+      "kind": "abbrev",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.coinValueMeasure",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.coinWeight",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.cylinderOf",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.coinWeight_nonneg",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.bernoulli_real_singleton",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.measurable_binaryValue",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.coinValueMeasure_isProbability",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.cylinderOf_eq_pi",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.measurableSet_cylinderOf",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_2_cylinder",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_2_singleton",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_2_singleton_at_one",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.coinMeasure_eventuallyConstant",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.prefixNat",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.prefixValue_eq",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.prefixNat_injective",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.prefixNat_congr",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.prefixNat_surjective",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.binaryValue_mem_dyadic_iff",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_2_dyadic",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_2_two_intervals",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_2_three_tenths",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.coinValueMeasure_half_initial",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_2_lebesgue",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_2_law_of_large_numbers",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.measurableSet_hasFrequency",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.measurableSet_frequencySet",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_2_concentrated",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_2_other_frequencies",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_2_mutually_singular",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_2_continuum_of_measures",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_1_2_irreversible",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/CoinMeasures.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_2_2_fair_wheel",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SmoothBeliefs.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.holeProb",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/SmoothBeliefs.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.oddHoles",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/SmoothBeliefs.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.evenHoles",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/SmoothBeliefs.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.sum_range_two_mul",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SmoothBeliefs.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.hole_subset",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SmoothBeliefs.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.hole_integrable",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SmoothBeliefs.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.holeProb_sum",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SmoothBeliefs.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.oddHoles_add_evenHoles",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SmoothBeliefs.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.holes_diff_le_of_oscillation",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SmoothBeliefs.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_2_2_bounded_derivative",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SmoothBeliefs.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.holes_diff_le_integral",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SmoothBeliefs.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.holes_diff_sub",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SmoothBeliefs.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_2_2_odd_holes_tendsto",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SmoothBeliefs.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_2_2_agents_agree",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SmoothBeliefs.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_2_2_rotations",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SmoothBeliefs.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_4_2_2_large_numbers_not_enough",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SmoothBeliefs.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_1_strong_law",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/RelativeFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_1_weak_law",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/RelativeFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.relativeFrequency",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/RelativeFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.indicator_law",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/RelativeFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_1_relative_frequency",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/RelativeFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_1_expected_count",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/RelativeFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_1_ten_thousand_cars",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/RelativeFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_1_central_limit",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/RelativeFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_1_error_bound",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/RelativeFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.settleAfter",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/RelativeFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.settlingCoin",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/RelativeFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.measurable_settleAfter",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/RelativeFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_1_no_warning",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/RelativeFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_1_coin_changes",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/RelativeFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.databaseFrequency",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/RelativeFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_3_reference_class",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/RelativeFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_3_identical_patients",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/RelativeFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.DescriptionLanguage",
+      "kind": "abbrev",
+      "module": "GilboaStatesEvidence/ComplexityLanguages.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.complexity",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/ComplexityLanguages.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.complexity_le_length",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ComplexityLanguages.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.le_complexity",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ComplexityLanguages.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_3_shortest_program",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ComplexityLanguages.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.complexity_eq_top_iff",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ComplexityLanguages.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.exists_program_of_complexity_le",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ComplexityLanguages.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_3_finitely_many_simple",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ComplexityLanguages.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.complexity_eventually_gt",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ComplexityLanguages.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.padProgram",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/ComplexityLanguages.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.padProgram_injective",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ComplexityLanguages.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_3_random_strings_exist",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ComplexityLanguages.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.ProgrammingLanguage",
+      "kind": "structure",
+      "module": "GilboaStatesEvidence/ComplexityLanguages.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.ProgrammingLanguage.mk",
+      "kind": "constructor",
+      "module": "GilboaStatesEvidence/ComplexityLanguages.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.ProgrammingLanguage.describe",
+      "kind": "projection",
+      "module": "GilboaStatesEvidence/ComplexityLanguages.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.ProgrammingLanguage.run",
+      "kind": "projection",
+      "module": "GilboaStatesEvidence/ComplexityLanguages.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.ProgrammingLanguage.joinCost",
+      "kind": "projection",
+      "module": "GilboaStatesEvidence/ComplexityLanguages.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.ProgrammingLanguage.join",
+      "kind": "projection",
+      "module": "GilboaStatesEvidence/ComplexityLanguages.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.IsCompiler",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/ComplexityLanguages.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_3_compiler",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ComplexityLanguages.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.ComplexityWithin",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/ComplexityLanguages.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_3_two_compilers",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ComplexityLanguages.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_3_sufficiently_simpler",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ComplexityLanguages.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.universalEval",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.universalEval_partrec",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.codePrefix",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.codePrefix_length",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.codePrefix_takeWhile",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.codePrefix_dropWhile",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.universalEval_simulates",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.universalLanguage",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.universalLanguage_partrec",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.IsUniversalLanguage",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.complexity_le_add_of_translate",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_3_invariance",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_3_universal_languages_agree",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.tableLanguage",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.tableLanguage_partrec",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.tableLanguage_universal",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.tableLanguage_complexity",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_3_any_order",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_3_either_simpler",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_3_universal_programming_language",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.longWinded",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.longWinded_complexity",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_3_compiler_printed_false",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_3_write_it_out",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.binaryNumber",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.binaryNumber_primrec",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.binaryNumber_surjective",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.sequencePrefix",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.sequencePrefix_computable",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.complexity_computable_family",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_3_patterns_are_simple",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.sequenceLanguage",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.mem_sequenceLanguage",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_3_infinite_sequences",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_3_not_computable",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniversalLanguage.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.GeneratedByAutomaton",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/Patterns.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.EventuallyPeriodic",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/Patterns.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_3_automaton_iff_periodic",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Patterns.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.alternating",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/Patterns.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.growingBlocks",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/Patterns.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.primeSequence",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/Patterns.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_3_printed_prefixes",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Patterns.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_3_simple_patterns_automata",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Patterns.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_3_blocks_not_automaton",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Patterns.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.alternating_computable",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Patterns.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.growingBlocks_computable",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Patterns.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.primeSequence_computable",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Patterns.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_3_short_programs",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Patterns.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_4_two_continuations",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Patterns.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.green",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/GrueBleen.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.blue",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/GrueBleen.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.grue",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/GrueBleen.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.bleen",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/GrueBleen.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.spliceAt",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/GrueBleen.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.recolour",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/GrueBleen.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_4_no_justification",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GrueBleen.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_4_continuum_of_theories",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GrueBleen.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_2_same_data",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GrueBleen.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.formula_5",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GrueBleen.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.formula_6",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GrueBleen.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_4_symmetry",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GrueBleen.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_4_equally_complex",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GrueBleen.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.twoNameLanguage",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/GrueBleen.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.twoNameLanguage_equivariant",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GrueBleen.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.twoNameLanguage_complexity",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GrueBleen.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_2_primitives",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GrueBleen.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_4_values_by_variables",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GrueBleen.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.grue_injective",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GrueBleen.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_4_grue_more_complex",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GrueBleen.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_4_grue_more_complex_universal",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GrueBleen.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_4_language_favouring_grue",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GrueBleen.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.certainPrior",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/Simplicity.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.certainPrior_prob",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Simplicity.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.environment",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/Simplicity.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.successProb",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/Simplicity.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.PrefersSimplicity",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/Simplicity.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.prefersSimplicity_exists",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Simplicity.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_5_random_nature",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Simplicity.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_5_random_given_past",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Simplicity.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_5_random_is_complex",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Simplicity.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_5_simple_nature",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Simplicity.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_5_weak_dominance",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Simplicity.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.overfit_polynomial_ae",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Simplicity.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.regressorMatrix",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/Simplicity.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_5_2_5_overfitting",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Simplicity.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_1_linda",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SubjectiveProbability.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_1_linda_strict",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SubjectiveProbability.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_1_linda_other_reading",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SubjectiveProbability.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_1_more_details",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SubjectiveProbability.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.pascalPayoff",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/SubjectiveProbability.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.wagerValue",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/SubjectiveProbability.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.wagerValue_top",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SubjectiveProbability.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.wagerValue_coe",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SubjectiveProbability.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_2_wager",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SubjectiveProbability.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_2_no_punishment_needed",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SubjectiveProbability.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_2_weakly_dominant",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SubjectiveProbability.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_2_set_of_priors",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SubjectiveProbability.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_2_zero_probability",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SubjectiveProbability.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_2_finite_reward",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SubjectiveProbability.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_2_rival_gods",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/SubjectiveProbability.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.measurable_coinMeasure",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BayesianCoin.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.coinKernel",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/BayesianCoin.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.coinKernel_apply",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BayesianCoin.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.coinKernel_isMarkov",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BayesianCoin.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.bayesModel",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/BayesianCoin.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.bayesModel_isProbability",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BayesianCoin.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.bayesModel_prod",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BayesianCoin.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.bayesModel_real_prod",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BayesianCoin.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_1_unique_joint",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BayesianCoin.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_1_joint_formula",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BayesianCoin.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.sampleEvent",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/BayesianCoin.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.measurableSet_sampleEvent",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BayesianCoin.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.posterior",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/BayesianCoin.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.posterior_apply",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BayesianCoin.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_1_posterior",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BayesianCoin.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.successes",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/BayesianCoin.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.failures",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/BayesianCoin.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.likelihood_eq",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BayesianCoin.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.betaPrior",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/BayesianCoin.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.betaPrior_apply",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BayesianCoin.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.betaPrior_isProbability",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BayesianCoin.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.betaPDF_mul_likelihood",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BayesianCoin.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_1_beta_conjugate",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/BayesianCoin.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.priorMoment",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/GamblersFallacy.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.integrable_unitInterval",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GamblersFallacy.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.cond_real_eq",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GamblersFallacy.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.all_successes_prob",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GamblersFallacy.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.successEvent",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/GamblersFallacy.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.measurableSet_toss",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GamblersFallacy.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.measurableSet_successEvent",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GamblersFallacy.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.coinMeasure_two_tosses",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GamblersFallacy.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.coinMeasure_toss",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GamblersFallacy.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_2_covariance",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GamblersFallacy.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_2_independent_iff_known",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GamblersFallacy.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_1_average_converges_to_parameter",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GamblersFallacy.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_2_no_constant_limit",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GamblersFallacy.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_2_known_coin",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GamblersFallacy.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.successAfterRun",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/GamblersFallacy.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.successAfterRun_eq",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GamblersFallacy.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.priorMoment_logConvex",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GamblersFallacy.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.priorMoment_pos",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GamblersFallacy.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_2_run_raises_probability",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GamblersFallacy.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_2_strict_learning",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GamblersFallacy.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.excess",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/GamblersFallacy.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_2_diluted_not_corrected",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/GamblersFallacy.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_4_uniform_coverage",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ConfidenceIntervals.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.normal_primitive",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ConfidenceIntervals.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.normal_exp_bounds",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ConfidenceIntervals.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.normal_integral_eq",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ConfidenceIntervals.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_4_confidence_level",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ConfidenceIntervals.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_4_realized_interval",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ConfidenceIntervals.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_4_die",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ConfidenceIntervals.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.normalPosterior",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/ConfidenceIntervals.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_4_any_posterior",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ConfidenceIntervals.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.normalSample",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/ConfidenceIntervals.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.sampleMean",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/ConfidenceIntervals.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.sampleVariance",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/ConfidenceIntervals.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.tStatistic",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/ConfidenceIntervals.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.normalSample_eq_map",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ConfidenceIntervals.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.sampleMean_affine",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ConfidenceIntervals.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.sampleVariance_affine",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ConfidenceIntervals.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.measurable_sampleMean",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ConfidenceIntervals.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.measurable_sampleVariance",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ConfidenceIntervals.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_4_t_statistic",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ConfidenceIntervals.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_4_F_statistic",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/ConfidenceIntervals.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.unitWindow",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/UniformInterval.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.twoDraws",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/UniformInterval.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.unitWindow_prod_real",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniformInterval.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.unitWindow_isProbability",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniformInterval.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.twoDraws_isProbability",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniformInterval.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.hitEvent",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/UniformInterval.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.closeEvent",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/UniformInterval.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.measurableSet_hitEvent",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniformInterval.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.measurableSet_closeEvent",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniformInterval.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.unitWindow_real",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniformInterval.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_5_misses",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniformInterval.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_5_confidence_level",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniformInterval.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.twoDraws_support",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniformInterval.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_5_far_apart",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniformInterval.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.triangle_upper",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniformInterval.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.triangle_corner",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniformInterval.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.volume_real_swap",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniformInterval.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.twoDraws_real",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniformInterval.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.window_finite",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniformInterval.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.twoDraws_close",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniformInterval.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.twoDraws_close_hit",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniformInterval.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.draws_cond_real",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniformInterval.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_5_certain_hit",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniformInterval.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_5_close_draws",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/UniformInterval.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.trialPrior",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/HypothesisTests.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.posteriorGuilt",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/HypothesisTests.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_6_posterior",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/HypothesisTests.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_6_closed_mind",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/HypothesisTests.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.innocentEvidence",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/HypothesisTests.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.guiltyEvidence",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/HypothesisTests.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.not_mem_of_level",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/HypothesisTests.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_6_neither_rejected",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/HypothesisTests.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_6_3_6_belief_and_declaration",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/HypothesisTests.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.boxMoney",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/Newcomb.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.CausalState",
+      "kind": "abbrev",
+      "module": "GilboaStatesEvidence/Newcomb.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.causalMoney",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/Newcomb.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.stateOf",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/Newcomb.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_1_1_dominance",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Newcomb.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_1_2_matrix",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Newcomb.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.causalState_cases",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Newcomb.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_1_2_no_dominance",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Newcomb.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_1_2_first_model",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Newcomb.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_1_2_number_of_states",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Newcomb.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.FitsRegularity",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/Newcomb.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_1_2_only_consistent_state",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Newcomb.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_1_2_posterior_one",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Newcomb.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.dataLikelihood",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/Newcomb.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.prob_eq_one_iff_weight",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Newcomb.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_1_2_maximum_likelihood",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Newcomb.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.modestAdvantage",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/Newcomb.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.sum_causalState",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Newcomb.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_1_2_when_modest",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Newcomb.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.mixPrior",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/Newcomb.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_1_3_not_unique",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Newcomb.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_1_3_conceivable_acts",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Newcomb.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.actualAct",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/Newcomb.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_1_3_explosion",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Newcomb.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.ObjectStatus",
+      "kind": "abbrev",
+      "module": "GilboaStatesEvidence/Hempel.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.confirmsRule",
+      "kind": "abbrev",
+      "module": "GilboaStatesEvidence/Hempel.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.ravenRule",
+      "kind": "abbrev",
+      "module": "GilboaStatesEvidence/Hempel.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_2_2_contrapositive",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Hempel.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.condProb_of_imp",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Hempel.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_2_3_consequence",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Hempel.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_2_3_confirmation",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Hempel.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_2_1_refutation",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Hempel.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_2_1_more_tests",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Hempel.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_2_4_red_herring",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Hempel.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.updatedPrior",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/Hempel.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.updatedPrior_prob",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Hempel.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_2_4_same_raven_again",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Hempel.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_2_4_ornithologist",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Hempel.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.imagePrior",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/Hempel.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.imagePrior_prob",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Hempel.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.goodPrior",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/Hempel.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.goodPrior_prob",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Hempel.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_2_5_table",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Hempel.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_2_5_good",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Hempel.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.goodPriorThree",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/Hempel.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.goodPriorThree_prob",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Hempel.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_2_5_not_vacuous",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Hempel.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_2_6_hempel_axiom_fails",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Hempel.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_2_6_decomposition",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/Hempel.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_3_wrong_model",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/MontyHall.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.montyMatrix",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/MontyHall.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.montyPrior",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/MontyHall.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.montyPrior_prob",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/MontyHall.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_3_marginals",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/MontyHall.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_3_only_freedom",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/MontyHall.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_3_conditional",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/MontyHall.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_3_random_moderator",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/MontyHall.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.otherDoor",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/MontyHall.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_3_switching",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/MontyHall.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_3_extreme_rule",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/MontyHall.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_3_displayed_identity",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/MontyHall.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.manyDoors",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/MontyHall.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_3_many_doors",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/MontyHall.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.randomDoor",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/MontyHall.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_3_hundred_doors",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/MontyHall.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.montyGame",
+      "kind": "def",
+      "module": "GilboaStatesEvidence/MontyHall.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_3_game_value",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/MontyHall.lean"
+    },
+    {
+      "name": "Gilboa.StatesEvidence.claim_12_3_game_other_strategies",
+      "kind": "theorem",
+      "module": "GilboaStatesEvidence/MontyHall.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Gilboa.StatesEvidence.Prior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.Prior.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.Prior.weight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.Prior.weight_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.Prior.weight_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.Prior.prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.Prior.condProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.Prior.expect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.Prior.prior_prob_eq_sum_ite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.Prior.prior_prob_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.Prior.prior_prob_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.Prior.prior_prob_true": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.Prior.prior_prob_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.Prior.prior_prob_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.Prior.prior_prob_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.Prior.prior_prob_not": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.Prior.prior_condProb_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.Prior.claim_12_1_2_zero_stays_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.AssignedByIndifference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.uniformPrior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_indifference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.uniformPrior_prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_two_heads_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_same_argument_for_each_outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_three_outcomes_more_likely_than_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_rain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.indifference_of_embeddings": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_any_rational_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_practically_any_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_never_irrational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_2_1_symmetry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_2_1_negation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_2_1_half_turn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.uniformUnit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.uniformUnit_Iic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_2_increasing_change": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_2_one_to_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_2_at_most_one_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_2_square": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_2_square_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_2_each_can_be_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_bertrand_endpoints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.bertrand_chord_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_bertrand_distance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_bertrand_midpoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.bitReal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.binaryValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.prefixValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.dropFirst": [],
+    "Gilboa.StatesEvidence.bitReal_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.bitReal_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.binaryValue_term": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.binaryValue_eq_tsum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.binaryValue_summable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.binaryValue_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.binaryValue_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.binaryValue_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.continuous_binaryValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.binaryValue_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.binaryValue_true": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.binaryValue_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.binaryValue_not": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.binaryValue_eq_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.binaryValue_eq_at_first_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_1_two_expansions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_1_one_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.eventuallyConstant": [],
+    "Gilboa.StatesEvidence.eventuallyConstant_countable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_1_injective_off_countable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_1_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_1_cantor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_1_continuum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.HasFrequency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.frequencySet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.HasFrequency.unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.HasFrequency.congr_of_eventually": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.hasFrequency_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.hasFrequency_of_eventually_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_2_disjoint_sequences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_2_disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_2_zero_inter_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_2_disjoint_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.coinMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.coinValueMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.coinWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.cylinderOf": [],
+    "Gilboa.StatesEvidence.coinWeight_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.bernoulli_real_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.measurable_binaryValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.coinValueMeasure_isProbability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.cylinderOf_eq_pi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.measurableSet_cylinderOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_2_cylinder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_2_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_2_singleton_at_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.coinMeasure_eventuallyConstant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.prefixNat": [],
+    "Gilboa.StatesEvidence.prefixValue_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.prefixNat_injective": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.prefixNat_congr": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.prefixNat_surjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.binaryValue_mem_dyadic_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_2_dyadic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_2_two_intervals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_2_three_tenths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.coinValueMeasure_half_initial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_2_lebesgue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_2_law_of_large_numbers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.measurableSet_hasFrequency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.measurableSet_frequencySet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_2_concentrated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_2_other_frequencies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_2_mutually_singular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_2_continuum_of_measures": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_1_2_irreversible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_2_2_fair_wheel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.holeProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.oddHoles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.evenHoles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.sum_range_two_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.hole_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.hole_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.holeProb_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.oddHoles_add_evenHoles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.holes_diff_le_of_oscillation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_2_2_bounded_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.holes_diff_le_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.holes_diff_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_2_2_odd_holes_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_2_2_agents_agree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_2_2_rotations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_4_2_2_large_numbers_not_enough": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_1_strong_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_1_weak_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.relativeFrequency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.indicator_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_1_relative_frequency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_1_expected_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_1_ten_thousand_cars": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_1_central_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_1_error_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.settleAfter": [],
+    "Gilboa.StatesEvidence.settlingCoin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.measurable_settleAfter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_1_no_warning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_1_coin_changes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.databaseFrequency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_3_reference_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_3_identical_patients": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.DescriptionLanguage": [],
+    "Gilboa.StatesEvidence.complexity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.complexity_le_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.le_complexity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_3_shortest_program": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.complexity_eq_top_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.exists_program_of_complexity_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_3_finitely_many_simple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.complexity_eventually_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.padProgram": [],
+    "Gilboa.StatesEvidence.padProgram_injective": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_3_random_strings_exist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.ProgrammingLanguage": [],
+    "Gilboa.StatesEvidence.ProgrammingLanguage.mk": [],
+    "Gilboa.StatesEvidence.ProgrammingLanguage.describe": [],
+    "Gilboa.StatesEvidence.ProgrammingLanguage.run": [],
+    "Gilboa.StatesEvidence.ProgrammingLanguage.joinCost": [],
+    "Gilboa.StatesEvidence.ProgrammingLanguage.join": [],
+    "Gilboa.StatesEvidence.IsCompiler": [],
+    "Gilboa.StatesEvidence.claim_5_2_3_compiler": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.ComplexityWithin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_3_two_compilers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_3_sufficiently_simpler": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.universalEval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.universalEval_partrec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.codePrefix": [],
+    "Gilboa.StatesEvidence.codePrefix_length": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.codePrefix_takeWhile": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.codePrefix_dropWhile": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.universalEval_simulates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.universalLanguage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.universalLanguage_partrec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.IsUniversalLanguage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.complexity_le_add_of_translate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_3_invariance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_3_universal_languages_agree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.tableLanguage": [
+      "propext"
+    ],
+    "Gilboa.StatesEvidence.tableLanguage_partrec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.tableLanguage_universal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.tableLanguage_complexity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_3_any_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_3_either_simpler": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_3_universal_programming_language": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.longWinded": [],
+    "Gilboa.StatesEvidence.longWinded_complexity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_3_compiler_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_3_write_it_out": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.binaryNumber": [],
+    "Gilboa.StatesEvidence.binaryNumber_primrec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.binaryNumber_surjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.sequencePrefix": [],
+    "Gilboa.StatesEvidence.sequencePrefix_computable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.complexity_computable_family": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_3_patterns_are_simple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.sequenceLanguage": [],
+    "Gilboa.StatesEvidence.mem_sequenceLanguage": [
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_3_infinite_sequences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_3_not_computable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.GeneratedByAutomaton": [],
+    "Gilboa.StatesEvidence.EventuallyPeriodic": [],
+    "Gilboa.StatesEvidence.claim_5_2_3_automaton_iff_periodic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.alternating": [],
+    "Gilboa.StatesEvidence.growingBlocks": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.primeSequence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_3_printed_prefixes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_3_simple_patterns_automata": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_3_blocks_not_automaton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.alternating_computable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.growingBlocks_computable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.primeSequence_computable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_3_short_programs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_4_two_continuations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.green": [],
+    "Gilboa.StatesEvidence.blue": [],
+    "Gilboa.StatesEvidence.grue": [],
+    "Gilboa.StatesEvidence.bleen": [],
+    "Gilboa.StatesEvidence.spliceAt": [],
+    "Gilboa.StatesEvidence.recolour": [],
+    "Gilboa.StatesEvidence.claim_5_2_4_no_justification": [
+      "propext"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_4_continuum_of_theories": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_2_same_data": [
+      "propext"
+    ],
+    "Gilboa.StatesEvidence.formula_5": [],
+    "Gilboa.StatesEvidence.formula_6": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_4_symmetry": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_4_equally_complex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.twoNameLanguage": [
+      "propext"
+    ],
+    "Gilboa.StatesEvidence.twoNameLanguage_equivariant": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.twoNameLanguage_complexity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_2_primitives": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_4_values_by_variables": [
+      "propext"
+    ],
+    "Gilboa.StatesEvidence.grue_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_4_grue_more_complex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_4_grue_more_complex_universal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_4_language_favouring_grue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.certainPrior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.certainPrior_prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.environment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.successProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.PrefersSimplicity": [],
+    "Gilboa.StatesEvidence.prefersSimplicity_exists": [
+      "propext"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_5_random_nature": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_5_random_given_past": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_5_random_is_complex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_5_simple_nature": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_5_weak_dominance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.overfit_polynomial_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.regressorMatrix": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_5_2_5_overfitting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_1_linda": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_1_linda_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_1_linda_other_reading": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_1_more_details": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.pascalPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.wagerValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.wagerValue_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.wagerValue_coe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_2_wager": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_2_no_punishment_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_2_weakly_dominant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_2_set_of_priors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_2_zero_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_2_finite_reward": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_2_rival_gods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.measurable_coinMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.coinKernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.coinKernel_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.coinKernel_isMarkov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.bayesModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.bayesModel_isProbability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.bayesModel_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.bayesModel_real_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_1_unique_joint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_1_joint_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.sampleEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.measurableSet_sampleEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.posterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.posterior_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_1_posterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.successes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.failures": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.likelihood_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.betaPrior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.betaPrior_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.betaPrior_isProbability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.betaPDF_mul_likelihood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_1_beta_conjugate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.priorMoment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.integrable_unitInterval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.cond_real_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.all_successes_prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.successEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.measurableSet_toss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.measurableSet_successEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.coinMeasure_two_tosses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.coinMeasure_toss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_2_covariance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_2_independent_iff_known": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_1_average_converges_to_parameter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_2_no_constant_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_2_known_coin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.successAfterRun": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.successAfterRun_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.priorMoment_logConvex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.priorMoment_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_2_run_raises_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_2_strict_learning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.excess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_2_diluted_not_corrected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_4_uniform_coverage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.normal_primitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.normal_exp_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.normal_integral_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_4_confidence_level": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_4_realized_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_4_die": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.normalPosterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_4_any_posterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.normalSample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.sampleMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.sampleVariance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.tStatistic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.normalSample_eq_map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.sampleMean_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.sampleVariance_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.measurable_sampleMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.measurable_sampleVariance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_4_t_statistic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_4_F_statistic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.unitWindow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.twoDraws": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.unitWindow_prod_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.unitWindow_isProbability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.twoDraws_isProbability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.hitEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.closeEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.measurableSet_hitEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.measurableSet_closeEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.unitWindow_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_5_misses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_5_confidence_level": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.twoDraws_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_5_far_apart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.triangle_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.triangle_corner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.volume_real_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.twoDraws_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.window_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.twoDraws_close": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.twoDraws_close_hit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.draws_cond_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_5_certain_hit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_5_close_draws": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.trialPrior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.posteriorGuilt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_6_posterior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_6_closed_mind": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.innocentEvidence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.guiltyEvidence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.not_mem_of_level": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_6_neither_rejected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_6_3_6_belief_and_declaration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.boxMoney": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.CausalState": [],
+    "Gilboa.StatesEvidence.causalMoney": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.stateOf": [],
+    "Gilboa.StatesEvidence.claim_12_1_1_dominance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_1_2_matrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.causalState_cases": [
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_1_2_no_dominance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_1_2_first_model": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_1_2_number_of_states": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.FitsRegularity": [],
+    "Gilboa.StatesEvidence.claim_12_1_2_only_consistent_state": [
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_1_2_posterior_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.dataLikelihood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.prob_eq_one_iff_weight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_1_2_maximum_likelihood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.modestAdvantage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.sum_causalState": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_1_2_when_modest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.mixPrior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_1_3_not_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_1_3_conceivable_acts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.actualAct": [],
+    "Gilboa.StatesEvidence.claim_12_1_3_explosion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.ObjectStatus": [],
+    "Gilboa.StatesEvidence.confirmsRule": [],
+    "Gilboa.StatesEvidence.ravenRule": [],
+    "Gilboa.StatesEvidence.claim_12_2_2_contrapositive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.condProb_of_imp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_2_3_consequence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_2_3_confirmation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_2_1_refutation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_2_1_more_tests": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_2_4_red_herring": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.updatedPrior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.updatedPrior_prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_2_4_same_raven_again": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_2_4_ornithologist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.imagePrior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.imagePrior_prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.goodPrior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.goodPrior_prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_2_5_table": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_2_5_good": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.goodPriorThree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.goodPriorThree_prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_2_5_not_vacuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_2_6_hempel_axiom_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_2_6_decomposition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_3_wrong_model": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.montyMatrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.montyPrior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.montyPrior_prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_3_marginals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_3_only_freedom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_3_conditional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_3_random_moderator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.otherDoor": [
+      "propext"
+    ],
+    "Gilboa.StatesEvidence.claim_12_3_switching": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_3_extreme_rule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_3_displayed_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.manyDoors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_3_many_doors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.randomDoor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_3_hundred_doors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.montyGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_3_game_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.StatesEvidence.claim_12_3_game_other_strategies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "GilboaStatesEvidence/FinitePrior.lean": "5ab5dcb75832a81e0a551a06c466afd3f8f13c29125ef190d196d963a203d3f5",
+    "GilboaStatesEvidence/Indifference.lean": "0197168c354d80de8cea3e25bf5365060b836bf192f2ceec39e5769902626bfd",
+    "GilboaStatesEvidence/ChangeOfVariable.lean": "c80da5afef3e28744180ed069c4075debf8002fa4a12974d93b1a0b03c163745",
+    "GilboaStatesEvidence/BinarySequences.lean": "96eaaed336b83d9056deaa74d6abc2cc2fb3e5c5bcc39ca14d8bdb375ed878a3",
+    "GilboaStatesEvidence/CoinMeasures.lean": "6c688cde43a7ba2d49d3fc4201801f24d0cb260c532be681da2c308ffa80434a",
+    "GilboaStatesEvidence/SmoothBeliefs.lean": "a99d1cb03616c50f50df8333a1238240505f172a3515b4f4f55e571109534b8b",
+    "GilboaStatesEvidence/RelativeFrequencies.lean": "f87e67bb286955cd9b9cbc394ce7f5d86853b3d2299b5a0c2a9c70942c83ab40",
+    "GilboaStatesEvidence/ComplexityLanguages.lean": "b02faca14c0bd313fa0f84dc18cdc2146eecc707b0bfbcd1e69bcb3cce4d4504",
+    "GilboaStatesEvidence/UniversalLanguage.lean": "3f3d4d4d89be79ab3b983cb8a50ee66442ff4e1a43b00dae97b9ab91a8362e47",
+    "GilboaStatesEvidence/Patterns.lean": "05c65b66859a68cf86fd55501b0205d41e405d42d224172fba4cac8b533b9f33",
+    "GilboaStatesEvidence/GrueBleen.lean": "7f7d275041888eb205283082643bcfe1d255b8833562c77db957b9e662375d5e",
+    "GilboaStatesEvidence/Simplicity.lean": "954a5eef166347c9f4bea784ed42842d815e0adb7839488fd30bc32d324be408",
+    "GilboaStatesEvidence/SubjectiveProbability.lean": "900f8fb351c4bbc21feddece45597d99002942d813cdb82f1114c76a7fdad89b",
+    "GilboaStatesEvidence/BayesianCoin.lean": "abf14ba5f1752e80b9ff397a5a3809c997c84f97e52db2b8a0364928aafbd2a3",
+    "GilboaStatesEvidence/GamblersFallacy.lean": "b75eb43ce5b624d38d26617ed6fd8afd61112b6594adc4c5e0e6fe9f3db674a6",
+    "GilboaStatesEvidence/ConfidenceIntervals.lean": "a0a9e2fdadddc145d9cd27b208b651fd3562907361b6e1d8a6726bc491b7e6b0",
+    "GilboaStatesEvidence/UniformInterval.lean": "0278dedbceff4a3bda2d989a3ce547e41ba0b4bc62d87369791d32faa6c6c9be",
+    "GilboaStatesEvidence/HypothesisTests.lean": "474908b4405586ac00058398fb3e724a162af181f8d9e0ff67dfb7b08fa4a110",
+    "GilboaStatesEvidence/Newcomb.lean": "1a9da0f330597615ab9fd67a5e31e5634dd26f4a24fbc93bb1b8affae33d3c05",
+    "GilboaStatesEvidence/Hempel.lean": "b7812cb61683f87540d2f537702bb11f7b925de0bd36309943e6f324f79829eb",
+    "GilboaStatesEvidence/MontyHall.lean": "5618f0f04d14d768457ff4682a34bccc44b1aab3daed0a68ee2d8f4d80c115e5",
+    "GilboaStatesEvidence.lean": "9172ed9ec33bc0121729bedeb786e2f9f4ba46da61fd8411aa3ce0cf9c50a5df",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "50c6ca55f2f372ce9c4f14625b78a0caf772708710b47971ff0b8d24ecd9c124",
+    "lake-manifest.json": "ea08ee1bcb96788cc9ea38ad76df1bfe2f76588d3f0adab1d9010fefb4fdcb40",
+    "proof-manifest.json": "ca8f28ed5e62ebfb7a0b50fe83d28a26a427eba19b4cc9f79db029d391890964",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "fd405144e0e3261d1d288fa78aeb52775894f48f15813ce870888d36b542eb77",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Gilboa, Theory of Decision under Uncertainty (draft of 22 July 2008), Chapters 4, 5, 6 (without 6.3.3) and 12: indifference, frequencies, evidence and the definition of states.",
+  "source": "Itzhak Gilboa, Theory of Decision under Uncertainty, lecture-notes draft of 22 July 2008, Chapters 4, 5 and 12 and Sections 6.1, 6.2, 6.3.4 and 6.3.5. Exact scope: docs/source-map.md."
+}
