@@ -1,0 +1,1986 @@
+{
+  "checked_at_utc": "2026-12-25T21:57:02.464187+00:00",
+  "theorems": 141,
+  "module_theorems": {
+    "StrzaleckiPerturbedUtility/AdditiveCost.lean": 36,
+    "StrzaleckiPerturbedUtility/CostExamples.lean": 26,
+    "StrzaleckiPerturbedUtility/CostInterpolation.lean": 6,
+    "StrzaleckiPerturbedUtility/Acyclicity.lean": 11,
+    "StrzaleckiPerturbedUtility/AdditiveTheorem.lean": 14,
+    "StrzaleckiPerturbedUtility/BinaryAndClasses.lean": 6,
+    "StrzaleckiPerturbedUtility/SingleCrossing.lean": 17,
+    "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean": 25
+  },
+  "audited_declarations": 194,
+  "declarations": [
+    {
+      "name": "Strzalecki.PerturbedUtility.MenuPURep",
+      "kind": "structure",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.MenuPURep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.MenuPURep.cost_ne_bot",
+      "kind": "projection",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.MenuPURep.isMax",
+      "kind": "projection",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.puRep_iff_menu",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsCost",
+      "kind": "structure",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsCost.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsCost.ne_bot",
+      "kind": "projection",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsCost.ne_top",
+      "kind": "projection",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsCost.strictConvex",
+      "kind": "projection",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsCost.contDiff",
+      "kind": "projection",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.marginal",
+      "kind": "def",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsSteep",
+      "kind": "def",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.APURep",
+      "kind": "structure",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.APURep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.APURep.cost",
+      "kind": "projection",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.APURep.rep",
+      "kind": "projection",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.HasAPU",
+      "kind": "def",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.HasSteepAPU",
+      "kind": "def",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsBest",
+      "kind": "structure",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsBest.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsBest.prob",
+      "kind": "projection",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsBest.isMax",
+      "kind": "projection",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.ereal_sum_ne_bot",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.ereal_ne_top_of_sum",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.ereal_coe_sum",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.ereal_sum_eq_coe",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsCost.coe_toReal",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsCost.hasDerivAt",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsCost.continuousOn_marginal",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsCost.real_convex",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsCost.tangent",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsCost.strictMonoOn_marginal",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.prob_le_one",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.prob_mem_Icc",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.prob_pair_le",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.cost_sum_ne_bot",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.apuRep_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.APURep.isBest",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsBest.ne_top",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsBest.exchange",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsBest.utility_lt",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsBest.antitone",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsBest.unique",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsBest.pos",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsBest.foc",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.isBest_of_support",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.isBest_of_foc",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.isBest_singleton",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_regularity",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_steep_positivity",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_solution_unique",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.positivity_mem_Ioo",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_foc",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_rankings",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.apu_eq_of_half",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_buses",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_bus_shares",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveCost.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.ereal_sub_le_sub",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.lowerSemicontinuousOn_ereal_sum",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.probVectors",
+      "kind": "def",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.probVectors_mem_Icc",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.isCompact_probVectors",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.exists_isBest",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_exists",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.isCost_of_real",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.marginal_of_real",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.lowerSemicontinuousOn_of_real",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.entropyCost",
+      "kind": "def",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_entropy_steep",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_logit",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_logit_intersection",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.logCost",
+      "kind": "def",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.logCost_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.logCost_of_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.logCost_toReal",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.isCost_logCost",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.lowerSemicontinuousOn_logCost",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_log_steep",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_log_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.quadCost",
+      "kind": "def",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.isCost_quadCost",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.marginal_quadCost",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_quadratic_not_steep",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_quadratic_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_quadratic_exists",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_quadratic_positivity",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_sparsemax",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostExamples.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.exists_monotone_extension",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostInterpolation.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.exists_small_slope",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostInterpolation.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.isCost_of_hasDerivAt",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostInterpolation.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.hasDerivAt_primitive",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostInterpolation.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.exists_steep_cost",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostInterpolation.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.exists_cost_support",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/CostInterpolation.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.AcyclicOn",
+      "kind": "def",
+      "module": "StrzaleckiPerturbedUtility/Acyclicity.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.Acyclicity",
+      "kind": "def",
+      "module": "StrzaleckiPerturbedUtility/Acyclicity.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.acyclicity_iff_univ",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/Acyclicity.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.NoCycle",
+      "kind": "def",
+      "module": "StrzaleckiPerturbedUtility/Acyclicity.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.AcyclicOn.noCycle",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/Acyclicity.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_instruments",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/Acyclicity.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.no_cycle_of_weights",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/Acyclicity.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_no_reversal",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/Acyclicity.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_menu_ranking",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/Acyclicity.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_example_2_5",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/Acyclicity.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.HasAdditiveRep",
+      "kind": "def",
+      "module": "StrzaleckiPerturbedUtility/Acyclicity.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.HasAdditiveRep.acyclicity",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/Acyclicity.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.exists_perm_of_count",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/Acyclicity.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.exists_additive_of_noCycle",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/Acyclicity.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_additive_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/Acyclicity.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsBest.exists_multiplier",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.eq_marginal_of_bounds",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.StepAbove",
+      "kind": "def",
+      "module": "StrzaleckiPerturbedUtility/AdditiveTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.eq_singleton_of_card",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.APURep.no_cycle",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_positive_acyclicity",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_steep_acyclicity",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.exists_steep_of_additive",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.theorem_3_39_cost",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.theorem_3_39",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.theorem_3_39_not_steep",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_additive",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_additive_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.WeakAcyclicity",
+      "kind": "def",
+      "module": "StrzaleckiPerturbedUtility/AdditiveTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.Acyclicity.weak",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_without_positivity",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/AdditiveTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsFechnerian",
+      "kind": "structure",
+      "module": "StrzaleckiPerturbedUtility/BinaryAndClasses.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsFechnerian.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiPerturbedUtility/BinaryAndClasses.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsFechnerian.binary_eq",
+      "kind": "projection",
+      "module": "StrzaleckiPerturbedUtility/BinaryAndClasses.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsFechnerian.strictMono",
+      "kind": "projection",
+      "module": "StrzaleckiPerturbedUtility/BinaryAndClasses.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.IsFechnerian.symmetric",
+      "kind": "projection",
+      "module": "StrzaleckiPerturbedUtility/BinaryAndClasses.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.isFechnerian_iff_order",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/BinaryAndClasses.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_apu_fechnerian",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/BinaryAndClasses.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_fechnerian_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/BinaryAndClasses.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_binary_acyclicity",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/BinaryAndClasses.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_aru_not_apu",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/BinaryAndClasses.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.fourWeight",
+      "kind": "def",
+      "module": "StrzaleckiPerturbedUtility/BinaryAndClasses.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.fourMultiplier",
+      "kind": "def",
+      "module": "StrzaleckiPerturbedUtility/BinaryAndClasses.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.fourExample",
+      "kind": "def",
+      "module": "StrzaleckiPerturbedUtility/BinaryAndClasses.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_8_apu_not_aru",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/BinaryAndClasses.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.SingleCrossing",
+      "kind": "def",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossing.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.SCRURep",
+      "kind": "structure",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossing.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.SCRURep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossing.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.SCRURep.rep",
+      "kind": "projection",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossing.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.SCRURep.crossing",
+      "kind": "projection",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossing.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.Centrality",
+      "kind": "def",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossing.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.Shifts",
+      "kind": "def",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossing.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.agreement",
+      "kind": "def",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossing.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.Shifts.agreement_le",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossing.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.not_rank_lt_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossing.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.eq_of_agree",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossing.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.Shifts.eq_of_agreement",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossing.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.shifts_refl",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossing.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.shifts_of_agreement_le",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossing.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.SingleCrossing.shifts",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossing.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.scruRep_iff_chain",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossing.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.sum_filter_congr_support",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossing.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.best_pair",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossing.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.best_pair_right",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossing.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.best_triple",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossing.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.SCRURep.regularity",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossing.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.SCRURep.centrality",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossing.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.SCRURep.pair_lt",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossing.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.theorem_3_41_unique",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossing.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_9_other_representation",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossing.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.central_cumulative",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.cumBelow",
+      "kind": "def",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.cumBelow_nonneg",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.sum_le_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.sum_ge_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.cum_le_pair",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.pair_le_cum",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.Wins",
+      "kind": "def",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.Wins.ne",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.Wins.asymm",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.wins_total",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.exists_quantile",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.quantile_wins",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.isStrictTotalOrder_wins",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.exists_threshold_preference",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.measurableSet_wins",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.theorem_3_41_exists",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.theorem_3_41",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.theorem_3_41_existsUnique",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.SinglePeaked",
+      "kind": "def",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.StrongCentrality",
+      "kind": "def",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.StrongCentrality.centrality",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.singlePeaked_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.strongCentrality_of_singlePeaked",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.singlePeaked_of_strongCentrality",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_9_single_peaked",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.peakOrder",
+      "kind": "def",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.peakOrder_singlePeaked",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_9_single_peaked_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    },
+    {
+      "name": "Strzalecki.PerturbedUtility.claim_3_9_strong_is_stronger",
+      "kind": "theorem",
+      "module": "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Strzalecki.PerturbedUtility.MenuPURep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.MenuPURep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.MenuPURep.cost_ne_bot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.MenuPURep.isMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.puRep_iff_menu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsCost.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsCost.ne_bot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsCost.ne_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsCost.strictConvex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsCost.contDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsSteep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.APURep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.APURep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.APURep.cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.APURep.rep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.HasAPU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.HasSteepAPU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsBest.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsBest.prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsBest.isMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.ereal_sum_ne_bot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.ereal_ne_top_of_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.ereal_coe_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.ereal_sum_eq_coe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsCost.coe_toReal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsCost.hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsCost.continuousOn_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsCost.real_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsCost.tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsCost.strictMonoOn_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.prob_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.prob_mem_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.prob_pair_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.cost_sum_ne_bot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.apuRep_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.APURep.isBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsBest.ne_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsBest.exchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsBest.utility_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsBest.antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsBest.unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsBest.pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsBest.foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.isBest_of_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.isBest_of_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.isBest_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_regularity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_steep_positivity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_solution_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.positivity_mem_Ioo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_rankings": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.apu_eq_of_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_buses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_bus_shares": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.ereal_sub_le_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.lowerSemicontinuousOn_ereal_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.probVectors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.probVectors_mem_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.isCompact_probVectors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.exists_isBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.isCost_of_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.marginal_of_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.lowerSemicontinuousOn_of_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.entropyCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_entropy_steep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_logit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_logit_intersection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.logCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.logCost_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.logCost_of_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.logCost_toReal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.isCost_logCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.lowerSemicontinuousOn_logCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_log_steep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_log_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.quadCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.isCost_quadCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.marginal_quadCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_quadratic_not_steep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_quadratic_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_quadratic_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_quadratic_positivity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_sparsemax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.exists_monotone_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.exists_small_slope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.isCost_of_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.hasDerivAt_primitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.exists_steep_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.exists_cost_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.AcyclicOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.Acyclicity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.acyclicity_iff_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.NoCycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.AcyclicOn.noCycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_instruments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.no_cycle_of_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_no_reversal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_menu_ranking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_example_2_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.HasAdditiveRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.HasAdditiveRep.acyclicity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.exists_perm_of_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.exists_additive_of_noCycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_additive_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsBest.exists_multiplier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.eq_marginal_of_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.StepAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.eq_singleton_of_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.APURep.no_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_positive_acyclicity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_steep_acyclicity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.exists_steep_of_additive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.theorem_3_39_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.theorem_3_39": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.theorem_3_39_not_steep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_additive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_additive_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.WeakAcyclicity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.Acyclicity.weak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_without_positivity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsFechnerian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsFechnerian.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsFechnerian.binary_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsFechnerian.strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.IsFechnerian.symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.isFechnerian_iff_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_apu_fechnerian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_fechnerian_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_binary_acyclicity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_aru_not_apu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.fourWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.fourMultiplier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.fourExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_8_apu_not_aru": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.SingleCrossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.SCRURep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.SCRURep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.SCRURep.rep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.SCRURep.crossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.Centrality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.Shifts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.agreement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.Shifts.agreement_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.not_rank_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.eq_of_agree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.Shifts.eq_of_agreement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.shifts_refl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.shifts_of_agreement_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.SingleCrossing.shifts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.scruRep_iff_chain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.sum_filter_congr_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.best_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.best_pair_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.best_triple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.SCRURep.regularity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.SCRURep.centrality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.SCRURep.pair_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.theorem_3_41_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_9_other_representation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.central_cumulative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.cumBelow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.cumBelow_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.sum_le_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.sum_ge_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.cum_le_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.pair_le_cum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.Wins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.Wins.ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.Wins.asymm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.wins_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.exists_quantile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.quantile_wins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.isStrictTotalOrder_wins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.exists_threshold_preference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.measurableSet_wins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.theorem_3_41_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.theorem_3_41": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.theorem_3_41_existsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.SinglePeaked": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.StrongCentrality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.StrongCentrality.centrality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.singlePeaked_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.strongCentrality_of_singlePeaked": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.singlePeaked_of_strongCentrality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_9_single_peaked": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.peakOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.peakOrder_singlePeaked": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_9_single_peaked_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.PerturbedUtility.claim_3_9_strong_is_stronger": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "StrzaleckiPerturbedUtility/AdditiveCost.lean": "ff3cba2457f6daba84d766e7c0215eefb10ae94bc3bdec917e2cd20c8adddeb6",
+    "StrzaleckiPerturbedUtility/CostExamples.lean": "3fef39158ba7bd2cff58076adf2254d5c4949cc4b40ac7d144005228b8ca7b9e",
+    "StrzaleckiPerturbedUtility/CostInterpolation.lean": "f3058fbfdeb0246dce524c06765e7b6100eb8c7037fc21b393fe475de9e89fee",
+    "StrzaleckiPerturbedUtility/Acyclicity.lean": "3947f3e6aeecd9af8195d913b5102dc8dee17dd1641bc171bbaf1e1d53dc4001",
+    "StrzaleckiPerturbedUtility/AdditiveTheorem.lean": "50d8fe9c827776fae90d7e5d7224aa9613c5210828c5d359fd1ae1adb4ef718f",
+    "StrzaleckiPerturbedUtility/BinaryAndClasses.lean": "a7598bcf8f2473cd079bafc3d91610e43051f77c357e51b2f3317ebd2b37320f",
+    "StrzaleckiPerturbedUtility/SingleCrossing.lean": "e4883ea6fd30d7b6c1b44ab00037f37cb2e97104bb45cceb348e7363c6ba0805",
+    "StrzaleckiPerturbedUtility/SingleCrossingTheorem.lean": "34c596a6bfa2022f8f4f83bca52d441713fdcdbb76a29b22cb5dc6e8ed09874c",
+    "StrzaleckiPerturbedUtility.lean": "00d22a60224d314dce226a434a8ca6b9d69b5548abb53b790252f4da1477c31f",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "ec43b20ec916785ef38dbc5e5ae863ae53faf06816611e86d68e07b2bfc6d009",
+    "lake-manifest.json": "fe91e40e156955bc3f38b22b83db30b2c400eb4e89a48f7a7dfc4b0b6f2a500c",
+    "proof-manifest.json": "74f654128a3f24b41099a8398032df0b99ab7646b17dbca19a97964f99fe0310",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "fdf5aea211fdb303fedc789afd830da5408405e95f4736ba9c0e3afa2f5e3c8f",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Strzalecki, Stochastic Choice Theory, Sections 3.8 and 3.9: additive perturbed utility and single-crossing random utility.",
+  "source": "Tomasz Strzalecki, Stochastic Choice Theory, Cambridge University Press, 2025, Sections 3.8-3.9 (pp. 41-43). Exact scope: docs/source-map.md."
+}

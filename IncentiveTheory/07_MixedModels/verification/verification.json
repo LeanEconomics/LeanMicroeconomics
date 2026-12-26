@@ -1,0 +1,6086 @@
+{
+  "checked_at_utc": "2026-12-24T14:41:04.857048+00:00",
+  "theorems": 296,
+  "module_theorems": {
+    "IncentivesMixedModels/RandomSurplus.lean": 18,
+    "IncentivesMixedModels/ScreeningOptimum.lean": 23,
+    "IncentivesMixedModels/ExtendedRevelation.lean": 7,
+    "IncentivesMixedModels/Insurance.lean": 40,
+    "IncentivesMixedModels/InsuranceOptimum.lean": 38,
+    "IncentivesMixedModels/InsuranceExamples.lean": 19,
+    "IncentivesMixedModels/PrudenceCondition.lean": 7,
+    "IncentivesMixedModels/EffortCost.lean": 9,
+    "IncentivesMixedModels/Procurement.lean": 28,
+    "IncentivesMixedModels/IncomeTaxation.lean": 45,
+    "IncentivesMixedModels/EffortThenScreening.lean": 18,
+    "IncentivesMixedModels/LimitedLiability.lean": 29,
+    "IncentivesMixedModels/NonVerifiableState.lean": 15
+  },
+  "audited_declarations": 603,
+  "declarations": [
+    {
+      "name": "Incentives.MixedModels.surplus_combine",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.surplus_scale",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel",
+      "kind": "structure",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.mk",
+      "kind": "constructor",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.Sh",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.Sh'",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.Sl",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.Sl'",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.B",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.\u03b8L",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.\u03b8H",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.\u03bd",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.high",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.low",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.better",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.\u03b8L_pos",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.\u03b8_lt",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.\u03bd_pos",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.\u03bd_lt",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.attain",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityContract",
+      "kind": "structure",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityContract.mk",
+      "kind": "constructor",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityContract.th",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityContract.tl",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityContract.q",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityMenu",
+      "kind": "structure",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityMenu.mk",
+      "kind": "constructor",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityMenu.e",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityMenu.i",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityContract.payoff",
+      "kind": "def",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityContract.pay",
+      "kind": "def",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.llRent",
+      "kind": "def",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.llRent_nonneg",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.llRent_eq",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.quality_obedient_iff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.quality_no_joint_deviation",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.quality_payoff_true",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.quality_rent_lower",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.quality_rent_eq",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.qualityContractOf",
+      "kind": "def",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.qualityContractOf_payoff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.qualityContractOf_gap",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.meanS",
+      "kind": "def",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.meanS'",
+      "kind": "def",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.meanS_surplus",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.pureAS",
+      "kind": "def",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.Feasible",
+      "kind": "def",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.profit",
+      "kind": "def",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.Optimal",
+      "kind": "def",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.feasible_iff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.rents",
+      "kind": "def",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.rents_feasible",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.ofRents",
+      "kind": "def",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.rents_ofRents",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.ofRents_feasible",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.profit_eq",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.optimal_iff_rents",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/RandomSurplus.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.optimal_quality_iff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.sbQuality",
+      "kind": "def",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.qSB_le_qL",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.sbQuality_optimal",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.equation_7_13_7_14",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.equation_7_15_7_16",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.footnote_7_6",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.claim_7_same_differential_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.profit_optimal",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.optPayoff",
+      "kind": "def",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.optGain",
+      "kind": "def",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.OptAdmissible",
+      "kind": "def",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.OptFeasible",
+      "kind": "def",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.optProfit",
+      "kind": "def",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.qShut",
+      "kind": "def",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.valueBoth",
+      "kind": "def",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.valueShut",
+      "kind": "def",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.both_feasible_iff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.shutContract",
+      "kind": "def",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.shut_feasible",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.shut_profit",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.value_exclusion_le",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.serve_iff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.serve_iff_small",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.pure_serve_iff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.proposition_7_1",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.rootExample",
+      "kind": "def",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.rootExample_meanS",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.rootExample_meanS'",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.rootExample_values",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.rootExample_sq",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.rootExample_serve",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.claim_7_shutdown_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.QualityModel.proposition_7_1_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ScreeningOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.BestMessageEffort",
+      "kind": "def",
+      "module": "IncentivesMixedModels/ExtendedRevelation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TruthfulObedient",
+      "kind": "def",
+      "module": "IncentivesMixedModels/ExtendedRevelation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.truthfulObedient_iff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ExtendedRevelation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.extended_revelation_principle",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ExtendedRevelation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.typedPayoff",
+      "kind": "def",
+      "module": "IncentivesMixedModels/ExtendedRevelation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.proposition_7_2",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ExtendedRevelation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.indirect",
+      "kind": "def",
+      "module": "IncentivesMixedModels/ExtendedRevelation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.le_indirect",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ExtendedRevelation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.equation_7_21_7_22",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ExtendedRevelation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.claim_7_false_moral_hazard",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ExtendedRevelation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.claim_7_false_moral_hazard_examples",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/ExtendedRevelation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel",
+      "kind": "structure",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.mk",
+      "kind": "constructor",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.U",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.w",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.d",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.\u03c8",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.\u03bd",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.p0",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.p1",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.r0",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.r1",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.riskAverse",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.w_mem",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.wd_mem",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.\u03c8_pos",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.\u03bd_pos",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.\u03bd_lt",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.r0_nonneg",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.r_lt",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.p_lt",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.risk",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.p1_lt",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.gap",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.stake",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceContract",
+      "kind": "structure",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceContract.mk",
+      "kind": "constructor",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceContract.tn",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceContract.ta",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceMenu",
+      "kind": "structure",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceMenu.mk",
+      "kind": "constructor",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceMenu.hi",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceMenu.lo",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.LevelMenu",
+      "kind": "structure",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.LevelMenu.mk",
+      "kind": "constructor",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.LevelMenu.H",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.LevelMenu.L",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MinOn",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.minOn_existsUnique",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.wealth",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.levels",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.levelMenu",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.pLow",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.pHigh",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.cost",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.vLow",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.vHigh",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.autarky",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.reserveHigh",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.reserveLow",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.LevelFeasible",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.Feasible",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.profit",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.Optimal",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.levelCost",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.LevelOptimal",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.ofLevels",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.levelMenu_ofLevels",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.ofLevels_feasible",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.profit_eq",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.optimal_iff_levels",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.dp_pos",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.dr_pos",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.r0_lt_p0",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.r1_pos",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.p1_pos",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.r1_lt",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.kLow",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.kHigh",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.stakeGap",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.kHigh_pos",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.kHigh_lt_kLow",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.kLow_pos",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.kLow_le_stake",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.stakeGap_pos",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.kLow_mul",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.kHigh_mul",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.low_effort_iff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.high_effort_iff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.claim_7_reservation",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.base",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.base_eq",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.reserveHigh_eq",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.menuAt",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.equation_7_39_7_42",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.menuAt_mean",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.menuAt_between",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.autarky_mem",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.menuAt_mem",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.insurance_feasible_iff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.insurance_feasible",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.riskCost",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.cheapest_pair",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.ReducedFeasible",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.equation_7_33_7_37",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.menuAt_reduced",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.insurance_lower",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.insurance_optimal_iff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.reduced_optimal_iff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.riskCost_strictConvex",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.riskCost_continuousOn",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.risk_existsUnique",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.insurance_existsUnique",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Insurance.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.convex_tangent",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.minOn_iff_slope",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.Smooth",
+      "kind": "structure",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.Smooth.mk",
+      "kind": "constructor",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.Smooth.deriv",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.Smooth.inner",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.smooth_of_marginal",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.Smooth.mem",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.Smooth.pos",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.Smooth.lt",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.riskSlope",
+      "kind": "def",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.Smooth.menuAt_mem",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.Smooth.riskCost_deriv",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.Smooth.min_iff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.riskSlope_zero_iff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.equation_7_44",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.equation_7_43_slack_iff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.participation_slack_iff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.binLow",
+      "kind": "def",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.binHigh",
+      "kind": "def",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.p0_nonneg",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.levelsA",
+      "kind": "def",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.levelsB",
+      "kind": "def",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.levelsB_eq",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.levelsA_eq",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.claim_7_pure_moral_hazard",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.equation_7_38",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.equation_7_45",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.claim_7_first_order_loss",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.ASFeasible",
+      "kind": "def",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.ASOptimal",
+      "kind": "def",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.menuAS",
+      "kind": "def",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.riskCostAS",
+      "kind": "def",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.riskSlopeAS",
+      "kind": "def",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.menuAS_between",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.menuAS_mem",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.menuAS_mean",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.menuAS_feasible",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.cheapest_const",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.as_lower",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.as_optimal_iff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.riskCostAS_strictConvex",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.riskCostAS_continuousOn",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.as_existsUnique",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.Smooth.as_mem",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.Smooth.riskCostAS_deriv",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.Smooth.as_min_iff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.equation_7_47",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.slope_compare",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.equation_7_46",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.claim_7_more_risk",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.claim_7_strict_preference",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceOptimum.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.bestLow",
+      "kind": "def",
+      "module": "IncentivesMixedModels/InsuranceExamples.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.bestHigh",
+      "kind": "def",
+      "module": "IncentivesMixedModels/InsuranceExamples.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.claim_7_single_crossing",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceExamples.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.InsuranceModel.claim_7_indifference_slopes",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceExamples.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.rootUtility",
+      "kind": "def",
+      "module": "IncentivesMixedModels/InsuranceExamples.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.rootUtility_riskAverse",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceExamples.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.rootInsurance",
+      "kind": "def",
+      "module": "IncentivesMixedModels/InsuranceExamples.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.rootInsuranceA",
+      "kind": "def",
+      "module": "IncentivesMixedModels/InsuranceExamples.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.rootInsuranceB",
+      "kind": "def",
+      "module": "IncentivesMixedModels/InsuranceExamples.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.rootUtility_four",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceExamples.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.rootUtility_one",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceExamples.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.rootUtility_deriv",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceExamples.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.rootUtility_inner",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceExamples.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.rootInsuranceA_smooth",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceExamples.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.rootInsuranceB_smooth",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceExamples.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.rootInsuranceA_values",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceExamples.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.rootInsuranceB_values",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceExamples.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.root_slope",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceExamples.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.participation_slack_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceExamples.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.claim_7_more_risk_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceExamples.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.claim_7_joint_deviation",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceExamples.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.claim_7_single_crossing_fails",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceExamples.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.logInsurance",
+      "kind": "def",
+      "module": "IncentivesMixedModels/InsuranceExamples.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.logInsurance_values",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceExamples.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.logInsurance_smooth",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceExamples.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.logInsurance_spec",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/InsuranceExamples.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.riskAversionCoeff",
+      "kind": "def",
+      "module": "IncentivesMixedModels/PrudenceCondition.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.prudenceCoeff",
+      "kind": "def",
+      "module": "IncentivesMixedModels/PrudenceCondition.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ThriceUtility",
+      "kind": "structure",
+      "module": "IncentivesMixedModels/PrudenceCondition.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ThriceUtility.mk",
+      "kind": "constructor",
+      "module": "IncentivesMixedModels/PrudenceCondition.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ThriceUtility.convex",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/PrudenceCondition.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ThriceUtility.isOpen",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/PrudenceCondition.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ThriceUtility.h_mem",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/PrudenceCondition.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ThriceUtility.d1",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/PrudenceCondition.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ThriceUtility.d2",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/PrudenceCondition.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ThriceUtility.d3",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/PrudenceCondition.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ThriceUtility.pos",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/PrudenceCondition.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ThriceUtility.neg",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/PrudenceCondition.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ThriceUtility.dh",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/PrudenceCondition.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ThriceUtility.second",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/PrudenceCondition.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ThriceUtility.third",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/PrudenceCondition.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ThriceUtility.sign",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/PrudenceCondition.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.footnote_7_9",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/PrudenceCondition.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.footnote_7_9_crra",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/PrudenceCondition.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.thirdRoot_utility",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/PrudenceCondition.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.footnote_7_9_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/PrudenceCondition.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.EffortCost",
+      "kind": "structure",
+      "module": "IncentivesMixedModels/EffortCost.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.EffortCost.mk",
+      "kind": "constructor",
+      "module": "IncentivesMixedModels/EffortCost.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.EffortCost.deriv",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/EffortCost.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.EffortCost.nonneg",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/EffortCost.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.EffortCost.mono",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/EffortCost.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.EffortCost.convex",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/EffortCost.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.EffortCost.continuous_deriv",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortCost.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.EffortCost.monotone",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortCost.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.EffortCost.lt_of_lt",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortCost.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.EffortCost.lt_of_exists",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortCost.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.EffortCost.increment_mono",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortCost.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.EffortCost.scaled_mono",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortCost.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.min_iff_deriv_zero",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortCost.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.quadraticEffort",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortCost.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.expEffort",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortCost.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel",
+      "kind": "structure",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.mk",
+      "kind": "constructor",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.S",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.\u03b8L",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.\u03b8H",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.\u03bd",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.\u03c8",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.\u03c8'",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.eStar",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.\u03b8_lt",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.\u03bd_pos",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.\u03bd_lt",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.effort",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.first",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.below",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.expProcurement",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.quadraticProcurement",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.\u0394\u03b8",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.\u0394\u03b8_pos",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.one_sub_\u03bd_pos",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.Phi",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.Phi'",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.claim_7_Phi",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.Feasible",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.payoff",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.Optimal",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.equation_7_48_7_51",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.equation_7_49_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.claim_7_procurement_single_crossing",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.claim_7_procurement_firstBest",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.virtualCost",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.virtualCost'",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.virtualCost_deriv",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.virtualCost'_mono",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.below_of_zero",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.effort_existsUnique",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.eSB",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.eSB_spec",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.eSB_eq",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.equation_7_53",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.claim_7_effort_below",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.eSB_pos",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.prog",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.sbMenu",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.procurement_optimal_iff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.procurement_existsUnique",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.equation_7_52_7_53",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.sbMenu_payoff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.random_contracts_bound",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.procurement_random",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.Implements",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.tariff",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.psi_tangent",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.target_lt",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.claim_7_tariff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.claim_7_tariff_slopes",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.footnote_7_12",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.printedTariff",
+      "kind": "def",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.ProcurementModel.claim_7_tariff_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/Procurement.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.right_deriv_nonpos",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.left_deriv_nonneg",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel",
+      "kind": "structure",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.mk",
+      "kind": "constructor",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.\u03b8L",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.\u03b8H",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.\u03bd",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.\u03c8",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.\u03c8'",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.G",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.G'",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.\u03b8L_pos",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.\u03b8_lt",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.\u03bd_pos",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.\u03bd_lt",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.effort",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.start",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.attain",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.G_deriv",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.G'_pos",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.G'_anti",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.expTax",
+      "kind": "def",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxMenu",
+      "kind": "structure",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxMenu.mk",
+      "kind": "constructor",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxMenu.qH",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxMenu.\u03c4H",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxMenu.qL",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxMenu.\u03c4L",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.\u03b8H_pos",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.one_sub_\u03bd_pos",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.\u03c1",
+      "kind": "def",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.\u03c1_pos",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.\u03c1_lt",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.\u03c1_mul",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.Phi",
+      "kind": "def",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.Phi'",
+      "kind": "def",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.psi_scaled_deriv",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.Phi_deriv",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.Phi'_ge",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.Phi'_nonneg",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.Phi_zero",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.claim_7_tax_Phi",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.Phi_nonneg",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.surplus",
+      "kind": "def",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.first_existsUnique",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.eHs",
+      "kind": "def",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.eLs",
+      "kind": "def",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.eHs_spec",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.eLs_spec",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.eLs_lt",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.utility",
+      "kind": "def",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.Feasible",
+      "kind": "def",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.welfare",
+      "kind": "def",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.Optimal",
+      "kind": "def",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.equation_7_54_7_56",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.equation_7_55_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.resources",
+      "kind": "def",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.UH",
+      "kind": "def",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.UL",
+      "kind": "def",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.W",
+      "kind": "def",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.G_tangent",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.G_mono",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.welfare_bound",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.taxation_bound",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.menuAt",
+      "kind": "def",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.menuAt_values",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.menuAt_feasible",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.surplus_deriv",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.resources_deriv",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.W_deriv",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.effort_existsUnique",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.eSB",
+      "kind": "def",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.eSB_spec",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.equation_7_62",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.sbMenu",
+      "kind": "def",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.taxation_optimal_iff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.taxation_existsUnique",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.claim_7_taxation_optimum",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.equation_7_57_7_61",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.claim_7_taxation_firstBest",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.Implements",
+      "kind": "def",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.taxSchedule",
+      "kind": "def",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.scaled_eq",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.sb_incomes",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.taxSchedule_eq",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.taxSchedule_implements",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.psi_income_deriv",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.claim_7_income_tax_foc",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.claim_7_marginal_tax",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.TaxModel.claim_7_marginal_tax_kink",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/IncomeTaxation.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel",
+      "kind": "structure",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.mk",
+      "kind": "constructor",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.S",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.S'",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.\u03b8L",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.\u03b8H",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.effort",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.surplus",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.\u03b8L_pos",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.\u03b8_lt",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.attain",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.sqrtMixed",
+      "kind": "def",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.sqrtMixedZero",
+      "kind": "def",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.base",
+      "kind": "def",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.\u0394\u03b8",
+      "kind": "def",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.qL",
+      "kind": "def",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.qH",
+      "kind": "def",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.surplusL",
+      "kind": "def",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.surplusH",
+      "kind": "def",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.reward",
+      "kind": "def",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.\u0394\u03b8_pos",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.reward_pos",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.dp_mul_reward",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.qL_spec",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.qH_spec",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.surplusL_eq",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.surplusL_concave",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.surplusH_concave",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.qH_le_qL",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.surplus_gap",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.rentOf",
+      "kind": "def",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.planValue",
+      "kind": "def",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.strategy_iff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.mixed_revelation",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.payoff",
+      "kind": "def",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.firstBestValue",
+      "kind": "def",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.EffortEfficient",
+      "kind": "def",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.equation_7_63",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.firstBest_bound",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.residual",
+      "kind": "def",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.proposition_7_3",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.claim_7_risk_averse_principal",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.claim_7_risk_averse_no_firstBest",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.sqrtMixed_values",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/EffortThenScreening.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.LimitedFeasible",
+      "kind": "structure",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.LimitedFeasible.mk",
+      "kind": "constructor",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.LimitedFeasible.qe_nonneg",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.LimitedFeasible.qi_nonneg",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.LimitedFeasible.equation_7_64",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.LimitedFeasible.equation_7_65",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.LimitedFeasible.equation_7_66",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.LimitedFeasible.equation_7_67",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.LimitedFeasible.equation_7_68",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.LimitedFeasible.equation_7_69",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.LimitedOptimal",
+      "kind": "def",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.equation_7_69_slack",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.effortOutput",
+      "kind": "def",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.effortOutput_pos",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.effortOutput_mul",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.effortOutput_le_iff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.effortOutput_lt_iff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.qSB",
+      "kind": "def",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.virtualH",
+      "kind": "def",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.virtualH_eq",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.qSB_spec",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.qSB_nonneg",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.qSB_le_qH",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.equation_7_70",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.qiOpt",
+      "kind": "def",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.qeOpt",
+      "kind": "def",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.limitedContract",
+      "kind": "def",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.qiOpt_mem",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.virtualH_lt",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.qiOpt_best",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.qeOpt_best",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.limitedContract_feasible",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.limited_optimal_iff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.limited_existsUnique",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.proposition_7_4",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.proposition_7_4_fourth_regime",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.proposition_7_4_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.proposition_7_4_regimes_occur",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.limited_firstBest",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.claim_7_limited_liability_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.NoEffortFeasible",
+      "kind": "def",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.costZero",
+      "kind": "def",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.qiZero",
+      "kind": "def",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.noEffortContract",
+      "kind": "def",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.noEffort_optimal",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.limited_effort_choice",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.claim_7_fourth_regime_no_effort",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.proposition_7_5",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.proposition_7_5_benchmark",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.proposition_7_5_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/LimitedLiability.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.EffortFeasible",
+      "kind": "def",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.hazardContract",
+      "kind": "def",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.LevelsAttained",
+      "kind": "def",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.effortFeasible_iff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.hazardContract_eq",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.pureMoralHazard_optimal_iff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.equation_7_74_7_75",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.equation_7_75_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.claim_7_hazard_payoff",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.claim_7_hazard_truthful",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.claim_7_ex_post_offer",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.noContractPayoff",
+      "kind": "def",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.claim_7_no_contract",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.claim_7_no_contract_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.RevelationGame",
+      "kind": "structure",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.RevelationGame.mk",
+      "kind": "constructor",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.RevelationGame.tL",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.RevelationGame.qL",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.RevelationGame.tH",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.RevelationGame.qH",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.RevelationGame.t1",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.RevelationGame.q1",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.RevelationGame.t2",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.RevelationGame.q2",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.RevelationGame.outcome",
+      "kind": "def",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.RevelationGame.rent",
+      "kind": "def",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.RevelationGame.profit",
+      "kind": "def",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.RevelationGame.IsNash",
+      "kind": "def",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.RevelationGame.mix",
+      "kind": "def",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.RevelationGame.IsMixedNash",
+      "kind": "def",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.RevelationGame.Truthful",
+      "kind": "structure",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.RevelationGame.Truthful.mk",
+      "kind": "constructor",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.RevelationGame.Truthful.equation_7_76",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.RevelationGame.Truthful.equation_7_77",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.RevelationGame.Truthful.equation_7_78",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.RevelationGame.Truthful.equation_7_79",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.RevelationGame.Truthful.equation_7_80",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.RevelationGame.Truthful.equation_7_81",
+      "kind": "projection",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.RevelationGame.equation_7_76_7_81",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.claim_7_sets_nonempty",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.claim_7_mechanism_bound",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.claim_7_nonverifiability",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    },
+    {
+      "name": "Incentives.MixedModels.MixedModel.nonverifiability_instance",
+      "kind": "theorem",
+      "module": "IncentivesMixedModels/NonVerifiableState.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Incentives.MixedModels.surplus_combine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.surplus_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.Sh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.Sh'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.Sl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.Sl'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.B": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.\u03b8L": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.\u03b8H": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.\u03bd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.better": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.\u03b8L_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.\u03b8_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.\u03bd_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.\u03bd_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.attain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityContract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityContract.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityContract.th": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityContract.tl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityContract.q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityMenu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityMenu.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityMenu.e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityMenu.i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityContract.payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityContract.pay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.llRent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.llRent_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.llRent_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.quality_obedient_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.quality_no_joint_deviation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.quality_payoff_true": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.quality_rent_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.quality_rent_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.qualityContractOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.qualityContractOf_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.qualityContractOf_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.meanS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.meanS'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.meanS_surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.pureAS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.Feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.Optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.feasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.rents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.rents_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.ofRents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.rents_ofRents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.ofRents_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.profit_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.optimal_iff_rents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.optimal_quality_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.sbQuality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.qSB_le_qL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.sbQuality_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.equation_7_13_7_14": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.equation_7_15_7_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.footnote_7_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.claim_7_same_differential_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.profit_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.optPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.optGain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.OptAdmissible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.OptFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.optProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.qShut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.valueBoth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.valueShut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.both_feasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.shutContract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.shut_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.shut_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.value_exclusion_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.serve_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.serve_iff_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.pure_serve_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.proposition_7_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.rootExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.rootExample_meanS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.rootExample_meanS'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.rootExample_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.rootExample_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.rootExample_serve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.claim_7_shutdown_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.QualityModel.proposition_7_1_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.BestMessageEffort": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TruthfulObedient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.truthfulObedient_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.extended_revelation_principle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.typedPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.proposition_7_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.indirect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.le_indirect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.equation_7_21_7_22": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.claim_7_false_moral_hazard": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.claim_7_false_moral_hazard_examples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.U": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.w": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.\u03c8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.\u03bd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.p0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.p1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.r0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.r1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.riskAverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.w_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.wd_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.\u03c8_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.\u03bd_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.\u03bd_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.r0_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.r_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.p_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.risk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.p1_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.stake": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceContract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceContract.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceContract.tn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceContract.ta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceMenu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceMenu.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceMenu.hi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceMenu.lo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.LevelMenu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.LevelMenu.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.LevelMenu.H": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.LevelMenu.L": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MinOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.minOn_existsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.wealth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.levelMenu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.pLow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.pHigh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.vLow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.vHigh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.autarky": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.reserveHigh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.reserveLow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.LevelFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.Feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.Optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.levelCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.LevelOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.ofLevels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.levelMenu_ofLevels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.ofLevels_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.profit_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.optimal_iff_levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.dp_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.dr_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.r0_lt_p0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.r1_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.p1_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.r1_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.kLow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.kHigh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.stakeGap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.kHigh_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.kHigh_lt_kLow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.kLow_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.kLow_le_stake": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.stakeGap_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.kLow_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.kHigh_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.low_effort_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.high_effort_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.claim_7_reservation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.base": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.base_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.reserveHigh_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.menuAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.equation_7_39_7_42": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.menuAt_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.menuAt_between": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.autarky_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.menuAt_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.insurance_feasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.insurance_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.riskCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.cheapest_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.ReducedFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.equation_7_33_7_37": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.menuAt_reduced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.insurance_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.insurance_optimal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.reduced_optimal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.riskCost_strictConvex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.riskCost_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.risk_existsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.insurance_existsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.convex_tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.minOn_iff_slope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.Smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.Smooth.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.Smooth.deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.Smooth.inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.smooth_of_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.Smooth.mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.Smooth.pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.Smooth.lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.riskSlope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.Smooth.menuAt_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.Smooth.riskCost_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.Smooth.min_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.riskSlope_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.equation_7_44": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.equation_7_43_slack_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.participation_slack_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.binLow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.binHigh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.p0_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.levelsA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.levelsB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.levelsB_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.levelsA_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.claim_7_pure_moral_hazard": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.equation_7_38": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.equation_7_45": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.claim_7_first_order_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.ASFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.ASOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.menuAS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.riskCostAS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.riskSlopeAS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.menuAS_between": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.menuAS_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.menuAS_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.menuAS_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.cheapest_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.as_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.as_optimal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.riskCostAS_strictConvex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.riskCostAS_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.as_existsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.Smooth.as_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.Smooth.riskCostAS_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.Smooth.as_min_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.equation_7_47": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.slope_compare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.equation_7_46": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.claim_7_more_risk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.claim_7_strict_preference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.bestLow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.bestHigh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.claim_7_single_crossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.InsuranceModel.claim_7_indifference_slopes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.rootUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.rootUtility_riskAverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.rootInsurance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.rootInsuranceA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.rootInsuranceB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.rootUtility_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.rootUtility_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.rootUtility_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.rootUtility_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.rootInsuranceA_smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.rootInsuranceB_smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.rootInsuranceA_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.rootInsuranceB_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.root_slope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.participation_slack_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.claim_7_more_risk_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.claim_7_joint_deviation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.claim_7_single_crossing_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.logInsurance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.logInsurance_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.logInsurance_smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.logInsurance_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.riskAversionCoeff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.prudenceCoeff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ThriceUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ThriceUtility.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ThriceUtility.convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ThriceUtility.isOpen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ThriceUtility.h_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ThriceUtility.d1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ThriceUtility.d2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ThriceUtility.d3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ThriceUtility.pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ThriceUtility.neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ThriceUtility.dh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ThriceUtility.second": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ThriceUtility.third": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ThriceUtility.sign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.footnote_7_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.footnote_7_9_crra": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.thirdRoot_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.footnote_7_9_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.EffortCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.EffortCost.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.EffortCost.deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.EffortCost.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.EffortCost.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.EffortCost.convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.EffortCost.continuous_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.EffortCost.monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.EffortCost.lt_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.EffortCost.lt_of_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.EffortCost.increment_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.EffortCost.scaled_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.min_iff_deriv_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.quadraticEffort": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.expEffort": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.S": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.\u03b8L": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.\u03b8H": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.\u03bd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.\u03c8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.\u03c8'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.eStar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.\u03b8_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.\u03bd_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.\u03bd_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.effort": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.expProcurement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.quadraticProcurement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.\u0394\u03b8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.\u0394\u03b8_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.one_sub_\u03bd_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.Phi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.Phi'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.claim_7_Phi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.Feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.Optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.equation_7_48_7_51": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.equation_7_49_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.claim_7_procurement_single_crossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.claim_7_procurement_firstBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.virtualCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.virtualCost'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.virtualCost_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.virtualCost'_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.below_of_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.effort_existsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.eSB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.eSB_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.eSB_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.equation_7_53": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.claim_7_effort_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.eSB_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.prog": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.sbMenu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.procurement_optimal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.procurement_existsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.equation_7_52_7_53": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.sbMenu_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.random_contracts_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.procurement_random": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.Implements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.tariff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.psi_tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.target_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.claim_7_tariff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.claim_7_tariff_slopes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.footnote_7_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.printedTariff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.ProcurementModel.claim_7_tariff_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.right_deriv_nonpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.left_deriv_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.\u03b8L": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.\u03b8H": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.\u03bd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.\u03c8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.\u03c8'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.G": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.G'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.\u03b8L_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.\u03b8_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.\u03bd_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.\u03bd_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.effort": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.start": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.attain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.G_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.G'_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.G'_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.expTax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxMenu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxMenu.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxMenu.qH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxMenu.\u03c4H": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxMenu.qL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxMenu.\u03c4L": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.\u03b8H_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.one_sub_\u03bd_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.\u03c1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.\u03c1_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.\u03c1_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.\u03c1_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.Phi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.Phi'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.psi_scaled_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.Phi_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.Phi'_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.Phi'_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.Phi_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.claim_7_tax_Phi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.Phi_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.first_existsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.eHs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.eLs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.eHs_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.eLs_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.eLs_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.Feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.Optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.equation_7_54_7_56": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.equation_7_55_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.resources": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.UH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.UL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.W": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.G_tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.G_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.welfare_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.taxation_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.menuAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.menuAt_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.menuAt_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.surplus_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.resources_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.W_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.effort_existsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.eSB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.eSB_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.equation_7_62": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.sbMenu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.taxation_optimal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.taxation_existsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.claim_7_taxation_optimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.equation_7_57_7_61": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.claim_7_taxation_firstBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.Implements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.taxSchedule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.scaled_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.sb_incomes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.taxSchedule_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.taxSchedule_implements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.psi_income_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.claim_7_income_tax_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.claim_7_marginal_tax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.TaxModel.claim_7_marginal_tax_kink": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.S": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.S'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.\u03b8L": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.\u03b8H": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.effort": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.\u03b8L_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.\u03b8_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.attain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.sqrtMixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.sqrtMixedZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.base": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.\u0394\u03b8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.qL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.qH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.surplusL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.surplusH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.reward": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.\u0394\u03b8_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.reward_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.dp_mul_reward": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.qL_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.qH_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.surplusL_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.surplusL_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.surplusH_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.qH_le_qL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.surplus_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.rentOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.planValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.strategy_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.mixed_revelation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.firstBestValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.EffortEfficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.equation_7_63": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.firstBest_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.residual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.proposition_7_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.claim_7_risk_averse_principal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.claim_7_risk_averse_no_firstBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.sqrtMixed_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.LimitedFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.LimitedFeasible.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.LimitedFeasible.qe_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.LimitedFeasible.qi_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.LimitedFeasible.equation_7_64": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.LimitedFeasible.equation_7_65": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.LimitedFeasible.equation_7_66": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.LimitedFeasible.equation_7_67": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.LimitedFeasible.equation_7_68": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.LimitedFeasible.equation_7_69": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.LimitedOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.equation_7_69_slack": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.effortOutput": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.effortOutput_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.effortOutput_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.effortOutput_le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.effortOutput_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.qSB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.virtualH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.virtualH_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.qSB_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.qSB_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.qSB_le_qH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.equation_7_70": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.qiOpt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.qeOpt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.limitedContract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.qiOpt_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.virtualH_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.qiOpt_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.qeOpt_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.limitedContract_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.limited_optimal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.limited_existsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.proposition_7_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.proposition_7_4_fourth_regime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.proposition_7_4_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.proposition_7_4_regimes_occur": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.limited_firstBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.claim_7_limited_liability_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.NoEffortFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.costZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.qiZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.noEffortContract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.noEffort_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.limited_effort_choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.claim_7_fourth_regime_no_effort": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.proposition_7_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.proposition_7_5_benchmark": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.proposition_7_5_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.EffortFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.hazardContract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.LevelsAttained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.effortFeasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.hazardContract_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.pureMoralHazard_optimal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.equation_7_74_7_75": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.equation_7_75_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.claim_7_hazard_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.claim_7_hazard_truthful": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.claim_7_ex_post_offer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.noContractPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.claim_7_no_contract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.claim_7_no_contract_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.RevelationGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.RevelationGame.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.RevelationGame.tL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.RevelationGame.qL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.RevelationGame.tH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.RevelationGame.qH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.RevelationGame.t1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.RevelationGame.q1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.RevelationGame.t2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.RevelationGame.q2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.RevelationGame.outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.RevelationGame.rent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.RevelationGame.profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.RevelationGame.IsNash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.RevelationGame.mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.RevelationGame.IsMixedNash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.RevelationGame.Truthful": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.RevelationGame.Truthful.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.RevelationGame.Truthful.equation_7_76": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.RevelationGame.Truthful.equation_7_77": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.RevelationGame.Truthful.equation_7_78": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.RevelationGame.Truthful.equation_7_79": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.RevelationGame.Truthful.equation_7_80": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.RevelationGame.Truthful.equation_7_81": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.RevelationGame.equation_7_76_7_81": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.claim_7_sets_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.claim_7_mechanism_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.claim_7_nonverifiability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.MixedModels.MixedModel.nonverifiability_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "IncentivesMixedModels/RandomSurplus.lean": "be8b9edcff4a02e1c4c4c0dd3c166d5eecef811b7fd5af589d45b85d77c18845",
+    "IncentivesMixedModels/ScreeningOptimum.lean": "aa064792133dc1ba226dcd3d5bb163f65249216475fe4300a8260cdb019a6dd6",
+    "IncentivesMixedModels/ExtendedRevelation.lean": "b05edbfe9bbaa6aa3319dcba9a57eeed7712dd525dd2da4171de2453f015c4dd",
+    "IncentivesMixedModels/Insurance.lean": "9a1e9ada32a5dc841020d72c433a02dce7f6a5e514bc7b93031924d339a99da8",
+    "IncentivesMixedModels/InsuranceOptimum.lean": "2515eff568e6ee125e243c2b98f56c477ea861a254230c8b4dfcc85421111a34",
+    "IncentivesMixedModels/InsuranceExamples.lean": "a345e9d76cf8c397fabff15e7d0888e092eaa991fc90e660526cc86af9dcb518",
+    "IncentivesMixedModels/PrudenceCondition.lean": "aef0c01f614646b4ee84ee3bbe0f4b1273f02d5f8110563c5c46025f3aba4b53",
+    "IncentivesMixedModels/EffortCost.lean": "43f22604dfb8f9ed755d30fc8d79520ad3614d009acc342d4e5f6fc293a4d72c",
+    "IncentivesMixedModels/Procurement.lean": "9c5fd0f33f4abb8118feebe2046ce262a5d985ecbeeb5dec6a0b64164a96c04b",
+    "IncentivesMixedModels/IncomeTaxation.lean": "d92999fb46dfc29c3abce825060f4fc5b8f222ae5c52cf0db734e789e6c21343",
+    "IncentivesMixedModels/EffortThenScreening.lean": "2d19354415f8975688f31382a5cf4dfbeb12c51759ea6421e3d5fe60279899e1",
+    "IncentivesMixedModels/LimitedLiability.lean": "98c4dee2bacd3713b947d91008542ff23f6bc5290176a586c1e20d248e2cfd42",
+    "IncentivesMixedModels/NonVerifiableState.lean": "cf85a45013c472116cbf9613875c2ce70f9e46b20d801b1910934bb7cef695ee",
+    "IncentivesMixedModels.lean": "19b378e4252302633025a2929e96e7ae5ad73395677262b25015893521f01c94",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "52c5cc876d290b0f453e8d792ed730a13701bbd50a73dd3791c62e768bb88d82",
+    "lake-manifest.json": "2c6d2c61bd730b24947070341dd65eea6e9e9471dae05ecf8ea784e87bc75986",
+    "proof-manifest.json": "578b2583c5132a1830033e99f30b0a0a5e3fedf8979d890ec9c28e7bef98bcd2",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "c0f7a24f6cbb40f67a07a6326b426f082dfb46d44f65cdec580ae29ad572a531",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Laffont and Martimort, The Theory of Incentives I, Chapter 7: mixed models.",
+  "source": "Jean-Jacques Laffont and David Martimort, The Theory of Incentives I: The Principal-Agent Model, draft of 6 February 2001, Chapter 7, pp. 255-288. Exact scope: docs/source-map.md."
+}

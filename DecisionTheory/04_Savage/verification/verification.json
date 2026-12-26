@@ -1,0 +1,2585 @@
+{
+  "checked_at_utc": "2026-12-26T00:29:06.068204+00:00",
+  "theorems": 213,
+  "module_theorems": {
+    "GilboaSavage/IrrelevantAlternatives.lean": 5,
+    "GilboaSavage/EventIntegral.lean": 35,
+    "GilboaSavage/ExpectedUtilityAxioms.lean": 17,
+    "GilboaSavage/Calibration.lean": 18,
+    "GilboaSavage/SimpleActs.lean": 14,
+    "GilboaSavage/GeneralActs.lean": 22,
+    "GilboaSavage/SavageTheorem.lean": 19,
+    "GilboaSavage/AxiomClaims.lean": 13,
+    "GilboaSavage/CoinTosses.lean": 7,
+    "GilboaSavage/P7Needed.lean": 11,
+    "GilboaSavage/EvenPartitions.lean": 13,
+    "GilboaSavage/UnboundedUtility.lean": 7,
+    "GilboaSavage/Distributions.lean": 7,
+    "GilboaSavage/StateDependent.lean": 14,
+    "GilboaSavage/MeaningOfProbability.lean": 11
+  },
+  "audited_declarations": 258,
+  "declarations": [
+    {
+      "name": "Gilboa.Savage.IsChoice",
+      "kind": "def",
+      "module": "GilboaSavage/IrrelevantAlternatives.lean"
+    },
+    {
+      "name": "Gilboa.Savage.AxiomIIA",
+      "kind": "def",
+      "module": "GilboaSavage/IrrelevantAlternatives.lean"
+    },
+    {
+      "name": "Gilboa.Savage.maximisers",
+      "kind": "def",
+      "module": "GilboaSavage/IrrelevantAlternatives.lean"
+    },
+    {
+      "name": "Gilboa.Savage.secondBest",
+      "kind": "def",
+      "module": "GilboaSavage/IrrelevantAlternatives.lean"
+    },
+    {
+      "name": "Gilboa.Savage.secondBest_isChoice",
+      "kind": "theorem",
+      "module": "GilboaSavage/IrrelevantAlternatives.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_13_1_second_best",
+      "kind": "theorem",
+      "module": "GilboaSavage/IrrelevantAlternatives.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_13_1_utility_IIA",
+      "kind": "theorem",
+      "module": "GilboaSavage/IrrelevantAlternatives.lean"
+    },
+    {
+      "name": "Gilboa.Savage.maximisers_isChoice",
+      "kind": "theorem",
+      "module": "GilboaSavage/IrrelevantAlternatives.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_13_1_richer",
+      "kind": "theorem",
+      "module": "GilboaSavage/IrrelevantAlternatives.lean"
+    },
+    {
+      "name": "Gilboa.Savage.prob_nonneg",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.prob_empty",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.prob_mono",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.prob_le_one",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.prob_add",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.prob_compl",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.prob_split",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.prob_part",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.prob_partition",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.exists_cell_pos",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.evInt",
+      "kind": "def",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.bounded_indicator",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.evInt_univ",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.evInt_union",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.evInt_compl",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.evInt_congr",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.evInt_const",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.evInt_empty",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.evInt_mono",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.bounded_const",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.evInt_le",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.le_evInt",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.abs_evInt_le",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.evInt_null",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.evInt_fibers",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.evInt_partition",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.faIntegral_splice",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.bounded_splice",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.bounded_of_finite_range",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.finite_range_splice",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.finite_range_const",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.finite_range_bet",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.faIntegral_bet",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.evInt_bet",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.faIntegral_comp",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.evInt_scale",
+      "kind": "theorem",
+      "module": "GilboaSavage/EventIntegral.lean"
+    },
+    {
+      "name": "Gilboa.Savage.RepresentsEU",
+      "kind": "def",
+      "module": "GilboaSavage/ExpectedUtilityAxioms.lean"
+    },
+    {
+      "name": "Gilboa.Savage.euPref",
+      "kind": "def",
+      "module": "GilboaSavage/ExpectedUtilityAxioms.lean"
+    },
+    {
+      "name": "Gilboa.Savage.euPref_represents",
+      "kind": "theorem",
+      "module": "GilboaSavage/ExpectedUtilityAxioms.lean"
+    },
+    {
+      "name": "Gilboa.Savage.bounded_act",
+      "kind": "theorem",
+      "module": "GilboaSavage/ExpectedUtilityAxioms.lean"
+    },
+    {
+      "name": "Gilboa.Savage.RepresentsEU.strict",
+      "kind": "theorem",
+      "module": "GilboaSavage/ExpectedUtilityAxioms.lean"
+    },
+    {
+      "name": "Gilboa.Savage.RepresentsEU.const",
+      "kind": "theorem",
+      "module": "GilboaSavage/ExpectedUtilityAxioms.lean"
+    },
+    {
+      "name": "Gilboa.Savage.RepresentsEU.const_strict",
+      "kind": "theorem",
+      "module": "GilboaSavage/ExpectedUtilityAxioms.lean"
+    },
+    {
+      "name": "Gilboa.Savage.RepresentsEU.splice_iff",
+      "kind": "theorem",
+      "module": "GilboaSavage/ExpectedUtilityAxioms.lean"
+    },
+    {
+      "name": "Gilboa.Savage.RepresentsEU.condPref_iff",
+      "kind": "theorem",
+      "module": "GilboaSavage/ExpectedUtilityAxioms.lean"
+    },
+    {
+      "name": "Gilboa.Savage.RepresentsEU.p1",
+      "kind": "theorem",
+      "module": "GilboaSavage/ExpectedUtilityAxioms.lean"
+    },
+    {
+      "name": "Gilboa.Savage.RepresentsEU.p2",
+      "kind": "theorem",
+      "module": "GilboaSavage/ExpectedUtilityAxioms.lean"
+    },
+    {
+      "name": "Gilboa.Savage.RepresentsEU.null_iff",
+      "kind": "theorem",
+      "module": "GilboaSavage/ExpectedUtilityAxioms.lean"
+    },
+    {
+      "name": "Gilboa.Savage.RepresentsEU.null_of_zero",
+      "kind": "theorem",
+      "module": "GilboaSavage/ExpectedUtilityAxioms.lean"
+    },
+    {
+      "name": "Gilboa.Savage.RepresentsEU.p3",
+      "kind": "theorem",
+      "module": "GilboaSavage/ExpectedUtilityAxioms.lean"
+    },
+    {
+      "name": "Gilboa.Savage.RepresentsEU.p4",
+      "kind": "theorem",
+      "module": "GilboaSavage/ExpectedUtilityAxioms.lean"
+    },
+    {
+      "name": "Gilboa.Savage.RepresentsEU.p5",
+      "kind": "theorem",
+      "module": "GilboaSavage/ExpectedUtilityAxioms.lean"
+    },
+    {
+      "name": "Gilboa.Savage.RepresentsEU.p6",
+      "kind": "theorem",
+      "module": "GilboaSavage/ExpectedUtilityAxioms.lean"
+    },
+    {
+      "name": "Gilboa.Savage.RepresentsEU.p7",
+      "kind": "theorem",
+      "module": "GilboaSavage/ExpectedUtilityAxioms.lean"
+    },
+    {
+      "name": "Gilboa.Savage.savage_axioms_satisfiable",
+      "kind": "theorem",
+      "module": "GilboaSavage/ExpectedUtilityAxioms.lean"
+    },
+    {
+      "name": "Gilboa.Savage.OutPref",
+      "kind": "def",
+      "module": "GilboaSavage/Calibration.lean"
+    },
+    {
+      "name": "Gilboa.Savage.pref_refl",
+      "kind": "theorem",
+      "module": "GilboaSavage/Calibration.lean"
+    },
+    {
+      "name": "Gilboa.Savage.strict_of_not",
+      "kind": "theorem",
+      "module": "GilboaSavage/Calibration.lean"
+    },
+    {
+      "name": "Gilboa.Savage.strict_pref_trans",
+      "kind": "theorem",
+      "module": "GilboaSavage/Calibration.lean"
+    },
+    {
+      "name": "Gilboa.Savage.pref_strict_trans",
+      "kind": "theorem",
+      "module": "GilboaSavage/Calibration.lean"
+    },
+    {
+      "name": "Gilboa.Savage.indiff_refl",
+      "kind": "theorem",
+      "module": "GilboaSavage/Calibration.lean"
+    },
+    {
+      "name": "Gilboa.Savage.indiff_trans",
+      "kind": "theorem",
+      "module": "GilboaSavage/Calibration.lean"
+    },
+    {
+      "name": "Gilboa.Savage.indiff_iff",
+      "kind": "theorem",
+      "module": "GilboaSavage/Calibration.lean"
+    },
+    {
+      "name": "Gilboa.Savage.sure_thing",
+      "kind": "theorem",
+      "module": "GilboaSavage/Calibration.lean"
+    },
+    {
+      "name": "Gilboa.Savage.condPref_iff_splice",
+      "kind": "theorem",
+      "module": "GilboaSavage/Calibration.lean"
+    },
+    {
+      "name": "Gilboa.Savage.indiff_combine",
+      "kind": "theorem",
+      "module": "GilboaSavage/Calibration.lean"
+    },
+    {
+      "name": "Gilboa.Savage.splice_const_mono",
+      "kind": "theorem",
+      "module": "GilboaSavage/Calibration.lean"
+    },
+    {
+      "name": "Gilboa.Savage.bet_self",
+      "kind": "theorem",
+      "module": "GilboaSavage/Calibration.lean"
+    },
+    {
+      "name": "Gilboa.Savage.splice_bet_subset",
+      "kind": "theorem",
+      "module": "GilboaSavage/Calibration.lean"
+    },
+    {
+      "name": "Gilboa.Savage.splice_bet_bet",
+      "kind": "theorem",
+      "module": "GilboaSavage/Calibration.lean"
+    },
+    {
+      "name": "Gilboa.Savage.calibrate",
+      "kind": "theorem",
+      "module": "GilboaSavage/Calibration.lean"
+    },
+    {
+      "name": "Gilboa.Savage.additive_linear",
+      "kind": "theorem",
+      "module": "GilboaSavage/Calibration.lean"
+    },
+    {
+      "name": "Gilboa.Savage.exists_calibration",
+      "kind": "theorem",
+      "module": "GilboaSavage/Calibration.lean"
+    },
+    {
+      "name": "Gilboa.Savage.simple_act_bet",
+      "kind": "theorem",
+      "module": "GilboaSavage/Calibration.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleRep",
+      "kind": "def",
+      "module": "GilboaSavage/SimpleActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.Between",
+      "kind": "def",
+      "module": "GilboaSavage/SimpleActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleRepOn",
+      "kind": "def",
+      "module": "GilboaSavage/SimpleActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleRep.on",
+      "kind": "theorem",
+      "module": "GilboaSavage/SimpleActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleRepOn.const",
+      "kind": "theorem",
+      "module": "GilboaSavage/SimpleActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleRep.const",
+      "kind": "theorem",
+      "module": "GilboaSavage/SimpleActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleRep.const_strict",
+      "kind": "theorem",
+      "module": "GilboaSavage/SimpleActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.bounded_affine",
+      "kind": "theorem",
+      "module": "GilboaSavage/SimpleActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.faIntegral_affine",
+      "kind": "theorem",
+      "module": "GilboaSavage/SimpleActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleRepOn.affine",
+      "kind": "theorem",
+      "module": "GilboaSavage/SimpleActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.between_bet",
+      "kind": "theorem",
+      "module": "GilboaSavage/SimpleActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleRepOn.unique",
+      "kind": "theorem",
+      "module": "GilboaSavage/SimpleActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.exists_worst_best",
+      "kind": "theorem",
+      "module": "GilboaSavage/SimpleActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.exists_local_utility",
+      "kind": "theorem",
+      "module": "GilboaSavage/SimpleActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.simple_acts_utility",
+      "kind": "theorem",
+      "module": "GilboaSavage/SimpleActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleRep.p1_outcomes",
+      "kind": "theorem",
+      "module": "GilboaSavage/SimpleActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.simpleRep_unique",
+      "kind": "theorem",
+      "module": "GilboaSavage/SimpleActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleModel",
+      "kind": "structure",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleModel.mk",
+      "kind": "constructor",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleModel.prob",
+      "kind": "projection",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleModel.nonAtomic",
+      "kind": "projection",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleModel.p1",
+      "kind": "projection",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleModel.p2",
+      "kind": "projection",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleModel.p6",
+      "kind": "projection",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleModel.p7",
+      "kind": "projection",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleModel.rep",
+      "kind": "projection",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.faIntegral_neg",
+      "kind": "theorem",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.splice_self",
+      "kind": "theorem",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.splice_univ",
+      "kind": "theorem",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.condPref_union",
+      "kind": "theorem",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.condPref_empty",
+      "kind": "theorem",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.condPref_cover",
+      "kind": "theorem",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.exists_petersburg_act",
+      "kind": "theorem",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleModel.dual",
+      "kind": "theorem",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleModel.cond_iff",
+      "kind": "theorem",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleModel.cond_const",
+      "kind": "theorem",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleModel.const_cond_const",
+      "kind": "theorem",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleModel.cond_total",
+      "kind": "theorem",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleModel.null",
+      "kind": "theorem",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleModel.not_big",
+      "kind": "theorem",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleModel.bddAbove",
+      "kind": "theorem",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleModel.bounded",
+      "kind": "theorem",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleModel.upper_approx",
+      "kind": "theorem",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleModel.upper",
+      "kind": "theorem",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleModel.lower",
+      "kind": "theorem",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleModel.strict",
+      "kind": "theorem",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleModel.tie",
+      "kind": "theorem",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.SimpleModel.represents",
+      "kind": "theorem",
+      "module": "GilboaSavage/GeneralActs.lean"
+    },
+    {
+      "name": "Gilboa.Savage.finite_act_indiff",
+      "kind": "theorem",
+      "module": "GilboaSavage/SavageTheorem.lean"
+    },
+    {
+      "name": "Gilboa.Savage.outcomes_of_acts",
+      "kind": "theorem",
+      "module": "GilboaSavage/SavageTheorem.lean"
+    },
+    {
+      "name": "Gilboa.Savage.exists_better_outcome_finite",
+      "kind": "theorem",
+      "module": "GilboaSavage/SavageTheorem.lean"
+    },
+    {
+      "name": "Gilboa.Savage.exists_better_outcome",
+      "kind": "theorem",
+      "module": "GilboaSavage/SavageTheorem.lean"
+    },
+    {
+      "name": "Gilboa.Savage.RepresentsEU.simple",
+      "kind": "theorem",
+      "module": "GilboaSavage/SavageTheorem.lean"
+    },
+    {
+      "name": "Gilboa.Savage.theorem_5",
+      "kind": "theorem",
+      "module": "GilboaSavage/SavageTheorem.lean"
+    },
+    {
+      "name": "Gilboa.Savage.representsEU_unique",
+      "kind": "theorem",
+      "module": "GilboaSavage/SavageTheorem.lean"
+    },
+    {
+      "name": "Gilboa.Savage.theorem_5_unique",
+      "kind": "theorem",
+      "module": "GilboaSavage/SavageTheorem.lean"
+    },
+    {
+      "name": "Gilboa.Savage.theorem_6",
+      "kind": "theorem",
+      "module": "GilboaSavage/SavageTheorem.lean"
+    },
+    {
+      "name": "Gilboa.Savage.theorem_6_unique",
+      "kind": "theorem",
+      "module": "GilboaSavage/SavageTheorem.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_5_null_events",
+      "kind": "theorem",
+      "module": "GilboaSavage/SavageTheorem.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_5_utility_bounded",
+      "kind": "theorem",
+      "module": "GilboaSavage/SavageTheorem.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_5_finite_bounded",
+      "kind": "theorem",
+      "module": "GilboaSavage/SavageTheorem.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_3_not_P5",
+      "kind": "theorem",
+      "module": "GilboaSavage/SavageTheorem.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_3_trivial_relation",
+      "kind": "theorem",
+      "module": "GilboaSavage/SavageTheorem.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_3_trivial_not_unique",
+      "kind": "theorem",
+      "module": "GilboaSavage/SavageTheorem.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_3_without_P5",
+      "kind": "theorem",
+      "module": "GilboaSavage/SavageTheorem.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_3_P7_finite",
+      "kind": "theorem",
+      "module": "GilboaSavage/SavageTheorem.lean"
+    },
+    {
+      "name": "Gilboa.Savage.simpleModel_instance",
+      "kind": "theorem",
+      "module": "GilboaSavage/SavageTheorem.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_1_calibration",
+      "kind": "theorem",
+      "module": "GilboaSavage/AxiomClaims.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_3_splice_symm",
+      "kind": "theorem",
+      "module": "GilboaSavage/AxiomClaims.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_3_sure_thing",
+      "kind": "theorem",
+      "module": "GilboaSavage/AxiomClaims.lean"
+    },
+    {
+      "name": "Gilboa.Savage.footnote_75",
+      "kind": "theorem",
+      "module": "GilboaSavage/AxiomClaims.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_3_null_subset",
+      "kind": "theorem",
+      "module": "GilboaSavage/AxiomClaims.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_3_null_union",
+      "kind": "theorem",
+      "module": "GilboaSavage/AxiomClaims.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_3_null_biUnion",
+      "kind": "theorem",
+      "module": "GilboaSavage/AxiomClaims.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_3_state_null",
+      "kind": "theorem",
+      "module": "GilboaSavage/AxiomClaims.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_3_infinite_states",
+      "kind": "theorem",
+      "module": "GilboaSavage/AxiomClaims.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_3_P3_null",
+      "kind": "theorem",
+      "module": "GilboaSavage/AxiomClaims.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_3_P3_measurement",
+      "kind": "theorem",
+      "module": "GilboaSavage/AxiomClaims.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_3_closeness",
+      "kind": "theorem",
+      "module": "GilboaSavage/AxiomClaims.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_3_P7_all_states",
+      "kind": "theorem",
+      "module": "GilboaSavage/AxiomClaims.lean"
+    },
+    {
+      "name": "Gilboa.Savage.coinProduct",
+      "kind": "def",
+      "module": "GilboaSavage/CoinTosses.lean"
+    },
+    {
+      "name": "Gilboa.Savage.coinProduct_isFiniteProb",
+      "kind": "theorem",
+      "module": "GilboaSavage/CoinTosses.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_3_coin_extension",
+      "kind": "theorem",
+      "module": "GilboaSavage/CoinTosses.lean"
+    },
+    {
+      "name": "Gilboa.Savage.coin_beliefs_exist",
+      "kind": "theorem",
+      "module": "GilboaSavage/CoinTosses.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_3_preference_extension",
+      "kind": "theorem",
+      "module": "GilboaSavage/CoinTosses.lean"
+    },
+    {
+      "name": "Gilboa.Savage.firstUnequalPair",
+      "kind": "def",
+      "module": "GilboaSavage/CoinTosses.lean"
+    },
+    {
+      "name": "Gilboa.Savage.footnote_81",
+      "kind": "theorem",
+      "module": "GilboaSavage/CoinTosses.lean"
+    },
+    {
+      "name": "Gilboa.Savage.measurableSet_firstUnequalPair",
+      "kind": "theorem",
+      "module": "GilboaSavage/CoinTosses.lean"
+    },
+    {
+      "name": "Gilboa.Savage.footnote_81_sure",
+      "kind": "theorem",
+      "module": "GilboaSavage/CoinTosses.lean"
+    },
+    {
+      "name": "Gilboa.Savage.EventEval",
+      "kind": "structure",
+      "module": "GilboaSavage/P7Needed.lean"
+    },
+    {
+      "name": "Gilboa.Savage.EventEval.mk",
+      "kind": "constructor",
+      "module": "GilboaSavage/P7Needed.lean"
+    },
+    {
+      "name": "Gilboa.Savage.EventEval.congr",
+      "kind": "projection",
+      "module": "GilboaSavage/P7Needed.lean"
+    },
+    {
+      "name": "Gilboa.Savage.EventEval.add",
+      "kind": "projection",
+      "module": "GilboaSavage/P7Needed.lean"
+    },
+    {
+      "name": "Gilboa.Savage.EventEval.const",
+      "kind": "projection",
+      "module": "GilboaSavage/P7Needed.lean"
+    },
+    {
+      "name": "Gilboa.Savage.EventEval.zero",
+      "kind": "projection",
+      "module": "GilboaSavage/P7Needed.lean"
+    },
+    {
+      "name": "Gilboa.Savage.EventEval.small",
+      "kind": "projection",
+      "module": "GilboaSavage/P7Needed.lean"
+    },
+    {
+      "name": "Gilboa.Savage.evalPref",
+      "kind": "def",
+      "module": "GilboaSavage/P7Needed.lean"
+    },
+    {
+      "name": "Gilboa.Savage.EventEval.compl",
+      "kind": "theorem",
+      "module": "GilboaSavage/P7Needed.lean"
+    },
+    {
+      "name": "Gilboa.Savage.EventEval.splice_eq",
+      "kind": "theorem",
+      "module": "GilboaSavage/P7Needed.lean"
+    },
+    {
+      "name": "Gilboa.Savage.EventEval.univ_const",
+      "kind": "theorem",
+      "module": "GilboaSavage/P7Needed.lean"
+    },
+    {
+      "name": "Gilboa.Savage.EventEval.bet_eq",
+      "kind": "theorem",
+      "module": "GilboaSavage/P7Needed.lean"
+    },
+    {
+      "name": "Gilboa.Savage.EventEval.const_strict",
+      "kind": "theorem",
+      "module": "GilboaSavage/P7Needed.lean"
+    },
+    {
+      "name": "Gilboa.Savage.EventEval.axioms",
+      "kind": "theorem",
+      "module": "GilboaSavage/P7Needed.lean"
+    },
+    {
+      "name": "Gilboa.Savage.EventEval.simpleRep",
+      "kind": "theorem",
+      "module": "GilboaSavage/P7Needed.lean"
+    },
+    {
+      "name": "Gilboa.Savage.exists_diffuse_act",
+      "kind": "theorem",
+      "module": "GilboaSavage/P7Needed.lean"
+    },
+    {
+      "name": "Gilboa.Savage.sum_values_le",
+      "kind": "theorem",
+      "module": "GilboaSavage/P7Needed.lean"
+    },
+    {
+      "name": "Gilboa.Savage.pointEval",
+      "kind": "def",
+      "module": "GilboaSavage/P7Needed.lean"
+    },
+    {
+      "name": "Gilboa.Savage.pointEval_eventEval",
+      "kind": "theorem",
+      "module": "GilboaSavage/P7Needed.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_3_P7_needed",
+      "kind": "theorem",
+      "module": "GilboaSavage/P7Needed.lean"
+    },
+    {
+      "name": "Gilboa.Savage.splitRank",
+      "kind": "def",
+      "module": "GilboaSavage/EvenPartitions.lean"
+    },
+    {
+      "name": "Gilboa.Savage.split_count_class",
+      "kind": "theorem",
+      "module": "GilboaSavage/EvenPartitions.lean"
+    },
+    {
+      "name": "Gilboa.Savage.split_count_mod",
+      "kind": "theorem",
+      "module": "GilboaSavage/EvenPartitions.lean"
+    },
+    {
+      "name": "Gilboa.Savage.countBelow_fibers",
+      "kind": "theorem",
+      "module": "GilboaSavage/EvenPartitions.lean"
+    },
+    {
+      "name": "Gilboa.Savage.countBelow_eq_zero",
+      "kind": "theorem",
+      "module": "GilboaSavage/EvenPartitions.lean"
+    },
+    {
+      "name": "Gilboa.Savage.split_count",
+      "kind": "theorem",
+      "module": "GilboaSavage/EvenPartitions.lean"
+    },
+    {
+      "name": "Gilboa.Savage.density_split_classes",
+      "kind": "theorem",
+      "module": "GilboaSavage/EvenPartitions.lean"
+    },
+    {
+      "name": "Gilboa.Savage.density_congr_finite",
+      "kind": "theorem",
+      "module": "GilboaSavage/EvenPartitions.lean"
+    },
+    {
+      "name": "Gilboa.Savage.splitLevel",
+      "kind": "def",
+      "module": "GilboaSavage/EvenPartitions.lean"
+    },
+    {
+      "name": "Gilboa.Savage.splitLevel_mono",
+      "kind": "theorem",
+      "module": "GilboaSavage/EvenPartitions.lean"
+    },
+    {
+      "name": "Gilboa.Savage.splitLevel_lt",
+      "kind": "theorem",
+      "module": "GilboaSavage/EvenPartitions.lean"
+    },
+    {
+      "name": "Gilboa.Savage.tendsto_splitLevel",
+      "kind": "theorem",
+      "module": "GilboaSavage/EvenPartitions.lean"
+    },
+    {
+      "name": "Gilboa.Savage.tendsto_splitLevel_ratio",
+      "kind": "theorem",
+      "module": "GilboaSavage/EvenPartitions.lean"
+    },
+    {
+      "name": "Gilboa.Savage.density_split",
+      "kind": "theorem",
+      "module": "GilboaSavage/EvenPartitions.lean"
+    },
+    {
+      "name": "Gilboa.Savage.exists_limit_functional",
+      "kind": "theorem",
+      "module": "GilboaSavage/EvenPartitions.lean"
+    },
+    {
+      "name": "Gilboa.Savage.limitEval",
+      "kind": "def",
+      "module": "GilboaSavage/UnboundedUtility.lean"
+    },
+    {
+      "name": "Gilboa.Savage.limitEval_eventEval",
+      "kind": "theorem",
+      "module": "GilboaSavage/UnboundedUtility.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_5_bounded_printed_false",
+      "kind": "theorem",
+      "module": "GilboaSavage/UnboundedUtility.lean"
+    },
+    {
+      "name": "Gilboa.Savage.extEU",
+      "kind": "def",
+      "module": "GilboaSavage/UnboundedUtility.lean"
+    },
+    {
+      "name": "Gilboa.Savage.extPref",
+      "kind": "def",
+      "module": "GilboaSavage/UnboundedUtility.lean"
+    },
+    {
+      "name": "Gilboa.Savage.bounded_min",
+      "kind": "theorem",
+      "module": "GilboaSavage/UnboundedUtility.lean"
+    },
+    {
+      "name": "Gilboa.Savage.extEU_of_bounded",
+      "kind": "theorem",
+      "module": "GilboaSavage/UnboundedUtility.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_5_petersburg",
+      "kind": "theorem",
+      "module": "GilboaSavage/UnboundedUtility.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_5_extended_not_P3",
+      "kind": "theorem",
+      "module": "GilboaSavage/UnboundedUtility.lean"
+    },
+    {
+      "name": "Gilboa.Savage.petersburg_instance",
+      "kind": "theorem",
+      "module": "GilboaSavage/UnboundedUtility.lean"
+    },
+    {
+      "name": "Gilboa.Savage.HasLaw",
+      "kind": "def",
+      "module": "GilboaSavage/Distributions.lean"
+    },
+    {
+      "name": "Gilboa.Savage.HasLaw.expectedUtility",
+      "kind": "theorem",
+      "module": "GilboaSavage/Distributions.lean"
+    },
+    {
+      "name": "Gilboa.Savage.exists_law",
+      "kind": "theorem",
+      "module": "GilboaSavage/Distributions.lean"
+    },
+    {
+      "name": "Gilboa.Savage.exists_act_of_lottery",
+      "kind": "theorem",
+      "module": "GilboaSavage/Distributions.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_7_same_distribution",
+      "kind": "theorem",
+      "module": "GilboaSavage/Distributions.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_7_lottery_relation",
+      "kind": "theorem",
+      "module": "GilboaSavage/Distributions.lean"
+    },
+    {
+      "name": "Gilboa.Savage.IsSophisticated",
+      "kind": "def",
+      "module": "GilboaSavage/Distributions.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_6_sophisticated",
+      "kind": "theorem",
+      "module": "GilboaSavage/Distributions.lean"
+    },
+    {
+      "name": "Gilboa.Savage.medianPref",
+      "kind": "def",
+      "module": "GilboaSavage/Distributions.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_11_6_median",
+      "kind": "theorem",
+      "module": "GilboaSavage/Distributions.lean"
+    },
+    {
+      "name": "Gilboa.Savage.outcomeOrder",
+      "kind": "def",
+      "module": "GilboaSavage/StateDependent.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_13_2_order_on_outcomes",
+      "kind": "theorem",
+      "module": "GilboaSavage/StateDependent.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_13_2_P3_independence",
+      "kind": "theorem",
+      "module": "GilboaSavage/StateDependent.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_13_2_P4_independence",
+      "kind": "theorem",
+      "module": "GilboaSavage/StateDependent.lean"
+    },
+    {
+      "name": "Gilboa.Savage.bet_compl",
+      "kind": "theorem",
+      "module": "GilboaSavage/StateDependent.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_13_2_P4_violation",
+      "kind": "theorem",
+      "module": "GilboaSavage/StateDependent.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_13_2_matching_no_violation",
+      "kind": "theorem",
+      "module": "GilboaSavage/StateDependent.lean"
+    },
+    {
+      "name": "Gilboa.Savage.sdEU",
+      "kind": "def",
+      "module": "GilboaSavage/StateDependent.lean"
+    },
+    {
+      "name": "Gilboa.Savage.sdPref",
+      "kind": "def",
+      "module": "GilboaSavage/StateDependent.lean"
+    },
+    {
+      "name": "Gilboa.Savage.sdPref_strict",
+      "kind": "theorem",
+      "module": "GilboaSavage/StateDependent.lean"
+    },
+    {
+      "name": "Gilboa.Savage.sdPref_p1_p2",
+      "kind": "theorem",
+      "module": "GilboaSavage/StateDependent.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_13_2_swimsuit",
+      "kind": "theorem",
+      "module": "GilboaSavage/StateDependent.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_13_2_rescaling",
+      "kind": "theorem",
+      "module": "GilboaSavage/StateDependent.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_13_2_any_prior",
+      "kind": "theorem",
+      "module": "GilboaSavage/StateDependent.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_13_2_zero_events",
+      "kind": "theorem",
+      "module": "GilboaSavage/StateDependent.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_13_2_zero_events_printed_false",
+      "kind": "theorem",
+      "module": "GilboaSavage/StateDependent.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_13_2_jones_indifference",
+      "kind": "theorem",
+      "module": "GilboaSavage/StateDependent.lean"
+    },
+    {
+      "name": "Gilboa.Savage.tilt",
+      "kind": "def",
+      "module": "GilboaSavage/MeaningOfProbability.lean"
+    },
+    {
+      "name": "Gilboa.Savage.tilt_isFiniteProb",
+      "kind": "theorem",
+      "module": "GilboaSavage/MeaningOfProbability.lean"
+    },
+    {
+      "name": "Gilboa.Savage.tilt_isNonAtomic",
+      "kind": "theorem",
+      "module": "GilboaSavage/MeaningOfProbability.lean"
+    },
+    {
+      "name": "Gilboa.Savage.tilt_event",
+      "kind": "theorem",
+      "module": "GilboaSavage/MeaningOfProbability.lean"
+    },
+    {
+      "name": "Gilboa.Savage.faIntegral_tilt",
+      "kind": "theorem",
+      "module": "GilboaSavage/MeaningOfProbability.lean"
+    },
+    {
+      "name": "Gilboa.Savage.jonesUtility",
+      "kind": "def",
+      "module": "GilboaSavage/MeaningOfProbability.lean"
+    },
+    {
+      "name": "Gilboa.Savage.jonesUtility_mem",
+      "kind": "theorem",
+      "module": "GilboaSavage/MeaningOfProbability.lean"
+    },
+    {
+      "name": "Gilboa.Savage.jonesUtility_notMem",
+      "kind": "theorem",
+      "module": "GilboaSavage/MeaningOfProbability.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_13_2_jones",
+      "kind": "theorem",
+      "module": "GilboaSavage/MeaningOfProbability.lean"
+    },
+    {
+      "name": "Gilboa.Savage.jones_instance",
+      "kind": "theorem",
+      "module": "GilboaSavage/MeaningOfProbability.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_13_2_uniqueness_lost",
+      "kind": "theorem",
+      "module": "GilboaSavage/MeaningOfProbability.lean"
+    },
+    {
+      "name": "Gilboa.Savage.casualtyUtility",
+      "kind": "def",
+      "module": "GilboaSavage/MeaningOfProbability.lean"
+    },
+    {
+      "name": "Gilboa.Savage.claim_13_2_casualties",
+      "kind": "theorem",
+      "module": "GilboaSavage/MeaningOfProbability.lean"
+    },
+    {
+      "name": "Gilboa.Savage.casualties_instance",
+      "kind": "theorem",
+      "module": "GilboaSavage/MeaningOfProbability.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Gilboa.Savage.IsChoice": [],
+    "Gilboa.Savage.AxiomIIA": [],
+    "Gilboa.Savage.maximisers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.secondBest": [
+      "propext"
+    ],
+    "Gilboa.Savage.secondBest_isChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_13_1_second_best": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_13_1_utility_IIA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.maximisers_isChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_13_1_richer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.prob_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.prob_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.prob_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.prob_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.prob_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.prob_compl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.prob_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.prob_part": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.prob_partition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.exists_cell_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.evInt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.bounded_indicator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.evInt_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.evInt_union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.evInt_compl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.evInt_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.evInt_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.evInt_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.evInt_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.bounded_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.evInt_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.le_evInt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.abs_evInt_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.evInt_null": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.evInt_fibers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.evInt_partition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.faIntegral_splice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.bounded_splice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.bounded_of_finite_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.finite_range_splice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.finite_range_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.finite_range_bet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.faIntegral_bet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.evInt_bet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.faIntegral_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.evInt_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.RepresentsEU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.euPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.euPref_represents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.bounded_act": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.RepresentsEU.strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.RepresentsEU.const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.RepresentsEU.const_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.RepresentsEU.splice_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.RepresentsEU.condPref_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.RepresentsEU.p1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.RepresentsEU.p2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.RepresentsEU.null_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.RepresentsEU.null_of_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.RepresentsEU.p3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.RepresentsEU.p4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.RepresentsEU.p5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.RepresentsEU.p6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.RepresentsEU.p7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.savage_axioms_satisfiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.OutPref": [],
+    "Gilboa.Savage.pref_refl": [],
+    "Gilboa.Savage.strict_of_not": [],
+    "Gilboa.Savage.strict_pref_trans": [],
+    "Gilboa.Savage.pref_strict_trans": [],
+    "Gilboa.Savage.indiff_refl": [],
+    "Gilboa.Savage.indiff_trans": [],
+    "Gilboa.Savage.indiff_iff": [],
+    "Gilboa.Savage.sure_thing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.condPref_iff_splice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.indiff_combine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.splice_const_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.bet_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.splice_bet_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.splice_bet_bet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.calibrate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.additive_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.exists_calibration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.simple_act_bet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.Between": [],
+    "Gilboa.Savage.SimpleRepOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleRep.on": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleRepOn.const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleRep.const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleRep.const_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.bounded_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.faIntegral_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleRepOn.affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.between_bet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleRepOn.unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.exists_worst_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.exists_local_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.simple_acts_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleRep.p1_outcomes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.simpleRep_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleModel.prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleModel.nonAtomic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleModel.p1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleModel.p2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleModel.p6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleModel.p7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleModel.rep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.faIntegral_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.splice_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.splice_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.condPref_union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.condPref_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.condPref_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.exists_petersburg_act": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleModel.dual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleModel.cond_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleModel.cond_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleModel.const_cond_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleModel.cond_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleModel.null": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleModel.not_big": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleModel.bddAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleModel.bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleModel.upper_approx": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleModel.upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleModel.lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleModel.strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleModel.tie": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.SimpleModel.represents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.finite_act_indiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.outcomes_of_acts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.exists_better_outcome_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.exists_better_outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.RepresentsEU.simple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.theorem_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.representsEU_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.theorem_5_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.theorem_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.theorem_6_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_5_null_events": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_5_utility_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_5_finite_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_3_not_P5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_3_trivial_relation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_3_trivial_not_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_3_without_P5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_3_P7_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.simpleModel_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_1_calibration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_3_splice_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_3_sure_thing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.footnote_75": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_3_null_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_3_null_union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_3_null_biUnion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_3_state_null": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_3_infinite_states": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_3_P3_null": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_3_P3_measurement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_3_closeness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_3_P7_all_states": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.coinProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.coinProduct_isFiniteProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_3_coin_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.coin_beliefs_exist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_3_preference_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.firstUnequalPair": [],
+    "Gilboa.Savage.footnote_81": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.measurableSet_firstUnequalPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.footnote_81_sure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.EventEval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.EventEval.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.EventEval.congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.EventEval.add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.EventEval.const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.EventEval.zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.EventEval.small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.evalPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.EventEval.compl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.EventEval.splice_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.EventEval.univ_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.EventEval.bet_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.EventEval.const_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.EventEval.axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.EventEval.simpleRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.exists_diffuse_act": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.sum_values_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.pointEval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.pointEval_eventEval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_3_P7_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.splitRank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.split_count_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.split_count_mod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.countBelow_fibers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.countBelow_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.split_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.density_split_classes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.density_congr_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.splitLevel": [],
+    "Gilboa.Savage.splitLevel_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.splitLevel_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.tendsto_splitLevel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.tendsto_splitLevel_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.density_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.exists_limit_functional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.limitEval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.limitEval_eventEval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_5_bounded_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.extEU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.extPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.bounded_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.extEU_of_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_5_petersburg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_5_extended_not_P3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.petersburg_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.HasLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.HasLaw.expectedUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.exists_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.exists_act_of_lottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_7_same_distribution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_7_lottery_relation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.IsSophisticated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_6_sophisticated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.medianPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_11_6_median": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.outcomeOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_13_2_order_on_outcomes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_13_2_P3_independence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_13_2_P4_independence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.bet_compl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_13_2_P4_violation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_13_2_matching_no_violation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.sdEU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.sdPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.sdPref_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.sdPref_p1_p2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_13_2_swimsuit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_13_2_rescaling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_13_2_any_prior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_13_2_zero_events": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_13_2_zero_events_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_13_2_jones_indifference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.tilt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.tilt_isFiniteProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.tilt_isNonAtomic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.tilt_event": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.faIntegral_tilt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.jonesUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.jonesUtility_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.jonesUtility_notMem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_13_2_jones": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.jones_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_13_2_uniqueness_lost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.casualtyUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.claim_13_2_casualties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.Savage.casualties_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "GilboaSavage/IrrelevantAlternatives.lean": "25c1240a55a3551df21ff929568709e4d07c484862c16119d4d1d7415a828e56",
+    "GilboaSavage/EventIntegral.lean": "fed3eb8bbfc2d59b091a15b8af480c5d508356bee6b6c7431bbe9073ee1f8d51",
+    "GilboaSavage/ExpectedUtilityAxioms.lean": "c7a8fa748bfe930145aa81a9d0fb60b217624d709cf5e85976fe475bb9d69682",
+    "GilboaSavage/Calibration.lean": "36631ea2f9bd66c59df13ff3cbbc942647218f7e71fd2d733e938fef703d6515",
+    "GilboaSavage/SimpleActs.lean": "3c9d6ce65d63ced2f156f1249e8f5a8a67324da5b67c8f1740dd4e9cbfb1f358",
+    "GilboaSavage/GeneralActs.lean": "3a113714a91665f66efbeaada89cc841dfbb65df7b066dee216b6af36c34750c",
+    "GilboaSavage/SavageTheorem.lean": "5317e0e52299fb25378e4ac96886408e533c63290b7a33033c52178a9bc41e1c",
+    "GilboaSavage/AxiomClaims.lean": "afa354ecdcb5858029084843a484158e5d3614abcad18f69c263241af1f859ae",
+    "GilboaSavage/CoinTosses.lean": "bb56063a23e1f9173bc7cf812f2feab284194941b7ee091291928758ee11a2ab",
+    "GilboaSavage/P7Needed.lean": "7ea822791e41a2d2dae82592e8b5af09e1a89d94712890e751faf215663e24f2",
+    "GilboaSavage/EvenPartitions.lean": "1307695eff39a15356937d056bf15f3740cddf4aee41d785c93cf4be0f3d1e79",
+    "GilboaSavage/UnboundedUtility.lean": "c091ff86c1c48655cb87ba206047eaaec7e52d2af28a3211f46b9d222696d48e",
+    "GilboaSavage/Distributions.lean": "f4ac94ccfd2017f55736e52775295b0afc8aeaaee7e9bf9a3907fff8387322ee",
+    "GilboaSavage/StateDependent.lean": "8bff06569410f30b053c2a4934b648ff70519936150fdf2a8bdbda6b3ce2ae20",
+    "GilboaSavage/MeaningOfProbability.lean": "98d38153b7a11d191c25b4501d1c1805112b1dc4f3d61fa33003d84aaa27c971",
+    "GilboaSavage.lean": "0a21ac08ff08ffc78850b9ceb930b95ef58acd915505abc73f538ffe9ef458e9",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "38b13677a924a380ee62dbf5f6885fb47143f5c4b4f4bed4f788ec97ceb82cb9",
+    "lake-manifest.json": "32c512a941af29f864ae9a14b737e7a466758d83f11c05d0bc2d027c550a4f4a",
+    "proof-manifest.json": "d5fe51289aa9a2d62e78e39729af5ebc3946906f2d8d77022b0a2bacd622008d",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "43fc35cd9a0ef799896e240eb56349c8b200b69fa20059aeb5efade1ec269201",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Gilboa, Theory of Decision under Uncertainty (draft of 22 July 2008), Chapter 11 and Sections 13.1 and 13.2: Savage's theorem.",
+  "source": "Itzhak Gilboa, Theory of Decision under Uncertainty, lecture-notes draft of 22 July 2008, Chapter 11 (pp. 134-161) and Sections 13.1 and 13.2 (pp. 176-186). Exact scope: docs/source-map.md."
+}

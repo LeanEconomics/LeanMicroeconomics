@@ -1,0 +1,4588 @@
+{
+  "checked_at_utc": "2026-12-24T21:53:39.663496+00:00",
+  "theorems": 304,
+  "module_theorems": {
+    "TopkisActivityGames/ActivityModel.lean": 32,
+    "TopkisActivityGames/ActivityParameters.lean": 11,
+    "TopkisActivityGames/ProcurementGame.lean": 25,
+    "TopkisActivityGames/WelfareGame.lean": 26,
+    "TopkisActivityGames/InvestmentGame.lean": 18,
+    "TopkisActivityGames/SelectionGame.lean": 35,
+    "TopkisActivityGames/CoreMembership.lean": 17,
+    "TopkisActivityGames/WasteDisposalGame.lean": 16,
+    "TopkisActivityGames/DesignComparison.lean": 3,
+    "TopkisActivityGames/DesignModel.lean": 15,
+    "TopkisActivityGames/DesignFlows.lean": 23,
+    "TopkisActivityGames/DesignExample.lean": 24,
+    "TopkisActivityGames/MaxMinGame.lean": 19,
+    "TopkisActivityGames/MaxMinMixed.lean": 22,
+    "TopkisActivityGames/MaxMinExample.lean": 18
+  },
+  "audited_declarations": 455,
+  "declarations": [
+    {
+      "name": "Topkis.ActivityGames.coalitionSet",
+      "kind": "def",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.activityGraph",
+      "kind": "def",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.charFn",
+      "kind": "def",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.optimalLevels",
+      "kind": "abbrev",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsActivityGame",
+      "kind": "structure",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsActivityGame.mk",
+      "kind": "constructor",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsActivityGame.zero_mem",
+      "kind": "projection",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsActivityGame.nonneg",
+      "kind": "projection",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsActivityGame.bddAbove",
+      "kind": "projection",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsActivityGame.zero_return",
+      "kind": "projection",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsActivityGame.public_return",
+      "kind": "projection",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsPlayable",
+      "kind": "structure",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsPlayable.mk",
+      "kind": "constructor",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsPlayable.compact",
+      "kind": "projection",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsPlayable.usc",
+      "kind": "projection",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsComplementaryActivityGame",
+      "kind": "structure",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsComplementaryActivityGame.mk",
+      "kind": "constructor",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsComplementaryActivityGame.game",
+      "kind": "projection",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsComplementaryActivityGame.sublattice",
+      "kind": "projection",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsComplementaryActivityGame.supermodular",
+      "kind": "projection",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_4_zero_feasible",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_4_nonempty",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.coalitionSet_mono",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.coalitionSet_univ",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.coalitionSet_eq_zero",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.coalitionSet_sup_inf",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_4_graph_sublattice",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.coalitionSet_isSublattice",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_4_feasible_increasing",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_4_finite",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_4_bounded_iff",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.le_charFn",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_4_empty",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_4_empty_iff",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.coalitionSet_isCompact",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsPlayable.bddAbove",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_4_optimal_exists",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.charFn_eq_of_optimal",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_4_attained",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_4_complementarity",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_4_separable",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.charFn_add_le",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.theorem_5_4_1",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_4_superadditive",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.optimalLevels_inducedLE",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.theorem_5_4_2",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.theorem_5_4_2_playable",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_4_reduced_domain",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_4_reduced_value",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_4_greedy_step",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_4_population_monotonic",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.crowdingReturn",
+      "kind": "def",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_4_superadditive_printed_false",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsActivityParameter",
+      "kind": "def",
+      "module": "TopkisActivityGames/ActivityParameters.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsSupermodularParameter",
+      "kind": "def",
+      "module": "TopkisActivityGames/ActivityParameters.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.activityParameter_iff",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityParameters.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_4_parameter_meaning",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityParameters.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_4_joint_increasing",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityParameters.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.theorem_5_4_3",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityParameters.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.theorem_5_4_3_playable",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityParameters.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.theorem_5_4_4",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityParameters.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.corollary_5_4_1",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityParameters.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.corollary_5_4_1_extremePoints",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityParameters.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.theorem_5_4_5",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityParameters.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_4_statics",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityParameters.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_4_parameter_statics",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ActivityParameters.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.tool_usc_neg",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.tool_chain",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.tool_sum_compl",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.tool_sum_compl_anti",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.tool_sum_cancel",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.tool_sum_zero",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.tool_sSup_image_eq",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.tool_box_sublattice",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.procurementReturn",
+      "kind": "def",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsProcurementModel",
+      "kind": "structure",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsProcurementModel.mk",
+      "kind": "constructor",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsProcurementModel.zero_mem",
+      "kind": "projection",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsProcurementModel.nonneg",
+      "kind": "projection",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsProcurementModel.input_nonneg",
+      "kind": "projection",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsProcurementModel.cost_zero",
+      "kind": "projection",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsProcurementModel.bddAbove",
+      "kind": "projection",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.procurementReturn_eq",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.coalitionSet_some_apply",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_2_game",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_2_charFn",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_2_playable",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_2_complementarity",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_2_statics",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_2_parameter",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_2_parameter_statics",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_2_supermodular",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_2_supermodular_charFn",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.tool_component",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_2_separate_components",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.discountCost",
+      "kind": "def",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.discountCost_concave",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.procurementInstance_model",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.procurementInstance_statics",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.procurementInstance_values",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/ProcurementGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.welfareOwner",
+      "kind": "def",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.publicGoods",
+      "kind": "def",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.privateGoods",
+      "kind": "def",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.welfareSet",
+      "kind": "def",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.welfareReturn",
+      "kind": "def",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsWelfareModel",
+      "kind": "structure",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsWelfareModel.mk",
+      "kind": "constructor",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsWelfareModel.zero_mem_public",
+      "kind": "projection",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsWelfareModel.zero_mem",
+      "kind": "projection",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsWelfareModel.nonneg_public",
+      "kind": "projection",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsWelfareModel.nonneg",
+      "kind": "projection",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsWelfareModel.public_cost_nonneg",
+      "kind": "projection",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsWelfareModel.public_cost_zero",
+      "kind": "projection",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsWelfareModel.private_cost_zero",
+      "kind": "projection",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsWelfareModel.utility_zero",
+      "kind": "projection",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsWelfareModel.bddAbove",
+      "kind": "projection",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.coalitionSet_welfare_apply",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.welfareReturn_eq",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_1_game",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_1_charFn",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.welfareSet_isCompact",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.publicGoods_continuous",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.privateGoods_continuous",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.privateGoods_sum_nonneg",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_1_playable",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_1_cost_condition",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.cost_of_sum_submodular",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_1_complementarity",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_1_statics",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_1_consumption_bounds",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_1_marginal_cost",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_1_scope",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_1_returns_to_scale",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_1_marginal_utility",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_1_parameter",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_1_parameter_statics",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_1_supermodular",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_1_supermodular_charFn",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.welfareInstance_model",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.welfareInstance_supermodular",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.welfareInstance_statics",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.welfareInstance_values",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WelfareGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.investmentSet",
+      "kind": "def",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.investmentReturn",
+      "kind": "def",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsInvestmentModel",
+      "kind": "structure",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsInvestmentModel.mk",
+      "kind": "constructor",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsInvestmentModel.zero_mem_investment",
+      "kind": "projection",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsInvestmentModel.zero_mem",
+      "kind": "projection",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsInvestmentModel.nonneg_investment",
+      "kind": "projection",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsInvestmentModel.nonneg",
+      "kind": "projection",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsInvestmentModel.cost_nonneg",
+      "kind": "projection",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsInvestmentModel.cost_zero",
+      "kind": "projection",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsInvestmentModel.bddAbove",
+      "kind": "projection",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.coalitionSet_id_apply",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.investmentSet_none",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.investmentSet_some",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.investmentReturn_eq",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_3_game",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_3_charFn",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_3_playable",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_3_complementarity",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_3_marginal_cost",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_3_statics",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_3_parameter",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_3_parameter_statics",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_3_supermodular",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_3_supermodular_charFn",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.investmentInstance_model",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.investmentInstance_submodular",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.investmentInstance_statics",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.investmentInstance_values",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/InvestmentGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.selectionLevels",
+      "kind": "def",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.levels",
+      "kind": "def",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.available",
+      "kind": "def",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.selectionReturn",
+      "kind": "def",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsSelectionModel",
+      "kind": "structure",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsSelectionModel.mk",
+      "kind": "constructor",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsSelectionModel.cost_nonneg",
+      "kind": "projection",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsSelectionModel.public_profit",
+      "kind": "projection",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.mem_available",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.available_mono",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.available_inter",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.available_union",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.levels_empty",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.levels_mem",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.levels_sup",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.levels_inf",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.levels_le",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.exists_levels",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_selections",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.levels_mem_coalitionSet",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.selectionReturn_levels",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_optimal",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_charFn",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.selectionLevels_isCompact",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_playable",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_game",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_profit_supermodular",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_complementarity",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_statics",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.sum_le_positive",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.edgeCapacity_nonneg",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.penalizedReturns",
+      "kind": "def",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.penalized_optimal",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_min_cut",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_parameter",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_parameter_statics",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_supermodular",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_supermodular_charFn",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_separate_components",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_returns",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_returns_not_lattice",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.tradingOwner",
+      "kind": "def",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.tradingReturns",
+      "kind": "def",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.tradingCosts",
+      "kind": "def",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.tradingReturn_eq",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.trading_term_le",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_trading",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/SelectionGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.memberReturns",
+      "kind": "def",
+      "module": "TopkisActivityGames/CoreMembership.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.memberCosts",
+      "kind": "def",
+      "module": "TopkisActivityGames/CoreMembership.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.membershipNetwork",
+      "kind": "def",
+      "module": "TopkisActivityGames/CoreMembership.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.memberCut",
+      "kind": "def",
+      "module": "TopkisActivityGames/CoreMembership.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_network",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/CoreMembership.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.coreGap",
+      "kind": "def",
+      "module": "TopkisActivityGames/CoreMembership.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.coreGap_eq",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/CoreMembership.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.coreGap_available",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/CoreMembership.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.coreGap_empty",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/CoreMembership.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.coreGap_le",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/CoreMembership.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_gap_value",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/CoreMembership.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_accept_iff",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/CoreMembership.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_core_iff",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/CoreMembership.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.memberProfit_eq",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/CoreMembership.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_cut_capacity",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/CoreMembership.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_cuts",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/CoreMembership.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_cut_iff",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/CoreMembership.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_gap_nonneg",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/CoreMembership.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.theorem_5_5_1",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/CoreMembership.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.theorem_5_5_1_iff",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/CoreMembership.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_cut_exists",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/CoreMembership.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_4_trading_membership",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/CoreMembership.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.wasteSet",
+      "kind": "def",
+      "module": "TopkisActivityGames/WasteDisposalGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.wasteReturn",
+      "kind": "def",
+      "module": "TopkisActivityGames/WasteDisposalGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsWasteModel",
+      "kind": "structure",
+      "module": "TopkisActivityGames/WasteDisposalGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsWasteModel.mk",
+      "kind": "constructor",
+      "module": "TopkisActivityGames/WasteDisposalGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsWasteModel.waste_nonneg",
+      "kind": "projection",
+      "module": "TopkisActivityGames/WasteDisposalGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsWasteModel.treatment_zero",
+      "kind": "projection",
+      "module": "TopkisActivityGames/WasteDisposalGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsWasteModel.bddAbove",
+      "kind": "projection",
+      "module": "TopkisActivityGames/WasteDisposalGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.untreated_mem",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WasteDisposalGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.wasteReturn_eq",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WasteDisposalGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_5_game",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WasteDisposalGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_5_charFn",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WasteDisposalGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_5_playable",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WasteDisposalGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_5_complementarity",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WasteDisposalGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_5_statics",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WasteDisposalGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_5_parameter",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WasteDisposalGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_5_parameter_statics",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WasteDisposalGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_5_supermodular",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WasteDisposalGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_5_supermodular_charFn",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WasteDisposalGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_5_parameter_constant",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WasteDisposalGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.wasteLinear_model",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WasteDisposalGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_5_linear",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WasteDisposalGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_5_5_linear_values",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WasteDisposalGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.wasteInstance_statics",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/WasteDisposalGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.HasComplementaryForm",
+      "kind": "structure",
+      "module": "TopkisActivityGames/DesignComparison.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.HasComplementaryForm.mk",
+      "kind": "constructor",
+      "module": "TopkisActivityGames/DesignComparison.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.HasComplementaryForm.sublattice",
+      "kind": "projection",
+      "module": "TopkisActivityGames/DesignComparison.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.HasComplementaryForm.supermodular",
+      "kind": "projection",
+      "module": "TopkisActivityGames/DesignComparison.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.HasComplementaryForm.feasible",
+      "kind": "projection",
+      "module": "TopkisActivityGames/DesignComparison.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.HasComplementaryForm.value",
+      "kind": "projection",
+      "module": "TopkisActivityGames/DesignComparison.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.design_convex_of_supremum",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignComparison.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_6_no_activity_form",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignComparison.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.hasComplementaryForm_instance",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignComparison.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.NetworkDesign",
+      "kind": "structure",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.NetworkDesign.mk",
+      "kind": "constructor",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.NetworkDesign.tail",
+      "kind": "projection",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.NetworkDesign.head",
+      "kind": "projection",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.NetworkDesign.origin",
+      "kind": "projection",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.NetworkDesign.dest",
+      "kind": "projection",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.NetworkDesign.demand",
+      "kind": "projection",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.NetworkDesign.ret",
+      "kind": "projection",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.NetworkDesign.cost",
+      "kind": "projection",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsRoute",
+      "kind": "def",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.NetworkDesign.paths",
+      "kind": "def",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsNetworkDesign",
+      "kind": "structure",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsNetworkDesign.mk",
+      "kind": "constructor",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsNetworkDesign.demand_pos",
+      "kind": "projection",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsNetworkDesign.cost_concave",
+      "kind": "projection",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsNetworkDesign.cost_mono",
+      "kind": "projection",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsNetworkDesign.cost_zero",
+      "kind": "projection",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsNetworkDesign.paths_nonempty",
+      "kind": "projection",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.edgeLoad",
+      "kind": "def",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.pathCost",
+      "kind": "def",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.pathChoices",
+      "kind": "def",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.minCost",
+      "kind": "def",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.designGame",
+      "kind": "def",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.design_paths_finite",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.edgeLoad_congr",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.pathCost_congr",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_6_design_attained",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.design_concave_increment",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_6_design_marginal_cost",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.design_concave_submodular",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.pathCost_submodular",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.pathCost_empty",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.minCost_empty",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.minCost_union_le",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_6_design_cooperative",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.minCost_single",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_6_design_single_formula",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_6_design_single_path",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignModel.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.route_suffix",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.route_simple",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.route_concat",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.route_head_notMem",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.netOut",
+      "kind": "def",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.netOut_add",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.netOut_smul",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.netOut_sub",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.pathVector",
+      "kind": "def",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.pathVector_nonneg",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.netOut_single",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.netOut_pathVector",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.circulation_eq_zero",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.flow_support_route",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.flow_decomposition",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsShipment",
+      "kind": "structure",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsShipment.mk",
+      "kind": "constructor",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsShipment.nonneg",
+      "kind": "projection",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsShipment.balance",
+      "kind": "projection",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.Accommodates",
+      "kind": "def",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.coalitionFlows",
+      "kind": "def",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.flowCost",
+      "kind": "def",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.isShipment_path",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.isShipment_convex",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.isShipment_decomposition",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.pathCost_eq_flowCost",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.flowCost_concaveOn",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.exists_paths_le_flow",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_6_design_problem",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.isShipment_extremePoints",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_6_design_extreme",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_6_design_extreme_optimal",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignFlows.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.hubEdges",
+      "kind": "def",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.HubEdge",
+      "kind": "abbrev",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.hubOrigin",
+      "kind": "def",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.hubNetwork",
+      "kind": "def",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.hubPath",
+      "kind": "def",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.hubPath_mem",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.hubNetwork_isNetworkDesign",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.route_cut",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.hub_cost_ge",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.hub_pathCost_ge",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.hub_cost_one",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.hub_cost_two",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.hub_path_edges",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.hub_edge_ne",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.hub_origin_ne",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.hub_two_le",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.hub_cost_single_ge",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.hub_cost_pair_ge",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.hub_extra_edge",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.hub_cost_all_ge",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.hub_pathCost_eq",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.hub_minCost_eq",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.example_5_6_1_costs",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.hubGame",
+      "kind": "abbrev",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.example_5_6_1_difference",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.example_5_6_1_not_supermodular",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.example_5_6_1_not_convex",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.example_5_6_1_core_empty",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.example_5_6_1_no_activity_form",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_6_design_single_instance",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/DesignExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.joinStrategies",
+      "kind": "def",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.coalitionReturn",
+      "kind": "def",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.securityLevel",
+      "kind": "def",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.maxMinGame",
+      "kind": "def",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsZeroSumGame",
+      "kind": "structure",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsZeroSumGame.mk",
+      "kind": "constructor",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsZeroSumGame.bounded",
+      "kind": "projection",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsZeroSumGame.zero_sum",
+      "kind": "projection",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.isZeroSumGame_of_finite",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.joinStrategies_mem",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.joinStrategies_notMem",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.joinStrategies_restrict",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_6_maxmin_opponent",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.coalitionReturn_bounded",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.securityLevel_le",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.le_securityLevel",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.securityLevel_le_maxMinGame",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.maxMinGame_eq",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_6_maxmin_attained",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.maxMinGame_empty",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_6_maxmin_univ",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.unionStrategies",
+      "kind": "def",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.joinUnion_congr_left",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.joinUnion_congr_right",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.coalitionReturn_union",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_6_maxmin_cooperative",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.maxMinGame_add_compl_le",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.maxMinGame_eq_of_ge",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinGame.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.mixedSimplex",
+      "kind": "def",
+      "module": "TopkisActivityGames/MaxMinMixed.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.single_mem_mixedSimplex",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinMixed.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.mixedSimplex_nonempty",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinMixed.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.mixedSimplex_convex",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinMixed.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.mixedSimplex_isCompact",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinMixed.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.le_average",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinMixed.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.abs_average_le",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinMixed.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.mixedReturn",
+      "kind": "def",
+      "module": "TopkisActivityGames/MaxMinMixed.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.mixed_weights",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinMixed.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_6_mixed_zeroSum",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinMixed.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_6_mixed_cooperative",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinMixed.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_6_mixed_ge",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinMixed.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_6_mixed_eq",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinMixed.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.jointReturn",
+      "kind": "def",
+      "module": "TopkisActivityGames/MaxMinMixed.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.jointMixedGame",
+      "kind": "def",
+      "module": "TopkisActivityGames/MaxMinMixed.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.jointReturn_bounded",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinMixed.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.le_jointMixedGame",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinMixed.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.jointMixedGame_le",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinMixed.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.iInf_jointReturn_le",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinMixed.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.jointReturn_comm",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinMixed.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_6_jointMixed_ge",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinMixed.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.union_mixed",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinMixed.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_6_jointMixed_cooperative",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinMixed.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.jointMixedGame_univ",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinMixed.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_6_jointMixed_eq",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinMixed.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_6_jointMixed_value",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinMixed.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.exampleReturn",
+      "kind": "def",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.exampleReturn_apply",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.example_5_6_2_well_behaved",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.exampleGame",
+      "kind": "def",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.exampleValue",
+      "kind": "def",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsExampleStrategies",
+      "kind": "structure",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsExampleStrategies.mk",
+      "kind": "constructor",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsExampleStrategies.nonempty",
+      "kind": "projection",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsExampleStrategies.zero_mem",
+      "kind": "projection",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsExampleStrategies.one_mem",
+      "kind": "projection",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.IsExampleStrategies.bounds",
+      "kind": "projection",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.exampleGame_isZeroSumGame",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.exampleGame_return",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.exampleValue_mem",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.exampleValue_notMem",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.exampleGame_eq",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.exampleValue_compl",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.exampleFinite",
+      "kind": "def",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.exampleFinite_isExampleStrategies",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.exampleFiniteGame",
+      "kind": "abbrev",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.example_5_6_2_values",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.example_5_6_2_difference",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.example_5_6_2_not_supermodular",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.example_5_6_2_not_convex",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.example_5_6_2_core_empty",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.example_5_6_2_no_activity_form",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_6_example_interval",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_6_example_mixed",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    },
+    {
+      "name": "Topkis.ActivityGames.claim_5_6_example_jointMixed",
+      "kind": "theorem",
+      "module": "TopkisActivityGames/MaxMinExample.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Topkis.ActivityGames.coalitionSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.activityGraph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.charFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.optimalLevels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsActivityGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsActivityGame.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsActivityGame.zero_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsActivityGame.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsActivityGame.bddAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsActivityGame.zero_return": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsActivityGame.public_return": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsPlayable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsPlayable.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsPlayable.compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsPlayable.usc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsComplementaryActivityGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsComplementaryActivityGame.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsComplementaryActivityGame.game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsComplementaryActivityGame.sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsComplementaryActivityGame.supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_4_zero_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_4_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.coalitionSet_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.coalitionSet_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.coalitionSet_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.coalitionSet_sup_inf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_4_graph_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.coalitionSet_isSublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_4_feasible_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_4_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_4_bounded_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.le_charFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_4_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_4_empty_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.coalitionSet_isCompact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsPlayable.bddAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_4_optimal_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.charFn_eq_of_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_4_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_4_complementarity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_4_separable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.charFn_add_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.theorem_5_4_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_4_superadditive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.optimalLevels_inducedLE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.theorem_5_4_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.theorem_5_4_2_playable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_4_reduced_domain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_4_reduced_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_4_greedy_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_4_population_monotonic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.crowdingReturn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_4_superadditive_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsActivityParameter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsSupermodularParameter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.activityParameter_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_4_parameter_meaning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_4_joint_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.theorem_5_4_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.theorem_5_4_3_playable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.theorem_5_4_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.corollary_5_4_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.corollary_5_4_1_extremePoints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.theorem_5_4_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_4_statics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_4_parameter_statics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.tool_usc_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.tool_chain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.tool_sum_compl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.tool_sum_compl_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.tool_sum_cancel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.tool_sum_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.tool_sSup_image_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.tool_box_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.procurementReturn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsProcurementModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsProcurementModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsProcurementModel.zero_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsProcurementModel.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsProcurementModel.input_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsProcurementModel.cost_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsProcurementModel.bddAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.procurementReturn_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.coalitionSet_some_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_2_game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_2_charFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_2_playable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_2_complementarity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_2_statics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_2_parameter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_2_parameter_statics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_2_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_2_supermodular_charFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.tool_component": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_2_separate_components": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.discountCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.discountCost_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.procurementInstance_model": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.procurementInstance_statics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.procurementInstance_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.welfareOwner": [],
+    "Topkis.ActivityGames.publicGoods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.privateGoods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.welfareSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.welfareReturn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsWelfareModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsWelfareModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsWelfareModel.zero_mem_public": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsWelfareModel.zero_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsWelfareModel.nonneg_public": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsWelfareModel.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsWelfareModel.public_cost_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsWelfareModel.public_cost_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsWelfareModel.private_cost_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsWelfareModel.utility_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsWelfareModel.bddAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.coalitionSet_welfare_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.welfareReturn_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_1_game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_1_charFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.welfareSet_isCompact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.publicGoods_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.privateGoods_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.privateGoods_sum_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_1_playable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_1_cost_condition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.cost_of_sum_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_1_complementarity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_1_statics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_1_consumption_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_1_marginal_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_1_scope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_1_returns_to_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_1_marginal_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_1_parameter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_1_parameter_statics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_1_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_1_supermodular_charFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.welfareInstance_model": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.welfareInstance_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.welfareInstance_statics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.welfareInstance_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.investmentSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.investmentReturn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsInvestmentModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsInvestmentModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsInvestmentModel.zero_mem_investment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsInvestmentModel.zero_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsInvestmentModel.nonneg_investment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsInvestmentModel.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsInvestmentModel.cost_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsInvestmentModel.cost_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsInvestmentModel.bddAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.coalitionSet_id_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.investmentSet_none": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.investmentSet_some": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.investmentReturn_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_3_game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_3_charFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_3_playable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_3_complementarity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_3_marginal_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_3_statics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_3_parameter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_3_parameter_statics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_3_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_3_supermodular_charFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.investmentInstance_model": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.investmentInstance_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.investmentInstance_statics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.investmentInstance_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.selectionLevels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.available": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.selectionReturn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsSelectionModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsSelectionModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsSelectionModel.cost_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsSelectionModel.public_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.mem_available": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.available_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.available_inter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.available_union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.levels_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.levels_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.levels_sup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.levels_inf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.levels_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.exists_levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_selections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.levels_mem_coalitionSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.selectionReturn_levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_charFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.selectionLevels_isCompact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_playable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_profit_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_complementarity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_statics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.sum_le_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.edgeCapacity_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.penalizedReturns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.penalized_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_min_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_parameter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_parameter_statics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_supermodular_charFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_separate_components": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_returns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_returns_not_lattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.tradingOwner": [],
+    "Topkis.ActivityGames.tradingReturns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.tradingCosts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.tradingReturn_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.trading_term_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_trading": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.memberReturns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.memberCosts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.membershipNetwork": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.memberCut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_network": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.coreGap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.coreGap_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.coreGap_available": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.coreGap_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.coreGap_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_gap_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_accept_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_core_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.memberProfit_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_cut_capacity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_cuts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_cut_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_gap_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.theorem_5_5_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.theorem_5_5_1_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_cut_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_4_trading_membership": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.wasteSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.wasteReturn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsWasteModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsWasteModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsWasteModel.waste_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsWasteModel.treatment_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsWasteModel.bddAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.untreated_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.wasteReturn_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_5_game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_5_charFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_5_playable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_5_complementarity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_5_statics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_5_parameter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_5_parameter_statics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_5_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_5_supermodular_charFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_5_parameter_constant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.wasteLinear_model": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_5_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_5_5_linear_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.wasteInstance_statics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.HasComplementaryForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.HasComplementaryForm.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.HasComplementaryForm.sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.HasComplementaryForm.supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.HasComplementaryForm.feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.HasComplementaryForm.value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.design_convex_of_supremum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_6_no_activity_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.hasComplementaryForm_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.NetworkDesign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.NetworkDesign.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.NetworkDesign.tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.NetworkDesign.head": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.NetworkDesign.origin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.NetworkDesign.dest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.NetworkDesign.demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.NetworkDesign.ret": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.NetworkDesign.cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsRoute": [],
+    "Topkis.ActivityGames.NetworkDesign.paths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsNetworkDesign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsNetworkDesign.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsNetworkDesign.demand_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsNetworkDesign.cost_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsNetworkDesign.cost_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsNetworkDesign.cost_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsNetworkDesign.paths_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.edgeLoad": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.pathCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.pathChoices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.minCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.designGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.design_paths_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.edgeLoad_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.pathCost_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_6_design_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.design_concave_increment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_6_design_marginal_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.design_concave_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.pathCost_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.pathCost_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.minCost_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.minCost_union_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_6_design_cooperative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.minCost_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_6_design_single_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_6_design_single_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.route_suffix": [
+      "propext"
+    ],
+    "Topkis.ActivityGames.route_simple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.route_concat": [],
+    "Topkis.ActivityGames.route_head_notMem": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.netOut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.netOut_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.netOut_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.netOut_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.pathVector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.pathVector_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.netOut_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.netOut_pathVector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.circulation_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.flow_support_route": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.flow_decomposition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsShipment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsShipment.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsShipment.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsShipment.balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.Accommodates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.coalitionFlows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.flowCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.isShipment_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.isShipment_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.isShipment_decomposition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.pathCost_eq_flowCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.flowCost_concaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.exists_paths_le_flow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_6_design_problem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.isShipment_extremePoints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_6_design_extreme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_6_design_extreme_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.hubEdges": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.HubEdge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.hubOrigin": [
+      "propext"
+    ],
+    "Topkis.ActivityGames.hubNetwork": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.hubPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.hubPath_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.hubNetwork_isNetworkDesign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.route_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.hub_cost_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.hub_pathCost_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.hub_cost_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.hub_cost_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.hub_path_edges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.hub_edge_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.hub_origin_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.hub_two_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.hub_cost_single_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.hub_cost_pair_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.hub_extra_edge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.hub_cost_all_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.hub_pathCost_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.hub_minCost_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.example_5_6_1_costs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.hubGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.example_5_6_1_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.example_5_6_1_not_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.example_5_6_1_not_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.example_5_6_1_core_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.example_5_6_1_no_activity_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_6_design_single_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.joinStrategies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.coalitionReturn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.securityLevel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.maxMinGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsZeroSumGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsZeroSumGame.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsZeroSumGame.bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsZeroSumGame.zero_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.isZeroSumGame_of_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.joinStrategies_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.joinStrategies_notMem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.joinStrategies_restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_6_maxmin_opponent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.coalitionReturn_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.securityLevel_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.le_securityLevel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.securityLevel_le_maxMinGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.maxMinGame_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_6_maxmin_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.maxMinGame_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_6_maxmin_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.unionStrategies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.joinUnion_congr_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.joinUnion_congr_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.coalitionReturn_union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_6_maxmin_cooperative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.maxMinGame_add_compl_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.maxMinGame_eq_of_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.mixedSimplex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.single_mem_mixedSimplex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.mixedSimplex_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.mixedSimplex_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.mixedSimplex_isCompact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.le_average": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.abs_average_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.mixedReturn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.mixed_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_6_mixed_zeroSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_6_mixed_cooperative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_6_mixed_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_6_mixed_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.jointReturn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.jointMixedGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.jointReturn_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.le_jointMixedGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.jointMixedGame_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.iInf_jointReturn_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.jointReturn_comm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_6_jointMixed_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.union_mixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_6_jointMixed_cooperative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.jointMixedGame_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_6_jointMixed_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_6_jointMixed_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.exampleReturn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.exampleReturn_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.example_5_6_2_well_behaved": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.exampleGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.exampleValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsExampleStrategies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsExampleStrategies.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsExampleStrategies.nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsExampleStrategies.zero_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsExampleStrategies.one_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.IsExampleStrategies.bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.exampleGame_isZeroSumGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.exampleGame_return": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.exampleValue_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.exampleValue_notMem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.exampleGame_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.exampleValue_compl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.exampleFinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.exampleFinite_isExampleStrategies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.exampleFiniteGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.example_5_6_2_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.example_5_6_2_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.example_5_6_2_not_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.example_5_6_2_not_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.example_5_6_2_core_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.example_5_6_2_no_activity_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_6_example_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_6_example_mixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ActivityGames.claim_5_6_example_jointMixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "TopkisActivityGames/ActivityModel.lean": "4a351beba4492aa295b3e8ccd875849130004fd03964ba78e955152a3909e64d",
+    "TopkisActivityGames/ActivityParameters.lean": "fd94a7da87410878328ce5915d4c34e42fc4513448c3c9c441a9be97b2b4d40c",
+    "TopkisActivityGames/ProcurementGame.lean": "298276ad18b8ce16f27a271317cc52ccd09bda5411ba335534e1b5db57b485d0",
+    "TopkisActivityGames/WelfareGame.lean": "791d96fe14d799ef61595ebb39203092c9e81d07cc6f69d1c62cbf88d507785a",
+    "TopkisActivityGames/InvestmentGame.lean": "db988b6ec514121af3d809803fc4772c1aa8c316d7e963fa2e8f1be38eaa325c",
+    "TopkisActivityGames/SelectionGame.lean": "3d589e5d84f9eccee0ec71d1a8df940d8fcc417233cf1b58accb3d5504ddfa24",
+    "TopkisActivityGames/CoreMembership.lean": "521ed4151a1986165d1222b13d7857f839397aa579fe861145acf193f9487a5e",
+    "TopkisActivityGames/WasteDisposalGame.lean": "24d991251d43d245910dcb5ece312eba95c18a0a2c15980f2b0179d1eec4d1f2",
+    "TopkisActivityGames/DesignComparison.lean": "273a1391a246f8d8b6247316564e1b6c5d96505019dd16993d13c61ba0b4dafd",
+    "TopkisActivityGames/DesignModel.lean": "015cef6a7ac1cd91aa532cc2b14e468ea44fdfcd7003dceb13ba43a81a488478",
+    "TopkisActivityGames/DesignFlows.lean": "cbef5596d829e917d94bedb3b2492bdb58e4b348e17d009ae4ad5352e16e90d3",
+    "TopkisActivityGames/DesignExample.lean": "3c4802955edc5a131dfc0df9ea5890f75650bea9d149ca8d76be0917e33bebe5",
+    "TopkisActivityGames/MaxMinGame.lean": "1cbbc7dbe479187b5722f29055385a796dace422616c1237439027984c2a413b",
+    "TopkisActivityGames/MaxMinMixed.lean": "70087fa708c82f1dd8b7c9921a6e0a4b4cb4cde692e27cfe4a27e2854dad1c1f",
+    "TopkisActivityGames/MaxMinExample.lean": "6e0a0c1f2091128da42510078a3d2ccbef8029d7aa105b35c90db0ee0506777d",
+    "TopkisActivityGames.lean": "0899511976e0aa24b66d89a103ea67fbf6693a6859985ded4da975303fc4a0d1",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "dd7962e99cf90dfd63fcadaa2ef02a0e13ab84c3ab837e7d34024dfd80a7d8dd",
+    "lake-manifest.json": "fe8aca22d7dd3f0065e5c801d31701aaccaf2e5cdc2987a0c85c845bf9c7e1b1",
+    "proof-manifest.json": "0bfacf370f5e54bcd53002d8cace3c157ab74771d0774c595c45e32782530d0d",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "a69092476c2775c2a6b8fbeb597631c680e0bd30fb71fa19b52a65b759e414d5",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Topkis, Supermodularity and Complementarity, Sections 5.4-5.6: activity optimization games, their examples, and two games with complementarity that are not convex.",
+  "source": "Donald M. Topkis, Supermodularity and Complementarity, Princeton University Press, 1998, Sections 5.4-5.6, pp. 244-261. Exact scope: docs/source-map.md."
+}

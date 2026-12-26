@@ -1,0 +1,4336 @@
+{
+  "checked_at_utc": "2026-12-24T21:05:58.582196+00:00",
+  "theorems": 335,
+  "module_theorems": {
+    "TopkisNetworksPlanning/TransportDuality.lean": 25,
+    "TopkisNetworksPlanning/TransportTheorem.lean": 38,
+    "TopkisNetworksPlanning/TransportSets.lean": 35,
+    "TopkisNetworksPlanning/TransshipmentProblem.lean": 17,
+    "TopkisNetworksPlanning/TransshipmentExamples.lean": 5,
+    "TopkisNetworksPlanning/NetworkPaths.lean": 29,
+    "TopkisNetworksPlanning/LotSizePlans.lean": 25,
+    "TopkisNetworksPlanning/LotSizeRecursion.lean": 28,
+    "TopkisNetworksPlanning/PlanningModel.lean": 16,
+    "TopkisNetworksPlanning/PlanningStatics.lean": 19,
+    "TopkisNetworksPlanning/CutCapacity.lean": 34,
+    "TopkisNetworksPlanning/CutMaxFlow.lean": 13,
+    "TopkisNetworksPlanning/ClosureProblem.lean": 22,
+    "TopkisNetworksPlanning/SelectionProblem.lean": 22,
+    "TopkisNetworksPlanning/ClosureEquivalence.lean": 7
+  },
+  "audited_declarations": 430,
+  "declarations": [
+    {
+      "name": "Topkis.NetworksPlanning.transport_lp_duality",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transport_lp_farkas",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.shippingCost",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transportShipments",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transportCost",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transportCostE",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transportDualFeasible",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transportDualObjective",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transportDualSolutions",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.genShipments",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.genCost",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.genCostE",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.genDualFeasible",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.genDualSolutions",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transportShipments_eq",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transportCost_eq",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transportCostE_eq",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transportDualFeasible_eq",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transportDualSolutions_eq",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_feasible_iff",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.genShipments_isCompact",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.genTransport_optimal_exists",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transport_optimal_exists",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.genTransport_weak_duality",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.genDualFeasible_nonempty",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transportMatrix",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transportMatrix_mul",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transportMatrix_transpose_mul",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.genTransport_duality",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transport_duality",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transport_certificate",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.genCostE_eq_coe",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.genCostE_eq_top",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.genCostE_ne_bot",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.genTransport_dual_unbounded",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.genTransport_duality_ereal",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transport_duality_ereal",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transportCostE_cases",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportDuality.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_generalized_dual_sublattice",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_dual_sublattice",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_dual_objective_supermodular",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.genShipments_mono",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_generalized_a",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.genCost_add_le",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_generalized_a_ereal",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transportCost_add_le",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transportParams",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transportParams_feasible",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_4_1_a_sublattice",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_4_1_a",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_4_1_a_ereal",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_4_1_a_printed_false",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_generalized_b",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transportDualObjective_continuous",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.genDualFeasible_isClosed",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.genDualSolutions_isSublattice",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_generalized_c_least",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_generalized_c",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_4_1_b",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_4_1_c_least",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_4_1_c",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_erlenkotter",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_samuelson",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_factories_substitutes",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_customers_substitutes",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_factory_customer_complements",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.increasingDiffPiOn_iff_of_ordConnected",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_equivalent_differences",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_capacity_value",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_demand_cost",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_dual_subgradient",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_dual_marginal_capacity",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_dual_marginal_demand",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transport_dual_translate",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transport_dual_no_greatest",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_sign_needed",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_primal_not_sublattice",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportTheorem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.subCosts",
+      "kind": "abbrev",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.subVec",
+      "kind": "abbrev",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.subPair",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transportSetCost",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transportSetCostE",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transportSetDual",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.exists_subPair",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.subPair_mem_genDualFeasible",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.subPair_objective",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.subShipments_iff",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.exists_subCosts",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.subCosts_shippingCost",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.subShipments_mono",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_feasible_sets_iff",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.glueInf",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.glueSup",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.glue_feasible",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.sum_glue",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.glue_objective",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.genSetCost_add_le",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_generalized_a_sets",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transportSetCost_add_le",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_4_1_a_sets_ereal",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transportSetParams",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_4_1_a_sets",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_4_1_a_sets_sublattice",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_4_1_a_sets_printed_false",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.extendDual",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.extendDual_le_iff",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.extendDual_sup",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.extendDual_inf",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_generalized_b_sets",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_4_1_b_sets_real",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_4_1_b_sets",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_4_1_c_sets_least",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_4_1_c_sets_real",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_4_1_c_sets",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_new_factory",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_new_customer",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_substitutes_complements_sets",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_assignment",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transportCost_eq_toReal",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_zero_capacity",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_zero_demand_printed_false",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_4_1_b_sets_zero",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransportSets.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transshipPlans",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransshipmentProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transshipPlanCost",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransshipmentProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transshipCost",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransshipmentProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transshipCostE",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransshipmentProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.viaCost",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransshipmentProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.pathCost_spec",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransshipmentProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transship_paths",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransshipmentProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transshipPlanCost_paths",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransshipmentProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transship_paths_shipment",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransshipmentProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transship_to_shipment",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransshipmentProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.shipment_to_transship",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransshipmentProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_transshipment_equivalence",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransshipmentProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_transshipment_cheapest",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransshipmentProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_transshipment_a",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransshipmentProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_transshipment_a_real",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransshipmentProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transshipSetCost",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransshipmentProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transshipSetCost_eq_transport",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransshipmentProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_transshipment_substitutes",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransshipmentProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transshipDualFeasible",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransshipmentProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transshipBoundedDualFeasible",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransshipmentProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transship_bounded_weak_duality",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransshipmentProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transship_weak_duality",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransshipmentProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.sub_le_sup_inf",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransshipmentProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_transship_dual_sublattice",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransshipmentProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_4_bounded_dual_not_sublattice",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransshipmentProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.transshipSetCost_certificate",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransshipmentExamples.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.zeroCostOn",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransshipmentExamples.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.le_zeroCostOn",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransshipmentExamples.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.example341Cost",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransshipmentExamples.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.example_3_4_1",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransshipmentExamples.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.example342Cost",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransshipmentExamples.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.example_3_4_2",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransshipmentExamples.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.example343Cost",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/TransshipmentExamples.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.example_3_4_3",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/TransshipmentExamples.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.IsPath",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.pathCost",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.pathCost_concat",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.IsPath.concat",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.IsPath.eq_or_concat",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.acyclicEdge",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.acyclicEdges",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_5_edges_sublattice",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.pathsTo",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.minPathCost",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.IsMinPath",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.PathRecursion",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.optimalPredecessors",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.path_end",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.path_one",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.path_concat",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.path_exists_min",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.path_isLeast",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_5_recursion_unique",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.path_exists_recursion",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_5_recursion",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_5_minPathCost",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.isMinPath_iff",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.mem_optimalPredecessors_iff",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.optimalPredecessors_nonempty",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_5_minPath_iff",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.isMinPath_one",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.backwardPath",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_5_backwardPath",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_5_1_a",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_5_1_b",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_5_1_b_replaces",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_5_1_c_greatest",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_5_1_c_least",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.optimalPredecessors_extremes",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.horizon_exists_predecessor",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_5_planning_horizon",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_5_1_d",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.network_instance",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/NetworkPaths.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.inventory",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.feasiblePlans",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.planCost",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.IsOptimalPlan",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.LotForm",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.inventory_zero",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.inventory_add",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_5_inventory_balance",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.inventory_congr",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.inventory_combo",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.lot_eq_demand",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.lot_block",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.lotForm_iff",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.inventory_nonneg",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.feasiblePlans_convex",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.feasiblePlans_nonempty",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.feasiblePlans_le",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.feasiblePlans_isCompact",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_5_extremePoint_iff",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.shiftPlan",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.inventory_shiftPlan",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.shiftPlan_mem",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.lotForm_of_extreme",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_5_2_a",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.extremePlans_finite",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.feasiblePlans_eq_convexHull",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.planCost_concaveOn",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_5_2_b",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_5_2_b_form",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.optimal_extreme_last",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_5_compact_convex_not_enough",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizePlans.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.lotCost",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.lotValue",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.gluePlan",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.buildPlan",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.lastPeriods",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.inventory_glue_lt",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.inventory_glue_ge",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.gluePlan_mem",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.planCost_glue",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.eq_gluePlan",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.exists_lastPeriod",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.LotModel",
+      "kind": "structure",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.LotModel.mk",
+      "kind": "constructor",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.LotModel.demand_pos",
+      "kind": "projection",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.LotModel.production_concave",
+      "kind": "projection",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.LotModel.holding_concave",
+      "kind": "projection",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.LotModel.mono",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.lotValue_eq",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.lotValue_attained",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.lotValue_le",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.gluePlan_optimal",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.lotValue_last",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_5_2_c",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_5_2_c_path",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.mem_lotPredecessors",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_5_2_d",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_5_2_e_extreme",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_5_2_e",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.corollary_3_5_1_a",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.corollary_3_5_1_b",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.corollary_3_5_1_c_latest",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.corollary_3_5_1_c_earliest",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.corollary_3_5_1_d",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.setupCost",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_5_setupCost_concave",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.lotCost_exchange",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_5_lotCost_submodular",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_5_corollary_conditions",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.lotModel_instance",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/LotSizeRecursion.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.prevLevel",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/PlanningModel.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.feasibleLevels",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/PlanningModel.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.planningCost",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/PlanningModel.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.minPlanningCost",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/PlanningModel.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.optimalLevels",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/PlanningModel.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.cumulative",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/PlanningModel.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_6_increment",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningModel.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_6_cumulative_increment",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningModel.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_6_reformulation",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningModel.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.prevLevel_sup",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningModel.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.prevLevel_inf",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningModel.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.planning_diff_bounds",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningModel.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.planning_sublattice",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningModel.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.convex_diff_submodular",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningModel.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.productionCost_submodular",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningModel.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.planningCost_submodular",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningModel.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.planningCost_submodular_demand",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningModel.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.prevLevel_continuous",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningModel.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.feasibleLevels_isCompact",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningModel.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.planning_convex_continuous",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningModel.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.planning_exists_min",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningModel.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.minPlanningCost_isLeast",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningModel.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.planning_statics",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningStatics.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.planning_complements",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningStatics.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_6_1_a",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningStatics.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_6_1_b",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningStatics.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_6_bounds_complements",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningStatics.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.volumeCost",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/PlanningStatics.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.concave_lowerSemicontinuousOn",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningStatics.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.example_3_6_1",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningStatics.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.example_3_6_1_fixed_charge",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningStatics.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_6_2_a",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningStatics.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_6_2_b",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningStatics.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.planning_update_hom",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningStatics.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_6_2_b_bounds",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningStatics.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_6_demand_complements",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningStatics.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_6_bounds_demand_complements",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningStatics.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_6_not_sublattice",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningStatics.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.prevLevel_combo",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningStatics.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_6_convex",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningStatics.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_6_marginal_costs",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningStatics.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.planning_instance",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/PlanningStatics.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.edgeCapacity",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.IsCut",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.cutCapacity",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.minCuts",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.minCutValue",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_7_cuts_sublattice",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.cuts_nonempty",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.cutCapacity_eq_sum",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.edgeCapacity_eq_sum",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.edgeCapacity_nonneg",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.minCuts_eq_argmaxOn",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.minCuts_nonempty",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.minCutValue_eq",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.minCutValue_isLeast",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_7_cut_identity",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.lemma_3_7_1_univ",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.lemma_3_7_1",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_7_minCuts_sublattice",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_7_minCuts_extremes",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.paramCapacity",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.paramCapacity_nonneg",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.paramCapacity_self",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_7_param_formula",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.lemma_3_7_2",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.cuts_param_sublattice",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_7_1",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_7_source_substitutes",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_7_sink_substitutes",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_7_source_sink_complements",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_7_2",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_7_2_separate",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_7_2_networks",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.minCutsIn",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_7_deleted_network",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.minCutsIn_univ",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.cutCapacity_erase_notMem",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.cutCapacity_insert",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.corollary_3_7_1_a",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.corollary_3_7_1_b_added",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.corollary_3_7_1_b",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.corollary_3_7_1_b_printed_false",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutCapacity.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.netOutflow",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/CutMaxFlow.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.IsFlow",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/CutMaxFlow.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.maxFlowValue",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/CutMaxFlow.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.sum_netOutflow",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutMaxFlow.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.flow_value_eq",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutMaxFlow.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.flow_value_le_cut",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutMaxFlow.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.unitFlow",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/CutMaxFlow.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.netOutflow_unitFlow",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutMaxFlow.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.netOutflow_add_mul",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutMaxFlow.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.residualStep",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/CutMaxFlow.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.flow_direction",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutMaxFlow.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.flow_augment",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutMaxFlow.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.exists_max_flow",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutMaxFlow.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_7_max_flow_min_cut",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutMaxFlow.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.maxFlowValue_eq",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutMaxFlow.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_7_flow_source_substitutes",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutMaxFlow.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_7_flow_sink_substitutes",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutMaxFlow.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_7_flow_complements",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/CutMaxFlow.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.IsClosure",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.closureWeight",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.maxClosures",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.maxClosureWeight",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.isClosure_empty",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_7_closures_sublattice",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.maxClosures_nonempty",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.maxClosureWeight_eq",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.maxClosureWeight_isGreatest",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.selectionProfit",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.selectionNetwork",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.addSource",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.inl_mem_addSource",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.source_mem_addSource",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.sink_notMem_addSource",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.addSource_isCut",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.cut_eq_addSource",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.selectionNetwork_nonneg",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_7_equation_1_sums",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_7_equation_1",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.closureCost",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.closureCost_nonneg",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.closureCost_closure",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.lemma_3_7_3_b",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.lemma_3_7_3_a",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.lemma_3_7_3_c",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.closureWeight_supermodular",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_7_3",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_7_weights_complements",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_7_4",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.optimalSelections",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.maxProfit",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.selectionProfit_supermodular",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.lemma_3_7_4",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_7_activities_complements",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.optimalSelections_nonempty",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.maxProfit_eq",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.le_maxProfit",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.lemma_3_7_5",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.lemma_3_7_5_value",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.maxProfit_supermodular",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.optimalSelections_inducedLE",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_7_5",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_7_returns_complements",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_7_6",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_7_available_activities",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_7_requirements",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_7_requirements_closure",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.facilityRequirement",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.realizableProjects",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.mem_realizableProjects",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.facilityValue",
+      "kind": "def",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_7_bipartite",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.facility_closure",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.facility_closure_le",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_7_facilities",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_7_facilities_closure",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/SelectionProblem.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.addSource_union",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureEquivalence.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.addSource_inter",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureEquivalence.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.exists_least_member",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureEquivalence.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.exists_greatest_member",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureEquivalence.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.sublattice_eq_maxClosures",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureEquivalence.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.theorem_3_7_7",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureEquivalence.lean"
+    },
+    {
+      "name": "Topkis.NetworksPlanning.claim_3_7_maximizers_on_sublattice",
+      "kind": "theorem",
+      "module": "TopkisNetworksPlanning/ClosureEquivalence.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Topkis.NetworksPlanning.transport_lp_duality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transport_lp_farkas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.shippingCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transportShipments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transportCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transportCostE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transportDualFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transportDualObjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transportDualSolutions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.genShipments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.genCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.genCostE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.genDualFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.genDualSolutions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transportShipments_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transportCost_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transportCostE_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transportDualFeasible_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transportDualSolutions_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_feasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.genShipments_isCompact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.genTransport_optimal_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transport_optimal_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.genTransport_weak_duality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.genDualFeasible_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transportMatrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transportMatrix_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transportMatrix_transpose_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.genTransport_duality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transport_duality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transport_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.genCostE_eq_coe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.genCostE_eq_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.genCostE_ne_bot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.genTransport_dual_unbounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.genTransport_duality_ereal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transport_duality_ereal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transportCostE_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_generalized_dual_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_dual_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_dual_objective_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.genShipments_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_generalized_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.genCost_add_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_generalized_a_ereal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transportCost_add_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transportParams": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transportParams_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_4_1_a_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_4_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_4_1_a_ereal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_4_1_a_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_generalized_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transportDualObjective_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.genDualFeasible_isClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.genDualSolutions_isSublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_generalized_c_least": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_generalized_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_4_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_4_1_c_least": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_4_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_erlenkotter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_samuelson": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_factories_substitutes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_customers_substitutes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_factory_customer_complements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.increasingDiffPiOn_iff_of_ordConnected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_equivalent_differences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_capacity_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_demand_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_dual_subgradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_dual_marginal_capacity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_dual_marginal_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transport_dual_translate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transport_dual_no_greatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_sign_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_primal_not_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.subCosts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.subVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.subPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transportSetCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transportSetCostE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transportSetDual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.exists_subPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.subPair_mem_genDualFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.subPair_objective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.subShipments_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.exists_subCosts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.subCosts_shippingCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.subShipments_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_feasible_sets_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.glueInf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.glueSup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.glue_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.sum_glue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.glue_objective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.genSetCost_add_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_generalized_a_sets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transportSetCost_add_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_4_1_a_sets_ereal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transportSetParams": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_4_1_a_sets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_4_1_a_sets_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_4_1_a_sets_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.extendDual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.extendDual_le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.extendDual_sup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.extendDual_inf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_generalized_b_sets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_4_1_b_sets_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_4_1_b_sets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_4_1_c_sets_least": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_4_1_c_sets_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_4_1_c_sets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_new_factory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_new_customer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_substitutes_complements_sets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_assignment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transportCost_eq_toReal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_zero_capacity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_zero_demand_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_4_1_b_sets_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transshipPlans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transshipPlanCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transshipCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transshipCostE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.viaCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.pathCost_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transship_paths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transshipPlanCost_paths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transship_paths_shipment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transship_to_shipment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.shipment_to_transship": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_transshipment_equivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_transshipment_cheapest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_transshipment_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_transshipment_a_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transshipSetCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transshipSetCost_eq_transport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_transshipment_substitutes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transshipDualFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transshipBoundedDualFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transship_bounded_weak_duality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transship_weak_duality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.sub_le_sup_inf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_transship_dual_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_4_bounded_dual_not_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.transshipSetCost_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.zeroCostOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.le_zeroCostOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.example341Cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.example_3_4_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.example342Cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.example_3_4_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.example343Cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.example_3_4_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.IsPath": [],
+    "Topkis.NetworksPlanning.pathCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.pathCost_concat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.IsPath.concat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.IsPath.eq_or_concat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.acyclicEdge": [],
+    "Topkis.NetworksPlanning.acyclicEdges": [],
+    "Topkis.NetworksPlanning.claim_3_5_edges_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.pathsTo": [],
+    "Topkis.NetworksPlanning.minPathCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.IsMinPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.PathRecursion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.optimalPredecessors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.path_end": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.path_one": [],
+    "Topkis.NetworksPlanning.path_concat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.path_exists_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.path_isLeast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_5_recursion_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.path_exists_recursion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_5_recursion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_5_minPathCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.isMinPath_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.mem_optimalPredecessors_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.optimalPredecessors_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_5_minPath_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.isMinPath_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.backwardPath": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_5_backwardPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_5_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_5_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_5_1_b_replaces": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_5_1_c_greatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_5_1_c_least": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.optimalPredecessors_extremes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.horizon_exists_predecessor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_5_planning_horizon": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_5_1_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.network_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.inventory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.feasiblePlans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.planCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.IsOptimalPlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.LotForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.inventory_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.inventory_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_5_inventory_balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.inventory_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.inventory_combo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.lot_eq_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.lot_block": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.lotForm_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.inventory_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.feasiblePlans_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.feasiblePlans_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.feasiblePlans_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.feasiblePlans_isCompact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_5_extremePoint_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.shiftPlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.inventory_shiftPlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.shiftPlan_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.lotForm_of_extreme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_5_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.extremePlans_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.feasiblePlans_eq_convexHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.planCost_concaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_5_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_5_2_b_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.optimal_extreme_last": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_5_compact_convex_not_enough": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.lotCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.lotValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.gluePlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.buildPlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.lastPeriods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.inventory_glue_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.inventory_glue_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.gluePlan_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.planCost_glue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.eq_gluePlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.exists_lastPeriod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.LotModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.LotModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.LotModel.demand_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.LotModel.production_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.LotModel.holding_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.LotModel.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.lotValue_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.lotValue_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.lotValue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.gluePlan_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.lotValue_last": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_5_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_5_2_c_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.mem_lotPredecessors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_5_2_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_5_2_e_extreme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_5_2_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.corollary_3_5_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.corollary_3_5_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.corollary_3_5_1_c_latest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.corollary_3_5_1_c_earliest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.corollary_3_5_1_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.setupCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_5_setupCost_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.lotCost_exchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_5_lotCost_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_5_corollary_conditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.lotModel_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.prevLevel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.feasibleLevels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.planningCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.minPlanningCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.optimalLevels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.cumulative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_6_increment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_6_cumulative_increment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_6_reformulation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.prevLevel_sup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.prevLevel_inf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.planning_diff_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.planning_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.convex_diff_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.productionCost_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.planningCost_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.planningCost_submodular_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.prevLevel_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.feasibleLevels_isCompact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.planning_convex_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.planning_exists_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.minPlanningCost_isLeast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.planning_statics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.planning_complements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_6_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_6_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_6_bounds_complements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.volumeCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.concave_lowerSemicontinuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.example_3_6_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.example_3_6_1_fixed_charge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_6_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_6_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.planning_update_hom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_6_2_b_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_6_demand_complements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_6_bounds_demand_complements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_6_not_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.prevLevel_combo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_6_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_6_marginal_costs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.planning_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.edgeCapacity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.IsCut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.cutCapacity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.minCuts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.minCutValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_7_cuts_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.cuts_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.cutCapacity_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.edgeCapacity_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.edgeCapacity_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.minCuts_eq_argmaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.minCuts_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.minCutValue_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.minCutValue_isLeast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_7_cut_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.lemma_3_7_1_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.lemma_3_7_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_7_minCuts_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_7_minCuts_extremes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.paramCapacity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.paramCapacity_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.paramCapacity_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_7_param_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.lemma_3_7_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.cuts_param_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_7_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_7_source_substitutes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_7_sink_substitutes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_7_source_sink_complements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_7_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_7_2_separate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_7_2_networks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.minCutsIn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_7_deleted_network": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.minCutsIn_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.cutCapacity_erase_notMem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.cutCapacity_insert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.corollary_3_7_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.corollary_3_7_1_b_added": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.corollary_3_7_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.corollary_3_7_1_b_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.netOutflow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.IsFlow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.maxFlowValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.sum_netOutflow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.flow_value_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.flow_value_le_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.unitFlow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.netOutflow_unitFlow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.netOutflow_add_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.residualStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.flow_direction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.flow_augment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.exists_max_flow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_7_max_flow_min_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.maxFlowValue_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_7_flow_source_substitutes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_7_flow_sink_substitutes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_7_flow_complements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.IsClosure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.closureWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.maxClosures": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.maxClosureWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.isClosure_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_7_closures_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.maxClosures_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.maxClosureWeight_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.maxClosureWeight_isGreatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.selectionProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.selectionNetwork": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.addSource": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.inl_mem_addSource": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.source_mem_addSource": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.sink_notMem_addSource": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.addSource_isCut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.cut_eq_addSource": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.selectionNetwork_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_7_equation_1_sums": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_7_equation_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.closureCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.closureCost_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.closureCost_closure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.lemma_3_7_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.lemma_3_7_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.lemma_3_7_3_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.closureWeight_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_7_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_7_weights_complements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_7_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.optimalSelections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.maxProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.selectionProfit_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.lemma_3_7_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_7_activities_complements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.optimalSelections_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.maxProfit_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.le_maxProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.lemma_3_7_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.lemma_3_7_5_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.maxProfit_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.optimalSelections_inducedLE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_7_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_7_returns_complements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_7_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_7_available_activities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_7_requirements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_7_requirements_closure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.facilityRequirement": [
+      "propext"
+    ],
+    "Topkis.NetworksPlanning.realizableProjects": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.mem_realizableProjects": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.facilityValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_7_bipartite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.facility_closure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.facility_closure_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_7_facilities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_7_facilities_closure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.addSource_union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.addSource_inter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.exists_least_member": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.exists_greatest_member": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.sublattice_eq_maxClosures": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.theorem_3_7_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.NetworksPlanning.claim_3_7_maximizers_on_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "TopkisNetworksPlanning/TransportDuality.lean": "3c42b2f169b170584120eef71b4452c3031f290bdf4515120479e1256f03d6d4",
+    "TopkisNetworksPlanning/TransportTheorem.lean": "d0ac3ec2e238b4a984bf6fa0692436e57a23cce553db2879bded22f2260c4c9c",
+    "TopkisNetworksPlanning/TransportSets.lean": "ac46ad253bd1f7b57ad86e834a655cadfcdd187dbe1aa0be745419e6913099ba",
+    "TopkisNetworksPlanning/TransshipmentProblem.lean": "a8bd6c5a166f02bd8dd2db1c83dbbcd2b3c38869e445303c48479593651beb1a",
+    "TopkisNetworksPlanning/TransshipmentExamples.lean": "e045a41b2d07bc98074037428d1992b9c9fafd2cfee5804094f72ab167daf761",
+    "TopkisNetworksPlanning/NetworkPaths.lean": "38bd94c1edcb05422352ce06f4636dab9fc4ab79f478883fd92c2218ed863b61",
+    "TopkisNetworksPlanning/LotSizePlans.lean": "4ae5bf8fda5b35cff248a7fdc51ea972cc1574ba366e73de93c96dad67a3bbb8",
+    "TopkisNetworksPlanning/LotSizeRecursion.lean": "2c667cc2c799615bfc203473ff97e538b1fe8e742888cd57c575ea0c0358bbb1",
+    "TopkisNetworksPlanning/PlanningModel.lean": "8db8545824dee6a69e25bd06b737256d5e695391497222c1aec55c15b77b564d",
+    "TopkisNetworksPlanning/PlanningStatics.lean": "b6b7036fdeab5932ea7fe7df9a92384009212e63ecb8d327afd56f0002340850",
+    "TopkisNetworksPlanning/CutCapacity.lean": "ab4a9ee697f8a8b141605b7275d866a89ae9a34fe6681960dab9eb71b73fa634",
+    "TopkisNetworksPlanning/CutMaxFlow.lean": "756608730a0efe04c8a0fd1dd97f060d8d7e7b5ef0aa6d15d04fafdc62821fcc",
+    "TopkisNetworksPlanning/ClosureProblem.lean": "dfff7983e7c377bf7ab1190d28f91953f9e4f8b4da66d3d18e3c513f4927668b",
+    "TopkisNetworksPlanning/SelectionProblem.lean": "80317e57570399f3594a757f2fdac8efbc785717adbff816db8001cea3da1eea",
+    "TopkisNetworksPlanning/ClosureEquivalence.lean": "5e20a6583850d5a52ddf5b8b9d21ad4e12775895bb889c59ca89e4170f9fa563",
+    "TopkisNetworksPlanning.lean": "e68e3a522c30ae89e8971b004a3c09e9c8c9e5cfe47cd377b6a3bed775e506f7",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "e774a18e05aea7ccc3a40db64d5d2945d8ae511abe78e2f338ae1a3c6b5f85ea",
+    "lake-manifest.json": "c26c42476237cba81c861b363d5b30604dc5db77350403b4fc945f12e33f2a71",
+    "proof-manifest.json": "aa0d5fc76c4141651f3a618d55a6a029742a2a9f19264c618d5156da8336beec",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "967ba3593a3e497d8e4ab057f4388e045b7e0df081cd17d31e2245a46ebd82cb",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Topkis, Supermodularity and Complementarity, Sections 3.4-3.7: transportation and transshipment, lot sizes, production planning, minimum cuts, maximum closures and activity selection.",
+  "source": "Donald M. Topkis, Supermodularity and Complementarity, Princeton University Press, 1998, Sections 3.4-3.7, pp. 125-151. Exact scope: docs/source-map.md."
+}

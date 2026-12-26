@@ -1,0 +1,5030 @@
+{
+  "checked_at_utc": "2026-12-24T15:20:12.891724+00:00",
+  "theorems": 324,
+  "module_theorems": {
+    "IncentivesFullCommitment/RepeatedScreening.lean": 5,
+    "IncentivesFullCommitment/PerfectCorrelation.lean": 24,
+    "IncentivesFullCommitment/IndependentTypes.lean": 6,
+    "IncentivesFullCommitment/CorrelatedTypes.lean": 31,
+    "IncentivesFullCommitment/PermanentOutput.lean": 2,
+    "IncentivesFullCommitment/TwoPeriodContract.lean": 28,
+    "IncentivesFullCommitment/Memory.lean": 24,
+    "IncentivesFullCommitment/Reneging.lean": 12,
+    "IncentivesFullCommitment/QuadraticContract.lean": 15,
+    "IncentivesFullCommitment/Saving.lean": 22,
+    "IncentivesFullCommitment/Histories.lean": 44,
+    "IncentivesFullCommitment/LongRun.lean": 23,
+    "IncentivesFullCommitment/QuadraticLongRun.lean": 18,
+    "IncentivesFullCommitment/RandomWalk.lean": 19,
+    "IncentivesFullCommitment/LongRunLimit.lean": 14,
+    "IncentivesFullCommitment/EffortChoice.lean": 14,
+    "IncentivesFullCommitment/Bellman.lean": 6,
+    "IncentivesFullCommitment/ValueFunction.lean": 17
+  },
+  "audited_declarations": 506,
+  "declarations": [
+    {
+      "name": "Incentives.FullCommitment.DynModel",
+      "kind": "structure",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.mk",
+      "kind": "constructor",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.M",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.\u03b4",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.p",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.\u03b4_pos",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.p_nonneg",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.p_le_one",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Mechanism",
+      "kind": "structure",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Mechanism.mk",
+      "kind": "constructor",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Mechanism.t1",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Mechanism.q1",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Mechanism.t2",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Mechanism.q2",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Play",
+      "kind": "structure",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Play.mk",
+      "kind": "constructor",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Play.first",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Play.second",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Mechanism.Nonneg",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.cost",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.prob1",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.prob2",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.pay1",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.pay2",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.cont",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.utility",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.Equilibrium",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.Interim",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.EveryPeriod",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.RiskAverseEquilibrium",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.Equilibrium.riskAverse",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.profit",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.out1",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.out2",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.truth",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.direct",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.claim_8_revelation",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.equilibrium_of_truth",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.loss",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.loss_nonneg",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.loss_eq_zero",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/RepeatedScreening.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.perfect",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.perfect_cost_true",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.perfect_cost_false",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.perfect_M",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.perfect_\u03b4",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.perfect_p_true",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.perfect_p_false",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.perfect_utility",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.equation_8_1_8_2",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.value81",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.value81_eq",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.perfect_profit",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.proposition_8_1",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.repeated",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.repeated_nonneg",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.repeated_optimal",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.proposition_8_1_attained",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.equation_8_5",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.tariff",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.tariff_best",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.claim_8_repeated_tariff",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.claim_8_rent_timing",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.claim_8_remark_2",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.repeated_everyPeriod",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.claim_8_remark_2_attained",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.claim_8_remark_2_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.claim_8_commitment",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.perfect_instance",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/PerfectCorrelation.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.cost_true",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/IndependentTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.cost_false",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/IndependentTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.valueIndep",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/IndependentTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.independent_profit",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/IndependentTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.weight_zero",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/IndependentTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.claim_8_independent",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/IndependentTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.sellSecond",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/IndependentTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.claim_8_independent_attained",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/IndependentTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.c2",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.q2D",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.\u03b8H_le_c2",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.q2D_spec",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.q2D_nonneg",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.q2D_le",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.value82",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.correlated_profit",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.mimic_utility",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.proposition_8_2",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.rent1",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.screen",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.RentCovers",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.rent1_nonneg_iff",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.screen_pay",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.screen_second",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.screen_nonneg",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.rent1_le",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.screen_optimal",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.proposition_8_2_attained",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.proposition_8_2_condition",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.footnote_8_6",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.claim_8_11_iff",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.claim_8_11_slack",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.claim_8_11_necessary",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.equation_8_14_8_15",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.equation_8_10_8_13",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.V2",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.equation_8_9",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.equation_8_16",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.equation_8_16_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.claim_8_period2_rents",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.claim_8_average_marginal_surplus",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.claim_8_perfect_limit",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.neededRent",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.claim_8_relax",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.sqrtDyn",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.sqrtDyn_outputs",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.proposition_8_2_instance",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.DynModel.claim_8_11_can_bind",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/CorrelatedTypes.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.perPeriod",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/PermanentOutput.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.PermanentFeasible",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/PermanentOutput.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.footnote_8_3",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/PermanentOutput.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.correlatedOutputs",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/PermanentOutput.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_correlated_outputs",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/PermanentOutput.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Long",
+      "kind": "structure",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Long.mk",
+      "kind": "constructor",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Long.one",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Long.hi",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Long.lo",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Plan",
+      "kind": "structure",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Plan.mk",
+      "kind": "constructor",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Plan.one",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Plan.hi",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Plan.lo",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Long.map",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Long.InSet",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Long.map_h_map_u",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Long.map_u_map_h",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Long.InSet.map_u",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Long.InSet.map_h",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Plan.high",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.pdv",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.effortCost",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.agentValue",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.IncentiveFeasible",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LevelFeasible",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.profit",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.IsOptimal",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.IsLevelMin",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.IncentiveFeasible.levels",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LevelFeasible.contract",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.isOptimal_iff_level",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.isOptimal_map_h",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.promise",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.agentValue_high",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.equation_8_17_8_18",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.levelFeasible_iff",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.longTable",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Long.toFun",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Long.ofFun",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Long.ofFun_toFun",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Long.toFun_ofFun",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Long.toFun_map",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.longTable_mean",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.levelFeasible_iff_table",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.isLevelMin_iff_table",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.longTable_pos",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.existsUnique_optimal",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.isLevelMin_unique",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.binding_available",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.promise_binding",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.PromiseFeasible",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.promiseCost",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.recursive",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.recursive_cost",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.recursive_feasible",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.to_recursive",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_recursive",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_sequential",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.equation_8_21_8_24",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/TwoPeriodContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.marginalCost",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Long.shift",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.costSlope",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.hasDerivAt_h_line",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.hasDerivAt_cost",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.deriv_nonneg_of_right",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.shift_zero",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.foc_direction",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.eventually_levels",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.delayHi",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.delayLo",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.delayHi_feasible",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.delayLo_feasible",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.costSlope_delayHi",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.costSlope_delayLo",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.equation_8_36",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.marginalCost_lt_iff",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.marginalCost_pos",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.footnote_8_7",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_memory",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.binding_of_min",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_binding",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.proposition_8_3",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.proposition_8_3_univ",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.equation_8_27_8_35",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_33_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_covary",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.payment_lower_bound",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_effort_valuable",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Memory.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.ExitPlan",
+      "kind": "structure",
+      "module": "IncentivesFullCommitment/Reneging.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.ExitPlan.mk",
+      "kind": "constructor",
+      "module": "IncentivesFullCommitment/Reneging.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.ExitPlan.one",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/Reneging.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.ExitPlan.hi",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/Reneging.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.ExitPlan.lo",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/Reneging.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.stayValue",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Reneging.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.exitValue",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Reneging.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.ExitPlan.high",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Reneging.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.RenegeFeasible",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Reneging.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.IsRenegeMin",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Reneging.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.exitValue_stay",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Reneging.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.equation_8_43",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Reneging.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.ExitFeasible",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Reneging.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.IsExitOptimal",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Reneging.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.exitFeasible_iff",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Reneging.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.isExitOptimal_iff",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Reneging.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.renege_recursive",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Reneging.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.delay_promise",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Reneging.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.renege_variations",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Reneging.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.equation_8_46_8_49",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Reneging.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.marginalCost_jensen",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Reneging.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.no_nonneg_promise",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Reneging.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_reneging_violated",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Reneging.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_reneging_binds",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Reneging.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.smoothed",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/QuadraticContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.commitLevels",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/QuadraticContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.renegeLevels",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/QuadraticContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.sqDist",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/QuadraticContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.smoothed_spec",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.sqDist_spec",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.commit_cost_identity",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.renege_cost_identity",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.commit_promises",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.commit_feasible",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.renege_feasible",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.commit_isLevelMin",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.renege_isMin",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.equation_8_37_8_42",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_renege_formulas",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.proposition_8_4",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.quad_marginalCost",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.quad_marginalCost_convex",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.proposition_8_4_instance",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticContract.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.CanSave",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.saveValue",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.SavingPlan",
+      "kind": "structure",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.SavingPlan.mk",
+      "kind": "constructor",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.SavingPlan.one",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.SavingPlan.sHi",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.SavingPlan.hi",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.SavingPlan.sLo",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.SavingPlan.lo",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.SavingPlan.Possible",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.savingValue",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.BestReply",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.SavingPlan.high",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.SavingProof",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.absorb",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.saveValue_zero",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.canSave_zero",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.savingValue_noSaving",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.du_anti",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.saveValue_hasDerivAt",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.exists_saving",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.inv_jensen",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.equation_8_51",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.canSave_convex",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.saveValue_concave",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.equation_8_52",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.absorb_canSave",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.absorb_value",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.equation_8_53_8_54",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.savingProof_iff",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.SavingProof.incentiveFeasible",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.equation_8_55",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_double_deviation",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_slack",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_saving_not_sequential",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_saving_cost",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.slackPair",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_slack_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Saving.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.after",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.from'",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.glue",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.expect",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.IsProb",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.disc",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Abs",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.discN",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.IsProb.after",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.IsProb.from'",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.expect_add",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.expect_const_mul",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.expect_const",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.expect_sub",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.expect_mono_length",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.expect_mono",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.expect_congr_length",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.expect_nonneg",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.abs_expect_le",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.expect_succ_last",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.abs_term_le",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Abs.summable",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Abs.mono",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Abs.add",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Abs.const_mul",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Abs.sub",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.abs_const",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.abs_of_linear",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.abs_of_quadratic",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.disc_add",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.disc_const_mul",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.disc_sub",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.disc_const",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.disc_mono",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.disc_nonneg",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Abs.after_true",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Abs.after_false",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Abs.of_after",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.disc_succ",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.discN_succ",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Abs.tendsto_discN",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.discN_add_le",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.discN_add_eq",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.disc_le_of_bellman",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.disc_eq_of_bellman",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Abs.tendsto_zero",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Abs.from'",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.disc_from'",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.disc_tail",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.disc_sq_le",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.disc_tail_sq",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.quad_tendsto",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Histories.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun",
+      "kind": "structure",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.mk",
+      "kind": "constructor",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.B",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.\u03b4",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.\u03b4_pos",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.\u03b4_lt_one",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.h",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.levels",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.h_convex",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.ofUtility",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Contract",
+      "kind": "abbrev",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.Effort",
+      "kind": "abbrev",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.always",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.pr",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.flow",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.pay",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.value",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.cost",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.profit",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.Implements",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.Feasible",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.IsOptimal",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.promised",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.pr_isProb",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.pr_always",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.pr_always_mem",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.flow_always",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.pay_always",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.one_sub_pos",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.profit_always",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.isOptimal_iff_cost",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.value_succ",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.cost_succ",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.after_always",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.from'_always",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.value_glue",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.value_always",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.cost_always",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.Implements.next",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.Implements.later",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.promised_eq",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.equation_8_57",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.implements_of_oneShot",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.tendsto_of_linear",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.equation_8_58",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.Feasible.later",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.quad_convex",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticLongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.quadRun",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/QuadraticLongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.optimalLevels",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/QuadraticLongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.shock",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/QuadraticLongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.walk",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/QuadraticLongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.optimalContract",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/QuadraticLongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.quadCost",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/QuadraticLongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.quad_bellman",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticLongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.quad_abs_sq",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticLongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.quad_transversality",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticLongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.quad_cost_ge",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticLongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.walk_append",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticLongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.walk_snoc",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticLongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.abs_shock_le",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticLongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.abs_walk_le",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticLongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.optimalLevels_spec",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticLongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.optimalContract_spec",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticLongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.quad_step",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticLongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.quad_unique",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticLongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.quadCost_mono",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticLongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.equation_8_73",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticLongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_markov",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticLongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.equation_8_73_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticLongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.equation_8_73_display_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/QuadraticLongRun.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.shock_mean",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.marginalValue",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.marginalValue_hasDerivAt",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.equation_8_66_8_68",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_expected_promise",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.walk_count",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_state_count",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.figure_8_4",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_binomial",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_binomial_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.equation_8_75_8_76",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.OutputProcess",
+      "kind": "structure",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.OutputProcess.mk",
+      "kind": "constructor",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.OutputProcess.q",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.OutputProcess.measurable",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.OutputProcess.indep",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.OutputProcess.high",
+      "kind": "projection",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.outputProcess_exists",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.OutputProcess.hist",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.OutputProcess.hist_succ",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.OutputProcess.hist_factor",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.OutputProcess.integrable_hist",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.OutputProcess.integral_hist",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.OutputProcess.walk_hist",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.shockSd",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.shockSd_pos",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_clt",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_transfers_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/RandomWalk.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.longRun",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/LongRunLimit.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.cost_ge_line",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRunLimit.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_first_best",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRunLimit.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.fade",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/LongRunLimit.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.fading",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/LongRunLimit.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.fade_snoc",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRunLimit.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.fade_bounds",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRunLimit.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.fading_spec",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRunLimit.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.quad_majorant",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRunLimit.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.line_le",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRunLimit.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.proposition_8_5",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRunLimit.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.proposition_8_5_utility",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRunLimit.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.equation_8_74",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRunLimit.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.proposition_8_5_quadratic",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRunLimit.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_uniform_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRunLimit.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_vanishing_risk",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRunLimit.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_range_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/LongRunLimit.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.quadValue",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/EffortChoice.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.shirkValue",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/EffortChoice.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.quadValue_eq",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/EffortChoice.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.quadValue_scaled",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/EffortChoice.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.equation_8_77",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/EffortChoice.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.equation_8_77_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/EffortChoice.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_no_effort_best",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/EffortChoice.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.effortThreshold",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/EffortChoice.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.shirk_gain",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/EffortChoice.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.appendix_8_1",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/EffortChoice.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.implements_glue",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/EffortChoice.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.profit_glue",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/EffortChoice.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.shirkFirst",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/EffortChoice.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.shirkFirst_spec",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/EffortChoice.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.appendix_8_1_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/EffortChoice.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_effort_not_always",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/EffortChoice.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.claim_8_free_effort_bound",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/EffortChoice.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.proposition_8_5_free_effort",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/EffortChoice.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.choiceCost",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Bellman.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.choiceValue",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Bellman.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.Choice",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Bellman.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.BellmanBound",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Bellman.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.Attains",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/Bellman.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.hasDerivAt_squeeze",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Bellman.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.eventually_mem_levels",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Bellman.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.hasDerivAt_line",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Bellman.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.envelope",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Bellman.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.equation_8_59_8_66",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Bellman.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.equation_8_59_8_66_quadratic",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/Bellman.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.disc_continuousOn",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/ValueFunction.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.disc_pos",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/ValueFunction.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.Delivers",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/ValueFunction.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.promises",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/ValueFunction.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.minCost",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/ValueFunction.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.IsLeastCost",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/ValueFunction.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.IsLeastCost.cost_eq",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/ValueFunction.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.flow_pay_bounded",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/ValueFunction.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.abs_flow",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/ValueFunction.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.exists_least",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/ValueFunction.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.delivers_glue",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/ValueFunction.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.Delivers.next",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/ValueFunction.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.Delivers.choice",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/ValueFunction.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.minCost_bellman",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/ValueFunction.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.minCost_attains",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/ValueFunction.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.mix",
+      "kind": "def",
+      "module": "IncentivesFullCommitment/ValueFunction.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.delivers_mix",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/ValueFunction.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.claim_8_value_concave",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/ValueFunction.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.claim_8_markov_general",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/ValueFunction.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.equation_8_59_8_66_general",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/ValueFunction.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.claim_8_participation_binds",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/ValueFunction.lean"
+    },
+    {
+      "name": "Incentives.FullCommitment.LongRun.equation_8_59_8_66_instance",
+      "kind": "theorem",
+      "module": "IncentivesFullCommitment/ValueFunction.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Incentives.FullCommitment.DynModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.M": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.\u03b4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.p": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.\u03b4_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.p_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.p_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Mechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Mechanism.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Mechanism.t1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Mechanism.q1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Mechanism.t2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Mechanism.q2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Play": [],
+    "Incentives.FullCommitment.Play.mk": [],
+    "Incentives.FullCommitment.Play.first": [],
+    "Incentives.FullCommitment.Play.second": [],
+    "Incentives.FullCommitment.Mechanism.Nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.prob1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.prob2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.pay1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.pay2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.Equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.Interim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.EveryPeriod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.RiskAverseEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.Equilibrium.riskAverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.out1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.out2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.truth": [],
+    "Incentives.FullCommitment.DynModel.direct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.claim_8_revelation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.equilibrium_of_truth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.loss_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.loss_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.perfect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.perfect_cost_true": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.perfect_cost_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.perfect_M": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.perfect_\u03b4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.perfect_p_true": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.perfect_p_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.perfect_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.equation_8_1_8_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.value81": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.value81_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.perfect_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.proposition_8_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.repeated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.repeated_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.repeated_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.proposition_8_1_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.equation_8_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.tariff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.tariff_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.claim_8_repeated_tariff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.claim_8_rent_timing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.claim_8_remark_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.repeated_everyPeriod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.claim_8_remark_2_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.claim_8_remark_2_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.claim_8_commitment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.perfect_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.cost_true": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.cost_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.valueIndep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.independent_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.weight_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.claim_8_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.sellSecond": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.claim_8_independent_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.c2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.q2D": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.\u03b8H_le_c2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.q2D_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.q2D_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.q2D_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.value82": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.correlated_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.mimic_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.proposition_8_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.rent1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.screen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.RentCovers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.rent1_nonneg_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.screen_pay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.screen_second": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.screen_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.rent1_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.screen_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.proposition_8_2_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.proposition_8_2_condition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.footnote_8_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.claim_8_11_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.claim_8_11_slack": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.claim_8_11_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.equation_8_14_8_15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.equation_8_10_8_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.V2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.equation_8_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.equation_8_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.equation_8_16_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.claim_8_period2_rents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.claim_8_average_marginal_surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.claim_8_perfect_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.neededRent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.claim_8_relax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.sqrtDyn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.sqrtDyn_outputs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.proposition_8_2_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.DynModel.claim_8_11_can_bind": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.perPeriod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.PermanentFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.footnote_8_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.correlatedOutputs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_correlated_outputs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Long": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Long.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Long.one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Long.hi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Long.lo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Plan": [],
+    "Incentives.FullCommitment.Plan.mk": [],
+    "Incentives.FullCommitment.Plan.one": [],
+    "Incentives.FullCommitment.Plan.hi": [],
+    "Incentives.FullCommitment.Plan.lo": [],
+    "Incentives.FullCommitment.Long.map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Long.InSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Long.map_h_map_u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Long.map_u_map_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Long.InSet.map_u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Long.InSet.map_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Plan.high": [],
+    "Incentives.FullCommitment.pdv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.effortCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.agentValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.IncentiveFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LevelFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.IsOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.IsLevelMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.IncentiveFeasible.levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LevelFeasible.contract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.isOptimal_iff_level": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.isOptimal_map_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.promise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.agentValue_high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.equation_8_17_8_18": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.levelFeasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.longTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Long.toFun": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Long.ofFun": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Long.ofFun_toFun": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Long.toFun_ofFun": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Long.toFun_map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.longTable_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.levelFeasible_iff_table": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.isLevelMin_iff_table": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.longTable_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.existsUnique_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.isLevelMin_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.binding_available": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.promise_binding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.PromiseFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.promiseCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.recursive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.recursive_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.recursive_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.to_recursive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_recursive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_sequential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.equation_8_21_8_24": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.marginalCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Long.shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.costSlope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.hasDerivAt_h_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.hasDerivAt_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.deriv_nonneg_of_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.shift_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.foc_direction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.eventually_levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.delayHi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.delayLo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.delayHi_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.delayLo_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.costSlope_delayHi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.costSlope_delayLo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.equation_8_36": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.marginalCost_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.marginalCost_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.footnote_8_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_memory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.binding_of_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_binding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.proposition_8_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.proposition_8_3_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.equation_8_27_8_35": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_33_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_covary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.payment_lower_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_effort_valuable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.ExitPlan": [],
+    "Incentives.FullCommitment.ExitPlan.mk": [],
+    "Incentives.FullCommitment.ExitPlan.one": [],
+    "Incentives.FullCommitment.ExitPlan.hi": [],
+    "Incentives.FullCommitment.ExitPlan.lo": [],
+    "Incentives.FullCommitment.stayValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.exitValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.ExitPlan.high": [],
+    "Incentives.FullCommitment.RenegeFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.IsRenegeMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.exitValue_stay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.equation_8_43": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.ExitFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.IsExitOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.exitFeasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.isExitOptimal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.renege_recursive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.delay_promise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.renege_variations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.equation_8_46_8_49": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.marginalCost_jensen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.no_nonneg_promise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_reneging_violated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_reneging_binds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.smoothed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.commitLevels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.renegeLevels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.sqDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.smoothed_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.sqDist_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.commit_cost_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.renege_cost_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.commit_promises": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.commit_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.renege_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.commit_isLevelMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.renege_isMin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.equation_8_37_8_42": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_renege_formulas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.proposition_8_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.quad_marginalCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.quad_marginalCost_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.proposition_8_4_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.CanSave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.saveValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.SavingPlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.SavingPlan.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.SavingPlan.one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.SavingPlan.sHi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.SavingPlan.hi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.SavingPlan.sLo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.SavingPlan.lo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.SavingPlan.Possible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.savingValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.BestReply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.SavingPlan.high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.SavingProof": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.absorb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.saveValue_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.canSave_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.savingValue_noSaving": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.du_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.saveValue_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.exists_saving": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.inv_jensen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.equation_8_51": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.canSave_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.saveValue_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.equation_8_52": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.absorb_canSave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.absorb_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.equation_8_53_8_54": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.savingProof_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.SavingProof.incentiveFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.equation_8_55": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_double_deviation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_slack": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_saving_not_sequential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_saving_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.slackPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_slack_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.after": [],
+    "Incentives.FullCommitment.from'": [],
+    "Incentives.FullCommitment.glue": [],
+    "Incentives.FullCommitment.expect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.IsProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.disc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Abs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.discN": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.IsProb.after": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.IsProb.from'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.expect_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.expect_const_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.expect_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.expect_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.expect_mono_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.expect_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.expect_congr_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.expect_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.abs_expect_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.expect_succ_last": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.abs_term_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Abs.summable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Abs.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Abs.add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Abs.const_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Abs.sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.abs_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.abs_of_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.abs_of_quadratic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.disc_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.disc_const_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.disc_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.disc_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.disc_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.disc_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Abs.after_true": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Abs.after_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Abs.of_after": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.disc_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.discN_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Abs.tendsto_discN": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.discN_add_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.discN_add_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.disc_le_of_bellman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.disc_eq_of_bellman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Abs.tendsto_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Abs.from'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.disc_from'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.disc_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.disc_sq_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.disc_tail_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.quad_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.B": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.\u03b4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.\u03b4_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.\u03b4_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.h_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.ofUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Contract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.Effort": [],
+    "Incentives.FullCommitment.always": [],
+    "Incentives.FullCommitment.LongRun.pr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.flow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.pay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.Implements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.Feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.IsOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.promised": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.pr_isProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.pr_always": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.pr_always_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.flow_always": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.pay_always": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.one_sub_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.profit_always": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.isOptimal_iff_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.value_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.cost_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.after_always": [],
+    "Incentives.FullCommitment.LongRun.from'_always": [],
+    "Incentives.FullCommitment.LongRun.value_glue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.value_always": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.cost_always": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.Implements.next": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.Implements.later": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.promised_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.equation_8_57": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.implements_of_oneShot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.tendsto_of_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.equation_8_58": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.Feasible.later": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.quad_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.quadRun": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.optimalLevels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.shock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.walk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.optimalContract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.quadCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.quad_bellman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.quad_abs_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.quad_transversality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.quad_cost_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.walk_append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.walk_snoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.abs_shock_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.abs_walk_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.optimalLevels_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.optimalContract_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.quad_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.quad_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.quadCost_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.equation_8_73": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_markov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.equation_8_73_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.equation_8_73_display_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.shock_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.marginalValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.marginalValue_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.equation_8_66_8_68": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_expected_promise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.walk_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_state_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.figure_8_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_binomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_binomial_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.equation_8_75_8_76": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.OutputProcess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.OutputProcess.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.OutputProcess.q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.OutputProcess.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.OutputProcess.indep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.OutputProcess.high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.outputProcess_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.OutputProcess.hist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.OutputProcess.hist_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.OutputProcess.hist_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.OutputProcess.integrable_hist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.OutputProcess.integral_hist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.OutputProcess.walk_hist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.shockSd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.shockSd_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_clt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_transfers_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.longRun": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.cost_ge_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_first_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.fade": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.fading": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.fade_snoc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.fade_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.fading_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.quad_majorant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.line_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.proposition_8_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.proposition_8_5_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.equation_8_74": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.proposition_8_5_quadratic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_uniform_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_vanishing_risk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_range_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.quadValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.shirkValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.quadValue_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.quadValue_scaled": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.equation_8_77": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.equation_8_77_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_no_effort_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.effortThreshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.shirk_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.appendix_8_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.implements_glue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.profit_glue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.shirkFirst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.shirkFirst_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.appendix_8_1_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_effort_not_always": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.claim_8_free_effort_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.proposition_8_5_free_effort": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.choiceCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.choiceValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.Choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.BellmanBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.Attains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.hasDerivAt_squeeze": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.eventually_mem_levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.hasDerivAt_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.envelope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.equation_8_59_8_66": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.equation_8_59_8_66_quadratic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.disc_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.disc_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.Delivers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.promises": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.minCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.IsLeastCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.IsLeastCost.cost_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.flow_pay_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.abs_flow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.exists_least": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.delivers_glue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.Delivers.next": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.Delivers.choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.minCost_bellman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.minCost_attains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.delivers_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.claim_8_value_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.claim_8_markov_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.equation_8_59_8_66_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.claim_8_participation_binds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.FullCommitment.LongRun.equation_8_59_8_66_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "IncentivesFullCommitment/RepeatedScreening.lean": "e04921a21d68143cbfea05eecaadf64c0024f8bb8a93b5625f4d6488f939c0db",
+    "IncentivesFullCommitment/PerfectCorrelation.lean": "871f773bd9ed38a843bf188cb80ba399b0c01a28f3ededb7aa0e73f2b538eaf1",
+    "IncentivesFullCommitment/IndependentTypes.lean": "d12cb2a2a76e66366f62ab69e1439808c3e9d8649e088558a0bbbcd0da210104",
+    "IncentivesFullCommitment/CorrelatedTypes.lean": "537a69dedababfe6b6b704dc72b248f551b29dd50c47abc32f20ca2ceb593574",
+    "IncentivesFullCommitment/PermanentOutput.lean": "1e429b843b81f2c8263dc40c5aefb048f3a1d73c6a294d3fff28cdf99ebc619c",
+    "IncentivesFullCommitment/TwoPeriodContract.lean": "de32f75da2fc770a566510c395ccfddaee610c9599696141624179c97011e9a8",
+    "IncentivesFullCommitment/Memory.lean": "df978db653c23fc07aade6b093e7f2c98014259ea02ca9505adb9b3c3c863b7f",
+    "IncentivesFullCommitment/Reneging.lean": "76855628a631020f833b2530de1ab848d8757c624a3be985ef10d69543098aa1",
+    "IncentivesFullCommitment/QuadraticContract.lean": "e37afea35ea5273be515cb34c9027af70890301863754398203cfe78d619be05",
+    "IncentivesFullCommitment/Saving.lean": "4a522093f3ebc8d04bb6add9e1a4105d7172b61fe174bb881527d729f1bd0866",
+    "IncentivesFullCommitment/Histories.lean": "e26490d298a914b1601aa18f729f1880ae8e9d30757351a7d6c2077b4a63038a",
+    "IncentivesFullCommitment/LongRun.lean": "6dbd32801a2f37b84b695b272bac78d8902ce4806cd6010bffa6c3e0d0f4dbfc",
+    "IncentivesFullCommitment/QuadraticLongRun.lean": "b34e1ab1b6b7d1b9ee10ed1d3c8fec5c923eb6af72528706ecf6b3123de6abb1",
+    "IncentivesFullCommitment/RandomWalk.lean": "c5153506bb5ef2cc3664695362474238d0f7726b4f904b54a6dba40e9ca6216e",
+    "IncentivesFullCommitment/LongRunLimit.lean": "4e82aca166aab2daf519793f22df0259e48378e378940614698f7141b6fbd381",
+    "IncentivesFullCommitment/EffortChoice.lean": "77663675ba7b16db0eebfd94ce202346ada8c8a7f73452c30f8c9fd5d239081b",
+    "IncentivesFullCommitment/Bellman.lean": "c69d2d3ca13e98d59b9834fa58e93d6421bfa74f4e96c532e4dd40b46cb8f4db",
+    "IncentivesFullCommitment/ValueFunction.lean": "d122c819f287b55437fcf0ae752ddf7fdf2c389ba8086a6457f8656c1ebdcfa9",
+    "IncentivesFullCommitment.lean": "15e98101b648fe60099d25666c6f621c0a2e371f5d7f5ce07c96f2f4dfbc5abe",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "eb0a46bf57e7de78c306f714b2f8c1997c3b1499cc7717fb08da2cb8e8b648de",
+    "lake-manifest.json": "34566713c38f94d08a340f6f1fc5064588559c45bb6d0ffec3c07d4c1f0269d4",
+    "proof-manifest.json": "6af18e695bbec27028aa2b2329bd4e5aca996e449800cc2fb0dbbaf2bcb094e5",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "e34cfcc06b2ce8dc14d7bb8ad9f8f1406c3cbdd459e06e54779c41181ef21f3d",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Laffont and Martimort, The Theory of Incentives I, Chapter 8: dynamics under full commitment.",
+  "source": "Jean-Jacques Laffont and David Martimort, The Theory of Incentives I: The Principal-Agent Model, draft of 6 February 2001, Chapter 8, pp. 289-320. Exact scope: docs/source-map.md."
+}

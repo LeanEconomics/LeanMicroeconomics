@@ -1,0 +1,3054 @@
+{
+  "checked_at_utc": "2026-12-25T22:27:52.715520+00:00",
+  "theorems": 205,
+  "module_theorems": {
+    "StrzaleckiMenusExpectations/LotteryMenus.lean": 29,
+    "StrzaleckiMenusExpectations/MenuUtility.lean": 6,
+    "StrzaleckiMenusExpectations/NormalizedStates.lean": 24,
+    "StrzaleckiMenusExpectations/StateMeasure.lean": 15,
+    "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean": 19,
+    "StrzaleckiMenusExpectations/KoopmansRepresentation.lean": 12,
+    "StrzaleckiMenusExpectations/BellmanEquation.lean": 12,
+    "StrzaleckiMenusExpectations/SubjectiveStates.lean": 21,
+    "StrzaleckiMenusExpectations/FiniteRandomUtility.lean": 19,
+    "StrzaleckiMenusExpectations/RationalExpectations.lean": 32,
+    "StrzaleckiMenusExpectations/ScaleIdentification.lean": 8,
+    "StrzaleckiMenusExpectations/PreferenceReversal.lean": 8
+  },
+  "audited_declarations": 301,
+  "declarations": [
+    {
+      "name": "Strzalecki.MenusExpectations.probVec",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.probVec_injective",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.probVec_mix",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.LotteryMenu",
+      "kind": "abbrev",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.isCompact_image_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.isCompact_menu",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.finLM",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.singleLM",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.unionLM",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.mixLM",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.mem_mixLM",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.mixLM_one",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.menuMax",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.EU_eq_probVec",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.image_EU",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.isCompact_image_EU",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.exists_menuMax",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.le_menuMax",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.menuMax_le_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.menuMax_mono",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.menuMax_single",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.menuMax_union",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.menuMax_mix",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.menuMax_affine",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.continuous_menuMax",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.weightSet",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.isCompact_weightSet",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.convex_weightSet",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.mem_convexHull_iff_fin",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.isCompact_convexHull_of_compact",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.range_probVec",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.image_preimage_hull",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.hullLM",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.subset_hullLM",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.mix_mem_hullLM",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.mixLM_hull_self",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.exists_mix_hull",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.subset_hull_of_menuMax_le",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/LotteryMenus.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.FlexibilityLM",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/MenuUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.MenuIndependence",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/MenuUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.MenuArchimedean",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/MenuUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.indiff_hull",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/MenuUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.rel_of_menuMax_le",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/MenuUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.supportFn",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/MenuUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.supportFn_mix",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/MenuUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.isConvexSet_supportFn",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/MenuUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.exists_linear_value",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/MenuUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.linear_value_unique",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/MenuUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.normalStates",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.isCompact_normalStates",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.uniformLottery",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.EU_uniform",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.sureMenu",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.menuMax_sure_le_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.menuMax_le_sure",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.spread",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.spread_nonneg",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.spread_eq_zero_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.spread_pos_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.normalState",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.eq_normalState",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.menuMax_decomp",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.EU_decomp",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.EU_uniform_of_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.menuMax_sure_of_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.spread_of_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.normalState_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.spread_affine",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.normalState_affine",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.normalState_of_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.menuMax_le_of_normal",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.continuous_EU",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.continuous_spread",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.measurable_normalState",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.measurableSet_normalStates",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.prefOf",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.prefOf_eq_iff_affine",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.prefOf_eq_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/NormalizedStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.compactSpace_normalStates",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/StateMeasure.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.supportC",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/StateMeasure.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.supportC_apply",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/StateMeasure.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.supportC_mix",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/StateMeasure.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.supportC_uniform",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/StateMeasure.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.supportC_sure",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/StateMeasure.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.supportLin",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/StateMeasure.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.valueLin",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/StateMeasure.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.supportLin_single",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/StateMeasure.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.valueLin_single",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/StateMeasure.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.exists_difference",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/StateMeasure.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.exists_state_measure",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/StateMeasure.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.supportLin_range_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/StateMeasure.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.exists_rescale",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/StateMeasure.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.sup_mem_range",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/StateMeasure.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.dense_supportLin_range",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/StateMeasure.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.integrable_supportC",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/StateMeasure.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.state_measure_unique",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/StateMeasure.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.finMeasure",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.finMeasure_apply",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.isProbabilityMeasure_finMeasure",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.finMeasure_singleton",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.integral_finMeasure",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.DLRRep",
+      "kind": "structure",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.DLRRep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.DLRRep.isProb",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.DLRRep.measurable",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.DLRRep.eu",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.DLRRep.integrable",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.DLRRep.represents",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.HasDLR",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.bernoulliOf",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.measurable_bernoulliOf",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.eq_EU_bernoulliOf",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.ae_eq_EU",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.DLRRep.value_mix",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.DLRRep.value_mono",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.DLRRep.isPreference",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.DLRRep.strict_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.DLRRep.flexibility",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.DLRRep.menuIndependence",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.DLRRep.menuArchimedean",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.dlrRep_of_bernoulli",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.dlrRep_finite",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.hasDLR_of_axioms",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.theorem_8_10",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.theorem_8_10_preference",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.KoopmansRep",
+      "kind": "structure",
+      "module": "StrzaleckiMenusExpectations/KoopmansRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.KoopmansRep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiMenusExpectations/KoopmansRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.KoopmansRep.isProb",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/KoopmansRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.KoopmansRep.measurable",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/KoopmansRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.KoopmansRep.integrable",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/KoopmansRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.KoopmansRep.represents",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/KoopmansRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.HasKoopmans",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/KoopmansRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.PreferenceForFlexibility",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/KoopmansRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.Modularity",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/KoopmansRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.KoopmansRep.flexibility",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/KoopmansRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.KoopmansRep.rational",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/KoopmansRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.KoopmansRep.indifferent_union_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/KoopmansRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.KoopmansRep.modularity",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/KoopmansRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.claim_8_2_dominated",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/KoopmansRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.theorem_8_6",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/KoopmansRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.theorem_8_6_preference",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/KoopmansRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.claim_8_2_temptation",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/KoopmansRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.cyclicUp",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/KoopmansRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.cyclicDown",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/KoopmansRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.menuValue_natCast",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/KoopmansRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.sum_cyclic",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/KoopmansRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.cyclic_disjoint",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/KoopmansRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.claim_8_2_not_identified",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/KoopmansRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.integrable_menuValue",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/BellmanEquation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.menuValue_const_mul",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/BellmanEquation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.BellmanRep",
+      "kind": "structure",
+      "module": "StrzaleckiMenusExpectations/BellmanEquation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.BellmanRep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiMenusExpectations/BellmanEquation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.BellmanRep.discount_nonneg",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/BellmanEquation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.BellmanRep.discount_le_one",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/BellmanEquation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.BellmanRep.adapted_flow",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/BellmanEquation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.BellmanRep.adapted",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/BellmanEquation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.BellmanRep.integrable",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/BellmanEquation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.BellmanRep.bellman",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/BellmanEquation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.BellmanRep.integrable_menu",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/BellmanEquation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.claim_8_1_flexibility",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/BellmanEquation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.claim_8_1_simple_domain",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/BellmanEquation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.claim_8_1_discount_not_identified",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/BellmanEquation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.claim_8_1_stationary",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/BellmanEquation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.claim_8_1_stationary_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/BellmanEquation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.example_8_2",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/BellmanEquation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.example_8_2_jensen",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/BellmanEquation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.TripAlt",
+      "kind": "abbrev",
+      "module": "StrzaleckiMenusExpectations/BellmanEquation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.tripNext",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/BellmanEquation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.tripFiltration",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/BellmanEquation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.tripFlow",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/BellmanEquation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.tripUtility",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/BellmanEquation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.example_8_2_bellman",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/BellmanEquation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.example_8_2_strict",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/BellmanEquation.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.stateMeasure",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/SubjectiveStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.measurable_spread_bernoulli",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/SubjectiveStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.measurable_normal_bernoulli",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/SubjectiveStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.ae_mem_normalStates",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/SubjectiveStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.stateMeasure_apply",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/SubjectiveStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.stateMeasure_eq_zero_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/SubjectiveStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.DLRRep.integrable_EU",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/SubjectiveStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.DLRRep.integrable_spread",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/SubjectiveStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.DLRRep.isFiniteMeasure",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/SubjectiveStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.DLRRep.value_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/SubjectiveStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.theorem_8_11_measure",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/SubjectiveStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.theorem_8_11_null",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/SubjectiveStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.theorem_8_11_support",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/SubjectiveStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.relevantPrefs",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/SubjectiveStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.prefOf_trivial_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/SubjectiveStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.not_trivial_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/SubjectiveStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.measure_prefOf_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/SubjectiveStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.relevantPrefs_subset",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/SubjectiveStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.relevantPrefs_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/SubjectiveStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.theorem_8_11",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/SubjectiveStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.relevantPrefs_eq_range",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/SubjectiveStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.theorem_8_11_finite",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/SubjectiveStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.theorem_8_11_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/SubjectiveStates.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.definition_8_12_printed_vacuous",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.bestEvent",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.REUTieRep",
+      "kind": "structure",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.REUTieRep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.REUTieRep.isProb",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.REUTieRep.measurable",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.REUTieRep.eu",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.REUTieRep.nonconst",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.REUTieRep.lower",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.REUTieRep.upper",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.measurableSet_bestEvent",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.reuTieRep_of_reuRep",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.reuTieRep_of_uniform",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.reuTieRep_of_tieBreaker",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.classEvent",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.measurableSet_classEvent",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.mem_normalStates_of_mem_classEvent",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.FiniteRealizations",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.finiteRealizations_of_range",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.FiniteRealizations.exists_states",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.ae_spread_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.exists_separating",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.EU_lt_iff_normal",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.separating_best_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.REUTieRep.prob_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.REUTieRep.classProb_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.measure_states_eq_zero_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.ae_eq_sum_states",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.integrable_states",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.integral_states",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/FiniteRandomUtility.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.AhnSarverRep",
+      "kind": "structure",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.AhnSarverRep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.AhnSarverRep.dlr",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.AhnSarverRep.reu",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.AhnSarverRep.finite",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.IsAhnSarverPair",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.HasRationalExpectations",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.UniqueBest",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.WithoutTies",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.Sophistication",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.SophisticationOnlyIf",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.SophisticationIf",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.claim_8_3_common_space",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.bestStates",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.mem_bestEvent_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.spread_pos_of_best",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.uniqueBest_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.bernoulliOf_EU",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.REUTieRep.map_bernoulli",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.FiniteRealizations.map_bernoulli",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.withoutTies_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.measure_best_eq_zero_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.DLRRep.strict_insert_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.REUTieRep.prob_of_uniqueBest",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.REUTieRep.prob_pos_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.exists_ne_normalState",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.AhnSarverRep.exists_menu",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.claim_8_3_unforeseen",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.claim_8_3_unused",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.sophistication_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.classProb_of_map_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.measurable_comp_of_finite",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.rescaledUtility",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.finite_range_normal",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.finite_range_rescaled",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.REUTieRep.rescaled",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.setIntegral_spread_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.matchedScale",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.matchedUtility",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.matchedScale_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.AhnSarverRep.matched",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.theorem_8_15_necessity",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.theorem_8_15",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.exists_ahnSarverRep",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.finMeasure_ne_zero_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.twoPrizes",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.classEvent_twoPrizes",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.theorem_8_15_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.claim_8_3_one_direction",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/RationalExpectations.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.claim_8_2_probability_not_identified",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/ScaleIdentification.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.claim_8_3_scale_state_dependent",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/ScaleIdentification.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.stateMeasure_singleton",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/ScaleIdentification.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.claim_8_3_expected_scale",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/ScaleIdentification.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.Nonredundant",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/ScaleIdentification.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.forall_of_ae_of_singleton",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/ScaleIdentification.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.Nonredundant.classEvent_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/ScaleIdentification.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.claim_8_3_scale",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/ScaleIdentification.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.nonredundant_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/ScaleIdentification.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.SingletonRep",
+      "kind": "structure",
+      "module": "StrzaleckiMenusExpectations/PreferenceReversal.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.SingletonRep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiMenusExpectations/PreferenceReversal.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.SingletonRep.isProb",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/PreferenceReversal.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.SingletonRep.integrable",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/PreferenceReversal.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.SingletonRep.represents",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/PreferenceReversal.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.SingletonRep.reu",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/PreferenceReversal.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.SingletonRep.finite",
+      "kind": "projection",
+      "module": "StrzaleckiMenusExpectations/PreferenceReversal.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.HasSingletonExpectations",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/PreferenceReversal.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.PreferenceReversal",
+      "kind": "def",
+      "module": "StrzaleckiMenusExpectations/PreferenceReversal.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.mem_relevantPrefs_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/PreferenceReversal.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.relevantPrefs_eq_of_scf",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/PreferenceReversal.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.SingletonRep.represents_true",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/PreferenceReversal.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.SingletonRep.integrable_true",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/PreferenceReversal.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.no_reversal_of_expectations",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/PreferenceReversal.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.exists_positive_weights",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/PreferenceReversal.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.theorem_8_17",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/PreferenceReversal.lean"
+    },
+    {
+      "name": "Strzalecki.MenusExpectations.theorem_8_17_instances",
+      "kind": "theorem",
+      "module": "StrzaleckiMenusExpectations/PreferenceReversal.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Strzalecki.MenusExpectations.probVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.probVec_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.probVec_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.LotteryMenu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.isCompact_image_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.isCompact_menu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.finLM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.singleLM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.unionLM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.mixLM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.mem_mixLM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.mixLM_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.menuMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.EU_eq_probVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.image_EU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.isCompact_image_EU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.exists_menuMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.le_menuMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.menuMax_le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.menuMax_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.menuMax_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.menuMax_union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.menuMax_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.menuMax_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.continuous_menuMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.weightSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.isCompact_weightSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.convex_weightSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.mem_convexHull_iff_fin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.isCompact_convexHull_of_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.range_probVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.image_preimage_hull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.hullLM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.subset_hullLM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.mix_mem_hullLM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.mixLM_hull_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.exists_mix_hull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.subset_hull_of_menuMax_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.FlexibilityLM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.MenuIndependence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.MenuArchimedean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.indiff_hull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.rel_of_menuMax_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.supportFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.supportFn_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.isConvexSet_supportFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.exists_linear_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.linear_value_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.normalStates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.isCompact_normalStates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.uniformLottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.EU_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.sureMenu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.menuMax_sure_le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.menuMax_le_sure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.spread": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.spread_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.spread_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.spread_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.normalState": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.eq_normalState": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.menuMax_decomp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.EU_decomp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.EU_uniform_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.menuMax_sure_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.spread_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.normalState_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.spread_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.normalState_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.normalState_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.menuMax_le_of_normal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.continuous_EU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.continuous_spread": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.measurable_normalState": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.measurableSet_normalStates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.prefOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.prefOf_eq_iff_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.prefOf_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.compactSpace_normalStates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.supportC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.supportC_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.supportC_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.supportC_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.supportC_sure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.supportLin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.valueLin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.supportLin_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.valueLin_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.exists_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.exists_state_measure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.supportLin_range_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.exists_rescale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.sup_mem_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.dense_supportLin_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.integrable_supportC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.state_measure_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.finMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.finMeasure_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.isProbabilityMeasure_finMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.finMeasure_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.integral_finMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.DLRRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.DLRRep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.DLRRep.isProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.DLRRep.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.DLRRep.eu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.DLRRep.integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.DLRRep.represents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.HasDLR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.bernoulliOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.measurable_bernoulliOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.eq_EU_bernoulliOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.ae_eq_EU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.DLRRep.value_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.DLRRep.value_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.DLRRep.isPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.DLRRep.strict_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.DLRRep.flexibility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.DLRRep.menuIndependence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.DLRRep.menuArchimedean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.dlrRep_of_bernoulli": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.dlrRep_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.hasDLR_of_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.theorem_8_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.theorem_8_10_preference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.KoopmansRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.KoopmansRep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.KoopmansRep.isProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.KoopmansRep.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.KoopmansRep.integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.KoopmansRep.represents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.HasKoopmans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.PreferenceForFlexibility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.Modularity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.KoopmansRep.flexibility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.KoopmansRep.rational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.KoopmansRep.indifferent_union_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.KoopmansRep.modularity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.claim_8_2_dominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.theorem_8_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.theorem_8_6_preference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.claim_8_2_temptation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.cyclicUp": [],
+    "Strzalecki.MenusExpectations.cyclicDown": [],
+    "Strzalecki.MenusExpectations.menuValue_natCast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.sum_cyclic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.cyclic_disjoint": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.claim_8_2_not_identified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.integrable_menuValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.menuValue_const_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.BellmanRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.BellmanRep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.BellmanRep.discount_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.BellmanRep.discount_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.BellmanRep.adapted_flow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.BellmanRep.adapted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.BellmanRep.integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.BellmanRep.bellman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.BellmanRep.integrable_menu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.claim_8_1_flexibility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.claim_8_1_simple_domain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.claim_8_1_discount_not_identified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.claim_8_1_stationary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.claim_8_1_stationary_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.example_8_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.example_8_2_jensen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.TripAlt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.tripNext": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.tripFiltration": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.tripFlow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.tripUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.example_8_2_bellman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.example_8_2_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.stateMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.measurable_spread_bernoulli": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.measurable_normal_bernoulli": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.ae_mem_normalStates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.stateMeasure_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.stateMeasure_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.DLRRep.integrable_EU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.DLRRep.integrable_spread": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.DLRRep.isFiniteMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.DLRRep.value_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.theorem_8_11_measure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.theorem_8_11_null": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.theorem_8_11_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.relevantPrefs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.prefOf_trivial_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.not_trivial_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.measure_prefOf_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.relevantPrefs_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.relevantPrefs_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.theorem_8_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.relevantPrefs_eq_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.theorem_8_11_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.theorem_8_11_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.definition_8_12_printed_vacuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.bestEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.REUTieRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.REUTieRep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.REUTieRep.isProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.REUTieRep.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.REUTieRep.eu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.REUTieRep.nonconst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.REUTieRep.lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.REUTieRep.upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.measurableSet_bestEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.reuTieRep_of_reuRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.reuTieRep_of_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.reuTieRep_of_tieBreaker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.classEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.measurableSet_classEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.mem_normalStates_of_mem_classEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.FiniteRealizations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.finiteRealizations_of_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.FiniteRealizations.exists_states": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.ae_spread_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.exists_separating": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.EU_lt_iff_normal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.separating_best_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.REUTieRep.prob_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.REUTieRep.classProb_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.measure_states_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.ae_eq_sum_states": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.integrable_states": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.integral_states": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.AhnSarverRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.AhnSarverRep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.AhnSarverRep.dlr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.AhnSarverRep.reu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.AhnSarverRep.finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.IsAhnSarverPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.HasRationalExpectations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.UniqueBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.WithoutTies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.Sophistication": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.SophisticationOnlyIf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.SophisticationIf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.claim_8_3_common_space": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.bestStates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.mem_bestEvent_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.spread_pos_of_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.uniqueBest_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.bernoulliOf_EU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.REUTieRep.map_bernoulli": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.FiniteRealizations.map_bernoulli": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.withoutTies_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.measure_best_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.DLRRep.strict_insert_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.REUTieRep.prob_of_uniqueBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.REUTieRep.prob_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.exists_ne_normalState": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.AhnSarverRep.exists_menu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.claim_8_3_unforeseen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.claim_8_3_unused": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.sophistication_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.classProb_of_map_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.measurable_comp_of_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.rescaledUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.finite_range_normal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.finite_range_rescaled": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.REUTieRep.rescaled": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.setIntegral_spread_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.matchedScale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.matchedUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.matchedScale_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.AhnSarverRep.matched": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.theorem_8_15_necessity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.theorem_8_15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.exists_ahnSarverRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.finMeasure_ne_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.twoPrizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.classEvent_twoPrizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.theorem_8_15_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.claim_8_3_one_direction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.claim_8_2_probability_not_identified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.claim_8_3_scale_state_dependent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.stateMeasure_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.claim_8_3_expected_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.Nonredundant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.forall_of_ae_of_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.Nonredundant.classEvent_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.claim_8_3_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.nonredundant_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.SingletonRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.SingletonRep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.SingletonRep.isProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.SingletonRep.integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.SingletonRep.represents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.SingletonRep.reu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.SingletonRep.finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.HasSingletonExpectations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.PreferenceReversal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.mem_relevantPrefs_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.relevantPrefs_eq_of_scf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.SingletonRep.represents_true": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.SingletonRep.integrable_true": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.no_reversal_of_expectations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.exists_positive_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.theorem_8_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.MenusExpectations.theorem_8_17_instances": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "StrzaleckiMenusExpectations/LotteryMenus.lean": "4035b19e85c172a020a7ff74a512ff7c2f4c26b89f568c103ae32de4dc95003a",
+    "StrzaleckiMenusExpectations/MenuUtility.lean": "75b03eb83a2a64ffdbe39e5712368d1ef902d1011e6a913cfeb708c81b642c90",
+    "StrzaleckiMenusExpectations/NormalizedStates.lean": "8b36992c8809ecc51321b620dc5159ce54b519f44c7839818bd897e618294d4a",
+    "StrzaleckiMenusExpectations/StateMeasure.lean": "5cfb85673ab14e95e7715f81a2e4a2d5dcc441971910ed88f838a62b05eb813f",
+    "StrzaleckiMenusExpectations/DekelLipmanRustichini.lean": "bb49def56366a2dc12f70ae326561503c46c87fd17532e83412aba0002f0b890",
+    "StrzaleckiMenusExpectations/KoopmansRepresentation.lean": "4013bbf677d0f32cb7df533eb6100d504c92370ab1835e52137fc1dfe6cb3828",
+    "StrzaleckiMenusExpectations/BellmanEquation.lean": "40a7a1f782b8072cd5cdd0f50b6e8d0f6b9e39cbdcde2432e2834e3ec12fb749",
+    "StrzaleckiMenusExpectations/SubjectiveStates.lean": "46760dbaccfbe0f264fd36c20fd42a2bcc71b149a9bdf55d72a5bbfe9ea1e419",
+    "StrzaleckiMenusExpectations/FiniteRandomUtility.lean": "52cea2c203ee162c39ca00efbd100e996a2c2fb948c7731be213c2c570e5ba8f",
+    "StrzaleckiMenusExpectations/RationalExpectations.lean": "ef2c8142540ac0ebf6cd3583cbb5345bf67c0cfd3a78ef19fe1ca7c910e27b0c",
+    "StrzaleckiMenusExpectations/ScaleIdentification.lean": "7b442c82dab0a7a1fce1153cc6ab7d68b9cc77bd6ce4bd0da7a6811d93254b31",
+    "StrzaleckiMenusExpectations/PreferenceReversal.lean": "0ce8bd360e215c6d97a5f041bec20130828b12dbeefc661bd187fd984f71f404",
+    "StrzaleckiMenusExpectations.lean": "1d2b273b99658f79c69e36173fbc3b16e5e54b27f6bb1e6ac17ac6cf438e91b7",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "ca77cd94e49c1813f49c1c8b835906aa951709a8faa4966adc200fea4fea9e80",
+    "lake-manifest.json": "53309614c4c39511c4405c881c093d18278a9b145a65017b9814c23ce6c1071c",
+    "proof-manifest.json": "47f00b7d4fe5d0e36d5215c9a03d2f59f5ea226459087daecfdf7be3c9e6b7af",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "0753f461fa49b78b9fc38bd3290f18fd8e4978213e92534ffcb5752b96c03b20",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Strzalecki, Stochastic Choice Theory, Chapter 8: preferences over menus, preference for flexibility and rational expectations.",
+  "source": "Tomasz Strzalecki, Stochastic Choice Theory, Cambridge University Press, 2025, Chapter 8 (pp. 112-119). Exact scope: docs/source-map.md."
+}

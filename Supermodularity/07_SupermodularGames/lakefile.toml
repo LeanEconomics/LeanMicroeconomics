@@ -1,0 +1,31 @@
+name = "TopkisSupermodularGames"
+version = "0.1.0"
+keywords = ["math", "economics", "microeconomics"]
+defaultTargets = ["TopkisSupermodularGames"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.34.0"
+
+[[require]]
+name = "TopkisLattices"
+path = "../01_Lattices"
+
+[[require]]
+name = "TopkisSupermodularFunctions"
+path = "../02_SupermodularFunctions"
+
+[[require]]
+name = "TopkisComparativeStatics"
+path = "../03_ComparativeStatics"
+
+[[lean_lib]]
+name = "TopkisSupermodularGames"

@@ -1,0 +1,3226 @@
+{
+  "checked_at_utc": "2026-12-24T11:45:32.436574+00:00",
+  "theorems": 269,
+  "module_theorems": {
+    "KrishnaBiddingRings/RingAuction.lean": 54,
+    "KrishnaBiddingRings/RingGains.lean": 31,
+    "KrishnaBiddingRings/EfficientCollusion.lean": 8,
+    "KrishnaBiddingRings/Knockout.lean": 27,
+    "KrishnaBiddingRings/BalancedRing.lean": 25,
+    "KrishnaBiddingRings/ReserveRing.lean": 29,
+    "KrishnaBiddingRings/ReserveComparison.lean": 19,
+    "KrishnaBiddingRings/FirstPriceKnockout.lean": 18,
+    "KrishnaBiddingRings/KnockoutEquilibrium.lean": 15,
+    "KrishnaBiddingRings/ProblemMaximalLoss.lean": 7,
+    "KrishnaBiddingRings/ProblemDiscreteValues.lean": 28,
+    "KrishnaBiddingRings/ProblemKnockout.lean": 3,
+    "KrishnaBiddingRings/ProblemCollusionProof.lean": 5
+  },
+  "audited_declarations": 317,
+  "declarations": [
+    {
+      "name": "Krishna.BiddingRings.topOr",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.topOr_le_iff",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.topOr_lt_iff",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.lt_topOr_iff",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.le_topOr",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.le_topOr_of_mem",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.topOr_mono",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.topOr_congr",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.topOr_empty",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.topOr_eq_max_top",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.measurable_topOr",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.topOr_update_of_notMem",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringTop",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.mem_ringTop",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringTop_nonempty",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.repChance",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.repChance_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.repChance_of_notMem",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.repChance_of_mem",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.sum_repChance",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.repChance_le_one",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.repChance_of_forall_lt",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.sum_repChance_mul",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringBids",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringBids_self",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringBids_of_notMem",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringBids_of_ne",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringBids_singleton",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.max_highestRival_eq",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.payoff_truthful",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.payoff_of_lt_reserve",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.outcome_congr_of_lt",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.nonserious_at_reserve",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.nonserious_at_reserve_loss",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.collusive",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.collusive_singleton",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.profitAt",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.profitAt_collusive",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.profitAt_secondPriceDirect",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_b_member",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_b_outsider",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_b_display",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.topOr_ring",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_c_profit",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.profitAt_collusive_member",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_d_ring_profit",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_d_gain",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_d_member_le",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.revenueAt",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.welfare_secondPriceDirect",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.welfare_collusive",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.revenueAt_eq",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_e",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_f_price",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_f_profits",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_a_outsider",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringPayoff",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringPayoff_single",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_a_ring",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_a_ring_strict",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_i_second_price",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_i_price_exceeds",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingAuction.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ae_ne_value",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ae_open_values",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ae_no_ties",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.collusive_of_beaten",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.collusive_outsider_wins",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.collusive_of_no_tie",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.measurable_repChance",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.measurable_ringBids",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.measurable_collusive",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.collusive_bounds",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.abs_collusive_M_le",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.collusive_isRegular",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.collusive_M_integrable",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.q_collusive",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringGain",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.m_collusive_member",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.integrable_memberPayment",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.equation_11_1",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.prior_box_ne_zero",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.law_Iio_ne_zero",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.law_Ioc_ne_zero",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.integral_lt_of_measure_ne_zero",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_m_member",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_j",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringGain_sign",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_k",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.spoils",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.integrable_m_collusive",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.integrable_ringGain",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_l",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_m_joiner",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_m_spoils",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_m_all",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/RingGains.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.withInternal",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/EfficientCollusion.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_same_allocation",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/EfficientCollusion.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.noncollusive_payoff_zero",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/EfficientCollusion.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.proposition_11_1",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/EfficientCollusion.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.proposition_11_1_sum",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/EfficientCollusion.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringGain_uniformPair",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/EfficientCollusion.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.proposition_11_1_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/EfficientCollusion.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringGain_not_constant",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/EfficientCollusion.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.collusive_not_isIC",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/EfficientCollusion.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.reported",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.paktFee",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.paktPayoff",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.paktPayoff_eq",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.paktPayoff_truthful",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_n",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_n_strict",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.paktReceipt",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.pakt",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.reported_self",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.profitAt_pakt_eq_paktPayoff",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_o",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.paktReceipt_eq",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.sum_paktReceipt",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.paktReceipt_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.paktReceipt_le",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.measurable_paktReceipt",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.paktReceipt_integrable",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.pakt_isRegular",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_o_interim",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_n_isIC",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_n_isIR",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.centreBudget",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.centreBudget_eq",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.centreBudget_integrable",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.integral_paktReceipt",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_p",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.fairShare",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_p_fairShare",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_q_no_receipts",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_q",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.spoils_pos",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_q_example",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.pakt_proposition_11_1",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/Knockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ticketValue",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ticket_integrand_bounds",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ticket_integrand_integrable",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ticketValue_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ticketValue_mono",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ticketValue_le",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ticketValue_eq_zero",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ticketValue_strictMono",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ticketValue_pos_iff",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ticketValue_univ",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.measurePreserving_split",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.integral_members_outsiders",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ticketEnv",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.imputed",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.imputed_isProfile",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.imputed_update",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.measurePreserving_imputed",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ticketEnv_finiteMeans",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_r_surplus",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ticketPayoff",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.expected_auction_payoff",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ticketPayoff_eq",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ticket_to_highest",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ticket_q_eq",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.abs_secondPrice_payment_le",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ticket_integrable",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ticketPayoff_linear",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_r",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_s",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/BalancedRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringPrice",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.measurable_ringPrice",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringPrice_univ",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringPrice_le_iff",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.exists_ringPrice_eq",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringPrice_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_t",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.topCdf",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringPriceCdf",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.prior_real_box",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.topCdf_eq",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringPriceCdf_eq",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.topCdf_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.topCdf_le_one",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.topCdf_continuous",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringPriceCdf_continuous",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringPriceCdf_le_one",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.topCdf_le_ringPriceCdf",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringPriceCdf_univ",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringRevenue",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringRevenue_eq_integral",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringPrice_integrable",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_u",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringPrice_law_absolutelyContinuous",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringPrice_law_univ",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_u_density",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringRevenue_eq",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.hasDerivAt_ringRevenue",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.topPdf",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.hasDerivAt_topCdf",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.IsRingOptimal",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.equation_11_4",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_v",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringPrice_anti",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_w",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveRing.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_dominance",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveComparison.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringPriceCdf_insert",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveComparison.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringRevenue_diff",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveComparison.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringRevenue_sub_zero",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveComparison.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringRevenue_continuousOn",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveComparison.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringRevenue_ge",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveComparison.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.topCdf_pos",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveComparison.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.topCdf_lt_one",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveComparison.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.topCdf_rpow_le",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveComparison.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_exclusion",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveComparison.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringRevenue_tendsto",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveComparison.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.exists_ringOptimal",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveComparison.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_x",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveComparison.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringOptimal_mem",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveComparison.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.proposition_11_2_general",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveComparison.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.proposition_11_2",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveComparison.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ringRevenue_univ",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveComparison.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.proposition_11_2_different_supports",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveComparison.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.example_11_1",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ReserveComparison.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_first_price_cheating",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/FirstPriceKnockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.firstPricePakt",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/FirstPriceKnockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.firstPricePakt_isMeasurable",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/FirstPriceKnockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.firstPricePakt_payoff",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/FirstPriceKnockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_pakt_balanced",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/FirstPriceKnockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.knockoutBid",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/FirstPriceKnockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.knockoutBid_zero",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/FirstPriceKnockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.knockoutBid_of_nonpos",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/FirstPriceKnockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.knockoutBid_mul",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/FirstPriceKnockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.knockout_intervalIntegrable",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/FirstPriceKnockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.continuous_gain",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/FirstPriceKnockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.integral_highestPDF",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/FirstPriceKnockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.knockoutBid_mem",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/FirstPriceKnockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.knockoutBid_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/FirstPriceKnockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.knockoutBid_of_le",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/FirstPriceKnockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.knockoutBid_strict",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/FirstPriceKnockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.knockoutBid_monotoneOn",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/FirstPriceKnockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.knockoutBid_continuousOn",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/FirstPriceKnockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.knockoutBid_hasDerivAt",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/FirstPriceKnockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.knockoutBid_identity",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/FirstPriceKnockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.pakt_cases",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/KnockoutEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.knockoutBid_cover",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/KnockoutEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.knockoutReceipt",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/KnockoutEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.knockoutValue",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/KnockoutEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.knockoutBid_integrable",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/KnockoutEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.knockoutValue_eq",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/KnockoutEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.knockout_rival",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/KnockoutEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.measurePreserving_rival",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/KnockoutEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.knockout_payoff_integrable",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/KnockoutEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.knockout_interim",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/KnockoutEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.knockoutValue_le",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/KnockoutEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.proposition_11_3_reserve",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/KnockoutEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.proposition_11_3",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/KnockoutEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.integral_gain_highestPDF",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/KnockoutEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_pakt_payoff",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/KnockoutEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_pakt_derivative",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/KnockoutEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.claim_11_pakt_efficient",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/KnockoutEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.uniformValues",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/ProblemMaximalLoss.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.uniformValues_integrable",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemMaximalLoss.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.uniformValues_topCdf",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemMaximalLoss.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.uniformValues_ringPriceCdf",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemMaximalLoss.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.problem_11_1_a",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemMaximalLoss.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.cartelReserve",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/ProblemMaximalLoss.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.cartelReserve_spec",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemMaximalLoss.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.problem_11_1_b",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemMaximalLoss.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.problem_11_1_c",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemMaximalLoss.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.mixedPayoff",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.IsOptimalMix",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.mixedPayoff_eq",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.winChance_mem",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.mixedPayoff_win",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.mixedPayoff_lose",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.winChance_le",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.strong_bidder_optimal",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.weak_bidder_optimal",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.outcome_of_top",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.outcome_ae",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.uniformBids",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.uniformBids_prob",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.uniformBids_mem",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.uniformBids_Iic",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.mixTypes",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.quarter_add",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.mixTypes_prob",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.mixTypes_ae",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.mixTypes_real",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.IsIndependentEq",
+      "kind": "structure",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.IsIndependentEq.mk",
+      "kind": "constructor",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.IsIndependentEq.low",
+      "kind": "projection",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.IsIndependentEq.high",
+      "kind": "projection",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.IsIndependentEq.two",
+      "kind": "projection",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.IsIndependentEq.three",
+      "kind": "projection",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.prob_three",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.ne_one_cases",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.problem_11_2_a",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.winAgainst",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.winAgainst_spec",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.no_pure_bids",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.winAgainst_perm",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.mixedPayoff_pure",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.problem_11_2_a_no_pure",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.problem_11_2_b_i",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.problem_11_2_gain",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.problem_11_2_b_ii",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.problem_11_2_b_ii_dominated",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemDiscreteValues.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.problem_11_3",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemKnockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.knockoutBid_uniform",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemKnockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.problem_11_3_first_price",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemKnockout.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.collusionProof",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/ProblemCollusionProof.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.collusionProofBid",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/ProblemCollusionProof.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.pick_shift",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemCollusionProof.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.collusionProof_interim",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemCollusionProof.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.problem_11_4_a",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemCollusionProof.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.jointProfit",
+      "kind": "def",
+      "module": "KrishnaBiddingRings/ProblemCollusionProof.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.problem_11_4_b",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemCollusionProof.lean"
+    },
+    {
+      "name": "Krishna.BiddingRings.problem_11_4_b_refusal",
+      "kind": "theorem",
+      "module": "KrishnaBiddingRings/ProblemCollusionProof.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Krishna.BiddingRings.topOr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.topOr_le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.topOr_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.lt_topOr_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.le_topOr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.le_topOr_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.topOr_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.topOr_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.topOr_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.topOr_eq_max_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.measurable_topOr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.topOr_update_of_notMem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringTop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.mem_ringTop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringTop_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.repChance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.repChance_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.repChance_of_notMem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.repChance_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.sum_repChance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.repChance_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.repChance_of_forall_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.sum_repChance_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringBids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringBids_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringBids_of_notMem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringBids_of_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringBids_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.max_highestRival_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.payoff_truthful": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.payoff_of_lt_reserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.outcome_congr_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.nonserious_at_reserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.nonserious_at_reserve_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.collusive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.collusive_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.profitAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.profitAt_collusive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.profitAt_secondPriceDirect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_b_member": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_b_outsider": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_b_display": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.topOr_ring": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_c_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.profitAt_collusive_member": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_d_ring_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_d_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_d_member_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.revenueAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.welfare_secondPriceDirect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.welfare_collusive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.revenueAt_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_f_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_f_profits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_a_outsider": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringPayoff_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_a_ring": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_a_ring_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_i_second_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_i_price_exceeds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ae_ne_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ae_open_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ae_no_ties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.collusive_of_beaten": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.collusive_outsider_wins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.collusive_of_no_tie": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.measurable_repChance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.measurable_ringBids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.measurable_collusive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.collusive_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.abs_collusive_M_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.collusive_isRegular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.collusive_M_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.q_collusive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringGain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.m_collusive_member": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.integrable_memberPayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.equation_11_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.prior_box_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.law_Iio_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.law_Ioc_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.integral_lt_of_measure_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_m_member": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_j": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringGain_sign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_k": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.spoils": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.integrable_m_collusive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.integrable_ringGain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_l": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_m_joiner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_m_spoils": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_m_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.withInternal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_same_allocation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.noncollusive_payoff_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.proposition_11_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.proposition_11_1_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringGain_uniformPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.proposition_11_1_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringGain_not_constant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.collusive_not_isIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.reported": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.paktFee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.paktPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.paktPayoff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.paktPayoff_truthful": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_n": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_n_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.paktReceipt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.pakt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.reported_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.profitAt_pakt_eq_paktPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_o": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.paktReceipt_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.sum_paktReceipt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.paktReceipt_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.paktReceipt_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.measurable_paktReceipt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.paktReceipt_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.pakt_isRegular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_o_interim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_n_isIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_n_isIR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.centreBudget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.centreBudget_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.centreBudget_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.integral_paktReceipt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_p": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.fairShare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_p_fairShare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_q_no_receipts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.spoils_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_q_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.pakt_proposition_11_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ticketValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ticket_integrand_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ticket_integrand_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ticketValue_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ticketValue_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ticketValue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ticketValue_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ticketValue_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ticketValue_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ticketValue_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.measurePreserving_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.integral_members_outsiders": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ticketEnv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.imputed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.imputed_isProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.imputed_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.measurePreserving_imputed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ticketEnv_finiteMeans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_r_surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ticketPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.expected_auction_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ticketPayoff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ticket_to_highest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ticket_q_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.abs_secondPrice_payment_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ticket_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ticketPayoff_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_r": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_s": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.measurable_ringPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringPrice_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringPrice_le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.exists_ringPrice_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringPrice_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_t": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.topCdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringPriceCdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.prior_real_box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.topCdf_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringPriceCdf_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.topCdf_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.topCdf_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.topCdf_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringPriceCdf_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringPriceCdf_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.topCdf_le_ringPriceCdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringPriceCdf_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringRevenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringRevenue_eq_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringPrice_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringPrice_law_absolutelyContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringPrice_law_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_u_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringRevenue_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.hasDerivAt_ringRevenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.topPdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.hasDerivAt_topCdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.IsRingOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.equation_11_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringPrice_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_w": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_dominance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringPriceCdf_insert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringRevenue_diff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringRevenue_sub_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringRevenue_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringRevenue_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.topCdf_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.topCdf_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.topCdf_rpow_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_exclusion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringRevenue_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.exists_ringOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_x": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringOptimal_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.proposition_11_2_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.proposition_11_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ringRevenue_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.proposition_11_2_different_supports": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.example_11_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_first_price_cheating": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.firstPricePakt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.firstPricePakt_isMeasurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.firstPricePakt_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_pakt_balanced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.knockoutBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.knockoutBid_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.knockoutBid_of_nonpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.knockoutBid_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.knockout_intervalIntegrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.continuous_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.integral_highestPDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.knockoutBid_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.knockoutBid_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.knockoutBid_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.knockoutBid_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.knockoutBid_monotoneOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.knockoutBid_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.knockoutBid_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.knockoutBid_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.pakt_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.knockoutBid_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.knockoutReceipt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.knockoutValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.knockoutBid_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.knockoutValue_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.knockout_rival": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.measurePreserving_rival": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.knockout_payoff_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.knockout_interim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.knockoutValue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.proposition_11_3_reserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.proposition_11_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.integral_gain_highestPDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_pakt_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_pakt_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.claim_11_pakt_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.uniformValues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.uniformValues_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.uniformValues_topCdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.uniformValues_ringPriceCdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.problem_11_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.cartelReserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.cartelReserve_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.problem_11_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.problem_11_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.mixedPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.IsOptimalMix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.mixedPayoff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.winChance_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.mixedPayoff_win": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.mixedPayoff_lose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.winChance_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.strong_bidder_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.weak_bidder_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.outcome_of_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.outcome_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.uniformBids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.uniformBids_prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.uniformBids_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.uniformBids_Iic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.mixTypes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.quarter_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.mixTypes_prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.mixTypes_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.mixTypes_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.IsIndependentEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.IsIndependentEq.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.IsIndependentEq.low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.IsIndependentEq.high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.IsIndependentEq.two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.IsIndependentEq.three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.prob_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.ne_one_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.problem_11_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.winAgainst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.winAgainst_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.no_pure_bids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.winAgainst_perm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.mixedPayoff_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.problem_11_2_a_no_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.problem_11_2_b_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.problem_11_2_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.problem_11_2_b_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.problem_11_2_b_ii_dominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.problem_11_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.knockoutBid_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.problem_11_3_first_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.collusionProof": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.collusionProofBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.pick_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.collusionProof_interim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.problem_11_4_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.jointProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.problem_11_4_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.BiddingRings.problem_11_4_b_refusal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "KrishnaBiddingRings/RingAuction.lean": "00f2e3de25a632e460f28c81c9d2b1103bc4d78baa0977d6d16655a671f56da3",
+    "KrishnaBiddingRings/RingGains.lean": "91377fa541351419e651f6bcc061d24d9132970fb077dd5ca28d613d5c1497f5",
+    "KrishnaBiddingRings/EfficientCollusion.lean": "980518e8c97e20053c6e40786026d051362a3fdc4f14c836f3e58bae1575b71c",
+    "KrishnaBiddingRings/Knockout.lean": "10e44ff4965daf83cb308bd2558041c9c3e6b14bbc5edf944c372a84713dca69",
+    "KrishnaBiddingRings/BalancedRing.lean": "4a193d48824424f0f67bd336ec1a254aff95703a014b5ce5ac83b97675f3518d",
+    "KrishnaBiddingRings/ReserveRing.lean": "fd18f11cab526136cf21ab56defefa0eda42b476fec4159cd37ccbccb2937069",
+    "KrishnaBiddingRings/ReserveComparison.lean": "4153442b871816b3d5c8a15355e19571176f080318e54b46888bff6c3aa5939f",
+    "KrishnaBiddingRings/FirstPriceKnockout.lean": "45d3e0e40e94b637c6f0289170966cbd682992800c00cd4c966be6daa9471429",
+    "KrishnaBiddingRings/KnockoutEquilibrium.lean": "5ffab12ea7135735084b76062c896cfc6f20d37827140c77acbb6c3668ceb414",
+    "KrishnaBiddingRings/ProblemMaximalLoss.lean": "acb6d93db887a624bc40de8d101b6a9005f802471830c8afc0af372b814278d7",
+    "KrishnaBiddingRings/ProblemDiscreteValues.lean": "d2da8439745ea2b0071e63f096790acdf5cdc4d89a2a7401ea5de02b50384de5",
+    "KrishnaBiddingRings/ProblemKnockout.lean": "d2c641ee514fdac3643d2ef44c66cc14f3e85974c223422b77a8fbab1245cad5",
+    "KrishnaBiddingRings/ProblemCollusionProof.lean": "0ce2d429d605dfcc69620c7916f3295c078d2f2e24ff0249727b05c6465f7dbf",
+    "KrishnaBiddingRings.lean": "cb894672a9f2eb77f2f804e3592b312f0a9c99bcddba47c64442758e7d542563",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "c5d45475e08e48ae62cecb6a4021bcfbe5f9326f2ef92d6d34010c02c6fb6c8f",
+    "lake-manifest.json": "f2f7b77008c763d0923617f67b2f9a4eaa10ffe0baa5accd7f6e231be319931d",
+    "proof-manifest.json": "dedaca5e1343b0ebf734507e3934b61b190a1cea0c9cd0f7ca3b7c9d5f1dca07",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "946e4a3d771683038d68cf6356cd0c60be609eaf8f361136e03c6d37788baac3",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Krishna, Auction Theory, Chapter 11: collusion in second-price and first-price auctions.",
+  "source": "Vijay Krishna, Auction Theory, 2nd edition (Academic Press, 2010), Chapter 11, pp. 157-169. Exact scope: docs/source-map.md."
+}

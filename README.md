@@ -171,6 +171,182 @@ requirements, bridging to their definitions rather than duplicating them.
 
 Osborne and Rubinstein projects 01–16 are implemented.
 
+## Krishna, *Auction Theory*
+
+A further programme formalizes Vijay Krishna, *Auction Theory* (2nd edition, Academic Press,
+2010), under `AuctionTheory/`, in eighteen projects that follow the book's chapters (the
+appendices used later come first). The [proposal](PROPOSAL-AuctionTheory.md) gives the project
+plan and decisions. Each project is an independent Lean/Mathlib project
+`AuctionTheory/NN_Project/`, with Lake library `Krishna<Project>` and namespace
+`Krishna.<Project>`. Projects depend on MWG chapters, Tirole Chapter 11 and earlier projects
+through Lake requirements rather than duplicating them.
+
+| Project | Source | Checked results | Start here |
+| --- | --- | --- | --- |
+| [AuctionTheory/00_Foundations](AuctionTheory/00_Foundations/README.md) | Appendices A–D and F | 637 theorems / 798 declarations; fresh audit passed | [Project overview](AuctionTheory/00_Foundations/README.md) |
+| [AuctionTheory/02_PrivateValues](AuctionTheory/02_PrivateValues/README.md) | Chapters 1–2 | 365 theorems / 464 declarations; fresh audit passed | [Project overview](AuctionTheory/02_PrivateValues/README.md) |
+| [AuctionTheory/03_RevenueEquivalence](AuctionTheory/03_RevenueEquivalence/README.md) | Chapter 3 | 253 theorems / 310 declarations; fresh audit passed | [Project overview](AuctionTheory/03_RevenueEquivalence/README.md) |
+| [AuctionTheory/04_Extensions](AuctionTheory/04_Extensions/README.md) | Chapter 4 | 590 theorems / 736 declarations; fresh audit passed | [Project overview](AuctionTheory/04_Extensions/README.md) |
+| [AuctionTheory/05_MechanismDesign](AuctionTheory/05_MechanismDesign/README.md) | Chapter 5 | 347 theorems / 517 declarations; fresh audit passed | [Project overview](AuctionTheory/05_MechanismDesign/README.md) |
+| [AuctionTheory/06_InterdependentValues](AuctionTheory/06_InterdependentValues/README.md) | Chapter 6 | 551 theorems / 771 declarations; fresh audit passed | [Project overview](AuctionTheory/06_InterdependentValues/README.md) |
+| [AuctionTheory/07_LinkagePrinciple](AuctionTheory/07_LinkagePrinciple/README.md) | Chapter 7 | 269 theorems / 355 declarations; fresh audit passed | [Project overview](AuctionTheory/07_LinkagePrinciple/README.md) |
+| [AuctionTheory/08_Asymmetries](AuctionTheory/08_Asymmetries/README.md) | Chapter 8 | 319 theorems / 429 declarations; fresh audit passed | [Project overview](AuctionTheory/08_Asymmetries/README.md) |
+| [AuctionTheory/09_EnglishEfficiency](AuctionTheory/09_EnglishEfficiency/README.md) | Chapter 9, Appendix E | 218 theorems / 314 declarations; fresh audit passed | [Project overview](AuctionTheory/09_EnglishEfficiency/README.md) |
+| [AuctionTheory/10_InterdependentMechanisms](AuctionTheory/10_InterdependentMechanisms/README.md) | Chapter 10 | 173 theorems / 262 declarations; fresh audit passed | [Project overview](AuctionTheory/10_InterdependentMechanisms/README.md) |
+| [AuctionTheory/11_BiddingRings](AuctionTheory/11_BiddingRings/README.md) | Chapter 11 | 269 theorems / 317 declarations; fresh audit passed | [Project overview](AuctionTheory/11_BiddingRings/README.md) |
+| [AuctionTheory/13_MultiunitPrivate](AuctionTheory/13_MultiunitPrivate/README.md) | Chapters 12-13 | 665 theorems / 881 declarations; fresh audit passed | [Project overview](AuctionTheory/13_MultiunitPrivate/README.md) |
+| [AuctionTheory/14_MultiunitRevenue](AuctionTheory/14_MultiunitRevenue/README.md) | Chapter 14 | 236 theorems / 298 declarations; fresh audit passed | [Project overview](AuctionTheory/14_MultiunitRevenue/README.md) |
+| [AuctionTheory/15_SequentialSales](AuctionTheory/15_SequentialSales/README.md) | Chapter 15 | 383 theorems / 480 declarations; fresh audit passed | [Project overview](AuctionTheory/15_SequentialSales/README.md) |
+| [AuctionTheory/16_NonidenticalObjects](AuctionTheory/16_NonidenticalObjects/README.md) | Chapter 16 | 194 theorems / 319 declarations; fresh audit passed | [Project overview](AuctionTheory/16_NonidenticalObjects/README.md) |
+| [AuctionTheory/17_PackagesPositions](AuctionTheory/17_PackagesPositions/README.md) | Chapter 17 | 192 theorems / 269 declarations; fresh audit passed | [Project overview](AuctionTheory/17_PackagesPositions/README.md) |
+| [AuctionTheory/18_MultipleInterdependent](AuctionTheory/18_MultipleInterdependent/README.md) | Chapter 18 | 143 theorems / 210 declarations; fresh audit passed | [Project overview](AuctionTheory/18_MultipleInterdependent/README.md) |
+| [AuctionTheory/19_EquilibriumExistence](AuctionTheory/19_EquilibriumExistence/README.md) | Appendix G | 153 theorems / 183 declarations; fresh audit passed | [Project overview](AuctionTheory/19_EquilibriumExistence/README.md) |
+
+Implemented Krishna projects: 00, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 13, 14, 15, 16, 17, 18, 19.
+
+## Laffont and Martimort, *The Theory of Incentives*
+
+A further programme formalizes Jean-Jacques Laffont and David Martimort, *The Theory of
+Incentives I: The Principal-Agent Model*, from the authors' draft of 6 February 2001, under
+`IncentiveTheory/`, with one project for each of Chapters 2-9. The
+[proposal](PROPOSAL-IncentiveTheory.md) gives the project plan and decisions. Each project is an
+independent Lean/Mathlib project `IncentiveTheory/NN_Project/`, with Lake library
+`Incentives<Project>` and namespace `Incentives.<Project>`. Chapter 1, a history of incentives in
+economic thought, has no project; its models return in the later chapters.
+
+| Project | Source | Checked results | Start here |
+| --- | --- | --- | --- |
+| [IncentiveTheory/02_RentExtraction](IncentiveTheory/02_RentExtraction/README.md) | Chapter 2 | 400 theorems / 676 declarations; fresh audit passed | [Project overview](IncentiveTheory/02_RentExtraction/README.md) |
+| [IncentiveTheory/03_ParticipationConstraints](IncentiveTheory/03_ParticipationConstraints/README.md) | Chapter 3 | 334 theorems / 634 declarations; fresh audit passed | [Project overview](IncentiveTheory/03_ParticipationConstraints/README.md) |
+| [IncentiveTheory/04_MoralHazard](IncentiveTheory/04_MoralHazard/README.md) | Chapter 4 | 286 theorems / 417 declarations; fresh audit passed | [Project overview](IncentiveTheory/04_MoralHazard/README.md) |
+| [IncentiveTheory/05_MoralHazardConstraints](IncentiveTheory/05_MoralHazardConstraints/README.md) | Chapter 5 | 318 theorems / 548 declarations; fresh audit passed | [Project overview](IncentiveTheory/05_MoralHazardConstraints/README.md) |
+| [IncentiveTheory/06_NonVerifiability](IncentiveTheory/06_NonVerifiability/README.md) | Chapter 6 | 142 theorems / 244 declarations; fresh audit passed | [Project overview](IncentiveTheory/06_NonVerifiability/README.md) |
+| [IncentiveTheory/07_MixedModels](IncentiveTheory/07_MixedModels/README.md) | Chapter 7 | 296 theorems / 603 declarations; fresh audit passed | [Project overview](IncentiveTheory/07_MixedModels/README.md) |
+| [IncentiveTheory/08_FullCommitment](IncentiveTheory/08_FullCommitment/README.md) | Chapter 8 | 324 theorems / 506 declarations; fresh audit passed | [Project overview](IncentiveTheory/08_FullCommitment/README.md) |
+| [IncentiveTheory/09_LimitsExtensions](IncentiveTheory/09_LimitsExtensions/README.md) | Chapter 9 | 333 theorems / 810 declarations; fresh audit passed | [Project overview](IncentiveTheory/09_LimitsExtensions/README.md) |
+
+Implemented Laffont-Martimort projects: 02, 03, 04, 05, 06, 07, 08, 09.
+
+## Topkis, *Supermodularity and Complementarity*
+
+A further programme formalizes Donald M. Topkis, *Supermodularity and Complementarity* (Princeton
+University Press, 1998), under `Supermodularity/`, in nine projects that follow the book's
+sections. The [proposal](PROPOSAL-Supermodularity.md) gives the project plan and decisions. Each
+project is an independent Lean/Mathlib project `Supermodularity/NN_Project/`, with Lake library
+`Topkis<Project>` and namespace `Topkis.<Project>`. Chapter 1 is a verbal introduction and has no
+project.
+
+| Project | Source | Checked results | Start here |
+| --- | --- | --- | --- |
+| [Supermodularity/01_Lattices](Supermodularity/01_Lattices/README.md) | Sections 2.2-2.5 | 286 theorems / 336 declarations; fresh audit passed | [Project overview](Supermodularity/01_Lattices/README.md) |
+| [Supermodularity/02_SupermodularFunctions](Supermodularity/02_SupermodularFunctions/README.md) | Sections 2.6-2.7 | 381 theorems / 430 declarations; fresh audit passed | [Project overview](Supermodularity/02_SupermodularFunctions/README.md) |
+| [Supermodularity/03_ComparativeStatics](Supermodularity/03_ComparativeStatics/README.md) | Sections 2.1, 2.8-2.9 | 192 theorems / 239 declarations; fresh audit passed | [Project overview](Supermodularity/03_ComparativeStatics/README.md) |
+| [Supermodularity/04_MatchingFirm](Supermodularity/04_MatchingFirm/README.md) | Sections 3.1-3.3 | 290 theorems / 476 declarations; fresh audit passed | [Project overview](Supermodularity/04_MatchingFirm/README.md) |
+| [Supermodularity/05_NetworksPlanning](Supermodularity/05_NetworksPlanning/README.md) | Sections 3.4-3.7 | 335 theorems / 430 declarations; fresh audit passed | [Project overview](Supermodularity/05_NetworksPlanning/README.md) |
+| [Supermodularity/06_DynamicStochastic](Supermodularity/06_DynamicStochastic/README.md) | Sections 3.8-3.10 | 340 theorems / 610 declarations; fresh audit passed | [Project overview](Supermodularity/06_DynamicStochastic/README.md) |
+| [Supermodularity/07_SupermodularGames](Supermodularity/07_SupermodularGames/README.md) | Chapter 4 | 426 theorems / 574 declarations; fresh audit passed | [Project overview](Supermodularity/07_SupermodularGames/README.md) |
+| [Supermodularity/08_ConvexGames](Supermodularity/08_ConvexGames/README.md) | Sections 5.1-5.3 | 410 theorems / 553 declarations; fresh audit passed | [Project overview](Supermodularity/08_ConvexGames/README.md) |
+| [Supermodularity/09_ActivityGames](Supermodularity/09_ActivityGames/README.md) | Sections 5.4-5.6 | 304 theorems / 455 declarations; fresh audit passed | [Project overview](Supermodularity/09_ActivityGames/README.md) |
+
+Implemented Topkis projects: 01, 02, 03, 04, 05, 06, 07, 08, 09.
+
+## Chambers and Echenique, *Revealed Preference Theory*
+
+A further programme formalizes Christopher P. Chambers and Federico Echenique, *Revealed
+Preference Theory* (Cambridge University Press, 2016), under `RevealedPreferenceTheory/`, in
+eleven projects. The [proposal](PROPOSAL-RevealedPreference.md) gives the project plan and
+decisions. Each project is an independent Lean/Mathlib project
+`RevealedPreferenceTheory/NN_Project/`, with Lake library `CE<Project>` and namespace
+`CE.<Project>`.
+
+| Project | Source | Checked results | Start here |
+| --- | --- | --- | --- |
+| [RevealedPreferenceTheory/01_Foundations](RevealedPreferenceTheory/01_Foundations/README.md) | Chapter 1 | 169 theorems / 230 declarations; fresh audit passed | [Project overview](RevealedPreferenceTheory/01_Foundations/README.md) |
+| [RevealedPreferenceTheory/02_AbstractChoice](RevealedPreferenceTheory/02_AbstractChoice/README.md) | Chapter 2 | 188 theorems / 253 declarations; fresh audit passed | [Project overview](RevealedPreferenceTheory/02_AbstractChoice/README.md) |
+| [RevealedPreferenceTheory/03_RationalDemand](RevealedPreferenceTheory/03_RationalDemand/README.md) | Chapter 3 | 287 theorems / 426 declarations; fresh audit passed | [Project overview](RevealedPreferenceTheory/03_RationalDemand/README.md) |
+| [RevealedPreferenceTheory/04_DemandProduction](RevealedPreferenceTheory/04_DemandProduction/README.md) | Chapters 4-6 | 309 theorems / 490 declarations; fresh audit passed | [Project overview](RevealedPreferenceTheory/04_DemandProduction/README.md) |
+| [RevealedPreferenceTheory/05_StochasticChoice](RevealedPreferenceTheory/05_StochasticChoice/README.md) | Chapter 7 | 332 theorems / 457 declarations; fresh audit passed | [Project overview](RevealedPreferenceTheory/05_StochasticChoice/README.md) |
+| [RevealedPreferenceTheory/06_Uncertainty](RevealedPreferenceTheory/06_Uncertainty/README.md) | Chapter 8 | 173 theorems / 243 declarations; fresh audit passed | [Project overview](RevealedPreferenceTheory/06_Uncertainty/README.md) |
+| [RevealedPreferenceTheory/07_GeneralEquilibrium](RevealedPreferenceTheory/07_GeneralEquilibrium/README.md) | Chapter 9 | 242 theorems / 377 declarations; fresh audit passed | [Project overview](RevealedPreferenceTheory/07_GeneralEquilibrium/README.md) |
+| [RevealedPreferenceTheory/08_Games](RevealedPreferenceTheory/08_Games/README.md) | Chapter 10, Section 12.2 | 256 theorems / 406 declarations; fresh audit passed | [Project overview](RevealedPreferenceTheory/08_Games/README.md) |
+| [RevealedPreferenceTheory/09_SocialChoice](RevealedPreferenceTheory/09_SocialChoice/README.md) | Chapter 11 | 215 theorems / 282 declarations; fresh audit passed | [Project overview](RevealedPreferenceTheory/09_SocialChoice/README.md) |
+| [RevealedPreferenceTheory/10_EmpiricalContent](RevealedPreferenceTheory/10_EmpiricalContent/README.md) | Chapter 13, Section 12.1 | 176 theorems / 350 declarations; fresh audit passed | [Project overview](RevealedPreferenceTheory/10_EmpiricalContent/README.md) |
+| [RevealedPreferenceTheory/11_CitedResults](RevealedPreferenceTheory/11_CitedResults/README.md) | Chapters 3, 4 and 9 (cited results) | 116 theorems / 170 declarations; fresh audit passed | [Project overview](RevealedPreferenceTheory/11_CitedResults/README.md) |
+
+Implemented Chambers-Echenique projects: 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11.
+
+## Börgers, *An Introduction to the Theory of Mechanism Design*
+
+A further programme formalizes Tilman Börgers, with Daniel Krähmer and Roland Strausz, *An
+Introduction to the Theory of Mechanism Design* (Oxford University Press, 2015), under
+`MechanismDesign/`, in ten projects. The [proposal](PROPOSAL-MechanismDesign.md) gives the project
+plan and decisions. Each project is an independent Lean/Mathlib project
+`MechanismDesign/NN_Project/`, with Lake library `Borgers<Project>` and namespace
+`Borgers.<Project>`.
+
+| Project | Source | Checked results | Start here |
+| --- | --- | --- | --- |
+| [MechanismDesign/01_Screening](MechanismDesign/01_Screening/README.md) | Chapter 2 | 280 theorems / 441 declarations; fresh audit passed | [Project overview](MechanismDesign/01_Screening/README.md) |
+| [MechanismDesign/02_IncentiveCompatibility](MechanismDesign/02_IncentiveCompatibility/README.md) | Chapter 5 | 183 theorems / 248 declarations; fresh audit passed | [Project overview](MechanismDesign/02_IncentiveCompatibility/README.md) |
+| [MechanismDesign/03_BayesianExamples](MechanismDesign/03_BayesianExamples/README.md) | Chapter 3 | 665 theorems / 913 declarations; fresh audit passed | [Project overview](MechanismDesign/03_BayesianExamples/README.md) |
+| [MechanismDesign/04_DominantExamples](MechanismDesign/04_DominantExamples/README.md) | Chapter 4 | 230 theorems / 304 declarations; fresh audit passed | [Project overview](MechanismDesign/04_DominantExamples/README.md) |
+| [MechanismDesign/05_DynamicDesign](MechanismDesign/05_DynamicDesign/README.md) | Chapter 11 | 497 theorems / 815 declarations; fresh audit passed | [Project overview](MechanismDesign/05_DynamicDesign/README.md) |
+| [MechanismDesign/06_BayesianDesign](MechanismDesign/06_BayesianDesign/README.md) | Chapter 6 | 205 theorems / 284 declarations; fresh audit passed | [Project overview](MechanismDesign/06_BayesianDesign/README.md) |
+| [MechanismDesign/07_DominantDesign](MechanismDesign/07_DominantDesign/README.md) | Chapter 7 | 125 theorems / 155 declarations; fresh audit passed | [Project overview](MechanismDesign/07_DominantDesign/README.md) |
+| [MechanismDesign/08_VotingInterdependence](MechanismDesign/08_VotingInterdependence/README.md) | Chapters 8-9 | 290 theorems / 423 declarations; fresh audit passed | [Project overview](MechanismDesign/08_VotingInterdependence/README.md) |
+| [MechanismDesign/09_RobustDesign](MechanismDesign/09_RobustDesign/README.md) | Chapter 10 | 478 theorems / 696 declarations; fresh audit passed | [Project overview](MechanismDesign/09_RobustDesign/README.md) |
+| [MechanismDesign/10_RobertsHylland](MechanismDesign/10_RobertsHylland/README.md) | Propositions 7.7 and 10.12 | 126 theorems / 165 declarations; fresh audit passed | [Project overview](MechanismDesign/10_RobertsHylland/README.md) |
+
+Implemented Börgers projects: 01, 02, 03, 04, 05, 06, 07, 08, 09, 10.
+
+## Strzalecki, *Stochastic Choice Theory*
+
+A further programme formalizes Tomasz Strzalecki, *Stochastic Choice Theory* (Cambridge University
+Press, 2025), under `StochasticChoiceTheory/`, in thirteen projects. The
+[proposal](PROPOSAL-StochasticChoice.md) gives the project plan and decisions. Each project is an
+independent Lean/Mathlib project `StochasticChoiceTheory/NN_Project/`, with Lake library
+`Strzalecki<Project>` and namespace `Strzalecki.<Project>`.
+
+| Project | Source | Checked results | Start here |
+| --- | --- | --- | --- |
+| [StochasticChoiceTheory/01_RandomUtility](StochasticChoiceTheory/01_RandomUtility/README.md) | Chapters 1-2 | 271 theorems / 364 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/01_RandomUtility/README.md) |
+| [StochasticChoiceTheory/02_LogitMixtures](StochasticChoiceTheory/02_LogitMixtures/README.md) | Chapter 3: logit and mixtures | 228 theorems / 306 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/02_LogitMixtures/README.md) |
+| [StochasticChoiceTheory/03_FechnerTransitivity](StochasticChoiceTheory/03_FechnerTransitivity/README.md) | Sections 3.6-3.7: Fechnerian models, transitivity | 198 theorems / 261 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/03_FechnerTransitivity/README.md) |
+| [StochasticChoiceTheory/04_PerturbedUtility](StochasticChoiceTheory/04_PerturbedUtility/README.md) | Sections 3.8-3.9: perturbed utility | 141 theorems / 194 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/04_PerturbedUtility/README.md) |
+| [StochasticChoiceTheory/05_StochasticRisk](StochasticChoiceTheory/05_StochasticRisk/README.md) | Chapter 4: risk | 388 theorems / 505 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/05_StochasticRisk/README.md) |
+| [StochasticChoiceTheory/06_BayesianChoice](StochasticChoiceTheory/06_BayesianChoice/README.md) | Chapter 5: Bayesian choice | 220 theorems / 331 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/06_BayesianChoice/README.md) |
+| [StochasticChoiceTheory/07_RationalInattention](StochasticChoiceTheory/07_RationalInattention/README.md) | Chapter 6: rational inattention | 325 theorems / 426 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/07_RationalInattention/README.md) |
+| [StochasticChoiceTheory/08_DynamicChoice](StochasticChoiceTheory/08_DynamicChoice/README.md) | Chapter 7: dynamic choice | 159 theorems / 240 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/08_DynamicChoice/README.md) |
+| [StochasticChoiceTheory/09_MenusExpectations](StochasticChoiceTheory/09_MenusExpectations/README.md) | Chapter 8: menus and rational expectations | 205 theorems / 301 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/09_MenusExpectations/README.md) |
+| [StochasticChoiceTheory/10_ResponseTimes](StochasticChoiceTheory/10_ResponseTimes/README.md) | Chapter 9: response times | 595 theorems / 765 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/10_ResponseTimes/README.md) |
+| [StochasticChoiceTheory/11_DiscreteChoice](StochasticChoiceTheory/11_DiscreteChoice/README.md) | Chapter 10: discrete choice | 270 theorems / 397 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/11_DiscreteChoice/README.md) |
+| [StochasticChoiceTheory/12_ConsiderationDynamic](StochasticChoiceTheory/12_ConsiderationDynamic/README.md) | Chapters 11-12: consideration sets and dynamic discrete choice | 255 theorems / 369 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/12_ConsiderationDynamic/README.md) |
+| [StochasticChoiceTheory/13_CitedResults](StochasticChoiceTheory/13_CitedResults/README.md) | Section 5.3: random beliefs; open cited results | 232 theorems / 348 declarations; fresh audit passed | [Project overview](StochasticChoiceTheory/13_CitedResults/README.md) |
+
+Implemented Strzalecki projects: 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13.
+
+## Gilboa, *Theory of Decision under Uncertainty*
+
+A further programme formalizes Itzhak Gilboa, *Theory of Decision under Uncertainty*, under
+`DecisionTheory/`, in nine projects. The source is the lecture-notes draft of 22 July 2008, not the
+edition published in 2009. The [proposal](PROPOSAL-DecisionTheory.md) gives the project plan and
+decisions. Each project is an independent Lean/Mathlib project `DecisionTheory/NN_Project/`, with
+Lake library `Gilboa<Project>` and namespace `Gilboa.<Project>`.
+
+| Project | Source | Checked results | Start here |
+| --- | --- | --- | --- |
+| [DecisionTheory/01_UtilitySemiorders](DecisionTheory/01_UtilitySemiorders/README.md) | Chapter 7: utility and semi-orders | 130 theorems / 171 declarations; fresh audit passed | [Project overview](DecisionTheory/01_UtilitySemiorders/README.md) |
+| [DecisionTheory/02_LotteriesBets](DecisionTheory/02_LotteriesBets/README.md) | Chapters 9 and 10: expected utility, and probability from bets | 164 theorems / 212 declarations; fresh audit passed | [Project overview](DecisionTheory/02_LotteriesBets/README.md) |
+| [DecisionTheory/03_QualitativeProbability](DecisionTheory/03_QualitativeProbability/README.md) | Sections 11.4 and 11.7: finitely additive measures and qualitative probability | 236 theorems / 326 declarations; fresh audit passed | [Project overview](DecisionTheory/03_QualitativeProbability/README.md) |
+| [DecisionTheory/04_Savage](DecisionTheory/04_Savage/README.md) | Chapter 11 and Sections 13.1 and 13.2: Savage's theorem | 213 theorems / 258 declarations; fresh audit passed | [Project overview](DecisionTheory/04_Savage/README.md) |
+| [DecisionTheory/05_ChoquetUtility](DecisionTheory/05_ChoquetUtility/README.md) | Chapters 15 and 16, Sections 17.3 and 17.4: Anscombe-Aumann and Choquet expected utility | 173 theorems / 256 declarations; fresh audit passed | [Project overview](DecisionTheory/05_ChoquetUtility/README.md) |
+| [DecisionTheory/06_MaxminUtility](DecisionTheory/06_MaxminUtility/README.md) | Chapter 18 and Section 13.3: maxmin expected utility and Ellsberg's paradox | 217 theorems / 313 declarations; fresh audit passed | [Project overview](DecisionTheory/06_MaxminUtility/README.md) |
+| [DecisionTheory/07_CaseBased](DecisionTheory/07_CaseBased/README.md) | Chapters 19 and 20: case-based beliefs and similarity-weighted frequencies | 157 theorems / 240 declarations; fresh audit passed | [Project overview](DecisionTheory/07_CaseBased/README.md) |
+| [DecisionTheory/08_StatesEvidence](DecisionTheory/08_StatesEvidence/README.md) | Chapters 4, 5, 12 and most of 6: indifference, frequencies, evidence and states | 323 theorems / 438 declarations; fresh audit passed | [Project overview](DecisionTheory/08_StatesEvidence/README.md) |
+| [DecisionTheory/09_Exchangeability](DecisionTheory/09_Exchangeability/README.md) | Section 6.3.3: exchangeability and the law of large numbers | 101 theorems / 119 declarations; fresh audit passed | [Project overview](DecisionTheory/09_Exchangeability/README.md) |
+
+Implemented Gilboa projects: 01, 02, 03, 04, 05, 06, 07, 08, 09.
+
 ## Build and verify
 
 From an implemented chapter directory:

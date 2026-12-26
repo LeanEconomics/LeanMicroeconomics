@@ -1,0 +1,35 @@
+name = "GilboaSavage"
+version = "0.1.0"
+keywords = ["math", "economics", "microeconomics"]
+defaultTargets = ["GilboaSavage"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.34.0"
+
+[[require]]
+name = "ChoiceUnderUncertainty"
+path = "../../Volume1/05_ChoiceUnderUncertainty"
+
+[[require]]
+name = "CEFoundations"
+path = "../../RevealedPreferenceTheory/01_Foundations"
+
+[[require]]
+name = "GilboaLotteriesBets"
+path = "../02_LotteriesBets"
+
+[[require]]
+name = "GilboaQualitativeProbability"
+path = "../03_QualitativeProbability"
+
+[[lean_lib]]
+name = "GilboaSavage"

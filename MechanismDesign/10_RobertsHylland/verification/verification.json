@@ -1,0 +1,1704 @@
+{
+  "checked_at_utc": "2026-12-25T13:54:18.839287+00:00",
+  "theorems": 126,
+  "module_theorems": {
+    "BorgersRobertsHylland/RobertsCone.lean": 3,
+    "BorgersRobertsHylland/RobertsDifferences.lean": 17,
+    "BorgersRobertsHylland/RobertsTheorem.lean": 17,
+    "BorgersRobertsHylland/HyllandDefinitions.lean": 14,
+    "BorgersRobertsHylland/HyllandLotteries.lean": 28,
+    "BorgersRobertsHylland/HyllandPairWeights.lean": 10,
+    "BorgersRobertsHylland/HyllandTwoAgents.lean": 2,
+    "BorgersRobertsHylland/HyllandTheorem.lean": 8,
+    "BorgersRobertsHylland/HyllandConsequences.lean": 11,
+    "BorgersRobertsHylland/HyllandPareto.lean": 2,
+    "BorgersRobertsHylland/HyllandMechanism.lean": 7,
+    "BorgersRobertsHylland/HyllandRandomDictatorship.lean": 7
+  },
+  "audited_declarations": 165,
+  "declarations": [
+    {
+      "name": "Borgers.RobertsHylland.robertsCone_nat_mul_mem",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsCone.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.robertsCone_smul_mem",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsCone.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.robertsCone_exists_weights",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsCone.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.chosenDiff",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/RobertsDifferences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.forcingDiff",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/RobertsDifferences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.loopDiff",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/RobertsDifferences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.forcingDiff_mono",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsDifferences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.forcingDiff_exists_lt",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsDifferences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.forcingDiff_nonempty",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsDifferences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.mem_range_of_forcingDiff",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsDifferences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.forcingDiff_ne",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsDifferences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.exists_types_choice_mem",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsDifferences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.forcingDiff_add",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsDifferences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.forcingDiff_add_ne_zero",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsDifferences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.forcingDiff_compl",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsDifferences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.exists_threshold",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsDifferences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.loopDiff_zero_notMem",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsDifferences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.loopDiff_mono",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsDifferences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.loopDiff_exists_sub",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsDifferences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.loopDiff_compl",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsDifferences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.loopDiff_add_of_ne",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsDifferences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.loopDiff_subset",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsDifferences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.loopDiff_add",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsDifferences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.roberts_exists_bias",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.roberts_exists_weights",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.robertsStatement",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.isFlexible_of_surjective",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.roberts_of_surjective",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.robertsSurjectiveStatement",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.roberts_range_finite",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.roberts_infinite_not_surjective",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.proposition_7_7",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.proposition_7_6",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.proposition_7_6_influential",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.roberts_of_weaklyMonotone",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.roberts_of_implementable",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.unanimityRule",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/RobertsTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.unanimityRule_surjective",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.unanimityRule_weaklyMonotone",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.proposition_7_7_two_alternatives_false",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.proposition_7_7_instance",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/RobertsTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.StrictUtility",
+      "kind": "abbrev",
+      "module": "BorgersRobertsHylland/HyllandDefinitions.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.CandidateLottery",
+      "kind": "abbrev",
+      "module": "BorgersRobertsHylland/HyllandDefinitions.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.DecisionScheme",
+      "kind": "abbrev",
+      "module": "BorgersRobertsHylland/HyllandDefinitions.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.lotteryUtility",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandDefinitions.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.IsBestCandidate",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandDefinitions.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.IsWorstCandidate",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandDefinitions.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.HyllandDSIC",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandDefinitions.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.HyllandPositiveUnanimity",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandDefinitions.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.HyllandNegativeUnanimity",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandDefinitions.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.dictatorshipProb",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandDefinitions.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.IsRandomDictatorship",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandDefinitions.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.lottery_nonneg",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandDefinitions.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.lottery_sum",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandDefinitions.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.lottery_le_one",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandDefinitions.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.lottery_eq_zero_of_eq_one",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandDefinitions.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.bestCandidate_unique",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandDefinitions.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.exists_bestCandidate",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandDefinitions.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.dictatorshipProb_nonneg",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandDefinitions.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.dictatorshipProb_utility",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandDefinitions.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.dictatorshipProb_sum",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandDefinitions.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.randomDictatorship",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandDefinitions.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.randomDictatorship_isRandomDictatorship",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandDefinitions.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.hylland_converse_dsic",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandDefinitions.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.hylland_converse_positive",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandDefinitions.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.hylland_converse_negative",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandDefinitions.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.randomDictatorship_weights_unique",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandDefinitions.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.pairLottery",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.pairLottery_left",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.pairLottery_right",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.pairLottery_other",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.pairLottery_utility",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.lotteryUtility_sub",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.lotteryUtility_le",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.lotteryUtility_ge",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.lotteryUtility_mono",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.lotteryUtility_of_eq_one",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.pairLottery_unique",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.update_injective_of_ne",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.baseUtility",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.baseUtility_neg",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.neg_one_le_baseUtility",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.baseUtility_injective",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.nearPairFun",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.nearPairFun_injective",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.nearPair",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.nearPair_val",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.nearPairFun_left",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.nearPairFun_right",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.nearPairFun_other",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.nearPairFun_le",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.nearPair_best",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.pairLoss",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.pairLoss_comm",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.nearPair_utility",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.pairLoss_ge",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.le_pairLoss",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.tendsto_pairLottery",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.tendsto_lotteryUtility",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.exists_nearWorst",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandLotteries.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.IsHyllandPair",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandPairWeights.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.IsHyllandPair.swap",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandPairWeights.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.near_limit_aux",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandPairWeights.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.pairLoss_nonneg",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandPairWeights.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.exists_near_limit",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandPairWeights.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.near_limit_le",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandPairWeights.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.near_limit_add",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandPairWeights.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.IsPairCorner",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandPairWeights.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.IsPairCorner.swap",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandPairWeights.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.exists_pairCorner",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandPairWeights.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.pairCorner_le",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandPairWeights.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.exists_common_corner",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandPairWeights.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.pair_upper_bound",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandTwoAgents.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.hylland_two_agents",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandTwoAgents.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.group_dsic",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.group_drop",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.IsGroupWeight",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.exists_groupWeight",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.group_tops",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.groupWeight_le",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.imitation_bound",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.groupWeight_add",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.hylland_theorem",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandTheorem.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.hylland_iff",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandConsequences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.hylland_negative_of_positive",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandConsequences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.hylland_iff_both",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandConsequences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.randomDictatorship_two_iff",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandConsequences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.hylland_book_direct",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandConsequences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.hylland_payoff_types",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandConsequences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.pointLottery",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandConsequences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.pointLottery_utility",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandConsequences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.hylland_deterministic",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandConsequences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.consensusScheme",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandConsequences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.hylland_two_candidates_false",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandConsequences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.randomPairScheme",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandConsequences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.hylland_negative_not_sufficient",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandConsequences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.hylland_instance",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandConsequences.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.IsParetoLottery",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandPareto.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.claim_10_11_pareto_unanimity",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandPareto.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.claim_10_11_pareto_stronger",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandPareto.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.sum_prod_mixed",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandMechanism.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.mechanismOutcome",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandMechanism.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.IsExPostMechanismEquilibrium",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandMechanism.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.isExPost_of_dominant",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandMechanism.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.hylland_mechanism_ex_post",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandMechanism.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.joinStrategies",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandMechanism.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.joinStrategies_eq_update",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandMechanism.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.IsBayesianMechanismEquilibrium",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandMechanism.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.IsBeliefIndependent",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandMechanism.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.HasLargeVarietyOfCertainties",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandMechanism.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.MechanismPositiveUnanimity",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandMechanism.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.MechanismNegativeUnanimity",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandMechanism.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.IsMechanismRandomDictatorship",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandMechanism.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.exists_exPost_of_beliefIndependent",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandMechanism.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.proposition_10_12",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandMechanism.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.proposition_10_12_book",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandMechanism.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.dictatorshipMechanism",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandRandomDictatorship.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.sum_prod_marginal",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandRandomDictatorship.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.dictatorshipMechanism_outcome",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandRandomDictatorship.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.dictatorshipMechanism_utility",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandRandomDictatorship.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.dictatorshipStrategy",
+      "kind": "def",
+      "module": "BorgersRobertsHylland/HyllandRandomDictatorship.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.integral_le_of_sub_const",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandRandomDictatorship.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.definition_10_19_equilibrium",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandRandomDictatorship.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.definition_10_19_random_dictatorship",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandRandomDictatorship.lean"
+    },
+    {
+      "name": "Borgers.RobertsHylland.proposition_10_12_instance",
+      "kind": "theorem",
+      "module": "BorgersRobertsHylland/HyllandRandomDictatorship.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Borgers.RobertsHylland.robertsCone_nat_mul_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.robertsCone_smul_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.robertsCone_exists_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.chosenDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.forcingDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.loopDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.forcingDiff_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.forcingDiff_exists_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.forcingDiff_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.mem_range_of_forcingDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.forcingDiff_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.exists_types_choice_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.forcingDiff_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.forcingDiff_add_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.forcingDiff_compl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.exists_threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.loopDiff_zero_notMem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.loopDiff_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.loopDiff_exists_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.loopDiff_compl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.loopDiff_add_of_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.loopDiff_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.loopDiff_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.roberts_exists_bias": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.roberts_exists_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.robertsStatement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.isFlexible_of_surjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.roberts_of_surjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.robertsSurjectiveStatement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.roberts_range_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.roberts_infinite_not_surjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.proposition_7_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.proposition_7_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.proposition_7_6_influential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.roberts_of_weaklyMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.roberts_of_implementable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.unanimityRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.unanimityRule_surjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.unanimityRule_weaklyMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.proposition_7_7_two_alternatives_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.proposition_7_7_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.StrictUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.CandidateLottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.DecisionScheme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.lotteryUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.IsBestCandidate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.IsWorstCandidate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.HyllandDSIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.HyllandPositiveUnanimity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.HyllandNegativeUnanimity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.dictatorshipProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.IsRandomDictatorship": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.lottery_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.lottery_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.lottery_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.lottery_eq_zero_of_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.bestCandidate_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.exists_bestCandidate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.dictatorshipProb_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.dictatorshipProb_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.dictatorshipProb_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.randomDictatorship": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.randomDictatorship_isRandomDictatorship": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.hylland_converse_dsic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.hylland_converse_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.hylland_converse_negative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.randomDictatorship_weights_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.pairLottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.pairLottery_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.pairLottery_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.pairLottery_other": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.pairLottery_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.lotteryUtility_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.lotteryUtility_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.lotteryUtility_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.lotteryUtility_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.lotteryUtility_of_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.pairLottery_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.update_injective_of_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.baseUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.baseUtility_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.neg_one_le_baseUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.baseUtility_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.nearPairFun": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.nearPairFun_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.nearPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.nearPair_val": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.nearPairFun_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.nearPairFun_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.nearPairFun_other": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.nearPairFun_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.nearPair_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.pairLoss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.pairLoss_comm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.nearPair_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.pairLoss_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.le_pairLoss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.tendsto_pairLottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.tendsto_lotteryUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.exists_nearWorst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.IsHyllandPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.IsHyllandPair.swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.near_limit_aux": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.pairLoss_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.exists_near_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.near_limit_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.near_limit_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.IsPairCorner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.IsPairCorner.swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.exists_pairCorner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.pairCorner_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.exists_common_corner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.pair_upper_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.hylland_two_agents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.group_dsic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.group_drop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.IsGroupWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.exists_groupWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.group_tops": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.groupWeight_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.imitation_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.groupWeight_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.hylland_theorem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.hylland_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.hylland_negative_of_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.hylland_iff_both": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.randomDictatorship_two_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.hylland_book_direct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.hylland_payoff_types": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.pointLottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.pointLottery_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.hylland_deterministic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.consensusScheme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.hylland_two_candidates_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.randomPairScheme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.hylland_negative_not_sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.hylland_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.IsParetoLottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.claim_10_11_pareto_unanimity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.claim_10_11_pareto_stronger": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.sum_prod_mixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.mechanismOutcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.IsExPostMechanismEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.isExPost_of_dominant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.hylland_mechanism_ex_post": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.joinStrategies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.joinStrategies_eq_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.IsBayesianMechanismEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.IsBeliefIndependent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.HasLargeVarietyOfCertainties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.MechanismPositiveUnanimity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.MechanismNegativeUnanimity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.IsMechanismRandomDictatorship": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.exists_exPost_of_beliefIndependent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.proposition_10_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.proposition_10_12_book": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.dictatorshipMechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.sum_prod_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.dictatorshipMechanism_outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.dictatorshipMechanism_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.dictatorshipStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.integral_le_of_sub_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.definition_10_19_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.definition_10_19_random_dictatorship": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Borgers.RobertsHylland.proposition_10_12_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "BorgersRobertsHylland/RobertsCone.lean": "86260e856bfadb965f82ffbfb3bc5330d32034330f536d79e8471b67cb9f9996",
+    "BorgersRobertsHylland/RobertsDifferences.lean": "5984eb59448bbeaf2621150ccbbe5705efdb8c5b926ab486ddcbc46927a6afab",
+    "BorgersRobertsHylland/RobertsTheorem.lean": "d9607cded0f3f94d0f5e773fdd4bb27a9f71de352f548be04c2aeba5ed7afb06",
+    "BorgersRobertsHylland/HyllandDefinitions.lean": "e3f9eed149f3f14e3fd7f5ec0d71e5bb795608558700fe0ced03f1faa42f8e9a",
+    "BorgersRobertsHylland/HyllandLotteries.lean": "1c89cf639e2b819aa018527f875d9211cae5ba138d9af060afced42a9b5031ee",
+    "BorgersRobertsHylland/HyllandPairWeights.lean": "5058a9b5f179428a88af1a06ef90af216e88363b879ceca00db957fc9c715c3c",
+    "BorgersRobertsHylland/HyllandTwoAgents.lean": "57d5334e33a09bb73a843ead0badcd4b7138d0b00eb864e02766fa396b7bbb1c",
+    "BorgersRobertsHylland/HyllandTheorem.lean": "4c7b45b2f6f0e8cdf49f23ac07811bafad569e3f0e9750aafef4cb3b157f5e42",
+    "BorgersRobertsHylland/HyllandConsequences.lean": "dca5584989f18c1772a5d2b14b4da804649aea0f2003847c1f1ce5b987ef3b3f",
+    "BorgersRobertsHylland/HyllandPareto.lean": "c8f16efb6efed37d4e718733b96b9985432a514587c8fc90cb3a3d70bfee07de",
+    "BorgersRobertsHylland/HyllandMechanism.lean": "9141e9a314c06813fc6c06608ff42768d3ee04a885721f880f537decae12f57f",
+    "BorgersRobertsHylland/HyllandRandomDictatorship.lean": "41a8d6671adcefb279a76f5a03fb1c51e7a0f278b7ea2f9bb1a6b60dc3e93980",
+    "BorgersRobertsHylland.lean": "775ebc043f300651b94fc34b1dfc5be5496877040a8b0594bebb2f28f81f92d3",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "d89cd9d633c5197b4c288eb1390fda0f5d12265a0e298881ea69e8ff377d8d01",
+    "lake-manifest.json": "3865260970af4b07e2d4ccfed6ff1e12088236bee02617fd2007563acbeeac1e",
+    "proof-manifest.json": "dc4524d92f108b84a8d9bc9c6ae4a30b6e2577dbd1c07741b6717125952925c1",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "e76ed8d5277b15d0e8b553c0930b59441f2b6331e03d90a33445ff4e1a93b25b",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "B\u00f6rgers, An Introduction to the Theory of Mechanism Design, Propositions 7.7 (Roberts) and 10.12 (Hylland), which the book cites without proof.",
+  "source": "Tilman B\u00f6rgers, with Daniel Kr\u00e4hmer and Roland Strausz, An Introduction to the Theory of Mechanism Design, Oxford University Press, 2015, Propositions 7.7 and 10.12 (pp. 136, 199). Exact scope: docs/source-map.md."
+}

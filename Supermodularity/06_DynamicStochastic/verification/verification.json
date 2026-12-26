@@ -1,0 +1,6164 @@
+{
+  "checked_at_utc": "2026-12-24T22:02:28.430887+00:00",
+  "theorems": 340,
+  "module_theorems": {
+    "TopkisDynamicStochastic/StochasticOrderBasics.lean": 31,
+    "TopkisDynamicStochastic/StochasticOrderSupport.lean": 15,
+    "TopkisDynamicStochastic/StochasticOrderFamilies.lean": 4,
+    "TopkisDynamicStochastic/StochasticOrderLine.lean": 12,
+    "TopkisDynamicStochastic/StochasticOrderExamples.lean": 16,
+    "TopkisDynamicStochastic/DecisionProcessBasics.lean": 25,
+    "TopkisDynamicStochastic/DecisionProcessMonotone.lean": 14,
+    "TopkisDynamicStochastic/DecisionProcessInfinite.lean": 23,
+    "TopkisDynamicStochastic/DecisionProcessExamples.lean": 14,
+    "TopkisDynamicStochastic/DecisionProcessEnvironment.lean": 15,
+    "TopkisDynamicStochastic/DecisionProcessMaintenance.lean": 8,
+    "TopkisDynamicStochastic/MyopicGeneral.lean": 24,
+    "TopkisDynamicStochastic/MyopicRecursion.lean": 14,
+    "TopkisDynamicStochastic/MyopicSelection.lean": 13,
+    "TopkisDynamicStochastic/PreservingTransformations.lean": 8,
+    "TopkisDynamicStochastic/InventoryModel.lean": 13,
+    "TopkisDynamicStochastic/InventoryMonotone.lean": 16,
+    "TopkisDynamicStochastic/InventoryLinearCost.lean": 25,
+    "TopkisDynamicStochastic/InventoryCriticalLevels.lean": 13,
+    "TopkisDynamicStochastic/InventoryExistence.lean": 12,
+    "TopkisDynamicStochastic/InventoryHoldingCosts.lean": 9,
+    "TopkisDynamicStochastic/InventoryExamples.lean": 16
+  },
+  "audited_declarations": 610,
+  "declarations": [
+    {
+      "name": "Topkis.DynamicStochastic.StochIncreasingOn",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.StochDecreasingOn",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.StochLE",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.StochSupermodularOn",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.StochSubmodularOn",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.StochConvexOn",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.StochConcaveOn",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stochIncreasingOn_iff",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stochDecreasingOn_iff",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_9_stochastically_larger",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stochStep",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stochStep_eq",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stochStep_nonneg",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stochStep_le",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stochStep_tendsto",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stochStep_integral",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_9_1_nonneg",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_9_1",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_9_1_exact",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_9_1_bounded",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stochNonnegCone",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stochNonnegCone_isClosed",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_9_1_printed_false",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stoch_linear_iff",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stochDiff",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stochDiff_apply",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stochSquare",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stochSquare_apply",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stochChord",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stochChord_apply",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stoch_monotoneOn_iff",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stoch_antitoneOn_iff",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stoch_supermodularOn_iff",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stoch_submodularOn_iff",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stoch_convexOn_iff",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stoch_concaveOn_iff",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.corollary_3_9_1_a",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.corollary_3_9_1_a_decreasing",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.corollary_3_9_1_b",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.corollary_3_9_1_b_submodular",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.corollary_3_9_1_c",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.corollary_3_9_1_c_concave",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stochLE_iff_integral",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stoch_separation_step",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderSupport.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.exists_measurable_upperSet_extension",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderSupport.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stoch_integral_comap",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderSupport.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stoch_comap_probability",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderSupport.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stoch_linear_support",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderSupport.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.corollary_3_9_1_a_support",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderSupport.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.corollary_3_9_1_a_decreasing_support",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderSupport.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.corollary_3_9_1_b_support",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderSupport.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.corollary_3_9_1_b_submodular_support",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderSupport.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.StochIncreasingOn.map",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderSupport.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.StochDecreasingOn.map",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderSupport.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.StochSupermodularOn.map",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderSupport.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.StochConvexOn.map",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderSupport.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stoch_prod_real",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderSupport.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_9_product_increasing",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderSupport.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stoch_comp_convex_antitone",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderFamilies.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.lemma_3_9_2",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderFamilies.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.lemma_3_9_3_sublattice",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderFamilies.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.lemma_3_9_3",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderFamilies.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stoch_upperSet_real_cases",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderLine.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stoch_upperSet_real_measurable",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderLine.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stoch_survival_eq",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderLine.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.lemma_3_9_1_a",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderLine.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stoch_linear_cdf_iff",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderLine.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.lemma_3_9_1_b",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderLine.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.lemma_3_9_1_b_decreasing",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderLine.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.lemma_3_9_1_c",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderLine.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.lemma_3_9_1_c_submodular",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderLine.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.lemma_3_9_1_d",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderLine.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.lemma_3_9_1_d_concave",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderLine.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stoch_exists_law",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderLine.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.weibullDistribution",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/StochasticOrderExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.uniformDistribution",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/StochasticOrderExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.bernoulliDistribution",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/StochasticOrderExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stoch_convexOn_exp_mul",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.example_3_9_1_a",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.weibull_exists",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.example_3_9_1_a_exponential",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.example_3_9_1_b",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.uniform_exists",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.bernoulliLaw",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/StochasticOrderExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.bernoulliLaw_isProbabilityMeasure",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.bernoulliLaw_integral",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.bernoulliLaw_real",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.bernoulliLaw_cdf",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.example_3_9_1_c",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.example_3_9_1_c_unique",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.bernoulliSumLaw",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/StochasticOrderExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.example_3_9_2_cdf",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.example_3_9_2",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.example_3_9_2_vector",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.families_instance",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/StochasticOrderExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.DecisionModel",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.DecisionModel.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.DecisionModel.states",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.DecisionModel.decisions",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.DecisionModel.ret",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.DecisionModel.trans",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.DecisionModel.\u03b3",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.DecisionModel.graph",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.DecisionModel.statesAt",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.DecisionModel.value",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.DecisionModel.postValue",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.DecisionModel.f",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.DecisionModel.g",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.DecisionModel.value_eq",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsRegular",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsRegular.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsRegular.\u03b3_nonneg",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsRegular.measurable_states",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsRegular.finite",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsRegular.nonempty",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsRegular.bounded",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsRegular.probability",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsRegular.support",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MeasurableValues",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.measurableValues_iff",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.process_integrable",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.process_abs_integral_le",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.process_integral_congr",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.process_integral_mono",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.process_integral_sub_le",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.value_isGreatest",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.equation_3_9_1",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.equation_3_9_2",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.optimalDecisions",
+      "kind": "abbrev",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_9_optimal_nonempty",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.mem_optimalDecisions_iff",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.value_bounded",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_9_bounded",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.value_integrable",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.DecisionModel.policyValue",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsAdmissible",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsAdmissible.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsAdmissible.feasible",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsAdmissible.measurable",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.policyValue_bounded",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.policyValue_integrable",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.policyValue_le_value",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.policyValue_eq_value",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.exists_optimal_rules",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_9_value_is_maximum",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_9_post_value_is_maximum",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MeasurableData",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MeasurableData.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MeasurableData.statesAt",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MeasurableData.ret",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MeasurableData.trans",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.process_measurable_integral",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_9_measurable_values",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.isAdmissible_of_measurable",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessBasics.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IncreasingModel",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/DecisionProcessMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IncreasingModel.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/DecisionProcessMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IncreasingModel.decisions_subset",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IncreasingModel.ret_monotone",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IncreasingModel.trans_increasing",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SupermodularModel",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/DecisionProcessMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SupermodularModel.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/DecisionProcessMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SupermodularModel.increasing",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SupermodularModel.sublattice",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SupermodularModel.ret_supermodular",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SupermodularModel.trans_supermodular",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.process_monotone_step",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.process_max_monotone",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.value_monotone",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.lemma_3_9_4",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.lemma_3_9_4_post",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.sectionAt_graph",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.image_snd_graph",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.process_supermodular_step",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.process_optimal_increasing",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_9_2_a",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_9_2_b",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_9_2_c",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_9_2_d",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_9_states_complementary",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stationaryModel",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stationary_value_eq",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_9_horizon_shift",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.equation_3_9_3",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.process_sub_form",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.process_max_sub_le",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stationary_value_sub_le",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stationaryLimit",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stationary_rate",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stationary_tendsto",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_9_uniform_convergence",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stationaryLimit_measurable",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stationaryLimit_bounded",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stationaryLimit_integrable",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stationaryPost",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.equation_3_9_4",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsAdmissibleForever",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.HasInfiniteValue",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_9_infinite_value_exists",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.infinite_value_le",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stationary_rule_value",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_9_stationary_optimal",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.stationary_optimal_measurable",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.exists_stationary_rule",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_9_blackwell",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_9_limit_increasing",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_9_limit_supermodular",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_9_infinite_decisions",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessInfinite.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsSalesFamily",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsSalesFamily.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsSalesFamily.states_measurable",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsSalesFamily.finite",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsSalesFamily.nonempty",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsSalesFamily.probability",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsSalesFamily.support",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsSalesFamily.measurable",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsSalesFamily.increasing",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsSalesFamily.supermodular",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsReturnFunction",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsReturnFunction.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsReturnFunction.bounded",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsReturnFunction.measurable",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsReturnFunction.monotone",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsReturnFunction.supermodular",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.sales_isSublattice",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.sales_graph",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.sales_model",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.sales_measurable_integral",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.advertisingReturn",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.example_3_9_3_return",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.example_3_9_3",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.pricingReturn",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.salesLaw",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.salesLaw_family",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.example_3_9_4_return",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.example_3_9_4",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.twoPoint_family",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.sales_bilinear_supermodular",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.advertisingProb",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.example_3_9_3_instance",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_9_2_instance",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.pricingProb",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.example_3_9_4_instance",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.environmentGraph",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.EnvironmentModel",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.EnvironmentModel.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.EnvironmentModel.environment_probability",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.EnvironmentModel.conditional_markov",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.EnvironmentModel.trans_eq",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.EnvironmentIncreasing",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.EnvironmentIncreasing.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.EnvironmentIncreasing.decisions_subset",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.EnvironmentIncreasing.ret_monotone",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.EnvironmentIncreasing.trans_increasing",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.EnvironmentSupermodular",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.EnvironmentSupermodular.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.EnvironmentSupermodular.increasing",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.EnvironmentSupermodular.sublattice",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.EnvironmentSupermodular.ret_supermodular",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.EnvironmentSupermodular.trans_supermodular",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.environment_integral_le",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.environment_monotone_step",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.environment_value_monotone",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_9_environment_value",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.environment_supermodular_step",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_9_environment_a",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.sectionAt_environmentGraph",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.environment_maximum",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_9_environment_b",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_9_environment_c",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_9_environment_infinite",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.exampleEnvironment",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.environmentProb",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.exampleConditional",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.environmentExample",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.environmentExample_stationary",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.environmentExample_family",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.environmentExample_graph",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_9_environment_instance",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessEnvironment.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MaintenanceModel",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/DecisionProcessMaintenance.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MaintenanceModel.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/DecisionProcessMaintenance.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MaintenanceModel.two_le",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessMaintenance.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MaintenanceModel.decisions_range",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessMaintenance.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MaintenanceModel.decisions_increasing",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessMaintenance.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MaintenanceModel.decisions_subset",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessMaintenance.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MaintenanceModel.trans_overhaul",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessMaintenance.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MaintenanceModel.trans_nothing",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessMaintenance.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MaintenanceModel.ret_monotone",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessMaintenance.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MaintenanceModel.ret_difference",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/DecisionProcessMaintenance.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MaintenanceModel.increasingModel",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessMaintenance.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.maintenance_difference",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessMaintenance.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.example_3_9_5",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessMaintenance.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.example_3_9_5_supermodular",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessMaintenance.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.maintenanceCounterexample",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/DecisionProcessMaintenance.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.maintenance_dirac_real",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessMaintenance.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.maintenanceCounterexample_not_supermodular",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessMaintenance.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.example_3_9_5_not_supermodular",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessMaintenance.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.maintenanceExample",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/DecisionProcessMaintenance.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.example_3_9_5_instance",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/DecisionProcessMaintenance.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MyopicModel",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MyopicModel.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MyopicModel.X",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MyopicModel.f",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MyopicModel.disc",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MyopicModel.z\u2081",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MyopicModel.z",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MyopicModel.graph",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MyopicModel.myopic",
+      "kind": "abbrev",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsFeasiblePath",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsFeasiblePath.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsFeasiblePath.mem",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsFeasiblePath.initial",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsFeasiblePath.lower",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MyopicModel.profit",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsOptimalPath",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsMyopicPath",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsDynamicMyopicPath",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsDynamicMyopicPath.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsDynamicMyopicPath.first",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsDynamicMyopicPath.next",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.myopic_profit_le",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_8_myopic_optimal_iff",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_8_sufficient",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_8_graph_sublattice",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MyopicConditions",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MyopicConditions.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MyopicConditions.periods",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MyopicConditions.disc_nonneg",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MyopicConditions.initial",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MyopicConditions.lower",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MyopicConditions.nonempty",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MyopicConditions.increasing",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MyopicConditions.supermodular",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.myopic_increasing_solvable",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.myopic_extremes_finite",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.myopic_extremes_compact",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.myopic_increasing",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.myopic_monotone_optimal",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.myopic_greatest_optimal",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.exists_greatest_path",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_8_1_finite",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_8_1_compact",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_8_least_optimal",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_8_dynamic_feasible",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.myopic_argmax_of_inter",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_8_dynamic_optimal",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_8_dynamic_greatest",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_8_first_period",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_8_discount_not_supermodular",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.idleModel",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.idleModel_myopic",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.idleModel_conditions",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_8_least_may_fail",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_8_myopic_may_be_infeasible",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicGeneral.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.tailProfit",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/MyopicRecursion.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.tailProfit_eq_sum",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicRecursion.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.profit_eq_tailProfit",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicRecursion.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsFeasibleTail",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/MyopicRecursion.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsFeasibleTail.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/MyopicRecursion.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsFeasibleTail.mem",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicRecursion.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsFeasibleTail.initial",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicRecursion.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsFeasibleTail.lower",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicRecursion.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.boundValue",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/MyopicRecursion.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.decisionValue",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/MyopicRecursion.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.boundValue_eq",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicRecursion.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.boundValue_eq_of_argmax",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicRecursion.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IntegrableBounds",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/MyopicRecursion.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_8_deterministic",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicRecursion.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.decisionValue_le",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicRecursion.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.decisionValue_eq",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicRecursion.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_8_1_recursion",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicRecursion.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.greatest_path_feasible",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicRecursion.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_8_1_recursion_finite",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicRecursion.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_8_1_recursion_compact",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicRecursion.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_8_1_expected",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicRecursion.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.randomBoundModel",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/MyopicRecursion.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.randomBoundModel_myopic",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicRecursion.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_8_1_instance",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicRecursion.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SelectionProblem",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SelectionProblem.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SelectionProblem.N",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SelectionProblem.W",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SelectionProblem.r",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SelectionProblem.\u03b3",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SelectionProblem.feasibleSets",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsSelectionPlan",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsSelectionPlan.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsSelectionPlan.mem",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsSelectionPlan.start",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsSelectionPlan.mono",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SelectionProblem.objective",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SelectionProblem.adjusted",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SelectionProblem.toMyopic",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_8_feasible_sets",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_8_requirements",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.selection_sum_by_parts",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_8_transformation",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_8_same_constraints",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SelectionConditions",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SelectionConditions.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SelectionConditions.periods",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SelectionConditions.discount",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SelectionConditions.available",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SelectionConditions.increasing",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SelectionConditions.concave",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SelectionConditions.discount_mem",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_8_adjusted_increasing",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_8_profit_supermodular",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.selection_myopicConditions",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_8_2",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_8_maximum_closure",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_8_minimum_cut",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.selectionExample",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_8_2_instance",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/MyopicSelection.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.preserving_integrable_nonneg",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/PreservingTransformations.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.preserving_integrable",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/PreservingTransformations.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_10_1",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/PreservingTransformations.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_10_1_submodular",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/PreservingTransformations.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.preserving_concave_sub",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/PreservingTransformations.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.corollary_3_10_1",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/PreservingTransformations.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.corollary_3_10_1_submodular",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/PreservingTransformations.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.corollary_3_10_2",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/PreservingTransformations.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.InventoryModel",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.InventoryModel.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.InventoryModel.cost",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.InventoryModel.hold",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.InventoryModel.demand",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.InventoryModel.\u03b3",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.freeProduction",
+      "kind": "abbrev",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.InventoryModel.value",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.InventoryModel.optCost",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.InventoryModel.f",
+      "kind": "abbrev",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.InventoryModel.levelCost",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.InventoryModel.optCost_last",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.InventoryModel.optCost_eq",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.WellPosed",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.WellPosed.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.WellPosed.\u03b3_nonneg",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.WellPosed.probability",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.WellPosed.integrable",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.WellPosed.bddBelow",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.MinimaAttained",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.wellPosed_of_attained",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.InventoryModel.optCost_eq_of_mem",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.InventoryModel.optCost_isLeast",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.freeProduction_levels",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.equation_3_10_1",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_10_discount_factor",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.inventory_backward",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.InventoryModel.planValue",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.InventoryModel.planCost",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.InventoryModel.planCost_eq",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsPlan",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsPlan.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsPlan.feasible",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.IsPlan.integrable",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.InventoryModel.optCost_le_planCost",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.InventoryModel.planCost_of_argmin",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_10_minimal_cost",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryModel.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.inventory_convex_sInf",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.inventory_free_sublattice",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.inventory_bounded_sublattice",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.inventory_interval_sublattice",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.inventory_step",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.inventory_lift",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.inventory_cost_submodular",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.inventory_future_convex",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.inventory_convex_one",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.inventory_convex",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.ConvexCostConditions",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/InventoryMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.ConvexCostConditions.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/InventoryMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.ConvexCostConditions.nonempty",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.ConvexCostConditions.cost_convex",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.ConvexCostConditions.cost_indep",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.ConvexCostConditions.hold_convex",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.ConvexCostConditions.hold_submodular",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.ConvexCostConditions.demand_increasing",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.inventory_convex_step",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.inventory_convex_cost",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_10_2_a",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_10_2_b",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_10_2_c",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_10_upper_bound_convex",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryMonotone.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.InventoryModel.postCost",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.inventory_sInf_add",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.inventory_level_eq",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.inventory_post_eq",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.inventory_linear_submodular",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.inventory_post_submodular",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.inventory_linear_conclusion",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.unitCost",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.unitCost_apply",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SingleProductConditions",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SingleProductConditions.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SingleProductConditions.convex_levels",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SingleProductConditions.nonempty",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SingleProductConditions.cost_eq",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SingleProductConditions.cost_last",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SingleProductConditions.cost_decreasing",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SingleProductConditions.mean",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SingleProductConditions.hold_convex",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SingleProductConditions.hold_submodular",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SingleProductConditions.demand_increasing",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SingleProductConditions.integrable_next",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SingleProductConditions.convex",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.inventory_single_product",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_10_3_a",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_10_3_b",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_10_3_c",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.equation_3_10_2_single",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_10_upper_bound_single",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.unitCosts",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.unitCosts_apply",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SeveralProductsConditions",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SeveralProductsConditions.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SeveralProductsConditions.nonempty",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SeveralProductsConditions.cost_eq",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SeveralProductsConditions.cost_last",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SeveralProductsConditions.cost_decreasing",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SeveralProductsConditions.mean",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SeveralProductsConditions.hold_submodular",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SeveralProductsConditions.demand_indep",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.SeveralProductsConditions.integrable_next",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.inventory_several_products",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_10_4_a",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_10_4_b",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.equation_3_10_2",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_10_upper_bound_several",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_10_initial_inventory",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_10_initial_inventory_single",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_10_initial_inventory_several",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryLinearCost.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.critical_mono_right",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryCriticalLevels.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.critical_mono_left",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryCriticalLevels.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.critical_argmin_Ici",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryCriticalLevels.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.critical_argmin_Icc",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryCriticalLevels.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.critical_postCost_convex",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryCriticalLevels.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.criticalLevels",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/InventoryCriticalLevels.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_10_critical_level",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryCriticalLevels.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_10_critical_level_iff",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryCriticalLevels.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_10_order_up_to_optimal",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryCriticalLevels.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.critical_selection",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryCriticalLevels.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.critical_levels_corr",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryCriticalLevels.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_10_critical_levels_increasing",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryCriticalLevels.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_10_upper_bound_critical_level",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryCriticalLevels.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.noCriticalModel",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/InventoryCriticalLevels.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_10_critical_level_may_not_exist",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryCriticalLevels.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.GrowthConditions",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/InventoryExistence.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.GrowthConditions.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/InventoryExistence.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.GrowthConditions.\u03b3_nonneg",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryExistence.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.GrowthConditions.probability",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryExistence.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.GrowthConditions.mean",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryExistence.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.GrowthConditions.zero_mem",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryExistence.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.GrowthConditions.cost_convex",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryExistence.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.GrowthConditions.hold_convex",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryExistence.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.GrowthConditions.last",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryExistence.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.GrowthConditions.cost_lower",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryExistence.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.GrowthConditions.hold_lower",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryExistence.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.GrowthConditions.hold_upper",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryExistence.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.LinearGrowth",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/InventoryExistence.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.LinearGrowth.abs_le",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExistence.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.LinearGrowth.integrable",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExistence.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.LinearGrowth.integral_lower",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExistence.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.LinearGrowth.integral_upper",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExistence.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.growth_level_lower",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExistence.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.growth_bddBelow",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExistence.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.growth_optCost",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExistence.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.growth_wellPosed",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExistence.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.growth_attained",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExistence.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.growth_continuous",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExistence.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.growth_minimaAttained",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExistence.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.growth_critical_attained",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExistence.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.holdingPenaltyCost",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/InventoryHoldingCosts.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.holding_eq_integral",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryHoldingCosts.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.holding_level_convex",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryHoldingCosts.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.lemma_3_10_1_convex",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryHoldingCosts.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.lemma_3_10_1",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryHoldingCosts.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.holding_coercive",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryHoldingCosts.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.holding_upper",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryHoldingCosts.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.holdingModel",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/InventoryHoldingCosts.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.HoldingConditions",
+      "kind": "structure",
+      "module": "TopkisDynamicStochastic/InventoryHoldingCosts.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.HoldingConditions.mk",
+      "kind": "constructor",
+      "module": "TopkisDynamicStochastic/InventoryHoldingCosts.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.HoldingConditions.probability",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryHoldingCosts.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.HoldingConditions.mean",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryHoldingCosts.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.HoldingConditions.penalty_nonneg",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryHoldingCosts.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.HoldingConditions.penalty_increasing",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryHoldingCosts.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.HoldingConditions.holding_nonneg",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryHoldingCosts.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.HoldingConditions.holding_decreasing",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryHoldingCosts.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.HoldingConditions.demand_increasing",
+      "kind": "projection",
+      "module": "TopkisDynamicStochastic/InventoryHoldingCosts.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.holding_growth",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryHoldingCosts.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_10_conditions_single",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryHoldingCosts.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_10_conditions_convex",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryHoldingCosts.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.coinDemand",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/InventoryExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.coinDemand_probability",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.coinDemand_integrable",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.coinDemand_integral",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.coinDemand_increasing",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.coin_abs_convex",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.coin_holdingConditions",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_10_2_instance",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.coinCost",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/InventoryExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.coinCost_bounds",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_10_3_instance",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_10_3_instance_critical",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.twoOrders",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/InventoryExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.twoProductModel",
+      "kind": "def",
+      "module": "TopkisDynamicStochastic/InventoryExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.twoProductModel_hold",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.twoProductModel_submodular",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.twoProductModel_growth",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.theorem_3_10_4_instance",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.freeProduction_admissible",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExamples.lean"
+    },
+    {
+      "name": "Topkis.DynamicStochastic.claim_3_10_instance_conclusion",
+      "kind": "theorem",
+      "module": "TopkisDynamicStochastic/InventoryExamples.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Topkis.DynamicStochastic.StochIncreasingOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.StochDecreasingOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.StochLE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.StochSupermodularOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.StochSubmodularOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.StochConvexOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.StochConcaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stochIncreasingOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stochDecreasingOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_9_stochastically_larger": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stochStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stochStep_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stochStep_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stochStep_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stochStep_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stochStep_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_9_1_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_9_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_9_1_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_9_1_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stochNonnegCone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stochNonnegCone_isClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_9_1_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stoch_linear_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stochDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stochDiff_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stochSquare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stochSquare_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stochChord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stochChord_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stoch_monotoneOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stoch_antitoneOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stoch_supermodularOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stoch_submodularOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stoch_convexOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stoch_concaveOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.corollary_3_9_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.corollary_3_9_1_a_decreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.corollary_3_9_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.corollary_3_9_1_b_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.corollary_3_9_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.corollary_3_9_1_c_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stochLE_iff_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stoch_separation_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.exists_measurable_upperSet_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stoch_integral_comap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stoch_comap_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stoch_linear_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.corollary_3_9_1_a_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.corollary_3_9_1_a_decreasing_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.corollary_3_9_1_b_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.corollary_3_9_1_b_submodular_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.StochIncreasingOn.map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.StochDecreasingOn.map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.StochSupermodularOn.map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.StochConvexOn.map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stoch_prod_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_9_product_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stoch_comp_convex_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.lemma_3_9_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.lemma_3_9_3_sublattice": [
+      "propext"
+    ],
+    "Topkis.DynamicStochastic.lemma_3_9_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stoch_upperSet_real_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stoch_upperSet_real_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stoch_survival_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.lemma_3_9_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stoch_linear_cdf_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.lemma_3_9_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.lemma_3_9_1_b_decreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.lemma_3_9_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.lemma_3_9_1_c_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.lemma_3_9_1_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.lemma_3_9_1_d_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stoch_exists_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.weibullDistribution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.uniformDistribution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.bernoulliDistribution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stoch_convexOn_exp_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.example_3_9_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.weibull_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.example_3_9_1_a_exponential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.example_3_9_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.uniform_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.bernoulliLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.bernoulliLaw_isProbabilityMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.bernoulliLaw_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.bernoulliLaw_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.bernoulliLaw_cdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.example_3_9_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.example_3_9_1_c_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.bernoulliSumLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.example_3_9_2_cdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.example_3_9_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.example_3_9_2_vector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.families_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.DecisionModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.DecisionModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.DecisionModel.states": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.DecisionModel.decisions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.DecisionModel.ret": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.DecisionModel.trans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.DecisionModel.\u03b3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.DecisionModel.graph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.DecisionModel.statesAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.DecisionModel.value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.DecisionModel.postValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.DecisionModel.f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.DecisionModel.g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.DecisionModel.value_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsRegular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsRegular.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsRegular.\u03b3_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsRegular.measurable_states": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsRegular.finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsRegular.nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsRegular.bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsRegular.probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsRegular.support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MeasurableValues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.measurableValues_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.process_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.process_abs_integral_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.process_integral_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.process_integral_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.process_integral_sub_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.value_isGreatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.equation_3_9_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.equation_3_9_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.optimalDecisions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_9_optimal_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.mem_optimalDecisions_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.value_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_9_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.value_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.DecisionModel.policyValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsAdmissible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsAdmissible.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsAdmissible.feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsAdmissible.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.policyValue_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.policyValue_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.policyValue_le_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.policyValue_eq_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.exists_optimal_rules": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_9_value_is_maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_9_post_value_is_maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MeasurableData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MeasurableData.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MeasurableData.statesAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MeasurableData.ret": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MeasurableData.trans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.process_measurable_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_9_measurable_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.isAdmissible_of_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IncreasingModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IncreasingModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IncreasingModel.decisions_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IncreasingModel.ret_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IncreasingModel.trans_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SupermodularModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SupermodularModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SupermodularModel.increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SupermodularModel.sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SupermodularModel.ret_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SupermodularModel.trans_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.process_monotone_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.process_max_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.value_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.lemma_3_9_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.lemma_3_9_4_post": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.sectionAt_graph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.image_snd_graph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.process_supermodular_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.process_optimal_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_9_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_9_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_9_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_9_2_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_9_states_complementary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stationaryModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stationary_value_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_9_horizon_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.equation_3_9_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.process_sub_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.process_max_sub_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stationary_value_sub_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stationaryLimit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stationary_rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stationary_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_9_uniform_convergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stationaryLimit_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stationaryLimit_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stationaryLimit_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stationaryPost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.equation_3_9_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsAdmissibleForever": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.HasInfiniteValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_9_infinite_value_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.infinite_value_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stationary_rule_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_9_stationary_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.stationary_optimal_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.exists_stationary_rule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_9_blackwell": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_9_limit_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_9_limit_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_9_infinite_decisions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsSalesFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsSalesFamily.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsSalesFamily.states_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsSalesFamily.finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsSalesFamily.nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsSalesFamily.probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsSalesFamily.support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsSalesFamily.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsSalesFamily.increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsSalesFamily.supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsReturnFunction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsReturnFunction.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsReturnFunction.bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsReturnFunction.measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsReturnFunction.monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsReturnFunction.supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.sales_isSublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.sales_graph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.sales_model": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.sales_measurable_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.advertisingReturn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.example_3_9_3_return": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.example_3_9_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.pricingReturn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.salesLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.salesLaw_family": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.example_3_9_4_return": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.example_3_9_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.twoPoint_family": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.sales_bilinear_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.advertisingProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.example_3_9_3_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_9_2_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.pricingProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.example_3_9_4_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.environmentGraph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.EnvironmentModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.EnvironmentModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.EnvironmentModel.environment_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.EnvironmentModel.conditional_markov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.EnvironmentModel.trans_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.EnvironmentIncreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.EnvironmentIncreasing.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.EnvironmentIncreasing.decisions_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.EnvironmentIncreasing.ret_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.EnvironmentIncreasing.trans_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.EnvironmentSupermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.EnvironmentSupermodular.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.EnvironmentSupermodular.increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.EnvironmentSupermodular.sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.EnvironmentSupermodular.ret_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.EnvironmentSupermodular.trans_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.environment_integral_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.environment_monotone_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.environment_value_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_9_environment_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.environment_supermodular_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_9_environment_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.sectionAt_environmentGraph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.environment_maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_9_environment_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_9_environment_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_9_environment_infinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.exampleEnvironment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.environmentProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.exampleConditional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.environmentExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.environmentExample_stationary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.environmentExample_family": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.environmentExample_graph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_9_environment_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MaintenanceModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MaintenanceModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MaintenanceModel.two_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MaintenanceModel.decisions_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MaintenanceModel.decisions_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MaintenanceModel.decisions_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MaintenanceModel.trans_overhaul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MaintenanceModel.trans_nothing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MaintenanceModel.ret_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MaintenanceModel.ret_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MaintenanceModel.increasingModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.maintenance_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.example_3_9_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.example_3_9_5_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.maintenanceCounterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.maintenance_dirac_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.maintenanceCounterexample_not_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.example_3_9_5_not_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.maintenanceExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.example_3_9_5_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MyopicModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MyopicModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MyopicModel.X": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MyopicModel.f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MyopicModel.disc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MyopicModel.z\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MyopicModel.z": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MyopicModel.graph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MyopicModel.myopic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsFeasiblePath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsFeasiblePath.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsFeasiblePath.mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsFeasiblePath.initial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsFeasiblePath.lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MyopicModel.profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsOptimalPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsMyopicPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsDynamicMyopicPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsDynamicMyopicPath.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsDynamicMyopicPath.first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsDynamicMyopicPath.next": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.myopic_profit_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_8_myopic_optimal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_8_sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_8_graph_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MyopicConditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MyopicConditions.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MyopicConditions.periods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MyopicConditions.disc_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MyopicConditions.initial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MyopicConditions.lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MyopicConditions.nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MyopicConditions.increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MyopicConditions.supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.myopic_increasing_solvable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.myopic_extremes_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.myopic_extremes_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.myopic_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.myopic_monotone_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.myopic_greatest_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.exists_greatest_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_8_1_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_8_1_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_8_least_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_8_dynamic_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.myopic_argmax_of_inter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_8_dynamic_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_8_dynamic_greatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_8_first_period": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_8_discount_not_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.idleModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.idleModel_myopic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.idleModel_conditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_8_least_may_fail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_8_myopic_may_be_infeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.tailProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.tailProfit_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.profit_eq_tailProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsFeasibleTail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsFeasibleTail.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsFeasibleTail.mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsFeasibleTail.initial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsFeasibleTail.lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.boundValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.decisionValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.boundValue_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.boundValue_eq_of_argmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IntegrableBounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_8_deterministic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.decisionValue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.decisionValue_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_8_1_recursion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.greatest_path_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_8_1_recursion_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_8_1_recursion_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_8_1_expected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.randomBoundModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.randomBoundModel_myopic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_8_1_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SelectionProblem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SelectionProblem.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SelectionProblem.N": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SelectionProblem.W": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SelectionProblem.r": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SelectionProblem.\u03b3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SelectionProblem.feasibleSets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsSelectionPlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsSelectionPlan.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsSelectionPlan.mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsSelectionPlan.start": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsSelectionPlan.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SelectionProblem.objective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SelectionProblem.adjusted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SelectionProblem.toMyopic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_8_feasible_sets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_8_requirements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.selection_sum_by_parts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_8_transformation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_8_same_constraints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SelectionConditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SelectionConditions.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SelectionConditions.periods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SelectionConditions.discount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SelectionConditions.available": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SelectionConditions.increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SelectionConditions.concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SelectionConditions.discount_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_8_adjusted_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_8_profit_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.selection_myopicConditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_8_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_8_maximum_closure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_8_minimum_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.selectionExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_8_2_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.preserving_integrable_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.preserving_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_10_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_10_1_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.preserving_concave_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.corollary_3_10_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.corollary_3_10_1_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.corollary_3_10_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.InventoryModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.InventoryModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.InventoryModel.cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.InventoryModel.hold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.InventoryModel.demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.InventoryModel.\u03b3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.freeProduction": [],
+    "Topkis.DynamicStochastic.InventoryModel.value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.InventoryModel.optCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.InventoryModel.f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.InventoryModel.levelCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.InventoryModel.optCost_last": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.InventoryModel.optCost_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.WellPosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.WellPosed.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.WellPosed.\u03b3_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.WellPosed.probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.WellPosed.integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.WellPosed.bddBelow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.MinimaAttained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.wellPosed_of_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.InventoryModel.optCost_eq_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.InventoryModel.optCost_isLeast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.freeProduction_levels": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.equation_3_10_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_10_discount_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.inventory_backward": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.InventoryModel.planValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.InventoryModel.planCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.InventoryModel.planCost_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsPlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsPlan.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsPlan.feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.IsPlan.integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.InventoryModel.optCost_le_planCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.InventoryModel.planCost_of_argmin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_10_minimal_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.inventory_convex_sInf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.inventory_free_sublattice": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.inventory_bounded_sublattice": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.inventory_interval_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.inventory_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.inventory_lift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.inventory_cost_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.inventory_future_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.inventory_convex_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.inventory_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.ConvexCostConditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.ConvexCostConditions.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.ConvexCostConditions.nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.ConvexCostConditions.cost_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.ConvexCostConditions.cost_indep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.ConvexCostConditions.hold_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.ConvexCostConditions.hold_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.ConvexCostConditions.demand_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.inventory_convex_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.inventory_convex_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_10_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_10_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_10_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_10_upper_bound_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.InventoryModel.postCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.inventory_sInf_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.inventory_level_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.inventory_post_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.inventory_linear_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.inventory_post_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.inventory_linear_conclusion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.unitCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.unitCost_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SingleProductConditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SingleProductConditions.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SingleProductConditions.convex_levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SingleProductConditions.nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SingleProductConditions.cost_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SingleProductConditions.cost_last": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SingleProductConditions.cost_decreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SingleProductConditions.mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SingleProductConditions.hold_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SingleProductConditions.hold_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SingleProductConditions.demand_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SingleProductConditions.integrable_next": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SingleProductConditions.convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.inventory_single_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_10_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_10_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_10_3_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.equation_3_10_2_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_10_upper_bound_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.unitCosts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.unitCosts_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SeveralProductsConditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SeveralProductsConditions.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SeveralProductsConditions.nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SeveralProductsConditions.cost_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SeveralProductsConditions.cost_last": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SeveralProductsConditions.cost_decreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SeveralProductsConditions.mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SeveralProductsConditions.hold_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SeveralProductsConditions.demand_indep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.SeveralProductsConditions.integrable_next": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.inventory_several_products": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_10_4_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_10_4_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.equation_3_10_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_10_upper_bound_several": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_10_initial_inventory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_10_initial_inventory_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_10_initial_inventory_several": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.critical_mono_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.critical_mono_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.critical_argmin_Ici": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.critical_argmin_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.critical_postCost_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.criticalLevels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_10_critical_level": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_10_critical_level_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_10_order_up_to_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.critical_selection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.critical_levels_corr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_10_critical_levels_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_10_upper_bound_critical_level": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.noCriticalModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_10_critical_level_may_not_exist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.GrowthConditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.GrowthConditions.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.GrowthConditions.\u03b3_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.GrowthConditions.probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.GrowthConditions.mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.GrowthConditions.zero_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.GrowthConditions.cost_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.GrowthConditions.hold_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.GrowthConditions.last": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.GrowthConditions.cost_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.GrowthConditions.hold_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.GrowthConditions.hold_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.LinearGrowth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.LinearGrowth.abs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.LinearGrowth.integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.LinearGrowth.integral_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.LinearGrowth.integral_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.growth_level_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.growth_bddBelow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.growth_optCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.growth_wellPosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.growth_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.growth_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.growth_minimaAttained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.growth_critical_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.holdingPenaltyCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.holding_eq_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.holding_level_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.lemma_3_10_1_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.lemma_3_10_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.holding_coercive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.holding_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.holdingModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.HoldingConditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.HoldingConditions.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.HoldingConditions.probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.HoldingConditions.mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.HoldingConditions.penalty_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.HoldingConditions.penalty_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.HoldingConditions.holding_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.HoldingConditions.holding_decreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.HoldingConditions.demand_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.holding_growth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_10_conditions_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_10_conditions_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.coinDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.coinDemand_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.coinDemand_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.coinDemand_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.coinDemand_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.coin_abs_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.coin_holdingConditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_10_2_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.coinCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.coinCost_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_10_3_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_10_3_instance_critical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.twoOrders": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.twoProductModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.twoProductModel_hold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.twoProductModel_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.twoProductModel_growth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.theorem_3_10_4_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.freeProduction_admissible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.DynamicStochastic.claim_3_10_instance_conclusion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "TopkisDynamicStochastic/StochasticOrderBasics.lean": "585556b4455917630febe061204b75a14316a009641d6c08631028f0eae2693e",
+    "TopkisDynamicStochastic/StochasticOrderSupport.lean": "134bb6011c020413346f0fc01056c62beacf9fd2d4b7c50d40d76ff638ba9120",
+    "TopkisDynamicStochastic/StochasticOrderFamilies.lean": "0fa4f2598261645a4a87016184540f6e3ca28fb062dc95b1eeaf70e166c39382",
+    "TopkisDynamicStochastic/StochasticOrderLine.lean": "fa8d257098efd9971e50c4d453d0e5174b736f1f3e763b45845bb5c1ab801247",
+    "TopkisDynamicStochastic/StochasticOrderExamples.lean": "e7778593b6d79587d3ed6ecaf715ff56dd9277df47fedcab4c1e6708ff877355",
+    "TopkisDynamicStochastic/DecisionProcessBasics.lean": "46d2f61694217d507b135ee3462e16f4f339046a6c9549043ee691b744521625",
+    "TopkisDynamicStochastic/DecisionProcessMonotone.lean": "7bcda2f5279c01eccae7e89e3f8690f01e188bbdf16f045c31b5d494d31fdc36",
+    "TopkisDynamicStochastic/DecisionProcessInfinite.lean": "63f5ddef3bb3e612f4024890a4a1f4fe1753bdf02e113bf5e2ecfc814e1f5a96",
+    "TopkisDynamicStochastic/DecisionProcessExamples.lean": "cd2be9ec53de284f087186b107adc0cb7d6cc8341f6155d7dbb49545ef6b5267",
+    "TopkisDynamicStochastic/DecisionProcessEnvironment.lean": "3cb99e8e7978b0fbb94d56fedaebca6bd0f174af18ed8810ee0cde2189811391",
+    "TopkisDynamicStochastic/DecisionProcessMaintenance.lean": "0d9ad3b71b2e2419944ebdc688a8fc2ca90ce066cf06d5acffb7800ab8b20221",
+    "TopkisDynamicStochastic/MyopicGeneral.lean": "dcaf0a7887b75d50ac1c16c9e45b1a21d04df2b64599c1e98c180895d3308487",
+    "TopkisDynamicStochastic/MyopicRecursion.lean": "c16f453bf43595be70bdd159d7327ce0ea68d6133ef310f7ca4e08fc27a1eddd",
+    "TopkisDynamicStochastic/MyopicSelection.lean": "5c535f4b8e5ef481020f130fa8b42ea90b7f32bdc41f4c9bca5b9384bbfa65d4",
+    "TopkisDynamicStochastic/PreservingTransformations.lean": "345abb89a7a89658e67352b236c493ac3fa8e407b15628d27ae27f595ab0cb14",
+    "TopkisDynamicStochastic/InventoryModel.lean": "88dcbabbd37e65aeaf79db675b216b6147c06c1a9c375c5c8ab58adabe2e8da3",
+    "TopkisDynamicStochastic/InventoryMonotone.lean": "ffa5363564adf4225e7cf5a8ecc06a56b8f7e88383b89246fff91266c3132590",
+    "TopkisDynamicStochastic/InventoryLinearCost.lean": "7699b32a0ceb164d7fd505064c04ff86b06a7dcfb54bf8d06ca9e1e3c06ca6b5",
+    "TopkisDynamicStochastic/InventoryCriticalLevels.lean": "9be0d028fae16289a7a568d40b517c53071aead6bfb1295d14d318d24f4fcd01",
+    "TopkisDynamicStochastic/InventoryExistence.lean": "f0bb48627727140c6a77ae051a8d02611960780571fc91e7b80a4273ff348911",
+    "TopkisDynamicStochastic/InventoryHoldingCosts.lean": "55fd55189cd86e2d4f7a84f139c56bfacf8b7d493b7805f79f15df614a23336e",
+    "TopkisDynamicStochastic/InventoryExamples.lean": "6184e0d567fd561e854b34aae96ef23878d557f4d21933356a07e5f0d729d27d",
+    "TopkisDynamicStochastic.lean": "15fb17076ecccc4709dcbfb1f3b9bbac12178392f55dd0ff228cf2b605141521",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "d326d0ce52c8dd2562271bfb79af0f17ec33cf18b86789c12c64e51f150c6521",
+    "lake-manifest.json": "6552c1db686c1a947a811c7d9291446a85894c6ddf85adfe47a407ad1cc8a28b",
+    "proof-manifest.json": "ed7426a566d6a6fef6009034c5684cd764ac98a648afd1ae1549b066d94c1812",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "5d62d94d67adebc26481795493afae65b66811f1097af4baa574184cb3fa2990",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Topkis, Supermodularity and Complementarity, Sections 3.8-3.10: myopic decisions, stochastic orders, Markov decision processes and stochastic inventory problems.",
+  "source": "Donald M. Topkis, Supermodularity and Complementarity, Princeton University Press, 1998, Sections 3.8-3.10, pp. 151-174. Exact scope: docs/source-map.md."
+}

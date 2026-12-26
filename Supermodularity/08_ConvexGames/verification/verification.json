@@ -1,0 +1,5586 @@
+{
+  "checked_at_utc": "2026-12-24T21:36:55.549928+00:00",
+  "theorems": 410,
+  "module_theorems": {
+    "TopkisConvexGames/Definitions.lean": 1,
+    "TopkisConvexGames/GreedyAlgorithm.lean": 29,
+    "TopkisConvexGames/CoreBasics.lean": 19,
+    "TopkisConvexGames/CoreGreedy.lean": 21,
+    "TopkisConvexGames/ShapleyValue.lean": 19,
+    "TopkisConvexGames/CoreExtremePoints.lean": 12,
+    "TopkisConvexGames/EpsilonCore.lean": 19,
+    "TopkisConvexGames/LargeCores.lean": 5,
+    "TopkisConvexGames/ParameterGames.lean": 22,
+    "TopkisConvexGames/Polymatroids.lean": 17,
+    "TopkisConvexGames/StructureTight.lean": 35,
+    "TopkisConvexGames/StructureOrder.lean": 38,
+    "TopkisConvexGames/StructureAlgorithm.lean": 17,
+    "TopkisConvexGames/AdjacentPolyhedra.lean": 11,
+    "TopkisConvexGames/AdjacentCore.lean": 17,
+    "TopkisConvexGames/PathInversions.lean": 10,
+    "TopkisConvexGames/PathBounds.lean": 29,
+    "TopkisConvexGames/ExampleTools.lean": 6,
+    "TopkisConvexGames/ExampleMonopoly.lean": 17,
+    "TopkisConvexGames/ExampleSurplus.lean": 23,
+    "TopkisConvexGames/ExampleLanding.lean": 28,
+    "TopkisConvexGames/ExampleTrading.lean": 15
+  },
+  "audited_declarations": 553,
+  "declarations": [
+    {
+      "name": "Topkis.ConvexGames.IsCooperativeGame",
+      "kind": "structure",
+      "module": "TopkisConvexGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsCooperativeGame.mk",
+      "kind": "constructor",
+      "module": "TopkisConvexGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsCooperativeGame.empty",
+      "kind": "projection",
+      "module": "TopkisConvexGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsCooperativeGame.superadditive",
+      "kind": "projection",
+      "module": "TopkisConvexGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsConvexGame",
+      "kind": "structure",
+      "module": "TopkisConvexGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsConvexGame.mk",
+      "kind": "constructor",
+      "module": "TopkisConvexGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsConvexGame.empty",
+      "kind": "projection",
+      "module": "TopkisConvexGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsConvexGame.supermodular",
+      "kind": "projection",
+      "module": "TopkisConvexGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.AcceptableOn",
+      "kind": "def",
+      "module": "TopkisConvexGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.coreOn",
+      "kind": "def",
+      "module": "TopkisConvexGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.LargeCoreOn",
+      "kind": "def",
+      "module": "TopkisConvexGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.TotallyLargeCore",
+      "kind": "def",
+      "module": "TopkisConvexGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.core",
+      "kind": "def",
+      "module": "TopkisConvexGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.ahead",
+      "kind": "def",
+      "module": "TopkisConvexGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.greedy",
+      "kind": "def",
+      "module": "TopkisConvexGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.shapley",
+      "kind": "def",
+      "module": "TopkisConvexGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsTight",
+      "kind": "def",
+      "module": "TopkisConvexGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.mem_ahead",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.ahead_zero",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.ahead_card",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.ahead_mono",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.notMem_ahead",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.ahead_succ",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.card_ahead",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.perm_ext_ahead",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.ahead_eq_of_before",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exists_perm_monotone",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exists_perm_of_chain",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exists_perm_of_subset",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exists_perm_ahead_eq",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.greedy_apply",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.greedy_eq_marginal",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.greedy_sum_ahead",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.greedy_sum_univ",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.greedy_add",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.sum_ahead_eq",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exchange",
+      "kind": "def",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exchange_fst",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exchange_snd",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exchange_symm_of_ne",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.ahead_exchange",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.ahead_exchange_succ",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.greedy_exchange_of_ne",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.greedy_exchange_snd",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.greedy_exchange_fst",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exchangeGain",
+      "kind": "def",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.greedy_exchange_fst_eq",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.greedy_exchange_snd_eq",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exchangeGain_nonneg",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/GreedyAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_1_convex_iff_marginal",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreBasics.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_1_convex_superadditive",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreBasics.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.convexGame_union_inter",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreBasics.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.restrictGame",
+      "kind": "def",
+      "module": "TopkisConvexGames/CoreBasics.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_1_subgame",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreBasics.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_subgame_convex",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreBasics.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.mem_core",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreBasics.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.mem_coreOn_of_mem_core_restrict",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreBasics.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.mem_core_restrict_of_mem_coreOn",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreBasics.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.core_convex",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreBasics.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.core_isClosed",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreBasics.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.core_bounds",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreBasics.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.core_isCompact",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreBasics.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_1_large_core",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreBasics.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_1_cost_game",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreBasics.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_1_cost_game_cooperative",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreBasics.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.unanimityGame",
+      "kind": "def",
+      "module": "TopkisConvexGames/CoreBasics.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.unanimityGame_isConvexGame",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreBasics.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.squareGame",
+      "kind": "def",
+      "module": "TopkisConvexGames/CoreBasics.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.squareGame_isConvexGame",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreBasics.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_1_cost_game_printed_false",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreBasics.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.majorityGame",
+      "kind": "def",
+      "module": "TopkisConvexGames/CoreBasics.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_1_core_empty",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreBasics.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.greedy_acceptable",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreGreedy.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_1_a",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreGreedy.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_1_b",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreGreedy.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.lemma_5_2_1_a",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreGreedy.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.greedy_sum_ahead_le",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreGreedy.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.lemma_5_2_1_b",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreGreedy.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.lemma_5_2_1_c_strict",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreGreedy.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.lemma_5_2_1_c",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreGreedy.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_least_payoff",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreGreedy.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.strictSupermodularOn_finset_of_pair",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreGreedy.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.lemma_5_2_2",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreGreedy.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.abel_partial_sums",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreGreedy.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.perm_weighted_sum_nonneg",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreGreedy.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.core_weighted_max",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreGreedy.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_linear_max",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreGreedy.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.lex_posSMulMono",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreGreedy.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.toLex_linear_eq",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreGreedy.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_exists_lex_permutation",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreGreedy.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_2",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreGreedy.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_3",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreGreedy.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_3_iff",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreGreedy.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsShapleyRule",
+      "kind": "structure",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsShapleyRule.mk",
+      "kind": "constructor",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsShapleyRule.symmetry",
+      "kind": "projection",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsShapleyRule.efficiency",
+      "kind": "projection",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsShapleyRule.null",
+      "kind": "projection",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsShapleyRule.aggregation",
+      "kind": "projection",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.shapleyWeight",
+      "kind": "def",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.shapley_eq",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.mem_powerset_erase",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.shapley_sum",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.shapley_isShapleyRule",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.averageGreedy",
+      "kind": "def",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.averageGreedy_eq",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_1_card_permutations",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.ahead_trans",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.averageGreedy_isShapleyRule",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.unanimityGame_of_card_le",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exists_unanimity_combination",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.shapleyRule_unanimity",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.shapleyRule_unique",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_1_shapley_unique",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_1_shapley_unique_convex",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_1_shapley_average",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_1_shapley_weights",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_1_shapley_feasible",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_1_c",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.marketGame",
+      "kind": "def",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_1_shapley_not_in_core",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ShapleyValue.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.eq_of_sum_ahead_eq",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreExtremePoints.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.greedy_mem_extremePoints",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreExtremePoints.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.convexHull_eq_of_linear_max",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreExtremePoints.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.convexHull_greedy",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreExtremePoints.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_4_a",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreExtremePoints.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.ncard_univ_permutations",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreExtremePoints.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_extreme_count",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreExtremePoints.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_extreme_count_eq_iff",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreExtremePoints.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.core_affineIndependent_combination",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreExtremePoints.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.greedy_combination_mem_core",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreExtremePoints.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_4_b",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreExtremePoints.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_4_b_sharp",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/CoreExtremePoints.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.epsGame",
+      "kind": "def",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.epsCore",
+      "kind": "def",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsInteriorSupermodular",
+      "kind": "structure",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsInteriorSupermodular.mk",
+      "kind": "constructor",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsInteriorSupermodular.empty",
+      "kind": "projection",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsInteriorSupermodular.univ",
+      "kind": "projection",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsInteriorSupermodular.supermodular",
+      "kind": "projection",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_epsCore_payoff",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.bottomDiff",
+      "kind": "def",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.topDiff",
+      "kind": "def",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.epsOne",
+      "kind": "def",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.epsTwo",
+      "kind": "def",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.finite_iInf_attained",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.epsOne_attained",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.epsTwo_attained",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.eps_bound_iff",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.bottomDiff_nonneg",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.topDiff_sets",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.topDiff_nonneg",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsInteriorSupermodular.pair",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_5",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_5_convexGame",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_largest_epsilon",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_epsCore_extremePoints",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_epsCore_above",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.interiorGame",
+      "kind": "def",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.interiorGame_isInteriorSupermodular",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_interior_one",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_interior_card",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.pairGame",
+      "kind": "def",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_negative_epsilon",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_epsGame_not_cooperative",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/EpsilonCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.convexGame_largeCore",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/LargeCores.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_6_large",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/LargeCores.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exists_acceptable_extension",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/LargeCores.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_6_convex",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/LargeCores.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_6",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/LargeCores.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsComplementaryParameter",
+      "kind": "def",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_complementary_iff",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_complementary_marginal_iff",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.complementaryParameter_instance",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_7_a",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_7_b",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.permutationWeights",
+      "kind": "def",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.permutationWeights_convex",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.greedyCombination",
+      "kind": "def",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.greedyCombination_apply",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_7_c_onto",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_7_c_monotone",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_7_c",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_core_selection",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_core_comparison",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsPopulationMonotonic",
+      "kind": "def",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_populationMonotonic_core",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_8_a",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.shapleyOn",
+      "kind": "def",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.shapleyOn_univ",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.shapleyWeight_split",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.shapleyOn_insert",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.card_lt_of_mem_powerset_erase",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.shapleyOn_le_insert",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.shapleyOn_union_of_null",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.shapleyOn_eq_shapley_restrict",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_8_b",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ParameterGames.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsPolymatroidRank",
+      "kind": "structure",
+      "module": "TopkisConvexGames/Polymatroids.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsPolymatroidRank.mk",
+      "kind": "constructor",
+      "module": "TopkisConvexGames/Polymatroids.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsPolymatroidRank.empty",
+      "kind": "projection",
+      "module": "TopkisConvexGames/Polymatroids.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsPolymatroidRank.monotone",
+      "kind": "projection",
+      "module": "TopkisConvexGames/Polymatroids.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsPolymatroidRank.submodular",
+      "kind": "projection",
+      "module": "TopkisConvexGames/Polymatroids.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.polymatroid",
+      "kind": "def",
+      "module": "TopkisConvexGames/Polymatroids.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.polymatroidBase",
+      "kind": "def",
+      "module": "TopkisConvexGames/Polymatroids.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.isPolymatroidRank_instance",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/Polymatroids.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.dualGame",
+      "kind": "def",
+      "module": "TopkisConvexGames/Polymatroids.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.dualGame_dualGame",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/Polymatroids.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_1_base_eq_core",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/Polymatroids.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_1_core_eq_base",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/Polymatroids.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_1_core_translate",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/Polymatroids.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.truncatedGreedy",
+      "kind": "def",
+      "module": "TopkisConvexGames/Polymatroids.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.greedy_nonneg",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/Polymatroids.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.greedy_sum_le",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/Polymatroids.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.truncatedGreedy_mem",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/Polymatroids.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.greedy_mem_polymatroidBase",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/Polymatroids.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.polymatroid_weighted_max",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/Polymatroids.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exists_perm_truncation",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/Polymatroids.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_polymatroid_linear_max",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/Polymatroids.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_polymatroid_lex_max",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/Polymatroids.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.polymatroid_convex",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/Polymatroids.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.truncatedGreedy_mem_extremePoints",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/Polymatroids.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_polymatroid_extremePoints",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/Polymatroids.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_polymatroid_converse",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/Polymatroids.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.excess",
+      "kind": "def",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_excess_supermodular",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_core_iff_max_excess",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_not_mem_core_iff",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_constraint_count",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.isTight_empty",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.isTight_univ",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_tight_iff_max",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.isTight_union_inter",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_tight_sublattice",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.isTight_biUnion",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.innerSet",
+      "kind": "def",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.subset_innerSet",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.innerSet_subset",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.innerSet_mem",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.sublatticeGame",
+      "kind": "def",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.sublatticeGame_isGreatest",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_tight_converse",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.tightHull",
+      "kind": "def",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.mem_tightHull",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_self_mem_of_nonempty",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_self_mem",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.tightHull_subset",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_tightHull_tight",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.TightLE",
+      "kind": "def",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_tightLE_iff",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.tightLE_iff_mem",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.tightLE_iff_forall",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_tightLE_preorder",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.isTight_iff_closed",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.tightCovers",
+      "kind": "def",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.mem_tightCovers",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_covers_iff",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.transfer",
+      "kind": "def",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.sum_transfer",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.transfer_fst",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.transfer_snd",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.transfer_of_ne",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.transfer_linear",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exists_pos_le_of_finite",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.core_transfer",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_covers_printed_false",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureTight.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsCompatible",
+      "kind": "def",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.isCompatible_iff",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exists_compatible_monotone",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_exists_compatible",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_compatible_iff_minimal",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.swapPlayers",
+      "kind": "def",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.swapPlayers_eq_exchange",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exchange_exchange",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exchange_symm_lt_iff",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.greedy_exchange_eq_transfer",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_swap_payoffs",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.isTight_ahead",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.eq_greedy_of_tight",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.greedy_tightLE_pos",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_9_d",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_9_a",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.eq_greedy_of_compatible",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_9_b",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_9_c",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_9_cd",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_9_e",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.perm_eq_of_symm_lt",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.compatible_unique",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_9_f",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.greedy_extreme",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exists_greedy_eq",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_cover_permutation",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.cover_of_consecutive",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exchangeGain_pos_iff",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.tightLE_of_transfer",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.transfer_not_between",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.transfer_extreme_unique",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.transfer_neg",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.transfer_transfer",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.eq_transfer_of_two",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_two_components_permutation",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_two_components",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.le_of_max_of_tightLE",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exists_sorted_perm_of_max",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_10",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureOrder.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.AlgState",
+      "kind": "structure",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.AlgState.mk",
+      "kind": "constructor",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.AlgState.perm",
+      "kind": "projection",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.AlgState.sets",
+      "kind": "projection",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.AlgState.inner",
+      "kind": "projection",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.AlgState.stopped",
+      "kind": "projection",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.AlgState.countB",
+      "kind": "projection",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.AlgState.countC",
+      "kind": "projection",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.AlgState.countD",
+      "kind": "projection",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.algStart",
+      "kind": "def",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.algRemove",
+      "kind": "def",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.algStep",
+      "kind": "def",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsAdmissibleChoice",
+      "kind": "def",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exists_admissibleChoice",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.algReduce",
+      "kind": "def",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.algSets",
+      "kind": "def",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.algOuter",
+      "kind": "def",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.algStep_inner",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.algStep_outer",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.TightList",
+      "kind": "def",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.algorithm_terminates",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.algReduce_eq_tightHull",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.algSets_eq_map",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exists_perm_of_list",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.greedy_of_tightList",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.not_extreme_of_tight_maximal",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_11_terminates",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.algStep_iterate_of_stopped",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.algorithm_final_unique",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_11",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_step_b_count",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_step_b_printed_false",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_not_extreme_certificate",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_extreme_certificate",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/StructureAlgorithm.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsAdjacent",
+      "kind": "def",
+      "module": "TopkisConvexGames/AdjacentPolyhedra.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.isAdjacent_symm",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentPolyhedra.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.mem_segment_of_line",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentPolyhedra.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.isAdjacent_of_line",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentPolyhedra.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.isAdjacent_iff_isExtreme",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentPolyhedra.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.isAdjacent_midpoint",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentPolyhedra.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.polyhedron",
+      "kind": "def",
+      "module": "TopkisConvexGames/AdjacentPolyhedra.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.commonTight",
+      "kind": "def",
+      "module": "TopkisConvexGames/AdjacentPolyhedra.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.isAdjacent_iff_orthogonal",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentPolyhedra.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_adjacent_iff_rank",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentPolyhedra.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.coreCoeff",
+      "kind": "def",
+      "module": "TopkisConvexGames/AdjacentPolyhedra.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.coreConst",
+      "kind": "def",
+      "module": "TopkisConvexGames/AdjacentPolyhedra.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.coreCoeff_sum",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentPolyhedra.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.coreCoeff_sum_none",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentPolyhedra.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.core_eq_polyhedron",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentPolyhedra.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_core_adjacent_iff_rank",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentPolyhedra.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.isTight_of_openSegment",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.isTight_of_segment",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.coverStep",
+      "kind": "def",
+      "module": "TopkisConvexGames/AdjacentCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.cover_adjacent",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.adjacent_direction",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.cover_of_adjacent",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_12_step",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_12",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.card_le_of_asymm",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.coverPairs",
+      "kind": "def",
+      "module": "TopkisConvexGames/AdjacentCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.mem_coverPairs",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_adjacent_count",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_adjacent_le",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_adjacent_le_sharp",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_adjacent_sharp_attained",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.consecutive_cover_of_strict",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_adjacent_strict",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_exchange_adjacent",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exchange_of_adjacent",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/AdjacentCore.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsPath",
+      "kind": "def",
+      "module": "TopkisConvexGames/PathInversions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.pathDistance",
+      "kind": "def",
+      "module": "TopkisConvexGames/PathInversions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.pathDiameter",
+      "kind": "def",
+      "module": "TopkisConvexGames/PathInversions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsIncreasingPath",
+      "kind": "def",
+      "module": "TopkisConvexGames/PathInversions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsStrictPath",
+      "kind": "def",
+      "module": "TopkisConvexGames/PathInversions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.pathDistance_attained",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathInversions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.consPath",
+      "kind": "def",
+      "module": "TopkisConvexGames/PathInversions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.isPath_cons",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathInversions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.isPath_of_le",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathInversions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exists_descent",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathInversions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.invPairs",
+      "kind": "def",
+      "module": "TopkisConvexGames/PathInversions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.mem_invPairs",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathInversions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.card_invPairs_le",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathInversions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.invPairs_exchange",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathInversions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.invPairs_exchange_le",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathInversions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.invPairs_eq_empty",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathInversions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.card_invPairs_eq",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathInversions.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.greedy_exchange_value",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_distinct_strict",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_distinct_unique",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.valueRank",
+      "kind": "def",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.valueRank_lt",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.valueRank_lt_card",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_integer_extreme",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_rank_path_iff",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_13_a",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_13_a_instance",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.perm_eq_of_monotone",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exists_path_of_inversions",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_13_b",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_distinct_path",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.strict_step",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.strictPath_inversions",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_13_c_le",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_13_c_eq",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_core_connected",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.pathDistance_greedy_le",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.pathDistance_core_le",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_13_d_attained",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_13_d_le",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.path_inversions_le",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_distance_strict",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_distance_reversed",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_13_d_eq",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_2_13_d_instance",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_no_strict_path",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_2_no_strict_path_instance",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/PathBounds.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.shapley_sum_games",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleTools.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.shapley_add_games",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleTools.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.shapley_neg_game",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleTools.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.shapley_additive",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleTools.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.shapley_unanimity",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleTools.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.shapley_meeting",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleTools.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.monopolyGame",
+      "kind": "def",
+      "module": "TopkisConvexGames/ExampleMonopoly.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsStableRevenue",
+      "kind": "structure",
+      "module": "TopkisConvexGames/ExampleMonopoly.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsStableRevenue.mk",
+      "kind": "constructor",
+      "module": "TopkisConvexGames/ExampleMonopoly.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsStableRevenue.total",
+      "kind": "projection",
+      "module": "TopkisConvexGames/ExampleMonopoly.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsStableRevenue.stable",
+      "kind": "projection",
+      "module": "TopkisConvexGames/ExampleMonopoly.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_revenues_core",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleMonopoly.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.consumption_split",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleMonopoly.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.consumption_union",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleMonopoly.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.consumption_disjoint",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleMonopoly.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_consumption_lattice",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleMonopoly.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.monopolyGame_supermodular",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleMonopoly.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_3_1_a",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleMonopoly.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_3_1_b",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleMonopoly.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_stable_revenues",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleMonopoly.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.squareCost_weak",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleMonopoly.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_3_1_a_instance",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleMonopoly.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_3_1_a_disjoint_needed",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleMonopoly.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.theorem_5_3_1_b_instance",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleMonopoly.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.additional_cost_ratio_le",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleMonopoly.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.sum_single_eq_piecewise",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleMonopoly.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_greedy_prices",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleMonopoly.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_supportable",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleMonopoly.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsSurplusSolution",
+      "kind": "structure",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsSurplusSolution.mk",
+      "kind": "constructor",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsSurplusSolution.feasible",
+      "kind": "projection",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsSurplusSolution.individual",
+      "kind": "projection",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.surplusGame",
+      "kind": "def",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.surplusGame_eq",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_surplus_convex",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_surplus_convex_iff",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_surplus_one_agent",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_surplus_convex_iff_printed_false",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_surplus_core",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.surplusTo",
+      "kind": "def",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.surplusTo_eq",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.lastPlayer",
+      "kind": "def",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_surplus_greedy",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_surplus_permutations",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exists_lastPlayer_eq",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.surplusTo_injective",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_surplus_extremePoints",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_surplus_shapley",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.surplusShare",
+      "kind": "def",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_surplusShare_eq",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_surplusShare_iff",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_surplusShare_special",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsMonotonicSurplusSolution",
+      "kind": "structure",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsMonotonicSurplusSolution.mk",
+      "kind": "constructor",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsMonotonicSurplusSolution.solution",
+      "kind": "projection",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsMonotonicSurplusSolution.monotone",
+      "kind": "projection",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsMonotonicSurplusData",
+      "kind": "structure",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsMonotonicSurplusData.mk",
+      "kind": "constructor",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsMonotonicSurplusData.surplus",
+      "kind": "projection",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsMonotonicSurplusData.return_mono",
+      "kind": "projection",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsMonotonicSurplusData.residual_mono",
+      "kind": "projection",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.monotonicSurplusData_instance",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_surplus_complementary",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_surplus_complementary_iff",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_surplus_complementary_one_agent",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_surplus_extreme_monotone",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_surplus_shapley_monotone",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_surplus_shares",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleSurplus.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.runwayCost",
+      "kind": "def",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.runwayCost_empty",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.le_runwayCost",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.exists_runwayCost",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.neg_runwayCost",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_runway_submodular",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_landing_convex",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_landing_convex_iff",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.netProfitGame",
+      "kind": "def",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_netProfit_convex",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsLandingFee",
+      "kind": "structure",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsLandingFee.mk",
+      "kind": "constructor",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsLandingFee.total",
+      "kind": "projection",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsLandingFee.separate",
+      "kind": "projection",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_landing_core",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_netProfit_core",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_landing_extremePoints",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_landing_average",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_landing_shapley_fee",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsRunwayLevels",
+      "kind": "structure",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsRunwayLevels.mk",
+      "kind": "constructor",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsRunwayLevels.zero",
+      "kind": "projection",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsRunwayLevels.step",
+      "kind": "projection",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsRunwayLevels.attained",
+      "kind": "projection",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsRunwayLevels.complete",
+      "kind": "projection",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsRunwayLevels.lt",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsRunwayLevels.le_iff",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsRunwayLevels.pos",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_runwayLevels_exist",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.flightClass",
+      "kind": "def",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_flightClass_partition",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.flightsFrom",
+      "kind": "def",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.mem_flightsFrom",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.levelCost",
+      "kind": "def",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.sum_level_steps",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.filter_levels",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_runway_sum_levels",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_level_convex",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_level_shapley",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_landing_shapley",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_flightsFrom_one",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_netProfit_shapley",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_landing_instance",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleLanding.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.tradingGame",
+      "kind": "def",
+      "module": "TopkisConvexGames/ExampleTrading.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.tradingGame_eq",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleTrading.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_trading_convex",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleTrading.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_trading_selection",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleTrading.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.tradingGame_univ",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleTrading.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsLastIn",
+      "kind": "def",
+      "module": "TopkisConvexGames/ExampleTrading.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.isLastIn_iff",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleTrading.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.greedy_unanimity",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleTrading.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_trading_greedy",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleTrading.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_trading_extremePoints",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleTrading.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_trading_last_fraction",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleTrading.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_trading_shapley",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleTrading.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_trading_shapley_core",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleTrading.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.TradingNode",
+      "kind": "abbrev",
+      "module": "TopkisConvexGames/ExampleTrading.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.tradingCapacity",
+      "kind": "def",
+      "module": "TopkisConvexGames/ExampleTrading.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.IsTradingCut",
+      "kind": "def",
+      "module": "TopkisConvexGames/ExampleTrading.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.tradingCutCapacity",
+      "kind": "def",
+      "module": "TopkisConvexGames/ExampleTrading.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.tradingCapacity_nonneg",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleTrading.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.tradingCutCapacity_eq",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleTrading.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_trading_min_cut",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleTrading.lean"
+    },
+    {
+      "name": "Topkis.ConvexGames.claim_5_3_trading_instance",
+      "kind": "theorem",
+      "module": "TopkisConvexGames/ExampleTrading.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Topkis.ConvexGames.IsCooperativeGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsCooperativeGame.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsCooperativeGame.empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsCooperativeGame.superadditive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsConvexGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsConvexGame.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsConvexGame.empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsConvexGame.supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.AcceptableOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.coreOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.LargeCoreOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.TotallyLargeCore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.ahead": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.greedy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.shapley": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsTight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.mem_ahead": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.ahead_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.ahead_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.ahead_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.notMem_ahead": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.ahead_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.card_ahead": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.perm_ext_ahead": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.ahead_eq_of_before": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exists_perm_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exists_perm_of_chain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exists_perm_of_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exists_perm_ahead_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.greedy_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.greedy_eq_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.greedy_sum_ahead": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.greedy_sum_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.greedy_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.sum_ahead_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exchange_fst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exchange_snd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exchange_symm_of_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.ahead_exchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.ahead_exchange_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.greedy_exchange_of_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.greedy_exchange_snd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.greedy_exchange_fst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exchangeGain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.greedy_exchange_fst_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.greedy_exchange_snd_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exchangeGain_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_1_convex_iff_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_1_convex_superadditive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.convexGame_union_inter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.restrictGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_1_subgame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_subgame_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.mem_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.mem_coreOn_of_mem_core_restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.mem_core_restrict_of_mem_coreOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.core_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.core_isClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.core_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.core_isCompact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_1_large_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_1_cost_game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_1_cost_game_cooperative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.unanimityGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.unanimityGame_isConvexGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.squareGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.squareGame_isConvexGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_1_cost_game_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.majorityGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_1_core_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.greedy_acceptable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.lemma_5_2_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.greedy_sum_ahead_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.lemma_5_2_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.lemma_5_2_1_c_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.lemma_5_2_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_least_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.strictSupermodularOn_finset_of_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.lemma_5_2_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.abel_partial_sums": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.perm_weighted_sum_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.core_weighted_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_linear_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.lex_posSMulMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.toLex_linear_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_exists_lex_permutation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_3_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsShapleyRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsShapleyRule.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsShapleyRule.symmetry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsShapleyRule.efficiency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsShapleyRule.null": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsShapleyRule.aggregation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.shapleyWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.shapley_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.mem_powerset_erase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.shapley_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.shapley_isShapleyRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.averageGreedy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.averageGreedy_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_1_card_permutations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.ahead_trans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.averageGreedy_isShapleyRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.unanimityGame_of_card_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exists_unanimity_combination": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.shapleyRule_unanimity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.shapleyRule_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_1_shapley_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_1_shapley_unique_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_1_shapley_average": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_1_shapley_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_1_shapley_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.marketGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_1_shapley_not_in_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.eq_of_sum_ahead_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.greedy_mem_extremePoints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.convexHull_eq_of_linear_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.convexHull_greedy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_4_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.ncard_univ_permutations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_extreme_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_extreme_count_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.core_affineIndependent_combination": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.greedy_combination_mem_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_4_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_4_b_sharp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.epsGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.epsCore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsInteriorSupermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsInteriorSupermodular.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsInteriorSupermodular.empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsInteriorSupermodular.univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsInteriorSupermodular.supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_epsCore_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.bottomDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.topDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.epsOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.epsTwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.finite_iInf_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.epsOne_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.epsTwo_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.eps_bound_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.bottomDiff_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.topDiff_sets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.topDiff_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsInteriorSupermodular.pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_5_convexGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_largest_epsilon": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_epsCore_extremePoints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_epsCore_above": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.interiorGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.interiorGame_isInteriorSupermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_interior_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_interior_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.pairGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_negative_epsilon": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_epsGame_not_cooperative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.convexGame_largeCore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_6_large": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exists_acceptable_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_6_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsComplementaryParameter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_complementary_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_complementary_marginal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.complementaryParameter_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_7_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_7_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.permutationWeights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.permutationWeights_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.greedyCombination": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.greedyCombination_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_7_c_onto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_7_c_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_7_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_core_selection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_core_comparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsPopulationMonotonic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_populationMonotonic_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_8_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.shapleyOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.shapleyOn_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.shapleyWeight_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.shapleyOn_insert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.card_lt_of_mem_powerset_erase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.shapleyOn_le_insert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.shapleyOn_union_of_null": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.shapleyOn_eq_shapley_restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_8_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsPolymatroidRank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsPolymatroidRank.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsPolymatroidRank.empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsPolymatroidRank.monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsPolymatroidRank.submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.polymatroid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.polymatroidBase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.isPolymatroidRank_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.dualGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.dualGame_dualGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_1_base_eq_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_1_core_eq_base": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_1_core_translate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.truncatedGreedy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.greedy_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.greedy_sum_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.truncatedGreedy_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.greedy_mem_polymatroidBase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.polymatroid_weighted_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exists_perm_truncation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_polymatroid_linear_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_polymatroid_lex_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.polymatroid_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.truncatedGreedy_mem_extremePoints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_polymatroid_extremePoints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_polymatroid_converse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.excess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_excess_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_core_iff_max_excess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_not_mem_core_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_constraint_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.isTight_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.isTight_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_tight_iff_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.isTight_union_inter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_tight_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.isTight_biUnion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.innerSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.subset_innerSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.innerSet_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.innerSet_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.sublatticeGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.sublatticeGame_isGreatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_tight_converse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.tightHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.mem_tightHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_self_mem_of_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_self_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.tightHull_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_tightHull_tight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.TightLE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_tightLE_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.tightLE_iff_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.tightLE_iff_forall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_tightLE_preorder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.isTight_iff_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.tightCovers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.mem_tightCovers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_covers_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.sum_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.transfer_fst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.transfer_snd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.transfer_of_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.transfer_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exists_pos_le_of_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.core_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_covers_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsCompatible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.isCompatible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exists_compatible_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_exists_compatible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_compatible_iff_minimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.swapPlayers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.swapPlayers_eq_exchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exchange_exchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exchange_symm_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.greedy_exchange_eq_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_swap_payoffs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.isTight_ahead": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.eq_greedy_of_tight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.greedy_tightLE_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_9_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_9_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.eq_greedy_of_compatible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_9_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_9_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_9_cd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_9_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.perm_eq_of_symm_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.compatible_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_9_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.greedy_extreme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exists_greedy_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_cover_permutation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.cover_of_consecutive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exchangeGain_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.tightLE_of_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.transfer_not_between": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.transfer_extreme_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.transfer_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.transfer_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.eq_transfer_of_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_two_components_permutation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_two_components": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.le_of_max_of_tightLE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exists_sorted_perm_of_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.AlgState": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.AlgState.mk": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.AlgState.perm": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.AlgState.sets": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.AlgState.inner": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.AlgState.stopped": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.AlgState.countB": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.AlgState.countC": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.AlgState.countD": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.algStart": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.algRemove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.algStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsAdmissibleChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exists_admissibleChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.algReduce": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.algSets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.algOuter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.algStep_inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.algStep_outer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.TightList": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.algorithm_terminates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.algReduce_eq_tightHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.algSets_eq_map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exists_perm_of_list": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.greedy_of_tightList": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.not_extreme_of_tight_maximal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_11_terminates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.algStep_iterate_of_stopped": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.algorithm_final_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_step_b_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_step_b_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_not_extreme_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_extreme_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsAdjacent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.isAdjacent_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.mem_segment_of_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.isAdjacent_of_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.isAdjacent_iff_isExtreme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.isAdjacent_midpoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.polyhedron": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.commonTight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.isAdjacent_iff_orthogonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_adjacent_iff_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.coreCoeff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.coreConst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.coreCoeff_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.coreCoeff_sum_none": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.core_eq_polyhedron": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_core_adjacent_iff_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.isTight_of_openSegment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.isTight_of_segment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.coverStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.cover_adjacent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.adjacent_direction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.cover_of_adjacent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_12_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.card_le_of_asymm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.coverPairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.mem_coverPairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_adjacent_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_adjacent_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_adjacent_le_sharp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_adjacent_sharp_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.consecutive_cover_of_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_adjacent_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_exchange_adjacent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exchange_of_adjacent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.pathDistance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.pathDiameter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsIncreasingPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsStrictPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.pathDistance_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.consPath": [],
+    "Topkis.ConvexGames.isPath_cons": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.isPath_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exists_descent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.invPairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.mem_invPairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.card_invPairs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.invPairs_exchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.invPairs_exchange_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.invPairs_eq_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.card_invPairs_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.greedy_exchange_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_distinct_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_distinct_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.valueRank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.valueRank_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.valueRank_lt_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_integer_extreme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_rank_path_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_13_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_13_a_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.perm_eq_of_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exists_path_of_inversions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_13_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_distinct_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.strict_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.strictPath_inversions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_13_c_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_13_c_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_core_connected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.pathDistance_greedy_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.pathDistance_core_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_13_d_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_13_d_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.path_inversions_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_distance_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_distance_reversed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_13_d_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_2_13_d_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_no_strict_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_2_no_strict_path_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.shapley_sum_games": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.shapley_add_games": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.shapley_neg_game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.shapley_additive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.shapley_unanimity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.shapley_meeting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.monopolyGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsStableRevenue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsStableRevenue.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsStableRevenue.total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsStableRevenue.stable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_revenues_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.consumption_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.consumption_union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.consumption_disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_consumption_lattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.monopolyGame_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_3_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_3_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_stable_revenues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.squareCost_weak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_3_1_a_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_3_1_a_disjoint_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.theorem_5_3_1_b_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.additional_cost_ratio_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.sum_single_eq_piecewise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_greedy_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_supportable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsSurplusSolution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsSurplusSolution.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsSurplusSolution.feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsSurplusSolution.individual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.surplusGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.surplusGame_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_surplus_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_surplus_convex_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_surplus_one_agent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_surplus_convex_iff_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_surplus_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.surplusTo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.surplusTo_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.lastPlayer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_surplus_greedy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_surplus_permutations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exists_lastPlayer_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.surplusTo_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_surplus_extremePoints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_surplus_shapley": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.surplusShare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_surplusShare_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_surplusShare_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_surplusShare_special": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsMonotonicSurplusSolution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsMonotonicSurplusSolution.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsMonotonicSurplusSolution.solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsMonotonicSurplusSolution.monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsMonotonicSurplusData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsMonotonicSurplusData.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsMonotonicSurplusData.surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsMonotonicSurplusData.return_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsMonotonicSurplusData.residual_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.monotonicSurplusData_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_surplus_complementary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_surplus_complementary_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_surplus_complementary_one_agent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_surplus_extreme_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_surplus_shapley_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_surplus_shares": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.runwayCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.runwayCost_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.le_runwayCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.exists_runwayCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.neg_runwayCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_runway_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_landing_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_landing_convex_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.netProfitGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_netProfit_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsLandingFee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsLandingFee.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsLandingFee.total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsLandingFee.separate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_landing_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_netProfit_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_landing_extremePoints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_landing_average": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_landing_shapley_fee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsRunwayLevels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsRunwayLevels.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsRunwayLevels.zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsRunwayLevels.step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsRunwayLevels.attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsRunwayLevels.complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsRunwayLevels.lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsRunwayLevels.le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsRunwayLevels.pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_runwayLevels_exist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.flightClass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_flightClass_partition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.flightsFrom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.mem_flightsFrom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.levelCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.sum_level_steps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.filter_levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_runway_sum_levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_level_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_level_shapley": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_landing_shapley": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_flightsFrom_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_netProfit_shapley": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_landing_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.tradingGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.tradingGame_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_trading_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_trading_selection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.tradingGame_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsLastIn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.isLastIn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.greedy_unanimity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_trading_greedy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_trading_extremePoints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_trading_last_fraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_trading_shapley": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_trading_shapley_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.TradingNode": [],
+    "Topkis.ConvexGames.tradingCapacity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.IsTradingCut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.tradingCutCapacity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.tradingCapacity_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.tradingCutCapacity_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_trading_min_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.ConvexGames.claim_5_3_trading_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "TopkisConvexGames/Definitions.lean": "19e00ff37662427083c902d89930d2e2fd17e3ba04f348a952c1a8c568d0259c",
+    "TopkisConvexGames/GreedyAlgorithm.lean": "cfd6b97ac390866d38cd3d7f7b6aa9886361db64d2723397a18ad6b1374ae476",
+    "TopkisConvexGames/CoreBasics.lean": "82fdcc7dbb6efa4a61d377862b42c6112730f1d3ae29c00729102ff66a7dd295",
+    "TopkisConvexGames/CoreGreedy.lean": "e951b6e35b6f6c22a8c7064c87ad9f813588b25f8321c2815f62fc9ca2633472",
+    "TopkisConvexGames/ShapleyValue.lean": "6e32bc26bac044d318e9f7b094c5b1c44f43672fe53b13abcac4d63467c85096",
+    "TopkisConvexGames/CoreExtremePoints.lean": "7f868b9321795f312b75c83ddf7f518f21c9ccf5a42bb6398fb7f199dfc2a97e",
+    "TopkisConvexGames/EpsilonCore.lean": "f714c37ecbc80308905d555e5d71c9085000f821729f46e1afd99c9ac20503ac",
+    "TopkisConvexGames/LargeCores.lean": "03cb913f8f1487f2c038817b521778163e9fe551e35efb70702e02f7f2a6bfc6",
+    "TopkisConvexGames/ParameterGames.lean": "9c3519174d285889790b64ba183d2e9511462071ea4024b5c6c373eceaab9108",
+    "TopkisConvexGames/Polymatroids.lean": "08115c1d56b9fd0c83db85fb02e92a32547270b180e439baee7e0c75271d00ab",
+    "TopkisConvexGames/StructureTight.lean": "07af74093db99bdb81b3ce37a7abd7929b6075572d5bed8341842ce0f8f08df5",
+    "TopkisConvexGames/StructureOrder.lean": "c993b97861de67b3219a12bc6e07a0300df26754dfbe7261ac38cc0d6373c7f1",
+    "TopkisConvexGames/StructureAlgorithm.lean": "13475561c8425ca454470906a33c8549c1baa872ba45221861631de11e1544ef",
+    "TopkisConvexGames/AdjacentPolyhedra.lean": "2cdbe3d1e9e41e5384a91071928b8c2ee36c655c01974d1ebccb4e9daa72bb31",
+    "TopkisConvexGames/AdjacentCore.lean": "b9920c99d3976ce7608fe13c415799f810323a5fa62e1c30bdf9d6bda92a09a2",
+    "TopkisConvexGames/PathInversions.lean": "41be111c196b147e021932a4a632cbd8d7cc03a96004630e372baf1d475c7989",
+    "TopkisConvexGames/PathBounds.lean": "1e267982879835bcdae9b56d5e48c2f7e53aa59403fff33ab2e7f2dc84b50832",
+    "TopkisConvexGames/ExampleTools.lean": "e635c0af68d6f0345deef7d223017388391f49aa2f95c87304e0234477736bbf",
+    "TopkisConvexGames/ExampleMonopoly.lean": "2f5f7cd570461649154f87dd455990af5c62450ba22f9f3c733f3a901829489a",
+    "TopkisConvexGames/ExampleSurplus.lean": "63f3403e8bea6a04317789d2e16ca7c5fadc6d795e047dbe2ed48e128a06a8c8",
+    "TopkisConvexGames/ExampleLanding.lean": "1436ba7ff83eb2846f4622e9a5bfe349e60beeffd5e7e490eacd7bd2c558c425",
+    "TopkisConvexGames/ExampleTrading.lean": "ca44df2adf5c52b1d1939851fc2ac6ff736fd46cdee087f16231795f4c781d90",
+    "TopkisConvexGames.lean": "a8dfea843ec9f5e388bd0c2d275a5424e6d190945946aaa129b7a4df2314f437",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "894a302aa9d0f4754229001d1a2643459be1ee6d5fbd28b5759618a43a5406b7",
+    "lake-manifest.json": "e25e2166a3fa58c9109a141deb4255cf3093e8e353dc886d54f24926cb9515aa",
+    "proof-manifest.json": "0eb15a5ed1a8eab789d2f72b56252f6de705bfea77a766367c01a2f6a91d85cd",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "41501a291335c4b33a46075d3df6542b19ed818b2b9b7b1aa9de506c22ecd578",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Topkis, Supermodularity and Complementarity, Sections 5.1-5.3: convex cooperative games and the structure of the core.",
+  "source": "Donald M. Topkis, Supermodularity and Complementarity, Princeton University Press, 1998, Sections 5.1-5.3, pp. 207-243. Exact scope: docs/source-map.md."
+}

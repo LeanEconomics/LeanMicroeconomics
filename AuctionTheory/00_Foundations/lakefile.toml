@@ -1,0 +1,27 @@
+name = "KrishnaFoundations"
+version = "0.1.0"
+keywords = ["math", "economics", "microeconomics"]
+defaultTargets = ["KrishnaFoundations"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.34.0"
+
+[[require]]
+name = "MWGChoiceUnderUncertainty"
+path = "../../MicroeconomicTheory/06_ChoiceUnderUncertainty"
+
+[[require]]
+name = "MWGSimultaneousMoveGames"
+path = "../../MicroeconomicTheory/08_SimultaneousMoveGames"
+
+[[lean_lib]]
+name = "KrishnaFoundations"

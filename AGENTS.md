@@ -27,6 +27,37 @@ It also formalizes Osborne and Rubinstein, *A Course in Game Theory*, under `Gam
 see the Osborne and Rubinstein section below and [PROPOSAL-GameTheory.md](PROPOSAL-GameTheory.md).
 The MWG section applies to it, with the differences listed there.
 
+It also formalizes Krishna, *Auction Theory*, under `AuctionTheory/`; see the Krishna section
+below and [PROPOSAL-AuctionTheory.md](PROPOSAL-AuctionTheory.md). The MWG section applies to
+it, with the differences listed there.
+
+It also formalizes Laffont and Martimort, *The Theory of Incentives I*, under
+`IncentiveTheory/`; see the Laffont-Martimort section below and
+[PROPOSAL-IncentiveTheory.md](PROPOSAL-IncentiveTheory.md). The MWG section applies to it, with
+the differences listed there.
+
+It also formalizes Topkis, *Supermodularity and Complementarity*, under `Supermodularity/`; see
+the Topkis section below and [PROPOSAL-Supermodularity.md](PROPOSAL-Supermodularity.md). The MWG
+section applies to it, with the differences listed there.
+
+It also formalizes Chambers and Echenique, *Revealed Preference Theory*, under
+`RevealedPreferenceTheory/`; see the Chambers-Echenique section below and
+[PROPOSAL-RevealedPreference.md](PROPOSAL-RevealedPreference.md). The MWG section applies to it,
+with the differences listed there.
+
+It also formalizes Börgers, *An Introduction to the Theory of Mechanism Design*, under
+`MechanismDesign/`; see the Börgers section below and
+[PROPOSAL-MechanismDesign.md](PROPOSAL-MechanismDesign.md). The MWG section applies to it, with
+the differences listed there.
+
+It also formalizes Strzalecki, *Stochastic Choice Theory*, under `StochasticChoiceTheory/`; see the
+Strzalecki section below and [PROPOSAL-StochasticChoice.md](PROPOSAL-StochasticChoice.md). The MWG
+section applies to it, with the differences listed there.
+
+It also formalizes Gilboa, *Theory of Decision under Uncertainty*, under `DecisionTheory/`; see the
+Gilboa section below and [PROPOSAL-DecisionTheory.md](PROPOSAL-DecisionTheory.md). The MWG section
+applies to it, with the differences listed there.
+
 ## Project structure and environment
 
 - Each `Volume1/NN_Project/` directory is an independent Lake project. Use the two-digit
@@ -164,6 +195,118 @@ Everything in the MWG section applies, with these differences:
   payoff representations; definitions shared with MWG are bridged, not duplicated.
 - A false printed claim is proved false (`..._printed_false`) beside the corrected statement.
 - Cite as `O&R, Proposition 20.3, p. 20` or `O&R, Exercise 35.1, p. 35`.
+
+## Krishna (`AuctionTheory/`)
+
+Everything in the MWG section applies, with these differences:
+
+- Directories `AuctionTheory/NN_Project/`; the project plan is in the proposal, and `00` holds
+  Appendices A-D and F. The Lake package and library are `Krishna<Project>` and the namespace is
+  `Krishna.<Project>`.
+- Declarations carry the book's number: `proposition_2_2`, `lemma_9_1`, `example_4_3`,
+  `equation_6_4`, `problem_2_5` (subparts `problem_2_5_a`). An unnumbered claim is
+  `claim_<chapter>_<letter>` (`claim_2_a`), or has a descriptive name, with the page in the
+  docstring: `**Proposition 2.2** (Krishna, p. 15)`.
+- Ties are broken uniformly at random and are part of the model. "Symmetric equilibrium" means
+  optimal against all bids, not only bids in the range of the strategy.
+- Results of MWG, Tirole and Osborne-Rubinstein are imported, and Krishna's version derived.
+- A false printed claim is proved false (`..._printed_false`) beside the corrected statement.
+- The local text layer drops minus signs, superscripts and fraction bars. Check every formula
+  against the page image; extraction faults are never textbook corrections.
+
+## Laffont-Martimort (`IncentiveTheory/`)
+
+Everything in the MWG section applies, with these differences:
+
+- Directories `IncentiveTheory/NN_Project/`, one for each of Chapters 2-9. The Lake package and
+  library are `Incentives<Project>` and the namespace is `Incentives.<Project>`.
+- The source is the authors' draft of 6 February 2001. Page and item numbers, and all
+  corrections, refer to that draft, not to the published edition.
+- Declarations carry the book's number: `proposition_2_1`, `definition_2_1`, `equation_2_28`. An
+  unnumbered claim is `claim_<chapter>_<descriptive name>`, with the page in the docstring:
+  `**Proposition 2.1** (Laffont-Martimort, p. 50)`.
+- An "optimal contract" is optimal among all incentive-feasible contracts of the stated problem.
+  Constraints that the book drops are checked, existence is proved, and first-order conditions
+  are derived.
+- A verbal proposition is stated as the precise claim that its model supports.
+- A false printed claim is proved false (`..._printed_false`) beside the corrected statement.
+- The local text layer drops underlines, overbars and fraction bars. Check every formula against
+  the page image; extraction faults are never textbook corrections.
+
+## Topkis (`Supermodularity/`)
+
+Everything in the MWG section applies, with these differences:
+
+- Directories `Supermodularity/NN_Project/`, one for each block of sections in the proposal. The
+  Lake package and library are `Topkis<Project>` and the namespace is `Topkis.<Project>`.
+- Declarations carry the book's number: `theorem_2_8_1`, `lemma_2_6_2`, `corollary_3_9_1`,
+  `example_2_2_7`; parts get suffixes (`theorem_2_4_5_a`). An unnumbered claim is
+  `claim_<section>_<descriptive name>`, with the page in the docstring:
+  `**Theorem 2.8.1** (Topkis, p. 76)`.
+- Results are stated for general lattices and partially ordered sets wherever the book does so.
+- The order on sets is the induced set order `InducedLE` of project 01. The book leaves implicit
+  that ordered sets are nonempty sublattices; a theorem says so where it needs it.
+- A false printed claim is proved false (`..._printed_false`) beside the corrected statement.
+- The local text layer drops primes, brackets, order signs and "not equal" signs. Check every
+  formula against the page image; extraction faults are never textbook corrections.
+
+## Chambers-Echenique (`RevealedPreferenceTheory/`)
+
+Everything in the MWG section applies, with these differences:
+
+- Directories `RevealedPreferenceTheory/NN_Project/`, one for each block of chapters in the
+  proposal. The Lake package and library are `CE<Project>` and the namespace is `CE.<Project>`.
+- Declarations carry the book's number: `theorem_2_19`, `lemma_1_12`, `proposition_2_22`; parts
+  get suffixes. An unnumbered claim is `claim_<section>_<descriptive name>`, with the page in the
+  docstring: `**Theorem 2.19** (Chambers-Echenique, p. 26)`.
+- Preferences are plain relations `X → X → Prop`, and order pairs are those of project 01.
+- A false printed claim is proved false (`..._printed_false`) beside the corrected statement.
+- A result that the book only cites is attempted in project 11, and is marked open until proved.
+- The local text layer drops primes and preference symbols. Check every formula against the page
+  image; extraction faults are never textbook corrections.
+
+## Börgers (`MechanismDesign/`)
+
+Everything in the MWG section applies, with these differences:
+
+- Directories `MechanismDesign/NN_Project/`, one for each block of chapters in the proposal. The
+  Lake package and library are `Borgers<Project>` and the namespace is `Borgers.<Project>`.
+- Declarations carry the book's number: `proposition_5_2`, `lemma_2_1`, `corollary_7_1`; parts get
+  suffixes. An unnumbered claim is `claim_<section>_<descriptive name>`, with the page in the
+  docstring: `**Proposition 5.2** (Börgers, p. 100)`.
+- Optimality results say that a rule is optimal and, where true, that every other optimal rule
+  agrees with it outside a set of probability zero.
+- A false printed claim is proved false (`..._printed_false`) beside the corrected statement.
+- The local PDFs are reflowed and the text layer garbles formulas. Check every formula against the
+  page image; extraction faults are never textbook corrections.
+
+## Strzalecki (`StochasticChoiceTheory/`)
+
+Everything in the MWG section applies, with these differences:
+
+- Directories `StochasticChoiceTheory/NN_Project/`, as listed in the proposal. The Lake package and
+  library are `Strzalecki<Project>` and the namespace is `Strzalecki.<Project>`.
+- Declarations carry the book's number: `proposition_2_3`, `theorem_2_12`, `example_2_14`; an
+  unnumbered claim is `claim_<section>_<descriptive name>`, with the page in the docstring:
+  `**Proposition 2.3** (Strzalecki, p. 21)`.
+- Many results have no proof in the book; the proofs here are our own. A result marked with a dagger
+  in the book is stated with a condition of our own, marked as ours, or is left open.
+- A false printed claim is proved false (`..._printed_false`) beside the corrected statement.
+- Check every formula against the page image; extraction faults are never textbook corrections.
+
+## Gilboa (`DecisionTheory/`)
+
+Everything in the MWG section applies, with these differences:
+
+- Directories `DecisionTheory/NN_Project/`, as listed in the proposal. The Lake package and library
+  are `Gilboa<Project>` and the namespace is `Gilboa.<Project>`.
+- The source is the lecture-notes draft of 22 July 2008, not the edition published in 2009. Page and
+  theorem numbers are those of the draft; every README says so.
+- The eleven numbered theorems are `theorem_1` to `theorem_11`; an unnumbered claim is
+  `claim_<section>_<descriptive name>`, with the page in the docstring: `**Theorem 8** (Gilboa, p. 215)`.
+- Most results have no complete proof in the book; the proofs here are our own.
+- A false printed claim is proved false (`..._printed_false`) beside the corrected statement.
+- Check every formula against the page image; extraction faults are never textbook corrections.
 
 ## Attribution and reusable work
 

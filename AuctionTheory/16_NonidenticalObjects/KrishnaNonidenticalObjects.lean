@@ -1,0 +1,15 @@
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+import KrishnaNonidenticalObjects.Packages
+import KrishnaNonidenticalObjects.Mechanisms
+import KrishnaNonidenticalObjects.VCGMechanism
+import KrishnaNonidenticalObjects.EfficientMechanisms
+import KrishnaNonidenticalObjects.Substitutes
+import KrishnaNonidenticalObjects.Bundling
+import KrishnaNonidenticalObjects.BundlingExamples
+import KrishnaNonidenticalObjects.AllocationProblem
+import KrishnaNonidenticalObjects.LinearOrder
+import KrishnaNonidenticalObjects.BudgetAuctions

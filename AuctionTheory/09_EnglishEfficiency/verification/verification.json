@@ -1,0 +1,3202 @@
+{
+  "checked_at_utc": "2026-12-24T11:01:26.409558+00:00",
+  "theorems": 218,
+  "module_theorems": {
+    "KrishnaEnglishEfficiency/DominantAverages.lean": 21,
+    "KrishnaEnglishEfficiency/Valuations.lean": 19,
+    "KrishnaEnglishEfficiency/ValuationExamples.lean": 12,
+    "KrishnaEnglishEfficiency/BreakEvenLocal.lean": 11,
+    "KrishnaEnglishEfficiency/BreakEvenPath.lean": 29,
+    "KrishnaEnglishEfficiency/BreakEvenEquation.lean": 6,
+    "KrishnaEnglishEfficiency/ClockAuction.lean": 27,
+    "KrishnaEnglishEfficiency/SecondPriceAuction.lean": 6,
+    "KrishnaEnglishEfficiency/PrivateBidders.lean": 11,
+    "KrishnaEnglishEfficiency/BreakEvenStrategies.lean": 20,
+    "KrishnaEnglishEfficiency/BreakEvenCounterexample.lean": 3,
+    "KrishnaEnglishEfficiency/LinearExamples.lean": 13,
+    "KrishnaEnglishEfficiency/WaitAndSee.lean": 14,
+    "KrishnaEnglishEfficiency/OrderOfExits.lean": 9,
+    "KrishnaEnglishEfficiency/SingleCrossingInsufficient.lean": 6,
+    "KrishnaEnglishEfficiency/IteratedElimination.lean": 11
+  },
+  "audited_declarations": 314,
+  "declarations": [
+    {
+      "name": "Krishna.EnglishEfficiency.averaging",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/DominantAverages.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.DominantAverage",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/DominantAverages.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.DominantWeightedAverage",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/DominantAverages.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.DominantAverage.weighted",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/DominantAverages.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.DominantWeightedAverage.averaging",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/DominantAverages.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.DominantWeightedAverage.eq_zero",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/DominantAverages.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.DominantWeightedAverage.pos_of_mulVec_eq_one",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/DominantAverages.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.lemma_E_1_weighted_det",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/DominantAverages.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.lemma_E_1_weighted",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/DominantAverages.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.lemma_E_1_weighted_unique",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/DominantAverages.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.lemma_E_1_det",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/DominantAverages.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.lemma_E_1",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/DominantAverages.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.lemma_E_1_unique",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/DominantAverages.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.claim_E_delete_average",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/DominantAverages.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.claim_E_delete",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/DominantAverages.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.equation_E_5",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/DominantAverages.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.equation_E_6",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/DominantAverages.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.RowDominantDiagonal",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/DominantAverages.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.ColDominantDiagonal",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/DominantAverages.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.RowDominantDiagonal.sum_pos",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/DominantAverages.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.dominantWeightedAverage_of_pos",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/DominantAverages.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.claim_E_dominant_diagonal_column",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/DominantAverages.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.claim_E_dominant_diagonal",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/DominantAverages.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.claim_E_dominant_diagonal_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/DominantAverages.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.dominantAverage_instance",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/DominantAverages.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.IsMaximal",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.SingleCrossingOn",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.average",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.AverageCrossingOn",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.lt_average_iff",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.average_lt_of_others_lt",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.equation_9_5",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.averageCrossing_singleCrossing",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.averageCrossing_iff_singleCrossing",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations",
+      "kind": "structure",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.mk",
+      "kind": "constructor",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.\u03c9",
+      "kind": "projection",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.\u03c9_pos",
+      "kind": "projection",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.v",
+      "kind": "projection",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.dv",
+      "kind": "projection",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.hasFDeriv",
+      "kind": "projection",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.dv_cont",
+      "kind": "projection",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.v_zero",
+      "kind": "projection",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.dv_nonneg",
+      "kind": "projection",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.dv_own_pos",
+      "kind": "projection",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.box",
+      "kind": "abbrev",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.zero_mem",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.omega_mem",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.convex_box",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.v_cont",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.SingleCrossing",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.AverageCrossing",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.mean_value",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.v_mono",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.v_strict",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.v_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.update_mem_Icc",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.equation_9_2",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.dv_unique",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.hasDeriv_average",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.SingleCrossing.local_gain",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.singleCrossing_raise",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/Valuations.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.separable_dv",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ValuationExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.separable_averageCrossing",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ValuationExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.private_averageCrossing",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ValuationExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.common_not_singleCrossing",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ValuationExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.linear",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/ValuationExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.linear_averageCrossing",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ValuationExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.common_limit",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ValuationExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Valuations.compose",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/ValuationExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.problem_9_2_on",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ValuationExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.problem_9_2",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ValuationExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.twoPrivate",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/ValuationExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.twoPrivate_averageCrossing",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ValuationExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.problem_9_2_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ValuationExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.figure_9_3_single",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ValuationExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.figure_9_3_average",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ValuationExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.BreakEvenAt",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/BreakEvenLocal.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.BreakEvenAt.mem_box",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenLocal.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.CrossingNear",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/BreakEvenLocal.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.crossingNear",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenLocal.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.exists_rows",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenLocal.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.CrossingNear.averaging",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenLocal.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.CrossingNear.le",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenLocal.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.CrossingNear.lt",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenLocal.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.extendBy",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/BreakEvenLocal.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.extendBy_mem",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenLocal.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.extendBy_notMem",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenLocal.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.dist_extendBy_le",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenLocal.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.dominantAverage_of_crossing",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenLocal.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.breakEven_extend",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenLocal.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.IsBreakEvenPath",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.HasBreakEvenPaths",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.IsBreakEvenPath.restrict",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.breakEvenAt_zero",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.breakEvenAt_of_tendsto",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.breakEven_local",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.IsBreakEvenPath.near",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.IsBreakEvenPath.monotoneOn",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.IsBreakEvenPath.eqOn",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.IsBreakEvenPath.lt_of_eq",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.exists_breakEvenPath",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.averageCrossing_hasBreakEvenPaths",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.breakEvenPath",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.breakEvenPath_eq",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.breakEvenPath_isPath",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.breakEvenPath_spec",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.breakEvenPath_mem",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.breakEvenPath_zero",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.breakEvenPath_mono",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.breakEvenPath_cont",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.breakEvenPath_eq_cap",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.breakEvenPath_agree",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.exitTime",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.exitTime_nonempty",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.exitTime_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.exitTime_le_iff",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.lt_exitTime_iff",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.tendsto_left",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.breakEvenPath_exitTime",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.v_exitTime",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.v_eq_of_le_exitTime",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.breakEvenPath_strict",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.breakEven_unique",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenPath.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.tendsto_matrix_inv",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenEquation.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.breakEven_hasDeriv",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenEquation.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.lemma_9_2",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenEquation.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.lemma_9_2_all",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenEquation.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.equation_9_10_iff",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenEquation.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.figure_9_1",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenEquation.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.ExitPlan",
+      "kind": "abbrev",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.ClockState",
+      "kind": "structure",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.ClockState.mk",
+      "kind": "constructor",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.ClockState.active",
+      "kind": "projection",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.ClockState.exits",
+      "kind": "projection",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.ClockState.clock",
+      "kind": "projection",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.plannedExit",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.nextExit",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.leavers",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.IsOver",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.leavers_subset",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.nextExit_le",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.leavers_nonempty",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.clock_le_nextExit",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.clockStep",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.clockStep_over",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.clockStep_not_over",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.clockStep_active_subset",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.clockInit",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.clockStage",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.clockFinal",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.winners",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.salePrice",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.clockStage_succ",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.clockStage_zero",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.clockStage_antitone",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.clockStage_eq_of_over",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.clockStage_card",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.clockFinal_over",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.clockStage_nonempty",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.winners_nonempty",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.notMem_winners",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.winners_eq_of_over",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.claim_9_6_efficient_iff",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.englishPayoff",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.plansAt",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.IsExPostEquilibrium",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.IsEfficient",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.englishGame",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.isExPostEquilibrium_iff_noRegret",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.IsExPostEquilibrium.isExPost",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.RegularPlans",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.RegularState",
+      "kind": "structure",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.RegularState.mk",
+      "kind": "constructor",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.RegularState.subset",
+      "kind": "projection",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.RegularState.exits_out",
+      "kind": "projection",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.RegularState.exits_in",
+      "kind": "projection",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.RegularState.order",
+      "kind": "projection",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.RegularState.clock_le",
+      "kind": "projection",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.RegularState.le_clock",
+      "kind": "projection",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.RegularState.clock_eq",
+      "kind": "projection",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.RegularPlans.round",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.RegularPlans.leavers",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.RegularPlans.stage",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.RegularPlans.winners",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.RegularPlans.mem_winners",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.RegularPlans.price",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.RegularPlans.wins",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/ClockAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.highBidders",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/SecondPriceAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.rivalBid",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/SecondPriceAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.secondPricePayoff",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/SecondPriceAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.IsSecondPriceEquilibrium",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/SecondPriceAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.IsSecondPriceEfficient",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/SecondPriceAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.mem_highBidders",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/SecondPriceAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.rivalBid_two",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/SecondPriceAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.planBid",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/SecondPriceAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.twoBidder_outcome",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/SecondPriceAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.twoBidder_payoff",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/SecondPriceAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.twoBidder_equilibrium",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/SecondPriceAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.twoBidder_efficient",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/SecondPriceAuction.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.salePrice_eq_of_over",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/PrivateBidders.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.clockStage_clock_mono",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/PrivateBidders.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.clock_le_salePrice",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/PrivateBidders.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.salePrice_le_of_stay",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/PrivateBidders.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.stay_until_value_optimal",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/PrivateBidders.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.regularPlans_const",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/PrivateBidders.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.claim_9_private_english",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/PrivateBidders.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.rivalBid_update",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/PrivateBidders.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.rivalBid_le_of_mem",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/PrivateBidders.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.highBidders_eq_singleton",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/PrivateBidders.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.claim_9_private_second_price",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/PrivateBidders.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.exitTime_congr",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenStrategies.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.exitTime_strictMono",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenStrategies.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.inference_unique",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenStrategies.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.inferredCaps",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/BreakEvenStrategies.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.breakEvenStrategy",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/BreakEvenStrategies.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.inferredCaps_eq",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenStrategies.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.equation_9_8",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenStrategies.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.capsWith",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/BreakEvenStrategies.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.capsWith_mem",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenStrategies.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.le_capsWith",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenStrategies.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.subauction_agree",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenStrategies.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.breakEvenStrategy_regular",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenStrategies.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.maximal_of_last",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenStrategies.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.capsWith_empty",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenStrategies.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.payoff_single",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenStrategies.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.lemma_9_1",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenStrategies.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.FollowsBreakEven",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/BreakEvenStrategies.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.breakEvenStrategy_follows",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenStrategies.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.FollowsBreakEven.isEfficient",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenStrategies.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.lemma_9_3",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenStrategies.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.proposition_9_2_strategy",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenStrategies.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.proposition_9_2",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenStrategies.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.proposition_9_1",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenStrategies.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.proposition_9_1_second_price",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenStrategies.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.unevenValuations",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/BreakEvenCounterexample.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.unevenValuations_v",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenCounterexample.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.unevenValuations_averageCrossing",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenCounterexample.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.steepPath",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/BreakEvenCounterexample.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.lemma_9_1_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/BreakEvenCounterexample.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.exitTime_linear",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/LinearExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.cyclicCoeff",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/LinearExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.cyclicValuations",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/LinearExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.cyclicValuations_v",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/LinearExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.cyclicValuations_averageCrossing",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/LinearExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.example_9_2_strategy",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/LinearExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.example_9_2",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/LinearExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.example_9_2_small",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/LinearExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.example_9_4",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/LinearExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.example_9_4_values",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/LinearExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.lemma_9_2_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/LinearExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.problemValuations",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/LinearExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.problemValuations_v",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/LinearExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.problemValuations_singleCrossing",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/LinearExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.problem_9_1_a_strategy",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/LinearExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.problem_9_1_a",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/LinearExamples.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.leavers_eq_singleton",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/WaitAndSee.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.waitValuations",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/WaitAndSee.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.waitValuations_v",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/WaitAndSee.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.waitValuations_v'",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/WaitAndSee.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.example_9_3_no_break_even",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/WaitAndSee.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.WaitPlans",
+      "kind": "structure",
+      "module": "KrishnaEnglishEfficiency/WaitAndSee.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.WaitPlans.mk",
+      "kind": "constructor",
+      "module": "KrishnaEnglishEfficiency/WaitAndSee.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.WaitPlans.private_plan",
+      "kind": "projection",
+      "module": "KrishnaEnglishEfficiency/WaitAndSee.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.WaitPlans.wait",
+      "kind": "projection",
+      "module": "KrishnaEnglishEfficiency/WaitAndSee.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.WaitPlans.see",
+      "kind": "projection",
+      "module": "KrishnaEnglishEfficiency/WaitAndSee.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.WaitPlans.lower_loses",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/WaitAndSee.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.WaitPlans.zero_loses",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/WaitAndSee.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.WaitPlans.zero_wins",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/WaitAndSee.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.WaitPlans.maximal",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/WaitAndSee.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.WaitPlans.optimal",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/WaitAndSee.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.waitAndSee",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/WaitAndSee.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.waitAndSeePrinted",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/WaitAndSee.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.pair_ne_univ",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/WaitAndSee.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.exits_add",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/WaitAndSee.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.example_9_3",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/WaitAndSee.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.example_9_3_printed",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/WaitAndSee.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.example_9_3_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/WaitAndSee.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.leavers_lowest_exit",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/OrderOfExits.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.values_at_exit",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/OrderOfExits.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.claim_9_6_separable",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/OrderOfExits.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.IsSymmetric",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/OrderOfExits.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.CrossingEverywhere",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/OrderOfExits.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.comp_swap_eq",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/OrderOfExits.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.IsSymmetric.eq_of_eq",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/OrderOfExits.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.IsSymmetric.lt_of_lt",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/OrderOfExits.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.symmetric_averageCrossing",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/OrderOfExits.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.claim_9_6_symmetric",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/OrderOfExits.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.symmetricValuations",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/OrderOfExits.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.symmetricValuations_symmetric",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/OrderOfExits.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.productValuations",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/SingleCrossingInsufficient.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.productValuations_v",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/SingleCrossingInsufficient.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.example_9_1_singleCrossing",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/SingleCrossingInsufficient.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.example_9_1_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/SingleCrossingInsufficient.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.IsEfficient.exists_earlier",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/SingleCrossingInsufficient.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.example_9_1",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/SingleCrossingInsufficient.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.example_9_1_average",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/SingleCrossingInsufficient.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.bidPayoff",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/IteratedElimination.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.secondPricePayoff_problem",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/IteratedElimination.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.bidsOf",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/IteratedElimination.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.IsWeaklyDominated",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/IteratedElimination.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.survivors",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/IteratedElimination.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.isWeaklyDominated_iff",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/IteratedElimination.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.elimination_step",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/IteratedElimination.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Strip",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/IteratedElimination.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.strip_diag",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/IteratedElimination.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.Strip.mem",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/IteratedElimination.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.first_step",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/IteratedElimination.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.later_step",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/IteratedElimination.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.stripWidth",
+      "kind": "def",
+      "module": "KrishnaEnglishEfficiency/IteratedElimination.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.stripWidth_spec",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/IteratedElimination.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.survivors_succ",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/IteratedElimination.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.problem_9_1_b",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/IteratedElimination.lean"
+    },
+    {
+      "name": "Krishna.EnglishEfficiency.problem_9_1_b_rounds",
+      "kind": "theorem",
+      "module": "KrishnaEnglishEfficiency/IteratedElimination.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Krishna.EnglishEfficiency.averaging": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.DominantAverage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.DominantWeightedAverage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.DominantAverage.weighted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.DominantWeightedAverage.averaging": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.DominantWeightedAverage.eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.DominantWeightedAverage.pos_of_mulVec_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.lemma_E_1_weighted_det": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.lemma_E_1_weighted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.lemma_E_1_weighted_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.lemma_E_1_det": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.lemma_E_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.lemma_E_1_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.claim_E_delete_average": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.claim_E_delete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.equation_E_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.equation_E_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.RowDominantDiagonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.ColDominantDiagonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.RowDominantDiagonal.sum_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.dominantWeightedAverage_of_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.claim_E_dominant_diagonal_column": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.claim_E_dominant_diagonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.claim_E_dominant_diagonal_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.dominantAverage_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.IsMaximal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.SingleCrossingOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.average": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.AverageCrossingOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.lt_average_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.average_lt_of_others_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.equation_9_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.averageCrossing_singleCrossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.averageCrossing_iff_singleCrossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.\u03c9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.\u03c9_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.dv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.hasFDeriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.dv_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.v_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.dv_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.dv_own_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.zero_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.omega_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.convex_box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.v_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.SingleCrossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.AverageCrossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.mean_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.v_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.v_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.v_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.update_mem_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.equation_9_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.dv_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.hasDeriv_average": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.SingleCrossing.local_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.singleCrossing_raise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.separable_dv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.separable_averageCrossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.private_averageCrossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.common_not_singleCrossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.linear_averageCrossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.common_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Valuations.compose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.problem_9_2_on": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.problem_9_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.twoPrivate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.twoPrivate_averageCrossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.problem_9_2_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.figure_9_3_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.figure_9_3_average": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.BreakEvenAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.BreakEvenAt.mem_box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.CrossingNear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.crossingNear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.exists_rows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.CrossingNear.averaging": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.CrossingNear.le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.CrossingNear.lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.extendBy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.extendBy_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.extendBy_notMem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.dist_extendBy_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.dominantAverage_of_crossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.breakEven_extend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.IsBreakEvenPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.HasBreakEvenPaths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.IsBreakEvenPath.restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.breakEvenAt_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.breakEvenAt_of_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.breakEven_local": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.IsBreakEvenPath.near": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.IsBreakEvenPath.monotoneOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.IsBreakEvenPath.eqOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.IsBreakEvenPath.lt_of_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.exists_breakEvenPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.averageCrossing_hasBreakEvenPaths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.breakEvenPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.breakEvenPath_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.breakEvenPath_isPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.breakEvenPath_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.breakEvenPath_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.breakEvenPath_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.breakEvenPath_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.breakEvenPath_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.breakEvenPath_eq_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.breakEvenPath_agree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.exitTime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.exitTime_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.exitTime_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.exitTime_le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.lt_exitTime_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.tendsto_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.breakEvenPath_exitTime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.v_exitTime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.v_eq_of_le_exitTime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.breakEvenPath_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.breakEven_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.tendsto_matrix_inv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.breakEven_hasDeriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.lemma_9_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.lemma_9_2_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.equation_9_10_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.figure_9_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.ExitPlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.ClockState": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.ClockState.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.ClockState.active": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.ClockState.exits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.ClockState.clock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.plannedExit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.nextExit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.leavers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.IsOver": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.leavers_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.nextExit_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.leavers_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.clock_le_nextExit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.clockStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.clockStep_over": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.clockStep_not_over": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.clockStep_active_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.clockInit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.clockStage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.clockFinal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.winners": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.salePrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.clockStage_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.clockStage_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.clockStage_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.clockStage_eq_of_over": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.clockStage_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.clockFinal_over": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.clockStage_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.winners_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.notMem_winners": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.winners_eq_of_over": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.claim_9_6_efficient_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.englishPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.plansAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.IsExPostEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.IsEfficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.englishGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.isExPostEquilibrium_iff_noRegret": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.IsExPostEquilibrium.isExPost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.RegularPlans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.RegularState": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.RegularState.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.RegularState.subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.RegularState.exits_out": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.RegularState.exits_in": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.RegularState.order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.RegularState.clock_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.RegularState.le_clock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.RegularState.clock_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.RegularPlans.round": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.RegularPlans.leavers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.RegularPlans.stage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.RegularPlans.winners": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.RegularPlans.mem_winners": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.RegularPlans.price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.RegularPlans.wins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.highBidders": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.rivalBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.secondPricePayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.IsSecondPriceEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.IsSecondPriceEfficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.mem_highBidders": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.rivalBid_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.planBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.twoBidder_outcome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.twoBidder_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.twoBidder_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.twoBidder_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.salePrice_eq_of_over": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.clockStage_clock_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.clock_le_salePrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.salePrice_le_of_stay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.stay_until_value_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.regularPlans_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.claim_9_private_english": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.rivalBid_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.rivalBid_le_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.highBidders_eq_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.claim_9_private_second_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.exitTime_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.exitTime_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.inference_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.inferredCaps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.breakEvenStrategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.inferredCaps_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.equation_9_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.capsWith": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.capsWith_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.le_capsWith": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.subauction_agree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.breakEvenStrategy_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.maximal_of_last": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.capsWith_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.payoff_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.lemma_9_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.FollowsBreakEven": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.breakEvenStrategy_follows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.FollowsBreakEven.isEfficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.lemma_9_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.proposition_9_2_strategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.proposition_9_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.proposition_9_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.proposition_9_1_second_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.unevenValuations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.unevenValuations_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.unevenValuations_averageCrossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.steepPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.lemma_9_1_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.exitTime_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.cyclicCoeff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.cyclicValuations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.cyclicValuations_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.cyclicValuations_averageCrossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.example_9_2_strategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.example_9_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.example_9_2_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.example_9_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.example_9_4_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.lemma_9_2_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.problemValuations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.problemValuations_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.problemValuations_singleCrossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.problem_9_1_a_strategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.problem_9_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.leavers_eq_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.waitValuations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.waitValuations_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.waitValuations_v'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.example_9_3_no_break_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.WaitPlans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.WaitPlans.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.WaitPlans.private_plan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.WaitPlans.wait": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.WaitPlans.see": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.WaitPlans.lower_loses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.WaitPlans.zero_loses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.WaitPlans.zero_wins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.WaitPlans.maximal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.WaitPlans.optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.waitAndSee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.waitAndSeePrinted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.pair_ne_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.exits_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.example_9_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.example_9_3_printed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.example_9_3_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.leavers_lowest_exit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.values_at_exit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.claim_9_6_separable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.IsSymmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.CrossingEverywhere": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.comp_swap_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.IsSymmetric.eq_of_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.IsSymmetric.lt_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.symmetric_averageCrossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.claim_9_6_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.symmetricValuations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.symmetricValuations_symmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.productValuations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.productValuations_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.example_9_1_singleCrossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.example_9_1_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.IsEfficient.exists_earlier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.example_9_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.example_9_1_average": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.bidPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.secondPricePayoff_problem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.bidsOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.IsWeaklyDominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.survivors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.isWeaklyDominated_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.elimination_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Strip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.strip_diag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.Strip.mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.first_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.later_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.stripWidth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.stripWidth_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.survivors_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.problem_9_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EnglishEfficiency.problem_9_1_b_rounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "KrishnaEnglishEfficiency/DominantAverages.lean": "421abca32d9f21a3736352cd1f641c3d405c7ec133da339ccedd3aa1772dc52d",
+    "KrishnaEnglishEfficiency/Valuations.lean": "c75067724f039512979e019ed69b10b90ed2156033fe2f16d2c66c100be7de42",
+    "KrishnaEnglishEfficiency/ValuationExamples.lean": "37e66340175103c024659cd3acab1241125035077b2d66c72419207c0da11a96",
+    "KrishnaEnglishEfficiency/BreakEvenLocal.lean": "9fae34d8397f89f8c5a9c827e6dec58842ee98414f5eccf862444302664efdfe",
+    "KrishnaEnglishEfficiency/BreakEvenPath.lean": "beb4c5daf1ffda6effddb0747557ed45222f481ae494fb21f08d806b3941e404",
+    "KrishnaEnglishEfficiency/BreakEvenEquation.lean": "364a975bd2608babbbc5a7336fd1769f0bfb84f2666f2e496ab0226a3874a18b",
+    "KrishnaEnglishEfficiency/ClockAuction.lean": "7ad883243f78593cda6b4a0c2053a31ca821735856c7df1c1e18e47adf5dc689",
+    "KrishnaEnglishEfficiency/SecondPriceAuction.lean": "57b0ee329791c3ab8b57daa92ea91ab83d7e734a655f28d7bc6730b804e7c636",
+    "KrishnaEnglishEfficiency/PrivateBidders.lean": "c97fa7f494103e3d6c87bafefb2da20a10456235dca35656d42928348f9a6a9e",
+    "KrishnaEnglishEfficiency/BreakEvenStrategies.lean": "ed7633e2b0a3f8e97aefcc368d64353ac7937d59df2928d35c1da30317184fd7",
+    "KrishnaEnglishEfficiency/BreakEvenCounterexample.lean": "cf768ec35e37902fb4b417fe0ce1a0165f433381894e0b1d22f7f220d6a0fb0b",
+    "KrishnaEnglishEfficiency/LinearExamples.lean": "2db06da1b96cc24e118adfd9a4540e723a6a818e820fbd8dc0a18b0b75894080",
+    "KrishnaEnglishEfficiency/WaitAndSee.lean": "5d675c9223778dd23846b5150e6a79c681dc4c722fe1ee222c6198563312bd69",
+    "KrishnaEnglishEfficiency/OrderOfExits.lean": "4b29ffaa9745c1d44706dc2590b091ee8161745384b77461b60ebb5e3961fe9d",
+    "KrishnaEnglishEfficiency/SingleCrossingInsufficient.lean": "703b61f6944a06c0d29fc65212b395e28df264845f9f33ddd919ab16fc4e5c09",
+    "KrishnaEnglishEfficiency/IteratedElimination.lean": "8828629b3d1973ddc275a10ff0ea06511686763b105646e4440f84583d213a57",
+    "KrishnaEnglishEfficiency.lean": "4f4220d5a0bd00b34620d1d0ff5e3237f53353aa9074699610731fa247ce65e6",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "da5b642cefb4dc9f452283f17a5238a9e63f42dd17da84992b08577ee94468b6",
+    "lake-manifest.json": "7e2009c9239d470866a491d26aadd47fe955e53bfe03df68fe97c4bd302354d1",
+    "proof-manifest.json": "ed5c80f8a3abb6f152cf7cb09db7e8ec9f35cc6c00a56bafb1a7b21c4827a7ee",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "d76d7aada34a286cde6ff741bcce0b58c25a93a64fa7210bb21c4f91885f773e",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Krishna, Auction Theory, Chapter 9 and Appendix E: efficient ex post equilibria of the English auction with asymmetric bidders and interdependent values.",
+  "source": "Vijay Krishna, Auction Theory, 2nd edition (Academic Press, 2010), Chapter 9, pp. 129-144, and Appendix E, pp. 289-293. Exact scope: docs/source-map.md."
+}

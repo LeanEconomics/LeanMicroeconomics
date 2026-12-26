@@ -1,0 +1,18 @@
+/-
+Copyright (c) 2026 KrepsFoundations contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: KrepsFoundations contributors
+-/
+import StrzaleckiBayesianChoice.Experiments
+import StrzaleckiBayesianChoice.Blackwell
+import StrzaleckiBayesianChoice.BayesModel
+import StrzaleckiBayesianChoice.BayesEquivalence
+import StrzaleckiBayesianChoice.Obedience
+import StrzaleckiBayesianChoice.HiringExample
+import StrzaleckiBayesianChoice.Accuracy
+import StrzaleckiBayesianChoice.CharacterRecognition
+import StrzaleckiBayesianChoice.NormalUpdating
+import StrzaleckiBayesianChoice.PerceptionThurstone
+import StrzaleckiBayesianChoice.MenuInformation
+import StrzaleckiBayesianChoice.MenuInformationTheorem
+import StrzaleckiBayesianChoice.MenuInformationCounterexample

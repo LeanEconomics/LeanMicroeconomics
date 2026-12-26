@@ -1,0 +1,4306 @@
+{
+  "checked_at_utc": "2026-12-24T22:30:23.174316+00:00",
+  "theorems": 287,
+  "module_theorems": {
+    "CERationalDemand/Definitions.lean": 0,
+    "CERationalDemand/AfriatInequalities.lean": 17,
+    "CERationalDemand/AfriatAlternative.lean": 12,
+    "CERationalDemand/WeakRationalization.lean": 47,
+    "CERationalDemand/TwoGoods.lean": 10,
+    "CERationalDemand/LongCycles.lean": 11,
+    "CERationalDemand/AfriatTheorem.lean": 25,
+    "CERationalDemand/GeneralBudgets.lean": 16,
+    "CERationalDemand/StrongRationalization.lean": 27,
+    "CERationalDemand/StrongConcave.lean": 29,
+    "CERationalDemand/SmoothMinimum.lean": 5,
+    "CERationalDemand/SmoothUtility.lean": 17,
+    "CERationalDemand/StrongBudgetFunction.lean": 8,
+    "CERationalDemand/StrongGeneralBudgets.lean": 14,
+    "CERationalDemand/PartialObservation.lean": 12,
+    "CERationalDemand/GraphRevealed.lean": 12,
+    "CERationalDemand/StrongReferences.lean": 8,
+    "CERationalDemand/StrongInfinite.lean": 11,
+    "CERationalDemand/StrongLinearized.lean": 6
+  },
+  "audited_declarations": 426,
+  "declarations": [
+    {
+      "name": "CE.RationalDemand.IsConsumptionSpace",
+      "kind": "structure",
+      "module": "CERationalDemand/Definitions.lean"
+    },
+    {
+      "name": "CE.RationalDemand.IsConsumptionSpace.mk",
+      "kind": "constructor",
+      "module": "CERationalDemand/Definitions.lean"
+    },
+    {
+      "name": "CE.RationalDemand.IsConsumptionSpace.nonneg",
+      "kind": "projection",
+      "module": "CERationalDemand/Definitions.lean"
+    },
+    {
+      "name": "CE.RationalDemand.IsConsumptionSpace.add_mem",
+      "kind": "projection",
+      "module": "CERationalDemand/Definitions.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset",
+      "kind": "structure",
+      "module": "CERationalDemand/Definitions.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.mk",
+      "kind": "constructor",
+      "module": "CERationalDemand/Definitions.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.x",
+      "kind": "projection",
+      "module": "CERationalDemand/Definitions.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.p",
+      "kind": "projection",
+      "module": "CERationalDemand/Definitions.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.mem",
+      "kind": "projection",
+      "module": "CERationalDemand/Definitions.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.price_pos",
+      "kind": "projection",
+      "module": "CERationalDemand/Definitions.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.Revealed",
+      "kind": "def",
+      "module": "CERationalDemand/Definitions.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.StrictlyRevealed",
+      "kind": "def",
+      "module": "CERationalDemand/Definitions.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.WARP",
+      "kind": "def",
+      "module": "CERationalDemand/Definitions.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.GARP",
+      "kind": "def",
+      "module": "CERationalDemand/Definitions.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.WeaklyRationalizes",
+      "kind": "def",
+      "module": "CERationalDemand/Definitions.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.UtilityRationalizes",
+      "kind": "def",
+      "module": "CERationalDemand/Definitions.lean"
+    },
+    {
+      "name": "CE.RationalDemand.MatrixGARP",
+      "kind": "def",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.MatrixWARP",
+      "kind": "def",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.AfriatNumbers",
+      "kind": "structure",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.AfriatNumbers.mk",
+      "kind": "constructor",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.AfriatNumbers.value_pos",
+      "kind": "projection",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.AfriatNumbers.mult_pos",
+      "kind": "projection",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.AfriatNumbers.ineq",
+      "kind": "projection",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.matrixGARP_isOrderPair",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.MatrixGARP.diag_nonneg",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.MatrixGARP.matrixWARP",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.matrixGARP_iff_seq",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.matrixGARP_of_reduced",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.AfriatNumbers.matrixGARP",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.exists_afriatNumbers_of_ineq",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.IsRanking",
+      "kind": "def",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.exists_ranking",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.IsRanking.aspects",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.afriat_recursion_solves",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.stepValue",
+      "kind": "def",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.afriatStep",
+      "kind": "def",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.afriatRun",
+      "kind": "def",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.afriatRun_stable",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.stepValue_spec",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.afriat_algorithm",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.isRanking_instance",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.matrixGARP_iff_afriatNumbers",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.afriatNumbers_iff_reduced",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.afriatNumbers_instance",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatInequalities.lean"
+    },
+    {
+      "name": "CE.RationalDemand.afriatRow",
+      "kind": "def",
+      "module": "CERationalDemand/AfriatAlternative.lean"
+    },
+    {
+      "name": "CE.RationalDemand.multRow",
+      "kind": "def",
+      "module": "CERationalDemand/AfriatAlternative.lean"
+    },
+    {
+      "name": "CE.RationalDemand.AfriatMultipliers",
+      "kind": "structure",
+      "module": "CERationalDemand/AfriatAlternative.lean"
+    },
+    {
+      "name": "CE.RationalDemand.AfriatMultipliers.mk",
+      "kind": "constructor",
+      "module": "CERationalDemand/AfriatAlternative.lean"
+    },
+    {
+      "name": "CE.RationalDemand.AfriatMultipliers.nonneg",
+      "kind": "projection",
+      "module": "CERationalDemand/AfriatAlternative.lean"
+    },
+    {
+      "name": "CE.RationalDemand.AfriatMultipliers.diag",
+      "kind": "projection",
+      "module": "CERationalDemand/AfriatAlternative.lean"
+    },
+    {
+      "name": "CE.RationalDemand.AfriatMultipliers.nonneg'",
+      "kind": "projection",
+      "module": "CERationalDemand/AfriatAlternative.lean"
+    },
+    {
+      "name": "CE.RationalDemand.AfriatMultipliers.pos",
+      "kind": "projection",
+      "module": "CERationalDemand/AfriatAlternative.lean"
+    },
+    {
+      "name": "CE.RationalDemand.AfriatMultipliers.col",
+      "kind": "projection",
+      "module": "CERationalDemand/AfriatAlternative.lean"
+    },
+    {
+      "name": "CE.RationalDemand.AfriatMultipliers.col'",
+      "kind": "projection",
+      "module": "CERationalDemand/AfriatAlternative.lean"
+    },
+    {
+      "name": "CE.RationalDemand.afriat_rows_iff",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatAlternative.lean"
+    },
+    {
+      "name": "CE.RationalDemand.multipliers_iff_rows",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatAlternative.lean"
+    },
+    {
+      "name": "CE.RationalDemand.AfriatMultipliers.start",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatAlternative.lean"
+    },
+    {
+      "name": "CE.RationalDemand.AfriatMultipliers.step",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatAlternative.lean"
+    },
+    {
+      "name": "CE.RationalDemand.zeroCount",
+      "kind": "def",
+      "module": "CERationalDemand/AfriatAlternative.lean"
+    },
+    {
+      "name": "CE.RationalDemand.AfriatMultipliers.cancel",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatAlternative.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_1_1_maximum_zeros",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatAlternative.lean"
+    },
+    {
+      "name": "CE.RationalDemand.AfriatMultipliers.exists_max",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatAlternative.lean"
+    },
+    {
+      "name": "CE.RationalDemand.AfriatMultipliers.not_matrixGARP",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatAlternative.lean"
+    },
+    {
+      "name": "CE.RationalDemand.afriat_alternative",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatAlternative.lean"
+    },
+    {
+      "name": "CE.RationalDemand.MatrixGARP.exists_afriatNumbers_by_duality",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatAlternative.lean"
+    },
+    {
+      "name": "CE.RationalDemand.not_matrixGARP_iff_multipliers",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatAlternative.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_1_1_minimum_zeros_printed_false",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatAlternative.lean"
+    },
+    {
+      "name": "CE.RationalDemand.isConsumptionSpace_nonneg",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.integerBundles",
+      "kind": "def",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.not_isConsumptionSpace_integerBundles",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.demand",
+      "kind": "def",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.IsDemandFunction",
+      "kind": "def",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.isDemandFunction_one_good",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.exists_affordable_gt",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.exists_affordable_better",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_1_income_exhausted",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.bundle",
+      "kind": "def",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.excess",
+      "kind": "def",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.budget",
+      "kind": "def",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.toChoice",
+      "kind": "def",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.excess_nonpos_iff",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.excess_neg_iff",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.excess_self",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.revealed_isOrderPair",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.p_mono",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.p_strictMono",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.garp_iff_matrixGARP",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.warp_iff_matrixWARP",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.GARP.warp",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.claim_3_1_warp_iff",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.claim_3_1_garp_iff_transGen",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.claim_3_1_garp_iff_seq",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.claim_3_1_strict_asymm",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.claim_3_1_revealed_iff",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.claim_3_1_strictlyRevealed_iff",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.claim_3_1_strictlyRevealed_iff_strong",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.claim_3_1_comprehensive",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.claim_3_1_weaklyRationalizes_iff",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.claim_3_1_warp_iff_section_2_3",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.claim_3_1_warp_of_weakAxiom",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.claim_3_1_weakAxiom_printed_false",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.claim_3_1_rationalizes_iff_demand",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.claim_3_1_utilityRationalizes_iff",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.claim_3_1_indifference",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.WeaklyRationalizes.of_revealed",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.WeaklyRationalizes.of_strictlyRevealed",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.garp_of_locallyNonsatiated",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.locallyNonsatiated_of_monotonicPref",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.exists_monotonic_extension_iff",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strictlyMonotonic_rationalizable_iff",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.remark_3_2_strictlyMonotonic",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.remark_3_2",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.theorem_3_1",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.theorem_3_1_needs_goods",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_1_warp_necessary",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.figure_3_1",
+      "kind": "def",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.figure_3_1_strict",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_1_figure",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_1_not_strictPart",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.remark_3_3_data",
+      "kind": "def",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.remark_3_3",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.withMoney",
+      "kind": "def",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.isConsumptionSpace_withMoney",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_1_unspent_income",
+      "kind": "theorem",
+      "module": "CERationalDemand/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.MatrixCycle",
+      "kind": "structure",
+      "module": "CERationalDemand/TwoGoods.lean"
+    },
+    {
+      "name": "CE.RationalDemand.MatrixCycle.mk",
+      "kind": "constructor",
+      "module": "CERationalDemand/TwoGoods.lean"
+    },
+    {
+      "name": "CE.RationalDemand.MatrixCycle.length_pos",
+      "kind": "projection",
+      "module": "CERationalDemand/TwoGoods.lean"
+    },
+    {
+      "name": "CE.RationalDemand.MatrixCycle.periodic",
+      "kind": "projection",
+      "module": "CERationalDemand/TwoGoods.lean"
+    },
+    {
+      "name": "CE.RationalDemand.MatrixCycle.weak",
+      "kind": "projection",
+      "module": "CERationalDemand/TwoGoods.lean"
+    },
+    {
+      "name": "CE.RationalDemand.MatrixCycle.strict",
+      "kind": "projection",
+      "module": "CERationalDemand/TwoGoods.lean"
+    },
+    {
+      "name": "CE.RationalDemand.matrixCycle_of_path",
+      "kind": "theorem",
+      "module": "CERationalDemand/TwoGoods.lean"
+    },
+    {
+      "name": "CE.RationalDemand.matrixCycle_instance",
+      "kind": "theorem",
+      "module": "CERationalDemand/TwoGoods.lean"
+    },
+    {
+      "name": "CE.RationalDemand.exists_matrixCycle",
+      "kind": "theorem",
+      "module": "CERationalDemand/TwoGoods.lean"
+    },
+    {
+      "name": "CE.RationalDemand.MatrixCycle.shortcut",
+      "kind": "theorem",
+      "module": "CERationalDemand/TwoGoods.lean"
+    },
+    {
+      "name": "CE.RationalDemand.MatrixCycle.chord",
+      "kind": "theorem",
+      "module": "CERationalDemand/TwoGoods.lean"
+    },
+    {
+      "name": "CE.RationalDemand.MatrixCycle.exists_strict",
+      "kind": "theorem",
+      "module": "CERationalDemand/TwoGoods.lean"
+    },
+    {
+      "name": "CE.RationalDemand.MatrixCycle.exists_min",
+      "kind": "theorem",
+      "module": "CERationalDemand/TwoGoods.lean"
+    },
+    {
+      "name": "CE.RationalDemand.two_goods_collinear",
+      "kind": "theorem",
+      "module": "CERationalDemand/TwoGoods.lean"
+    },
+    {
+      "name": "CE.RationalDemand.garp_of_warp_two_goods",
+      "kind": "theorem",
+      "module": "CERationalDemand/TwoGoods.lean"
+    },
+    {
+      "name": "CE.RationalDemand.theorem_3_4",
+      "kind": "theorem",
+      "module": "CERationalDemand/TwoGoods.lean"
+    },
+    {
+      "name": "CE.RationalDemand.parabolaBundle",
+      "kind": "def",
+      "module": "CERationalDemand/LongCycles.lean"
+    },
+    {
+      "name": "CE.RationalDemand.parabolaPrice",
+      "kind": "def",
+      "module": "CERationalDemand/LongCycles.lean"
+    },
+    {
+      "name": "CE.RationalDemand.parabolaBundle_nonneg",
+      "kind": "theorem",
+      "module": "CERationalDemand/LongCycles.lean"
+    },
+    {
+      "name": "CE.RationalDemand.parabolaPrice_pos",
+      "kind": "theorem",
+      "module": "CERationalDemand/LongCycles.lean"
+    },
+    {
+      "name": "CE.RationalDemand.parabola_excess",
+      "kind": "theorem",
+      "module": "CERationalDemand/LongCycles.lean"
+    },
+    {
+      "name": "CE.RationalDemand.parabola_compare",
+      "kind": "theorem",
+      "module": "CERationalDemand/LongCycles.lean"
+    },
+    {
+      "name": "CE.RationalDemand.dotProduct_extend",
+      "kind": "theorem",
+      "module": "CERationalDemand/LongCycles.lean"
+    },
+    {
+      "name": "CE.RationalDemand.longCycleData",
+      "kind": "def",
+      "module": "CERationalDemand/LongCycles.lean"
+    },
+    {
+      "name": "CE.RationalDemand.longCycleData_injective",
+      "kind": "theorem",
+      "module": "CERationalDemand/LongCycles.lean"
+    },
+    {
+      "name": "CE.RationalDemand.longCycleData_compare",
+      "kind": "theorem",
+      "module": "CERationalDemand/LongCycles.lean"
+    },
+    {
+      "name": "CE.RationalDemand.longCycleData_cycle",
+      "kind": "theorem",
+      "module": "CERationalDemand/LongCycles.lean"
+    },
+    {
+      "name": "CE.RationalDemand.longCycleData_no_short",
+      "kind": "theorem",
+      "module": "CERationalDemand/LongCycles.lean"
+    },
+    {
+      "name": "CE.RationalDemand.remark_3_5",
+      "kind": "theorem",
+      "module": "CERationalDemand/LongCycles.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_1_warp_not_sufficient",
+      "kind": "theorem",
+      "module": "CERationalDemand/LongCycles.lean"
+    },
+    {
+      "name": "CE.RationalDemand.minUtility",
+      "kind": "def",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.minUtility_le",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.le_minUtility_iff",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.minUtility_eq",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.minUtility_le_of_affordable",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.minUtility_lt",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.continuousOn_minUtility",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.concaveOn_minUtility",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.afriatUtility",
+      "kind": "def",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.afriatUtility_spec",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.afriatNumbers_excess_iff",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.afriat_theorem",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.remark_3_6",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.remark_3_6_solutions_differ",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.afriat_theorem_needs_goods",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.figure_3_3",
+      "kind": "def",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_1_figure_3_3",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_1_first_order",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_1_first_order_afriat",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_1_first_order_instance",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.multiplierCorr",
+      "kind": "def",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_1_string_inequalities",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_1_cyclicallyMonotone_iff",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_1_garp_iff_cyclicallyMonotone",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_1_utility_of_cyclicallyMonotone",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.remark_3_7_warp",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.no_monotone_multipliers",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.remark_3_7",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.remark_3_7_positive",
+      "kind": "theorem",
+      "module": "CERationalDemand/AfriatTheorem.lean"
+    },
+    {
+      "name": "CE.RationalDemand.GeneralDataset",
+      "kind": "structure",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.GeneralDataset.mk",
+      "kind": "constructor",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.GeneralDataset.x",
+      "kind": "projection",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.GeneralDataset.g",
+      "kind": "projection",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.GeneralDataset.mem",
+      "kind": "projection",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.GeneralDataset.mono",
+      "kind": "projection",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.GeneralDataset.cont",
+      "kind": "projection",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.GeneralDataset.zero",
+      "kind": "projection",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.GeneralDataset.bundle",
+      "kind": "def",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.GeneralDataset.budget",
+      "kind": "def",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.GeneralDataset.Revealed",
+      "kind": "def",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.GeneralDataset.StrictlyRevealed",
+      "kind": "def",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.GeneralDataset.GARP",
+      "kind": "def",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.GeneralDataset.WARP",
+      "kind": "def",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.GeneralDataset.WeaklyRationalizes",
+      "kind": "def",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.GeneralDataset.UtilityRationalizes",
+      "kind": "def",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.GeneralDataset.revealed_isOrderPair",
+      "kind": "theorem",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.GeneralDataset.garp_iff_matrixGARP",
+      "kind": "theorem",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.GeneralDataset.warp_iff_matrixWARP",
+      "kind": "theorem",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.GeneralDataset.GARP.warp",
+      "kind": "theorem",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.GeneralDataset.exists_ball",
+      "kind": "theorem",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.GeneralDataset.claim_3_1_3_strict_iff",
+      "kind": "theorem",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.GeneralDataset.garp_of_locallyNonsatiated",
+      "kind": "theorem",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.GeneralDataset.claim_3_1_3_utility",
+      "kind": "theorem",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.theorem_3_8",
+      "kind": "theorem",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.theorem_3_8_concave",
+      "kind": "theorem",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.toGeneral",
+      "kind": "def",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_1_3_linear",
+      "kind": "theorem",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.pairHull",
+      "kind": "def",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.mem_pairHull",
+      "kind": "theorem",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.pairHull_iff",
+      "kind": "theorem",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_1_3_third_point",
+      "kind": "theorem",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.hullData",
+      "kind": "def",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_1_3_warp_not_garp",
+      "kind": "theorem",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_1_3_three_points",
+      "kind": "theorem",
+      "module": "CERationalDemand/GeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.StrongStrict",
+      "kind": "def",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.SARP",
+      "kind": "def",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.StronglyRationalizes",
+      "kind": "def",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.StronglyRationalizable",
+      "kind": "def",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.UtilityStronglyRationalizes",
+      "kind": "def",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_dot_le",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_dot_lt",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.strong_isOrderPair",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.garp_isOrderPair",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.revealed_of_le",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.strictlyRevealed_of_lt",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.strongStrict_of_strictlyRevealed",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.SARP.garp",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_dominance_acyclic",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.lemma_3_11",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.garp_dominance_acyclic",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_exists_preference",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_locallyNonsatiated",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.StronglyRationalizes.weakly",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_chain",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.StronglyRationalizes.sarp",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.remark_3_10",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.theorem_3_9",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_2_demand_singleton",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongChoice",
+      "kind": "def",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_2_consistent_with_2_1",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_2_weak_not_strong",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_2_strictQuasiconcave_single",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_2_strictQuasiconcave_strong",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_strictQuasiconcaveOn",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.UtilityStronglyRationalizes.preference",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.UtilityStronglyRationalizes.sarp",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_orthant",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_matrix_numbers",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_rank",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_matrix_iff",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongCurve",
+      "kind": "def",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongCurve_pos",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongCurve_sq",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongCurve_abs_lt",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongCurve_tangent",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongCurve_sub_le",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongPert",
+      "kind": "def",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongGrad",
+      "kind": "def",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongPert_zero",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongGrad_zero",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongGrad_abs_lt",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongPert_tangent",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongPert_pos",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongPert_nonneg",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_strictConvex_of_tangent",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongPert_strictConvex",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongPert_sub_le",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongCurve_contDiff",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongPert_contDiff",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongPert_continuous",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_min_utility",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_index_acyclic",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_afriat_numbers",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_utility_of_numbers",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.theorem_3_12_whole_space",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.theorem_3_12",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_footnote_deriv",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_footnote_deriv_mono",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_2_footnote_5",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongConcave.lean"
+    },
+    {
+      "name": "CE.RationalDemand.smoothAverage",
+      "kind": "def",
+      "module": "CERationalDemand/SmoothMinimum.lean"
+    },
+    {
+      "name": "CE.RationalDemand.smoothAverage_contDiff",
+      "kind": "theorem",
+      "module": "CERationalDemand/SmoothMinimum.lean"
+    },
+    {
+      "name": "CE.RationalDemand.smoothAverage_integrable",
+      "kind": "theorem",
+      "module": "CERationalDemand/SmoothMinimum.lean"
+    },
+    {
+      "name": "CE.RationalDemand.smoothAverage_affine",
+      "kind": "theorem",
+      "module": "CERationalDemand/SmoothMinimum.lean"
+    },
+    {
+      "name": "CE.RationalDemand.smoothAverage_mono",
+      "kind": "theorem",
+      "module": "CERationalDemand/SmoothMinimum.lean"
+    },
+    {
+      "name": "CE.RationalDemand.smooth_min_affine",
+      "kind": "theorem",
+      "module": "CERationalDemand/SmoothMinimum.lean"
+    },
+    {
+      "name": "CE.RationalDemand.smooth_utility_of_numbers",
+      "kind": "theorem",
+      "module": "CERationalDemand/SmoothUtility.lean"
+    },
+    {
+      "name": "CE.RationalDemand.smoothSub",
+      "kind": "def",
+      "module": "CERationalDemand/SmoothUtility.lean"
+    },
+    {
+      "name": "CE.RationalDemand.smoothSub_sarp",
+      "kind": "theorem",
+      "module": "CERationalDemand/SmoothUtility.lean"
+    },
+    {
+      "name": "CE.RationalDemand.theorem_3_13_sufficiency",
+      "kind": "theorem",
+      "module": "CERationalDemand/SmoothUtility.lean"
+    },
+    {
+      "name": "CE.RationalDemand.smooth_gradient",
+      "kind": "theorem",
+      "module": "CERationalDemand/SmoothUtility.lean"
+    },
+    {
+      "name": "CE.RationalDemand.theorem_3_13_necessity",
+      "kind": "theorem",
+      "module": "CERationalDemand/SmoothUtility.lean"
+    },
+    {
+      "name": "CE.RationalDemand.theorem_3_13",
+      "kind": "theorem",
+      "module": "CERationalDemand/SmoothUtility.lean"
+    },
+    {
+      "name": "CE.RationalDemand.smooth_equal_bundles",
+      "kind": "theorem",
+      "module": "CERationalDemand/SmoothUtility.lean"
+    },
+    {
+      "name": "CE.RationalDemand.theorem_3_13_normalized",
+      "kind": "theorem",
+      "module": "CERationalDemand/SmoothUtility.lean"
+    },
+    {
+      "name": "CE.RationalDemand.theorem_3_13_if",
+      "kind": "theorem",
+      "module": "CERationalDemand/SmoothUtility.lean"
+    },
+    {
+      "name": "CE.RationalDemand.smoothExample",
+      "kind": "def",
+      "module": "CERationalDemand/SmoothUtility.lean"
+    },
+    {
+      "name": "CE.RationalDemand.smoothExample_contDiff",
+      "kind": "theorem",
+      "module": "CERationalDemand/SmoothUtility.lean"
+    },
+    {
+      "name": "CE.RationalDemand.smoothExample_strictConcave",
+      "kind": "theorem",
+      "module": "CERationalDemand/SmoothUtility.lean"
+    },
+    {
+      "name": "CE.RationalDemand.smoothExample_strictMono",
+      "kind": "theorem",
+      "module": "CERationalDemand/SmoothUtility.lean"
+    },
+    {
+      "name": "CE.RationalDemand.smoothExample_tangent",
+      "kind": "theorem",
+      "module": "CERationalDemand/SmoothUtility.lean"
+    },
+    {
+      "name": "CE.RationalDemand.smoothIncomeData",
+      "kind": "def",
+      "module": "CERationalDemand/SmoothUtility.lean"
+    },
+    {
+      "name": "CE.RationalDemand.theorem_3_13_printed_false",
+      "kind": "theorem",
+      "module": "CERationalDemand/SmoothUtility.lean"
+    },
+    {
+      "name": "CE.RationalDemand.smoothBoundaryData",
+      "kind": "def",
+      "module": "CERationalDemand/SmoothUtility.lean"
+    },
+    {
+      "name": "CE.RationalDemand.theorem_3_13_printed_false_boundary",
+      "kind": "theorem",
+      "module": "CERationalDemand/SmoothUtility.lean"
+    },
+    {
+      "name": "CE.RationalDemand.smoothKinkData",
+      "kind": "def",
+      "module": "CERationalDemand/SmoothUtility.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_2_1_kink",
+      "kind": "theorem",
+      "module": "CERationalDemand/SmoothUtility.lean"
+    },
+    {
+      "name": "CE.RationalDemand.smoothInstanceData",
+      "kind": "def",
+      "module": "CERationalDemand/SmoothUtility.lean"
+    },
+    {
+      "name": "CE.RationalDemand.smooth_instance",
+      "kind": "theorem",
+      "module": "CERationalDemand/SmoothUtility.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_positive_alternative",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongBudgetFunction.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_segment",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongBudgetFunction.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_dominating",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongBudgetFunction.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_pos_lower",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongBudgetFunction.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_step",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongBudgetFunction.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_local_slopes",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongBudgetFunction.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_compact_budget",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongBudgetFunction.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_budget_function",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongBudgetFunction.lean"
+    },
+    {
+      "name": "CE.RationalDemand.StrongBudgetData",
+      "kind": "structure",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.StrongBudgetData.mk",
+      "kind": "constructor",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.StrongBudgetData.x",
+      "kind": "projection",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.StrongBudgetData.B",
+      "kind": "projection",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.StrongBudgetData.mem",
+      "kind": "projection",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.StrongBudgetData.subset",
+      "kind": "projection",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.StrongBudgetData.closed",
+      "kind": "projection",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.StrongBudgetData.coconvex",
+      "kind": "projection",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.StrongBudgetData.upward",
+      "kind": "projection",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.StrongBudgetData.exhaust",
+      "kind": "projection",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.StrongBudgetData.Revealed",
+      "kind": "def",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.StrongBudgetData.StrongStrict",
+      "kind": "def",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.StrongBudgetData.SARP",
+      "kind": "def",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.StrongBudgetData.UtilityStronglyRationalizes",
+      "kind": "def",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.StrongBudgetData.UtilityStronglyRationalizes.sarp",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.theorem_3_14_sufficiency",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.theorem_3_14",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.theorem_3_14_bounded",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongSlantedSpace",
+      "kind": "def",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongHalf_isClosed",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongSlantedData",
+      "kind": "def",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.theorem_3_14_printed_false",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongFunctionData",
+      "kind": "def",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_2_2_budget_functions",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_2_2_convex_printed_false",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongDiscountCost",
+      "kind": "def",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongDiscountCost_eq",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongDiscountCost_continuous",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongDiscountCost_strictMono",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongDiscountCost_concave",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_2_2_quantity_discount",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_budget_instance",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongGeneralBudgets.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.LNSRationalizable",
+      "kind": "def",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.LNSRationalizable.garp",
+      "kind": "theorem",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.partial_lns_iff_garp",
+      "kind": "theorem",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.partial_dot_sum",
+      "kind": "theorem",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.PartialPriceData",
+      "kind": "structure",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.PartialPriceData.mk",
+      "kind": "constructor",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.PartialPriceData.x",
+      "kind": "projection",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.PartialPriceData.p",
+      "kind": "projection",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.PartialPriceData.nonneg",
+      "kind": "projection",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.PartialPriceData.price_pos",
+      "kind": "projection",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.PartialPriceData.complete",
+      "kind": "def",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.PartialPriceData.slice",
+      "kind": "def",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.partial_slice_garp",
+      "kind": "theorem",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.partial_prices_exist",
+      "kind": "theorem",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.theorem_3_15",
+      "kind": "theorem",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_2_3_distinct",
+      "kind": "theorem",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.partialExample",
+      "kind": "def",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.theorem_3_15_printed_false",
+      "kind": "theorem",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_2_3_wealth_prices",
+      "kind": "theorem",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.PartialConsumptionData",
+      "kind": "structure",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.PartialConsumptionData.mk",
+      "kind": "constructor",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.PartialConsumptionData.x",
+      "kind": "projection",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.PartialConsumptionData.p",
+      "kind": "projection",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.PartialConsumptionData.nonneg",
+      "kind": "projection",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.PartialConsumptionData.price_pos",
+      "kind": "projection",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.PartialConsumptionData.complete",
+      "kind": "def",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_2_3_nested",
+      "kind": "theorem",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.theorem_3_16",
+      "kind": "theorem",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_2_3_wealth_consumption",
+      "kind": "theorem",
+      "module": "CERationalDemand/PartialObservation.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.GraphWeak",
+      "kind": "def",
+      "module": "CERationalDemand/GraphRevealed.lean"
+    },
+    {
+      "name": "CE.RationalDemand.Dataset.GraphStrict",
+      "kind": "def",
+      "module": "CERationalDemand/GraphRevealed.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_3_graph_orderPair",
+      "kind": "theorem",
+      "module": "CERationalDemand/GraphRevealed.lean"
+    },
+    {
+      "name": "CE.RationalDemand.theorem_3_17",
+      "kind": "theorem",
+      "module": "CERationalDemand/GraphRevealed.lean"
+    },
+    {
+      "name": "CE.RationalDemand.graph_parabola",
+      "kind": "theorem",
+      "module": "CERationalDemand/GraphRevealed.lean"
+    },
+    {
+      "name": "CE.RationalDemand.theorem_3_18_interior",
+      "kind": "theorem",
+      "module": "CERationalDemand/GraphRevealed.lean"
+    },
+    {
+      "name": "CE.RationalDemand.graph_orthant_interior",
+      "kind": "theorem",
+      "module": "CERationalDemand/GraphRevealed.lean"
+    },
+    {
+      "name": "CE.RationalDemand.theorem_3_18",
+      "kind": "theorem",
+      "module": "CERationalDemand/GraphRevealed.lean"
+    },
+    {
+      "name": "CE.RationalDemand.theorem_3_18_printed_false",
+      "kind": "theorem",
+      "module": "CERationalDemand/GraphRevealed.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_3_unique_maximizers",
+      "kind": "theorem",
+      "module": "CERationalDemand/GraphRevealed.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_3_unique_minimizers",
+      "kind": "theorem",
+      "module": "CERationalDemand/GraphRevealed.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_3_sphere",
+      "kind": "theorem",
+      "module": "CERationalDemand/GraphRevealed.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_3_product",
+      "kind": "theorem",
+      "module": "CERationalDemand/GraphRevealed.lean"
+    },
+    {
+      "name": "CE.RationalDemand.graph_noncollinear_prices",
+      "kind": "theorem",
+      "module": "CERationalDemand/GraphRevealed.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_4_samuelson",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongReferences.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongCycleData",
+      "kind": "def",
+      "module": "CERationalDemand/StrongReferences.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongCycleData_cost_lt",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongReferences.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongCycleData_cost_last",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongReferences.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongCycleData_injective",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongReferences.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongCycleData_revealed",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongReferences.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongCycleData_strict",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongReferences.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_4_all_lengths",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongReferences.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_4_kamiya",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongReferences.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongUpper",
+      "kind": "def",
+      "module": "CERationalDemand/StrongInfinite.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongUpper_convex",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongInfinite.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongUpper_upward",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongInfinite.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongUpper_antitone",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongInfinite.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_reny_sufficiency",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongInfinite.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_4_reny",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongInfinite.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongLevel",
+      "kind": "def",
+      "module": "CERationalDemand/StrongInfinite.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongLevel_even",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongInfinite.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongLevel_odd",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongInfinite.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongLevel_gt_one",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongInfinite.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongLevel_strictAnti",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongInfinite.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongLinesData",
+      "kind": "def",
+      "module": "CERationalDemand/StrongInfinite.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_concave_gap",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongInfinite.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_4_infinite_not_concave",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongInfinite.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strong_direction",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongLinearized.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_4_linearized",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongLinearized.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_4_concave_iff_linearized",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongLinearized.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongEllipse",
+      "kind": "def",
+      "module": "CERationalDemand/StrongLinearized.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongEllipseData",
+      "kind": "def",
+      "module": "CERationalDemand/StrongLinearized.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongEllipse_convex",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongLinearized.lean"
+    },
+    {
+      "name": "CE.RationalDemand.strongEllipse_hasFDerivAt",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongLinearized.lean"
+    },
+    {
+      "name": "CE.RationalDemand.claim_3_4_concave_printed_false",
+      "kind": "theorem",
+      "module": "CERationalDemand/StrongLinearized.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "CE.RationalDemand.IsConsumptionSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.IsConsumptionSpace.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.IsConsumptionSpace.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.IsConsumptionSpace.add_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.x": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.p": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.price_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.Revealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.StrictlyRevealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.WARP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.GARP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.WeaklyRationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.UtilityRationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.MatrixGARP": [
+      "propext"
+    ],
+    "CE.RationalDemand.MatrixWARP": [
+      "propext"
+    ],
+    "CE.RationalDemand.AfriatNumbers": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.AfriatNumbers.mk": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.AfriatNumbers.value_pos": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.AfriatNumbers.mult_pos": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.AfriatNumbers.ineq": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.matrixGARP_isOrderPair": [
+      "propext"
+    ],
+    "CE.RationalDemand.MatrixGARP.diag_nonneg": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.MatrixGARP.matrixWARP": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.matrixGARP_iff_seq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.matrixGARP_of_reduced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.AfriatNumbers.matrixGARP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.exists_afriatNumbers_of_ineq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.IsRanking": [
+      "propext"
+    ],
+    "CE.RationalDemand.exists_ranking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.IsRanking.aspects": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.afriat_recursion_solves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.stepValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.afriatStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.afriatRun": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.afriatRun_stable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.stepValue_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.afriat_algorithm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.isRanking_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.matrixGARP_iff_afriatNumbers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.afriatNumbers_iff_reduced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.afriatNumbers_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.afriatRow": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.multRow": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.AfriatMultipliers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.AfriatMultipliers.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.AfriatMultipliers.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.AfriatMultipliers.diag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.AfriatMultipliers.nonneg'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.AfriatMultipliers.pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.AfriatMultipliers.col": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.AfriatMultipliers.col'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.afriat_rows_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.multipliers_iff_rows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.AfriatMultipliers.start": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.AfriatMultipliers.step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.zeroCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.AfriatMultipliers.cancel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_1_1_maximum_zeros": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.AfriatMultipliers.exists_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.AfriatMultipliers.not_matrixGARP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.afriat_alternative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.MatrixGARP.exists_afriatNumbers_by_duality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.not_matrixGARP_iff_multipliers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_1_1_minimum_zeros_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.isConsumptionSpace_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.integerBundles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.not_isConsumptionSpace_integerBundles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.IsDemandFunction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.isDemandFunction_one_good": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.exists_affordable_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.exists_affordable_better": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_1_income_exhausted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.bundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.excess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.toChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.excess_nonpos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.excess_neg_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.excess_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.revealed_isOrderPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.p_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.p_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.garp_iff_matrixGARP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.warp_iff_matrixWARP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.GARP.warp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.claim_3_1_warp_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.claim_3_1_garp_iff_transGen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.claim_3_1_garp_iff_seq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.claim_3_1_strict_asymm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.claim_3_1_revealed_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.claim_3_1_strictlyRevealed_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.claim_3_1_strictlyRevealed_iff_strong": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.claim_3_1_comprehensive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.claim_3_1_weaklyRationalizes_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.claim_3_1_warp_iff_section_2_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.claim_3_1_warp_of_weakAxiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.claim_3_1_weakAxiom_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.claim_3_1_rationalizes_iff_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.claim_3_1_utilityRationalizes_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.claim_3_1_indifference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.WeaklyRationalizes.of_revealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.WeaklyRationalizes.of_strictlyRevealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.garp_of_locallyNonsatiated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.locallyNonsatiated_of_monotonicPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.exists_monotonic_extension_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strictlyMonotonic_rationalizable_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.remark_3_2_strictlyMonotonic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.remark_3_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.theorem_3_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.theorem_3_1_needs_goods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_1_warp_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.figure_3_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.figure_3_1_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_1_figure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_1_not_strictPart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.remark_3_3_data": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.remark_3_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.withMoney": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.isConsumptionSpace_withMoney": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_1_unspent_income": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.MatrixCycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.MatrixCycle.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.MatrixCycle.length_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.MatrixCycle.periodic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.MatrixCycle.weak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.MatrixCycle.strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.matrixCycle_of_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.matrixCycle_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.exists_matrixCycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.MatrixCycle.shortcut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.MatrixCycle.chord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.MatrixCycle.exists_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.MatrixCycle.exists_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.two_goods_collinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.garp_of_warp_two_goods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.theorem_3_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.parabolaBundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.parabolaPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.parabolaBundle_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.parabolaPrice_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.parabola_excess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.parabola_compare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.dotProduct_extend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.longCycleData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.longCycleData_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.longCycleData_compare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.longCycleData_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.longCycleData_no_short": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.remark_3_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_1_warp_not_sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.minUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.minUtility_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.le_minUtility_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.minUtility_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.minUtility_le_of_affordable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.minUtility_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.continuousOn_minUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.concaveOn_minUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.afriatUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.afriatUtility_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.afriatNumbers_excess_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.afriat_theorem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.remark_3_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.remark_3_6_solutions_differ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.afriat_theorem_needs_goods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.figure_3_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_1_figure_3_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_1_first_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_1_first_order_afriat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_1_first_order_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.multiplierCorr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_1_string_inequalities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_1_cyclicallyMonotone_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_1_garp_iff_cyclicallyMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_1_utility_of_cyclicallyMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.remark_3_7_warp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.no_monotone_multipliers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.remark_3_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.remark_3_7_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.GeneralDataset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.GeneralDataset.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.GeneralDataset.x": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.GeneralDataset.g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.GeneralDataset.mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.GeneralDataset.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.GeneralDataset.cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.GeneralDataset.zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.GeneralDataset.bundle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.GeneralDataset.budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.GeneralDataset.Revealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.GeneralDataset.StrictlyRevealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.GeneralDataset.GARP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.GeneralDataset.WARP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.GeneralDataset.WeaklyRationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.GeneralDataset.UtilityRationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.GeneralDataset.revealed_isOrderPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.GeneralDataset.garp_iff_matrixGARP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.GeneralDataset.warp_iff_matrixWARP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.GeneralDataset.GARP.warp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.GeneralDataset.exists_ball": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.GeneralDataset.claim_3_1_3_strict_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.GeneralDataset.garp_of_locallyNonsatiated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.GeneralDataset.claim_3_1_3_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.theorem_3_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.theorem_3_8_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.toGeneral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_1_3_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.pairHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.mem_pairHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.pairHull_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_1_3_third_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.hullData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_1_3_warp_not_garp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_1_3_three_points": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.StrongStrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.SARP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.StronglyRationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.StronglyRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.UtilityStronglyRationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_dot_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_dot_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.strong_isOrderPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.garp_isOrderPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.revealed_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.strictlyRevealed_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.strongStrict_of_strictlyRevealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.SARP.garp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_dominance_acyclic": [],
+    "CE.RationalDemand.lemma_3_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.garp_dominance_acyclic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_exists_preference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_locallyNonsatiated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.StronglyRationalizes.weakly": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_chain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.StronglyRationalizes.sarp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.remark_3_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.theorem_3_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_2_demand_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_2_consistent_with_2_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_2_weak_not_strong": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_2_strictQuasiconcave_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_2_strictQuasiconcave_strong": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_strictQuasiconcaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.UtilityStronglyRationalizes.preference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.UtilityStronglyRationalizes.sarp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_orthant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_matrix_numbers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_matrix_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongCurve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongCurve_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongCurve_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongCurve_abs_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongCurve_tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongCurve_sub_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongPert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongGrad": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongPert_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongGrad_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongGrad_abs_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongPert_tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongPert_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongPert_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_strictConvex_of_tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongPert_strictConvex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongPert_sub_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongCurve_contDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongPert_contDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongPert_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_min_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_index_acyclic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_afriat_numbers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_utility_of_numbers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.theorem_3_12_whole_space": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.theorem_3_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_footnote_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_footnote_deriv_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_2_footnote_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.smoothAverage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.smoothAverage_contDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.smoothAverage_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.smoothAverage_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.smoothAverage_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.smooth_min_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.smooth_utility_of_numbers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.smoothSub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.smoothSub_sarp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.theorem_3_13_sufficiency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.smooth_gradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.theorem_3_13_necessity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.theorem_3_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.smooth_equal_bundles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.theorem_3_13_normalized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.theorem_3_13_if": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.smoothExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.smoothExample_contDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.smoothExample_strictConcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.smoothExample_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.smoothExample_tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.smoothIncomeData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.theorem_3_13_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.smoothBoundaryData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.theorem_3_13_printed_false_boundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.smoothKinkData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_2_1_kink": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.smoothInstanceData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.smooth_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_positive_alternative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_segment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_dominating": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_pos_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_local_slopes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_compact_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_budget_function": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.StrongBudgetData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.StrongBudgetData.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.StrongBudgetData.x": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.StrongBudgetData.B": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.StrongBudgetData.mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.StrongBudgetData.subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.StrongBudgetData.closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.StrongBudgetData.coconvex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.StrongBudgetData.upward": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.StrongBudgetData.exhaust": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.StrongBudgetData.Revealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.StrongBudgetData.StrongStrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.StrongBudgetData.SARP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.StrongBudgetData.UtilityStronglyRationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.StrongBudgetData.UtilityStronglyRationalizes.sarp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.theorem_3_14_sufficiency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.theorem_3_14": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.theorem_3_14_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongSlantedSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongHalf_isClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongSlantedData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.theorem_3_14_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongFunctionData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_2_2_budget_functions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_2_2_convex_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongDiscountCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongDiscountCost_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongDiscountCost_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongDiscountCost_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongDiscountCost_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_2_2_quantity_discount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_budget_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.LNSRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.LNSRationalizable.garp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.partial_lns_iff_garp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.partial_dot_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.PartialPriceData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.PartialPriceData.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.PartialPriceData.x": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.PartialPriceData.p": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.PartialPriceData.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.PartialPriceData.price_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.PartialPriceData.complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.PartialPriceData.slice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.partial_slice_garp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.partial_prices_exist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.theorem_3_15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_2_3_distinct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.partialExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.theorem_3_15_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_2_3_wealth_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.PartialConsumptionData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.PartialConsumptionData.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.PartialConsumptionData.x": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.PartialConsumptionData.p": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.PartialConsumptionData.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.PartialConsumptionData.price_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.PartialConsumptionData.complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_2_3_nested": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.theorem_3_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_2_3_wealth_consumption": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.GraphWeak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.Dataset.GraphStrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_3_graph_orderPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.theorem_3_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.graph_parabola": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.theorem_3_18_interior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.graph_orthant_interior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.theorem_3_18": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.theorem_3_18_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_3_unique_maximizers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_3_unique_minimizers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_3_sphere": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_3_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.graph_noncollinear_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_4_samuelson": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongCycleData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongCycleData_cost_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongCycleData_cost_last": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongCycleData_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongCycleData_revealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongCycleData_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_4_all_lengths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_4_kamiya": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongUpper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongUpper_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongUpper_upward": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongUpper_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_reny_sufficiency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_4_reny": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongLevel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongLevel_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongLevel_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongLevel_gt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongLevel_strictAnti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongLinesData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_concave_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_4_infinite_not_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strong_direction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_4_linearized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_4_concave_iff_linearized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongEllipse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongEllipseData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongEllipse_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.strongEllipse_hasFDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.RationalDemand.claim_3_4_concave_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "CERationalDemand/Definitions.lean": "a8ac92113b5464a901d5e0b31a7eb0ea7b06057abac6bb24c9714ba70543da62",
+    "CERationalDemand/AfriatInequalities.lean": "ad930fcd04237659f014ab30433881a18f3c7e6724d72333daf16f332ebde1d4",
+    "CERationalDemand/AfriatAlternative.lean": "c4bfce236331f2919cb7f76a606edc7a35aea95932bdf6bc3f132159fb390547",
+    "CERationalDemand/WeakRationalization.lean": "acef45fa2b5b48d6f0441fcc48df125cea0201a7ed2c3de616666d4e44cd51fa",
+    "CERationalDemand/TwoGoods.lean": "b6ea315aff3de534bede4c50ec6f84333554b71a26d0dff02f42de636f654b99",
+    "CERationalDemand/LongCycles.lean": "843d818e80e4653a9272747120c0ca5dec0234cf0bf44e0ecd34f16359d942d6",
+    "CERationalDemand/AfriatTheorem.lean": "c06e53d3db2cb63c9b80bf74462dc682d296e3d7c3102cb6eff29e8c0b820977",
+    "CERationalDemand/GeneralBudgets.lean": "168999b3e0943eaf3b27fc40dc5ca8082a48f3731ce1b18a68c40d617870e221",
+    "CERationalDemand/StrongRationalization.lean": "8c45588ae65791e6857d45c018e7c7c157d4afc78e733fee34cda5407cd7b7e3",
+    "CERationalDemand/StrongConcave.lean": "65e87d7885ef47ec19a2f8d4aac2c2d7292588eff275e21eebd75926e1eca0f6",
+    "CERationalDemand/SmoothMinimum.lean": "ceb5f376e2a8b51dc1a36d9d521fe42ae62214d0c8223487b47b1db0773e5c09",
+    "CERationalDemand/SmoothUtility.lean": "ed151c0b12ba9036b780f194e028c233c1cfd85d1250711da6ced353f2c38800",
+    "CERationalDemand/StrongBudgetFunction.lean": "ab028a02aeb8d5b6a0cbc72cbd9ec435f8e67931cf18fef0b210e596a4090cb5",
+    "CERationalDemand/StrongGeneralBudgets.lean": "8eba98426aa4e066b57e2be623ca2bd24d58bdf4f44c5a3d20c73842771696cd",
+    "CERationalDemand/PartialObservation.lean": "789ea3236eb5dcbef0ba4f1ef606fabac0359838976e078519216e0db7f54c1d",
+    "CERationalDemand/GraphRevealed.lean": "a6e72483fcaf89c3e210fec526a487b1878d42e005124f444fb3ecdfee3501a5",
+    "CERationalDemand/StrongReferences.lean": "1996b29a3a3b92f49f84acc078b5a6e457422517d9630cca1b30e3efe7317a79",
+    "CERationalDemand/StrongInfinite.lean": "84644982aadab5767d6a12a93cb6d3b8a1e0151e6b4b89aa22367f8a08f90c2b",
+    "CERationalDemand/StrongLinearized.lean": "962989f822a48d4072c2107c813adb0f5dd5faca3f2d53407a7e0cc7982410c5",
+    "CERationalDemand.lean": "595e24f38c10ed8b6c4414775183778e07c08a6e2aa0d61ff7becbd87359b7b8",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "b2f733ab3e0c802968bbcf89c50eeca6666f6f7510c5400c07226952b89b084c",
+    "lake-manifest.json": "c160fa096f515cb5291593ee27af737d35f853356f84e222a0b3ac0eed5efa1f",
+    "proof-manifest.json": "90f5ed16a7bd0e955469ae7218d460e58e2265f3454c3b495493e3bd9296485b",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "8cb6e56e803b48b0c999e76c5789ea472f3780fa987f1a730cbd2560a35b8630",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Chambers and Echenique, Revealed Preference Theory, Chapter 3: consumption datasets, Afriat's theorem, strong and smooth rationalization, general budget sets, partially observed data and revealed preference graphs.",
+  "source": "Christopher P. Chambers and Federico Echenique, Revealed Preference Theory, Cambridge University Press, 2016, Chapter 3, pp. 34-56. Exact scope: docs/source-map.md."
+}

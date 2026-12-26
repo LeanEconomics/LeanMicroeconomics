@@ -1,0 +1,2426 @@
+{
+  "checked_at_utc": "2026-12-26T00:11:03.396990+00:00",
+  "theorems": 157,
+  "module_theorems": {
+    "GilboaCaseBased/Databases.lean": 20,
+    "GilboaCaseBased/RealWeights.lean": 9,
+    "GilboaCaseBased/Diversity.lean": 10,
+    "GilboaCaseBased/PairRepresentation.lean": 12,
+    "GilboaCaseBased/TheoremTen.lean": 9,
+    "GilboaCaseBased/DiversityNeeded.lean": 8,
+    "GilboaCaseBased/Techniques.lean": 14,
+    "GilboaCaseBased/KernelEstimation.lean": 12,
+    "GilboaCaseBased/CaseReasoning.lean": 7,
+    "GilboaCaseBased/WeightedAverages.lean": 13,
+    "GilboaCaseBased/TheoremEleven.lean": 17,
+    "GilboaCaseBased/ConcatenationAxiom.lean": 10,
+    "GilboaCaseBased/SimilarityFrequencies.lean": 11,
+    "GilboaCaseBased/EmpiricalSimilarity.lean": 5
+  },
+  "audited_declarations": 240,
+  "declarations": [
+    {
+      "name": "Gilboa.CaseBased.Database",
+      "kind": "abbrev",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.RankingFamily",
+      "kind": "abbrev",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.StrictAt",
+      "kind": "abbrev",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.OrderAxiom",
+      "kind": "def",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.CombinationAxiom",
+      "kind": "def",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.ArchimedeanAxiom",
+      "kind": "def",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.DiversityAxiom",
+      "kind": "def",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.Diversified",
+      "kind": "def",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.total",
+      "kind": "def",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.RepresentsRankings",
+      "kind": "def",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.matrixRanking",
+      "kind": "def",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_1_finite_sum_iff",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.total_zero",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.total_add",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.total_nsmul",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.total_single",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.total_sub_fun",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.total_add_fun",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.total_const_mul",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.total_mono",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.total_eq_sum",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.strictAt_iff",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.represents_matrixRanking",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_1_order",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_1_combination",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_1_archimedean",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.archimedean_iff_allow_zero",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.countVector",
+      "kind": "def",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.countVector_apply",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_1_union",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.total_countVector",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.countVector_surjective",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Databases.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.realVec",
+      "kind": "def",
+      "module": "GilboaCaseBased/RealWeights.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.realTotal",
+      "kind": "def",
+      "module": "GilboaCaseBased/RealWeights.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.realVec_apply",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/RealWeights.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.realTotal_realVec",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/RealWeights.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.realTotal_apply",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/RealWeights.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.realTotal_single",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/RealWeights.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.realVec_nonneg",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/RealWeights.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.realTotal_of_linear",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/RealWeights.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.floorVec",
+      "kind": "def",
+      "module": "GilboaCaseBased/RealWeights.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.floorVec_tendsto",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/RealWeights.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.exists_database_pos",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/RealWeights.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.database_alternative",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/RealWeights.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.ListDiversity",
+      "kind": "def",
+      "module": "GilboaCaseBased/Diversity.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.strictAt_trans",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Diversity.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.diversity_exists_notMem",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Diversity.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.diversity_extend",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Diversity.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.listDiversity_of_diversity",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Diversity.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.diversity_of_listDiversity",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Diversity.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.diversity_sign_pattern",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Diversity.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.diversified_of_listDiversity",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Diversity.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.diversified_two",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Diversity.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.listDiversity_of_diversified",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Diversity.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_1_diversity_iff",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Diversity.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.RepresentsPair",
+      "kind": "def",
+      "module": "GilboaCaseBased/PairRepresentation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.strictAt_of_not",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/PairRepresentation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.pair_zero",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/PairRepresentation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.pair_nsmul",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/PairRepresentation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.pair_nsmul_strict",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/PairRepresentation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.pair_sum",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/PairRepresentation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.pair_no_relation",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/PairRepresentation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.pair_exists",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/PairRepresentation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.pair_strict",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/PairRepresentation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.pair_neg",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/PairRepresentation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.pair_smul",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/PairRepresentation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.total_sign_unique",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/PairRepresentation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.pair_unique",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/PairRepresentation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.triple_real_nonneg",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/TheoremTen.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.triple_real_surjective",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/TheoremTen.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.triple_combination",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/TheoremTen.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.pair_strict_rev",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/TheoremTen.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.triple_pairs",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/TheoremTen.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.pairs_independent",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/TheoremTen.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.representation_exists",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/TheoremTen.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.theorem_10",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/TheoremTen.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.theorem_10_unique",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/TheoremTen.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.thresholdSign",
+      "kind": "def",
+      "module": "GilboaCaseBased/DiversityNeeded.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.thresholdValue",
+      "kind": "def",
+      "module": "GilboaCaseBased/DiversityNeeded.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.thresholdMargin",
+      "kind": "def",
+      "module": "GilboaCaseBased/DiversityNeeded.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.thresholdRanking",
+      "kind": "def",
+      "module": "GilboaCaseBased/DiversityNeeded.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.thresholdMargin_symm",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/DiversityNeeded.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.thresholdMargin_add",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/DiversityNeeded.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.thresholdMargin_nsmul",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/DiversityNeeded.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.thresholdRanking_strict",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/DiversityNeeded.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.thresholdRanking_order",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/DiversityNeeded.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.thresholdRanking_combination",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/DiversityNeeded.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.thresholdRanking_archimedean",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/DiversityNeeded.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_1_diversity_needed",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/DiversityNeeded.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.frequencyMatrix",
+      "kind": "def",
+      "module": "GilboaCaseBased/Techniques.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.relativeFrequency",
+      "kind": "def",
+      "module": "GilboaCaseBased/Techniques.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.total_frequencyMatrix",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Techniques.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_2_empirical_frequency",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Techniques.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.frequencyMatrix_diversified",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Techniques.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_2_empirical_frequency_axioms",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Techniques.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.classIndex",
+      "kind": "def",
+      "module": "GilboaCaseBased/Techniques.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.classMatrix",
+      "kind": "def",
+      "module": "GilboaCaseBased/Techniques.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_2_kernel_classification",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Techniques.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_2_classification_argmax",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Techniques.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_2_classification_diversity",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Techniques.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.likelihood",
+      "kind": "def",
+      "module": "GilboaCaseBased/Techniques.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.likelihoodRanking",
+      "kind": "def",
+      "module": "GilboaCaseBased/Techniques.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.likelihood_countVector",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Techniques.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_2_maximum_likelihood",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Techniques.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_2_likelihood_axioms",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Techniques.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.peakedModel",
+      "kind": "def",
+      "module": "GilboaCaseBased/Techniques.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.peakedModel_distribution",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Techniques.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_2_likelihood_diverse",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Techniques.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.excludingModel",
+      "kind": "def",
+      "module": "GilboaCaseBased/Techniques.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.excludingModel_distribution",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Techniques.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_2_likelihood_zero_density",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/Techniques.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.IsKernel",
+      "kind": "structure",
+      "module": "GilboaCaseBased/KernelEstimation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.IsKernel.mk",
+      "kind": "constructor",
+      "module": "GilboaCaseBased/KernelEstimation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.IsKernel.nonneg",
+      "kind": "projection",
+      "module": "GilboaCaseBased/KernelEstimation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.IsKernel.integrable",
+      "kind": "projection",
+      "module": "GilboaCaseBased/KernelEstimation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.IsKernel.integral_one",
+      "kind": "projection",
+      "module": "GilboaCaseBased/KernelEstimation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.kernelDensity",
+      "kind": "def",
+      "module": "GilboaCaseBased/KernelEstimation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_2_kernel_density",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/KernelEstimation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_2_kernel_estimation",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/KernelEstimation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_2_kernel_axioms",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/KernelEstimation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.blindKernel",
+      "kind": "def",
+      "module": "GilboaCaseBased/KernelEstimation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.blindKernel_isKernel",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/KernelEstimation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_2_kernel_axioms_printed_false",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/KernelEstimation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_2_kernel_diversity",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/KernelEstimation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.gaussianKernel",
+      "kind": "def",
+      "module": "GilboaCaseBased/KernelEstimation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.gaussianKernel_isKernel",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/KernelEstimation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.gaussianKernel_symm",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/KernelEstimation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.exp_not_combination",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/KernelEstimation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.gaussianKernel_factor",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/KernelEstimation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_2_gaussian_kernel",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/KernelEstimation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_2_likelihood_axioms_printed_false",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/KernelEstimation.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.swapOutcome",
+      "kind": "def",
+      "module": "GilboaCaseBased/CaseReasoning.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.outcomeWeight",
+      "kind": "def",
+      "module": "GilboaCaseBased/CaseReasoning.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_3_physician",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/CaseReasoning.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_3_physician_instance",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/CaseReasoning.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_3_physician_needs_symmetry",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/CaseReasoning.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.trendIndex",
+      "kind": "def",
+      "module": "GilboaCaseBased/CaseReasoning.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.trendRanking",
+      "kind": "def",
+      "module": "GilboaCaseBased/CaseReasoning.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_4_trend",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/CaseReasoning.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.FeatureCase",
+      "kind": "abbrev",
+      "module": "GilboaCaseBased/CaseReasoning.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.caseFeature",
+      "kind": "def",
+      "module": "GilboaCaseBased/CaseReasoning.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.featureFit",
+      "kind": "def",
+      "module": "GilboaCaseBased/CaseReasoning.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.featureVotes",
+      "kind": "def",
+      "module": "GilboaCaseBased/CaseReasoning.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.learnedFeature",
+      "kind": "def",
+      "module": "GilboaCaseBased/CaseReasoning.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.learnedRanking",
+      "kind": "def",
+      "module": "GilboaCaseBased/CaseReasoning.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_4_fixed_similarity",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/CaseReasoning.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.learnedFirst",
+      "kind": "def",
+      "module": "GilboaCaseBased/CaseReasoning.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.learnedSecond",
+      "kind": "def",
+      "module": "GilboaCaseBased/CaseReasoning.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.learnedFeature_values",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/CaseReasoning.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_19_4_learned_similarity",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/CaseReasoning.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.BetweenMap",
+      "kind": "def",
+      "module": "GilboaCaseBased/WeightedAverages.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.RatioOf",
+      "kind": "def",
+      "module": "GilboaCaseBased/WeightedAverages.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.OffLine",
+      "kind": "def",
+      "module": "GilboaCaseBased/WeightedAverages.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.IsWeight",
+      "kind": "structure",
+      "module": "GilboaCaseBased/WeightedAverages.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.IsWeight.mk",
+      "kind": "constructor",
+      "module": "GilboaCaseBased/WeightedAverages.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.IsWeight.pos",
+      "kind": "projection",
+      "module": "GilboaCaseBased/WeightedAverages.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.IsWeight.add",
+      "kind": "projection",
+      "module": "GilboaCaseBased/WeightedAverages.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.IsWeight.avg",
+      "kind": "projection",
+      "module": "GilboaCaseBased/WeightedAverages.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.ratio_exists",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/WeightedAverages.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.ratio_unique",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/WeightedAverages.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.ratio_symm",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/WeightedAverages.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.OffLine.ne",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/WeightedAverages.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.OffLine.swap",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/WeightedAverages.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.OffLine.comm",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/WeightedAverages.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.offLine_exists",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/WeightedAverages.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.ratio_rules",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/WeightedAverages.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.ratio_mul",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/WeightedAverages.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.weight_exists",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/WeightedAverages.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.isWeight_exists",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/WeightedAverages.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.IsWeight.ratio",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/WeightedAverages.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.isWeight_unique",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/WeightedAverages.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.CaseSeq",
+      "kind": "abbrev",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.seqOf",
+      "kind": "def",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.concatSeq",
+      "kind": "def",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.Invariance",
+      "kind": "def",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.Concatenation",
+      "kind": "def",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.similarityAverage",
+      "kind": "def",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.invariance_iff_perm",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.longMultisets",
+      "kind": "def",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.seqMap",
+      "kind": "def",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.seqMultiset",
+      "kind": "def",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.seqMap_seqMultiset",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.seqMap_between",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.repeatSeq",
+      "kind": "def",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.similarity_exists",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.similarity_sum_pos",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.caseSeq_ne_nil",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_20_3_replications",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.similarity_invariance",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.similarity_concatenation",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.similarity_collinear",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.theorem_11_general",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.theorem_11_general_unique",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.ProbVector",
+      "kind": "abbrev",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.similarityAverage_apply",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.theorem_11",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.theorem_11_unique",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_20_3_measurable_states",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_20_3_many_cases",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/TheoremEleven.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.expectedPayoff",
+      "kind": "def",
+      "module": "GilboaCaseBased/ConcatenationAxiom.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.expectedPayoff_sub",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/ConcatenationAxiom.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.expectedPayoff_indicator",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/ConcatenationAxiom.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.PreservesPreference",
+      "kind": "def",
+      "module": "GilboaCaseBased/ConcatenationAxiom.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_20_3_separation",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/ConcatenationAxiom.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_20_3_concatenation_behavioural",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/ConcatenationAxiom.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_20_3_three_states",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/ConcatenationAxiom.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.trueShare",
+      "kind": "def",
+      "module": "GilboaCaseBased/ConcatenationAxiom.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.trueShare_mem",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/ConcatenationAxiom.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.squareBelief",
+      "kind": "def",
+      "module": "GilboaCaseBased/ConcatenationAxiom.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_20_3_two_states_fail",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/ConcatenationAxiom.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.timeStamp",
+      "kind": "def",
+      "module": "GilboaCaseBased/ConcatenationAxiom.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_20_3_time_stamp",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/ConcatenationAxiom.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.similarity_beliefs_exist",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/ConcatenationAxiom.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.theorem_11_instance",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/ConcatenationAxiom.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.similarityFrequency",
+      "kind": "def",
+      "module": "GilboaCaseBased/SimilarityFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_20_1_probability",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/SimilarityFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_20_2_constant",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/SimilarityFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_20_2_indicator",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/SimilarityFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.vertices_not_collinear",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/SimilarityFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_20_3_similarity_frequencies",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/SimilarityFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_20_3_similarity_frequencies_instance",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/SimilarityFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_20_3_formula_28",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/SimilarityFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_20_3_projective",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/SimilarityFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.weightedBelief",
+      "kind": "def",
+      "module": "GilboaCaseBased/SimilarityFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.weightedBelief_database",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/SimilarityFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_20_3_segments",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/SimilarityFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.radialProjection",
+      "kind": "def",
+      "module": "GilboaCaseBased/SimilarityFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_20_3_perspective",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/SimilarityFrequencies.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.weightedDistance",
+      "kind": "def",
+      "module": "GilboaCaseBased/EmpiricalSimilarity.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.exponentialSimilarity",
+      "kind": "def",
+      "module": "GilboaCaseBased/EmpiricalSimilarity.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.leaveOneOut",
+      "kind": "def",
+      "module": "GilboaCaseBased/EmpiricalSimilarity.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.similaritySSE",
+      "kind": "def",
+      "module": "GilboaCaseBased/EmpiricalSimilarity.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.similaritySSE_continuous",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/EmpiricalSimilarity.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_20_4_minimizer_compact",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/EmpiricalSimilarity.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.twinPoints",
+      "kind": "def",
+      "module": "GilboaCaseBased/EmpiricalSimilarity.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.twinOutcomes",
+      "kind": "def",
+      "module": "GilboaCaseBased/EmpiricalSimilarity.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.twin_sse",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/EmpiricalSimilarity.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_20_4_minimizer_printed_false",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/EmpiricalSimilarity.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.learnedProbability",
+      "kind": "def",
+      "module": "GilboaCaseBased/EmpiricalSimilarity.lean"
+    },
+    {
+      "name": "Gilboa.CaseBased.claim_20_4_learned_similarity",
+      "kind": "theorem",
+      "module": "GilboaCaseBased/EmpiricalSimilarity.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Gilboa.CaseBased.Database": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.RankingFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.StrictAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.OrderAxiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.CombinationAxiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.ArchimedeanAxiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.DiversityAxiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.Diversified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.RepresentsRankings": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.matrixRanking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_1_finite_sum_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.total_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.total_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.total_nsmul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.total_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.total_sub_fun": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.total_add_fun": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.total_const_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.total_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.total_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.strictAt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.represents_matrixRanking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_1_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_1_combination": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_1_archimedean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.archimedean_iff_allow_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.countVector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.countVector_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_1_union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.total_countVector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.countVector_surjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.realVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.realTotal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.realVec_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.realTotal_realVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.realTotal_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.realTotal_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.realVec_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.realTotal_of_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.floorVec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.floorVec_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.exists_database_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.database_alternative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.ListDiversity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.strictAt_trans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.diversity_exists_notMem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.diversity_extend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.listDiversity_of_diversity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.diversity_of_listDiversity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.diversity_sign_pattern": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.diversified_of_listDiversity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.diversified_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.listDiversity_of_diversified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_1_diversity_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.RepresentsPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.strictAt_of_not": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.pair_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.pair_nsmul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.pair_nsmul_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.pair_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.pair_no_relation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.pair_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.pair_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.pair_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.pair_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.total_sign_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.pair_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.triple_real_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.triple_real_surjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.triple_combination": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.pair_strict_rev": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.triple_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.pairs_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.representation_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.theorem_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.theorem_10_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.thresholdSign": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.thresholdValue": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.thresholdMargin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.thresholdRanking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.thresholdMargin_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.thresholdMargin_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.thresholdMargin_nsmul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.thresholdRanking_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.thresholdRanking_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.thresholdRanking_combination": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.thresholdRanking_archimedean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_1_diversity_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.frequencyMatrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.relativeFrequency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.total_frequencyMatrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_2_empirical_frequency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.frequencyMatrix_diversified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_2_empirical_frequency_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.classIndex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.classMatrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_2_kernel_classification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_2_classification_argmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_2_classification_diversity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.likelihood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.likelihoodRanking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.likelihood_countVector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_2_maximum_likelihood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_2_likelihood_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.peakedModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.peakedModel_distribution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_2_likelihood_diverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.excludingModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.excludingModel_distribution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_2_likelihood_zero_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.IsKernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.IsKernel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.IsKernel.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.IsKernel.integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.IsKernel.integral_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.kernelDensity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_2_kernel_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_2_kernel_estimation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_2_kernel_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.blindKernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.blindKernel_isKernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_2_kernel_axioms_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_2_kernel_diversity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.gaussianKernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.gaussianKernel_isKernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.gaussianKernel_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.exp_not_combination": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.gaussianKernel_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_2_gaussian_kernel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_2_likelihood_axioms_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.swapOutcome": [],
+    "Gilboa.CaseBased.outcomeWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_3_physician": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_3_physician_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_3_physician_needs_symmetry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.trendIndex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.trendRanking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_4_trend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.FeatureCase": [],
+    "Gilboa.CaseBased.caseFeature": [],
+    "Gilboa.CaseBased.featureFit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.featureVotes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.learnedFeature": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.learnedRanking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_4_fixed_similarity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.learnedFirst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.learnedSecond": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.learnedFeature_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_19_4_learned_similarity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.BetweenMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.RatioOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.OffLine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.IsWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.IsWeight.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.IsWeight.pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.IsWeight.add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.IsWeight.avg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.ratio_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.ratio_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.ratio_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.OffLine.ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.OffLine.swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.OffLine.comm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.offLine_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.ratio_rules": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.ratio_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.weight_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.isWeight_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.IsWeight.ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.isWeight_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.CaseSeq": [],
+    "Gilboa.CaseBased.seqOf": [
+      "propext"
+    ],
+    "Gilboa.CaseBased.concatSeq": [
+      "propext"
+    ],
+    "Gilboa.CaseBased.Invariance": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.Concatenation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.similarityAverage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.invariance_iff_perm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.longMultisets": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.seqMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.seqMultiset": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.seqMap_seqMultiset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.seqMap_between": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.repeatSeq": [
+      "propext"
+    ],
+    "Gilboa.CaseBased.similarity_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.similarity_sum_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.caseSeq_ne_nil": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_20_3_replications": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.similarity_invariance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.similarity_concatenation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.similarity_collinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.theorem_11_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.theorem_11_general_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.ProbVector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.similarityAverage_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.theorem_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.theorem_11_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_20_3_measurable_states": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_20_3_many_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.expectedPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.expectedPayoff_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.expectedPayoff_indicator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.PreservesPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_20_3_separation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_20_3_concatenation_behavioural": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_20_3_three_states": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.trueShare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.trueShare_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.squareBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_20_3_two_states_fail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.timeStamp": [],
+    "Gilboa.CaseBased.claim_20_3_time_stamp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.similarity_beliefs_exist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.theorem_11_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.similarityFrequency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_20_1_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_20_2_constant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_20_2_indicator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.vertices_not_collinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_20_3_similarity_frequencies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_20_3_similarity_frequencies_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_20_3_formula_28": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_20_3_projective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.weightedBelief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.weightedBelief_database": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_20_3_segments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.radialProjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_20_3_perspective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.weightedDistance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.exponentialSimilarity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.leaveOneOut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.similaritySSE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.similaritySSE_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_20_4_minimizer_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.twinPoints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.twinOutcomes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.twin_sse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_20_4_minimizer_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.learnedProbability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.CaseBased.claim_20_4_learned_similarity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "GilboaCaseBased/Databases.lean": "5b1553f2f332c52ecf77c44ebf16249015ff8334bd71b62f8ab89fb6520c97eb",
+    "GilboaCaseBased/RealWeights.lean": "f226fbbe570dedad66eb066666d101ea10cd6cf7fbd81935ea3c259896391f7b",
+    "GilboaCaseBased/Diversity.lean": "a55b55c88c18c0013ab7d4537c9545f85315d40104f4c1f2392f64fc183ae5b1",
+    "GilboaCaseBased/PairRepresentation.lean": "3cc06bc017929752e1f040e04948d44b675f3b4db254a7b63de3d92178b17f78",
+    "GilboaCaseBased/TheoremTen.lean": "e8fe4c6f152c9c27f83dcfc8bdb07ca85e7da9f9b8e321b2c6483fdcf5fd9c73",
+    "GilboaCaseBased/DiversityNeeded.lean": "01d86ce8d518ead37811c0586938ebbe760419bce0fc73cdf9c49da0f117e285",
+    "GilboaCaseBased/Techniques.lean": "b227585f90df8ff81c12b0786ba10c48636c9b37c08370f8fdad32e42dc5afa8",
+    "GilboaCaseBased/KernelEstimation.lean": "483acc42f96db991f36457aaebab77fb6c7a3a8c498e2df52669b44daf9359d0",
+    "GilboaCaseBased/CaseReasoning.lean": "3c17365efa7be1aebd8b26158cd39ab507cab573d5def427cc560c789c5c2fe4",
+    "GilboaCaseBased/WeightedAverages.lean": "af0e16c316247b732fe94cf6ac2c0070a0ddc793e5b18cc58f7571d72bf1c0fe",
+    "GilboaCaseBased/TheoremEleven.lean": "dc4ecd0d81fc2b799fbb80ee08de2c2de209c946fb189373304758ffa1d2a225",
+    "GilboaCaseBased/ConcatenationAxiom.lean": "37e386a6503986af348b2282e795ce2bc2258f0651f81b06fcff92c98fb88be7",
+    "GilboaCaseBased/SimilarityFrequencies.lean": "a084d164ef881941818629fc4c5e6e7449b5bba3a5e8f58f286c72781975e09d",
+    "GilboaCaseBased/EmpiricalSimilarity.lean": "aa9e5ca2c21dd25d45ed7d47dd351411286457942fa2a7fca49ffb669cdae66e",
+    "GilboaCaseBased.lean": "3955f8567155b0be94df4cae25d8e07127823955ef5e2018042c1a05c55802c7",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "ea5deda7dd79d73441d9a6398a2a4f5141155fc79563be19a144679332037ff7",
+    "lake-manifest.json": "487dc5b95a6a26a32c5ba6a1633ab257d7b2f34d5b520b4a04130d0d73d443d3",
+    "proof-manifest.json": "602abcec393ad0fda3009ec82ac17839dc42929d25c5b76984e40d7f3864d8fc",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "549c5b72dd46d8ec509a8aad6d80ba150e042b6767fee2804c21f3b2adab1abf",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Gilboa, Theory of Decision under Uncertainty (draft of 22 July 2008), Chapters 19 and 20: case-based qualitative beliefs and similarity-weighted frequencies.",
+  "source": "Itzhak Gilboa, Theory of Decision under Uncertainty, lecture-notes draft of 22 July 2008, Chapters 19 and 20 (pp. 241-261). Exact scope: docs/source-map.md."
+}

@@ -1,0 +1,2158 @@
+{
+  "checked_at_utc": "2026-12-24T12:40:46.898098+00:00",
+  "theorems": 143,
+  "module_theorems": {
+    "KrishnaMultipleInterdependent/MultiunitValues.lean": 11,
+    "KrishnaMultipleInterdependent/CompetingBids.lean": 13,
+    "KrishnaMultipleInterdependent/ThresholdPrices.lean": 15,
+    "KrishnaMultipleInterdependent/GeneralizedVCG.lean": 13,
+    "KrishnaMultipleInterdependent/PairedUnits.lean": 15,
+    "KrishnaMultipleInterdependent/TwoBidders.lean": 12,
+    "KrishnaMultipleInterdependent/ThreeBidderVickrey.lean": 7,
+    "KrishnaMultipleInterdependent/UnitDemand.lean": 5,
+    "KrishnaMultipleInterdependent/ThreeBidders.lean": 7,
+    "KrishnaMultipleInterdependent/SignalGradients.lean": 7,
+    "KrishnaMultipleInterdependent/GradientCondition.lean": 8,
+    "KrishnaMultipleInterdependent/EqualGradients.lean": 6,
+    "KrishnaMultipleInterdependent/MultidimensionalExamples.lean": 13,
+    "KrishnaMultipleInterdependent/SeveralObjects.lean": 11
+  },
+  "audited_declarations": 210,
+  "declarations": [
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations",
+      "kind": "structure",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.mk",
+      "kind": "constructor",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.\u03c9",
+      "kind": "projection",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.\u03c9_pos",
+      "kind": "projection",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.v",
+      "kind": "projection",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.dv",
+      "kind": "projection",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.hasFDeriv",
+      "kind": "projection",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.dv_cont",
+      "kind": "projection",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.v_zero_nonneg",
+      "kind": "projection",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.decreasing",
+      "kind": "projection",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.dv_nonneg",
+      "kind": "projection",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.dv_own_pos",
+      "kind": "projection",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.box",
+      "kind": "abbrev",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.marginals",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.marginals_antitone",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.slice",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.v_cont",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.v_mono",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.v_strict",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.zero_mem",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.v_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.equation_18_1",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.SingleCrossing",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.amongHighest_iff",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.singleCrossing_one_iff",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.linearUnits",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.linearUnits_singleCrossing",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.multiunit_instance",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/MultiunitValues.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.orderStat_add_const",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/CompetingBids.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.continuous_orderStat",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/CompetingBids.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.competingValues",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/CompetingBids.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.competingValues_le_iff",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/CompetingBids.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.competingValues_lt_iff",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/CompetingBids.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.amongHighest_of_competing",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/CompetingBids.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.SingleCrossing.near",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/CompetingBids.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.claim_18_crosses_locally",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/CompetingBids.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.continuousOn_update",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/CompetingBids.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.competingValues_continuousOn",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/CompetingBids.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.competing_raise",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/CompetingBids.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.claim_18_crosses_once",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/CompetingBids.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.twiceCrossingValue",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/CompetingBids.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.twiceCrossingDeriv",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/CompetingBids.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.twiceCrossing",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/CompetingBids.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.twiceCrossing_singleCrossing",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/CompetingBids.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.claim_18_crosses_once_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/CompetingBids.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.winningSignals",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/ThresholdPrices.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.threshold",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/ThresholdPrices.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.price",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/ThresholdPrices.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.RaisesAbove",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/ThresholdPrices.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.SingleCrossing.raisesAbove",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThresholdPrices.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.winningSignals_update",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThresholdPrices.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.threshold_update",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThresholdPrices.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.price_update",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThresholdPrices.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.mem_winningSignals_self",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThresholdPrices.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.threshold_isLeast",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThresholdPrices.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.le_competing_threshold",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThresholdPrices.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.claim_18_threshold_value",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThresholdPrices.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.v_update_mono",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThresholdPrices.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.v_update_strict",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThresholdPrices.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.price_le",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThresholdPrices.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.RaisesAbove.le_price",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThresholdPrices.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.claim_18_thresholds_monotone",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThresholdPrices.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.claim_18_surplus",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThresholdPrices.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.claim_18_next_threshold",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThresholdPrices.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.vcgPayoff",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/GeneralizedVCG.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.RaisesAbove.no_regret",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/GeneralizedVCG.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.vcgPayoff_truthful_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/GeneralizedVCG.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.proposition_18_1_raisesAbove",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/GeneralizedVCG.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.proposition_18_1",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/GeneralizedVCG.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.proposition_18_1_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/GeneralizedVCG.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.claim_18_units_monotone",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/GeneralizedVCG.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.measurable_marginals",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/GeneralizedVCG.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.threshold_mem",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/GeneralizedVCG.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.RaisesAbove.winning_upward",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/GeneralizedVCG.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.RaisesAbove.measurable_price",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/GeneralizedVCG.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.vcgGame",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/GeneralizedVCG.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.proposition_18_1_game",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/GeneralizedVCG.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.MultiunitValuations.claim_18_private_values",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/GeneralizedVCG.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.claim_18_vickrey_prices",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/GeneralizedVCG.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.competing_two",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/PairedUnits.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.claim_18_decomposition",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/PairedUnits.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.pairedUnit",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/PairedUnits.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.pairedUnit_other",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/PairedUnits.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.pairedUnit_v_self",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/PairedUnits.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.pairedUnit_v_other",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/PairedUnits.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.amongHighest_of_paired",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/PairedUnits.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.pairedUnit_singleCrossing",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/PairedUnits.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.pairedUnit_paths",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/PairedUnits.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.unitBid",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/PairedUnits.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.unitBid_other",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/PairedUnits.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.unitBid_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/PairedUnits.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.equation_18_3",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/PairedUnits.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.unitBid_strictMono",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/PairedUnits.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.unitBid_antitone",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/PairedUnits.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.unitBid_wins",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/PairedUnits.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.unitBid_loses",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/PairedUnits.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.breakEvenBids",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/TwoBidders.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.breakEvenBids_signs",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/TwoBidders.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.breakEvenBids_optimal",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/TwoBidders.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.breakEvenBids_efficient",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/TwoBidders.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.proposition_18_2_strategy",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/TwoBidders.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.proposition_18_2",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/TwoBidders.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.proposition_18_2_instance",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/TwoBidders.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.measurable_breakEvenBids",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/TwoBidders.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.breakEvenBids_bounds",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/TwoBidders.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.measurable_breakEvenBids_payoff",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/TwoBidders.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.proposition_18_2_game",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/TwoBidders.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.claim_18_ausubel",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/TwoBidders.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.claim_18_ausubel_game",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/TwoBidders.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.unitFactor",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/ThreeBidderVickrey.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.threeWeight",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/ThreeBidderVickrey.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.unitFactor_pos",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThreeBidderVickrey.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.threeWeight_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThreeBidderVickrey.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.threeBidderValues",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/ThreeBidderVickrey.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.threeBidderValues_singleCrossing",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThreeBidderVickrey.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.threeBidderValues_total",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThreeBidderVickrey.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.isWinning_swap",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThreeBidderVickrey.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.threeBidder_efficient",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThreeBidderVickrey.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.claim_18_vickrey_three_bidders",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThreeBidderVickrey.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.unitDemand",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/UnitDemand.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.unitDemand_apply",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/UnitDemand.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.claim_18_unit_demand",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/UnitDemand.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.claim_18_unit_demand_optimal",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/UnitDemand.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.claim_18_unit_demand_end",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/UnitDemand.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.clockStep_congr",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/UnitDemand.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.unitDemandValues",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/ThreeBidders.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.unitDemandValues_v",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThreeBidders.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.example_18_1_singleCrossing",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThreeBidders.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.demandValues",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/ThreeBidders.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.example181Strategies",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/ThreeBidders.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.allocWelfare_demandValues",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThreeBidders.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.example181_path",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThreeBidders.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.example181_end",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThreeBidders.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.example_18_1",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThreeBidders.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.example_18_1_dropout",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/ThreeBidders.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.gradientForm",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/SignalGradients.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.gradientForm_apply",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/SignalGradients.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.HasSignalGradient",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/SignalGradients.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.HasSignalGradient.partial_deriv",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/SignalGradients.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.exists_direction",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/SignalGradients.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.gradient_weak_iff",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/SignalGradients.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.gradient_strict_iff",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/SignalGradients.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.HasSignalGradient.increases",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/SignalGradients.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.exists_reversal",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/SignalGradients.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.claim_18_monotone",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/GradientCondition.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.claim_18_pivotal",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/GradientCondition.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.OwnGradient",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/GradientCondition.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.OwnContinuous",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/GradientCondition.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.equation_18_4",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/GradientCondition.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.proposition_18_3",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/GradientCondition.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.proposition_18_3_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/GradientCondition.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.proposition_18_3_impossible",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/GradientCondition.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.claim_18_non_generic",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/GradientCondition.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.claim_18_statistic",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/GradientCondition.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.unitSquare",
+      "kind": "abbrev",
+      "module": "KrishnaMultipleInterdependent/EqualGradients.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.centre",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/EqualGradients.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.centre_interior",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/EqualGradients.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.hasSignalGradient_affine",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/EqualGradients.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.meanSignal",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/EqualGradients.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.meanValue",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/EqualGradients.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.meanStatistic",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/EqualGradients.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.proposition_18_3_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/EqualGradients.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.middleValue",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/EqualGradients.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.middleMechanism",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/EqualGradients.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.claim_18_three_way_tie",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/EqualGradients.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.equation_18_4_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/EqualGradients.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.claim_18_equal_gradients_strict",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/EqualGradients.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.claim_18_same_value",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/MultidimensionalExamples.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.oneInformed",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/MultidimensionalExamples.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.oneInformedValue",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/MultidimensionalExamples.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.informedSignal",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/MultidimensionalExamples.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.oneInformed_eq",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/MultidimensionalExamples.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.oneInformed_alloc",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/MultidimensionalExamples.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.example_18_2_payments",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/MultidimensionalExamples.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.example_18_2_choice",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/MultidimensionalExamples.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.example_18_2_constraints",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/MultidimensionalExamples.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.example_18_2",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/MultidimensionalExamples.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.example_18_2_exPost",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/MultidimensionalExamples.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.sumValue",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/MultidimensionalExamples.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.squareSignal",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/MultidimensionalExamples.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.example_18_sum_effects",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/MultidimensionalExamples.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.example_18_sum",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/MultidimensionalExamples.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.example_18_sum_bayesian",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/MultidimensionalExamples.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.uniformSquare",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/MultidimensionalExamples.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.uniformSquare_prob",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/MultidimensionalExamples.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.example_18_sum_uniform",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/MultidimensionalExamples.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.ObjectMechanism",
+      "kind": "structure",
+      "module": "KrishnaMultipleInterdependent/SeveralObjects.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.ObjectMechanism.mk",
+      "kind": "constructor",
+      "module": "KrishnaMultipleInterdependent/SeveralObjects.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.ObjectMechanism.alloc",
+      "kind": "projection",
+      "module": "KrishnaMultipleInterdependent/SeveralObjects.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.ObjectMechanism.pay",
+      "kind": "projection",
+      "module": "KrishnaMultipleInterdependent/SeveralObjects.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.objectPayoff",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/SeveralObjects.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.IsObjectExPostEq",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/SeveralObjects.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.claim_18_welfare",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/SeveralObjects.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.objectwise",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/SeveralObjects.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.objectwise_payoff",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/SeveralObjects.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.objectwise_exPost",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/SeveralObjects.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.separableValue",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/SeveralObjects.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.objectVCG",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/SeveralObjects.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.proposition_18_4",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/SeveralObjects.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.proposition_18_4_welfare",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/SeveralObjects.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.proposition_18_4_instance",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/SeveralObjects.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.SequencePlan",
+      "kind": "abbrev",
+      "module": "KrishnaMultipleInterdependent/SeveralObjects.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.sequencePlay",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/SeveralObjects.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.claim_18_sequence",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/SeveralObjects.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.claim_18_sequence_averageCrossing",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/SeveralObjects.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.claim_18_nonseparable",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/SeveralObjects.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.nonseparableValue",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/SeveralObjects.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.claim_18_nonseparable_example",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/SeveralObjects.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.mixedValue",
+      "kind": "def",
+      "module": "KrishnaMultipleInterdependent/SeveralObjects.lean"
+    },
+    {
+      "name": "Krishna.MultipleInterdependent.claim_18_nonseparable_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaMultipleInterdependent/SeveralObjects.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Krishna.MultipleInterdependent.MultiunitValuations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.\u03c9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.\u03c9_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.dv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.hasFDeriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.dv_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.v_zero_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.decreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.dv_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.dv_own_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.marginals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.marginals_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.slice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.v_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.v_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.v_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.zero_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.v_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.equation_18_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.SingleCrossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.amongHighest_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.singleCrossing_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.linearUnits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.linearUnits_singleCrossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.multiunit_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.orderStat_add_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.continuous_orderStat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.competingValues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.competingValues_le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.competingValues_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.amongHighest_of_competing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.SingleCrossing.near": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.claim_18_crosses_locally": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.continuousOn_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.competingValues_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.competing_raise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.claim_18_crosses_once": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.twiceCrossingValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.twiceCrossingDeriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.twiceCrossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.twiceCrossing_singleCrossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.claim_18_crosses_once_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.winningSignals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.RaisesAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.SingleCrossing.raisesAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.winningSignals_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.threshold_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.price_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.mem_winningSignals_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.threshold_isLeast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.le_competing_threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.claim_18_threshold_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.v_update_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.v_update_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.price_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.RaisesAbove.le_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.claim_18_thresholds_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.claim_18_surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.claim_18_next_threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.vcgPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.RaisesAbove.no_regret": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.vcgPayoff_truthful_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.proposition_18_1_raisesAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.proposition_18_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.proposition_18_1_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.claim_18_units_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.measurable_marginals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.threshold_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.RaisesAbove.winning_upward": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.RaisesAbove.measurable_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.vcgGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.proposition_18_1_game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.MultiunitValuations.claim_18_private_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.claim_18_vickrey_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.competing_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.claim_18_decomposition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.pairedUnit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.pairedUnit_other": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.pairedUnit_v_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.pairedUnit_v_other": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.amongHighest_of_paired": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.pairedUnit_singleCrossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.pairedUnit_paths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.unitBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.unitBid_other": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.unitBid_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.equation_18_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.unitBid_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.unitBid_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.unitBid_wins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.unitBid_loses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.breakEvenBids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.breakEvenBids_signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.breakEvenBids_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.breakEvenBids_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.proposition_18_2_strategy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.proposition_18_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.proposition_18_2_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.measurable_breakEvenBids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.breakEvenBids_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.measurable_breakEvenBids_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.proposition_18_2_game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.claim_18_ausubel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.claim_18_ausubel_game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.unitFactor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.threeWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.unitFactor_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.threeWeight_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.threeBidderValues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.threeBidderValues_singleCrossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.threeBidderValues_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.isWinning_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.threeBidder_efficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.claim_18_vickrey_three_bidders": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.unitDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.unitDemand_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.claim_18_unit_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.claim_18_unit_demand_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.claim_18_unit_demand_end": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.clockStep_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.unitDemandValues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.unitDemandValues_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.example_18_1_singleCrossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.demandValues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.example181Strategies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.allocWelfare_demandValues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.example181_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.example181_end": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.example_18_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.example_18_1_dropout": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.gradientForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.gradientForm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.HasSignalGradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.HasSignalGradient.partial_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.exists_direction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.gradient_weak_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.gradient_strict_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.HasSignalGradient.increases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.exists_reversal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.claim_18_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.claim_18_pivotal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.OwnGradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.OwnContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.equation_18_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.proposition_18_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.proposition_18_3_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.proposition_18_3_impossible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.claim_18_non_generic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.claim_18_statistic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.unitSquare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.centre": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.centre_interior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.hasSignalGradient_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.meanSignal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.meanValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.meanStatistic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.proposition_18_3_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.middleValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.middleMechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.claim_18_three_way_tie": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.equation_18_4_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.claim_18_equal_gradients_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.claim_18_same_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.oneInformed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.oneInformedValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.informedSignal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.oneInformed_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.oneInformed_alloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.example_18_2_payments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.example_18_2_choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.example_18_2_constraints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.example_18_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.example_18_2_exPost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.sumValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.squareSignal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.example_18_sum_effects": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.example_18_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.example_18_sum_bayesian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.uniformSquare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.uniformSquare_prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.example_18_sum_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.ObjectMechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.ObjectMechanism.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.ObjectMechanism.alloc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.ObjectMechanism.pay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.objectPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.IsObjectExPostEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.claim_18_welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.objectwise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.objectwise_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.objectwise_exPost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.separableValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.objectVCG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.proposition_18_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.proposition_18_4_welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.proposition_18_4_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.SequencePlan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.sequencePlay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.claim_18_sequence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.claim_18_sequence_averageCrossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.claim_18_nonseparable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.nonseparableValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.claim_18_nonseparable_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.mixedValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.MultipleInterdependent.claim_18_nonseparable_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "KrishnaMultipleInterdependent/MultiunitValues.lean": "bb9082e96d259859a1a81494c4a86069af524b6f7754cb04b279336be07df101",
+    "KrishnaMultipleInterdependent/CompetingBids.lean": "d1858a4da5828be210e1f44e1347c9ad8e0cc5ae681f569a7e5811607ad32283",
+    "KrishnaMultipleInterdependent/ThresholdPrices.lean": "15912214b1ddceb0b9b46461668934afa112c92f1c39ac05fb210edcb6643f29",
+    "KrishnaMultipleInterdependent/GeneralizedVCG.lean": "e3589b40fea26737ce78a2a8286c72c6d38664e45a8ff27b55afb977868bd60f",
+    "KrishnaMultipleInterdependent/PairedUnits.lean": "d1aa8ab5a5b5e6f96393394e3e642bba46af66a675334feb082ee2d233d2893e",
+    "KrishnaMultipleInterdependent/TwoBidders.lean": "adf492375d4da697b6718505698eac4d0327708ef72d2be293e50c281d0b4701",
+    "KrishnaMultipleInterdependent/ThreeBidderVickrey.lean": "3af8bf6c7c35e7ed0893e9a275205df456e8dce9cf2273845ad704ca09681a2b",
+    "KrishnaMultipleInterdependent/UnitDemand.lean": "d852159e1b8b10691f78606cb17cfea10ceb42392b491e017ccec58481b68fae",
+    "KrishnaMultipleInterdependent/ThreeBidders.lean": "200154c4be8425654520440e70ee807d077a7af4fef202841b2f3554a9455583",
+    "KrishnaMultipleInterdependent/SignalGradients.lean": "3e244be922fef94c4875a57a70bb626563c91297f607a8f12b5a2a59759e2b0f",
+    "KrishnaMultipleInterdependent/GradientCondition.lean": "f54f898c6a5f8b392af254d714df9fd52616abaffb7c6189c19e477bc2cd267c",
+    "KrishnaMultipleInterdependent/EqualGradients.lean": "ed7210837fb8f9718fdaec9c1f1977c51e3add765110820a2ee64fb590b042a1",
+    "KrishnaMultipleInterdependent/MultidimensionalExamples.lean": "3585f0303ecf0eb283250935708021299247e33031775846db408cc7045de0df",
+    "KrishnaMultipleInterdependent/SeveralObjects.lean": "baa79f3c4650d56859c0f10c3b859e1bb5b1fad8fddd0e12c30fc47447218a22",
+    "KrishnaMultipleInterdependent.lean": "069585c90756a1d89e8b4912675de32aa6f0be2722ecaeae7c81e30206a0164e",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "f6d41f177f432d57606335174e276f08c5b21a88e0237f647e9571837befc5f6",
+    "lake-manifest.json": "a4a047496b7803c70bf1a455497cfb630b340c70c255a5c4f01908c62f76e89f",
+    "proof-manifest.json": "d72304f11f8ffbf638d7224ffa4b9ad53354e4caae59d986b9d2064f3fbe3df8",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "0ec99e708541ba07d86a7cd570621a5402054dcb6b5bc23f36281e1c7d9b98db",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Krishna, Auction Theory, Chapter 18: efficient auctions of several objects with interdependent values.",
+  "source": "Vijay Krishna, Auction Theory, 2nd edition (Academic Press, 2010), Chapter 18, pp. 251-265. Exact scope: docs/source-map.md."
+}

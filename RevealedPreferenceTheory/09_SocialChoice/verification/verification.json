@@ -1,0 +1,2660 @@
+{
+  "checked_at_utc": "2026-12-25T11:39:07.150107+00:00",
+  "theorems": 215,
+  "module_theorems": {
+    "CESocialChoice/PreferenceAggregation.lean": 33,
+    "CESocialChoice/UnanimityRationalization.lean": 22,
+    "CESocialChoice/TransitiveOrientation.lean": 24,
+    "CESocialChoice/OddIndifferenceCycles.lean": 9,
+    "CESocialChoice/UtilitarianAggregation.lean": 14,
+    "CESocialChoice/EuclideanProfiles.lean": 15,
+    "CESocialChoice/EuclideanRefutation.lean": 18,
+    "CESocialChoice/EuclideanInversion.lean": 11,
+    "CESocialChoice/ConvexRationalization.lean": 15,
+    "CESocialChoice/VotingRecords.lean": 9,
+    "CESocialChoice/VotingConcave.lean": 16,
+    "CESocialChoice/VotingEuclidean.lean": 13,
+    "CESocialChoice/VotingElections.lean": 16
+  },
+  "audited_declarations": 282,
+  "declarations": [
+    {
+      "name": "CE.SocialChoice.IsProfile",
+      "kind": "def",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.supportCount",
+      "kind": "def",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.MajorityRule",
+      "kind": "def",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.UnanimityRule",
+      "kind": "def",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.NMajorityRationalizable",
+      "kind": "def",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.NUnanimityRationalizable",
+      "kind": "def",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.MajorityRationalizable",
+      "kind": "def",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.UnanimityRationalizable",
+      "kind": "def",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.majorityRule_iff",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.supportCount_self",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.supportCount_add",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_1_majority_complete",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_1_unanimity_complete",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_1_unanimity_needs_agent",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_1_majority_strict",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_1_unanimity_strict",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.majority_indiff_even",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.majorityRule_iff_majorityVoting",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.supportCount_equiv",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.nMajorityRationalizable_of_fintype",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.majorityRationalizable_of_fintype",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.nUnanimityRationalizable_of_fintype",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.isStrictPreference_of_score",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.exists_opposed_orders",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_1_opposed",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.mcgarveyTop",
+      "kind": "def",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.mcgarveyBottom",
+      "kind": "def",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.mcgarveyTop_injective",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.mcgarveyBottom_injective",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.mcgarvey_pair_count",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.mcgarvey_theorem_size",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.mcgarvey_theorem",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.mcgarvey_theorem_rationalizable",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_1_incomplete",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.NMajorityRationalizable.comap",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.exists_complete_extension",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.membershipRel",
+      "kind": "def",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.membershipRel_complete",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.upperSet_eq_of_card",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.membershipRel_bound",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.membershipRel_not_majorityRationalizable",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.mcgarvey_infinite_false",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.mcgarvey_iff_finite",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_1_condorcet",
+      "kind": "theorem",
+      "module": "CESocialChoice/PreferenceAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.NUnanimityRationalizable.quasitransitive",
+      "kind": "theorem",
+      "module": "CESocialChoice/UnanimityRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_closure",
+      "kind": "theorem",
+      "module": "CESocialChoice/UnanimityRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.exists_linear_extension",
+      "kind": "theorem",
+      "module": "CESocialChoice/UnanimityRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.nUnanimityRationalizable_of_pairs",
+      "kind": "theorem",
+      "module": "CESocialChoice/UnanimityRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_2_size",
+      "kind": "theorem",
+      "module": "CESocialChoice/UnanimityRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_2_size_distinct",
+      "kind": "theorem",
+      "module": "CESocialChoice/UnanimityRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_size_distinct_false",
+      "kind": "theorem",
+      "module": "CESocialChoice/UnanimityRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_2",
+      "kind": "theorem",
+      "module": "CESocialChoice/UnanimityRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.nUnanimityRationalizable_one_iff",
+      "kind": "theorem",
+      "module": "CESocialChoice/UnanimityRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.NUnanimityRationalizable.mono",
+      "kind": "theorem",
+      "module": "CESocialChoice/UnanimityRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.crownRel",
+      "kind": "def",
+      "module": "CESocialChoice/UnanimityRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.crownRel_complete",
+      "kind": "theorem",
+      "module": "CESocialChoice/UnanimityRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.crownRel_strict",
+      "kind": "theorem",
+      "module": "CESocialChoice/UnanimityRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.crownRel_quasitransitive",
+      "kind": "theorem",
+      "module": "CESocialChoice/UnanimityRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.crownRel_injection",
+      "kind": "theorem",
+      "module": "CESocialChoice/UnanimityRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.crownRel_card_le",
+      "kind": "theorem",
+      "module": "CESocialChoice/UnanimityRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_2_infinite_false",
+      "kind": "theorem",
+      "module": "CESocialChoice/UnanimityRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_2_iff_finite",
+      "kind": "theorem",
+      "module": "CESocialChoice/UnanimityRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_3_order",
+      "kind": "theorem",
+      "module": "CESocialChoice/UnanimityRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_3",
+      "kind": "theorem",
+      "module": "CESocialChoice/UnanimityRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_3_disagree",
+      "kind": "theorem",
+      "module": "CESocialChoice/UnanimityRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.crownRel_two_instance",
+      "kind": "theorem",
+      "module": "CESocialChoice/UnanimityRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_3_restriction",
+      "kind": "theorem",
+      "module": "CESocialChoice/UnanimityRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.IsTransitiveOrientation",
+      "kind": "structure",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.IsTransitiveOrientation.mk",
+      "kind": "constructor",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.IsTransitiveOrientation.adj_iff",
+      "kind": "projection",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.IsTransitiveOrientation.asymm",
+      "kind": "projection",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.IsTransitiveOrientation.trans",
+      "kind": "projection",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.IsClosedWalk",
+      "kind": "def",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.HasTriangularChord",
+      "kind": "def",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.EdgeSimple",
+      "kind": "def",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.orientation_no_odd_alternation",
+      "kind": "theorem",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.IsTransitiveOrientation.hasTriangularChord",
+      "kind": "theorem",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.Forces",
+      "kind": "def",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.SameClass",
+      "kind": "def",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.Forces.symm",
+      "kind": "theorem",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.Forces.swap",
+      "kind": "theorem",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.SameClass.symm",
+      "kind": "theorem",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.SameClass.swap",
+      "kind": "theorem",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.SameClass.trans",
+      "kind": "theorem",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.SameClass.adj",
+      "kind": "theorem",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.closedWalk_of_seq",
+      "kind": "theorem",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.WalkStep",
+      "kind": "def",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.Forces.walkStep",
+      "kind": "theorem",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.SameClass.exists_seq",
+      "kind": "theorem",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.exists_oddCycle_of_sameClass_swap",
+      "kind": "theorem",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.triangle_lemma",
+      "kind": "theorem",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.Chosen",
+      "kind": "def",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.Chosen.of_sameClass",
+      "kind": "theorem",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.chosen_or_swap",
+      "kind": "theorem",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.Chosen.not_swap",
+      "kind": "theorem",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.no_cyclic_triangle_min",
+      "kind": "theorem",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.exists_orientation_of_forcing",
+      "kind": "theorem",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.orientation_iff_oddCycles",
+      "kind": "theorem",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.exists_edgeSimple_of_oddCycle",
+      "kind": "theorem",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.orientation_iff_oddCycles_simple",
+      "kind": "theorem",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.edgeSimple_card_le",
+      "kind": "theorem",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.orientation_triangle_instance",
+      "kind": "theorem",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.orientation_pentagon_instance",
+      "kind": "theorem",
+      "module": "CESocialChoice/TransitiveOrientation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.IsOddIndiffCycle",
+      "kind": "def",
+      "module": "CESocialChoice/OddIndifferenceCycles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.IsTriangulated",
+      "kind": "def",
+      "module": "CESocialChoice/OddIndifferenceCycles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.IsProperlyTriangulated",
+      "kind": "def",
+      "module": "CESocialChoice/OddIndifferenceCycles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.indiffGraph",
+      "kind": "def",
+      "module": "CESocialChoice/OddIndifferenceCycles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.indiffGraph_adj",
+      "kind": "theorem",
+      "module": "CESocialChoice/OddIndifferenceCycles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.partialOrder_iff_orientation",
+      "kind": "theorem",
+      "module": "CESocialChoice/OddIndifferenceCycles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_4",
+      "kind": "theorem",
+      "module": "CESocialChoice/OddIndifferenceCycles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_4_simple",
+      "kind": "theorem",
+      "module": "CESocialChoice/OddIndifferenceCycles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_4_necessity",
+      "kind": "theorem",
+      "module": "CESocialChoice/OddIndifferenceCycles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.crownRel_isTriangulated",
+      "kind": "theorem",
+      "module": "CESocialChoice/OddIndifferenceCycles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_4_printed_false",
+      "kind": "theorem",
+      "module": "CESocialChoice/OddIndifferenceCycles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.crownRel_cycle_instance",
+      "kind": "theorem",
+      "module": "CESocialChoice/OddIndifferenceCycles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_4_needs_distinct",
+      "kind": "theorem",
+      "module": "CESocialChoice/OddIndifferenceCycles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.UtilitarianRationalizableIn",
+      "kind": "def",
+      "module": "CESocialChoice/UtilitarianAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.UtilitarianRationalizable",
+      "kind": "def",
+      "module": "CESocialChoice/UtilitarianAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.FishburnCondition",
+      "kind": "def",
+      "module": "CESocialChoice/UtilitarianAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.utilitarianRationalizable_iff_real",
+      "kind": "theorem",
+      "module": "CESocialChoice/UtilitarianAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_5_complete",
+      "kind": "theorem",
+      "module": "CESocialChoice/UtilitarianAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_5_system",
+      "kind": "theorem",
+      "module": "CESocialChoice/UtilitarianAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.utilitarian_necessity",
+      "kind": "theorem",
+      "module": "CESocialChoice/UtilitarianAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.exists_matching",
+      "kind": "theorem",
+      "module": "CESocialChoice/UtilitarianAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.FishburnCondition.multiset",
+      "kind": "theorem",
+      "module": "CESocialChoice/UtilitarianAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.utilitarianRow",
+      "kind": "def",
+      "module": "CESocialChoice/UtilitarianAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.utilitarianStrict",
+      "kind": "def",
+      "module": "CESocialChoice/UtilitarianAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.utilitarian_sufficiency",
+      "kind": "theorem",
+      "module": "CESocialChoice/UtilitarianAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_5_field",
+      "kind": "theorem",
+      "module": "CESocialChoice/UtilitarianAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_5",
+      "kind": "theorem",
+      "module": "CESocialChoice/UtilitarianAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_5_rational",
+      "kind": "theorem",
+      "module": "CESocialChoice/UtilitarianAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_5_all_sequences",
+      "kind": "theorem",
+      "module": "CESocialChoice/UtilitarianAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.utilitarian_pareto",
+      "kind": "theorem",
+      "module": "CESocialChoice/UtilitarianAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.utilitarian_instance",
+      "kind": "theorem",
+      "module": "CESocialChoice/UtilitarianAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_5_needs_transitive",
+      "kind": "theorem",
+      "module": "CESocialChoice/UtilitarianAggregation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.PolicySpace",
+      "kind": "abbrev",
+      "module": "CESocialChoice/EuclideanProfiles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.EuclideanRationalizable",
+      "kind": "def",
+      "module": "CESocialChoice/EuclideanProfiles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.euclidPref_iff_sq",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanProfiles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.euclidPref_iff_of_sq",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanProfiles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.EuclideanRationalizable.isPreference",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanProfiles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.EuclideanRationalizable.comp",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanProfiles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.euclidean_dist_sq",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanProfiles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.euclidean_common_placement",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanProfiles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.rationalizable_of_card_alternatives",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanProfiles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_simplex",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanProfiles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_simplex_ideal_point",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanProfiles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_simplex_ideal_point_reversed",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanProfiles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_simplex_ideal_point_printed_false",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanProfiles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_perturbation",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanProfiles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_quadratic_euclidean",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanProfiles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.rationalizable_of_card_agents",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanProfiles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_6_sufficiency",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanProfiles.lean"
+    },
+    {
+      "name": "CE.SocialChoice.euclidean_affine_dependence",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanRefutation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.euclidean_dependence_sum",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanRefutation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.euclidean_dependence_dist",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanRefutation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.topProfile",
+      "kind": "def",
+      "module": "CESocialChoice/EuclideanRefutation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.topProfile_isPreference",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanRefutation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.topProfile_spec",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanRefutation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.euclidean_no_representation",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanRefutation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_topProfile_not_rationalizable",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanRefutation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_line_refutation",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanRefutation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_placement_injective",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanRefutation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_topProfile_rationalizable",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanRefutation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.spreadProfile",
+      "kind": "def",
+      "module": "CESocialChoice/EuclideanRefutation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.spreadProfile_isPreference",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanRefutation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.spreadProfile_comp",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanRefutation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_6",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanRefutation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_many_dimensions",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanRefutation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.EuclideanOrLinearRationalizable",
+      "kind": "def",
+      "module": "CESocialChoice/EuclideanRefutation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.EuclideanRationalizable.orLinear",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanRefutation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_3_linear_preferences",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanRefutation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_3_common_placement",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanRefutation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_strict_profiles",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanRefutation.lean"
+    },
+    {
+      "name": "CE.SocialChoice.policyInversion",
+      "kind": "def",
+      "module": "CESocialChoice/EuclideanInversion.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_inversion_involutive",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanInversion.lean"
+    },
+    {
+      "name": "CE.SocialChoice.policyInversion_eq_zero",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanInversion.lean"
+    },
+    {
+      "name": "CE.SocialChoice.policyInversion_image",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanInversion.lean"
+    },
+    {
+      "name": "CE.SocialChoice.policyInversion_ball_iff",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanInversion.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_inversion_sphere",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanInversion.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_inversion_hyperplane",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanInversion.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_inversion_hyperplane_origin",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanInversion.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_inversion_interior",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanInversion.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_inversion_instance",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanInversion.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_affine_hull",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanInversion.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_origin_in_hull",
+      "kind": "theorem",
+      "module": "CESocialChoice/EuclideanInversion.lean"
+    },
+    {
+      "name": "CE.SocialChoice.ConvexRationalizable",
+      "kind": "def",
+      "module": "CESocialChoice/ConvexRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.convexPref_univ_iff",
+      "kind": "theorem",
+      "module": "CESocialChoice/ConvexRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.upperHull",
+      "kind": "def",
+      "module": "CESocialChoice/ConvexRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.hullPref",
+      "kind": "def",
+      "module": "CESocialChoice/ConvexRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_upperHull_nested",
+      "kind": "theorem",
+      "module": "CESocialChoice/ConvexRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.hullPref_isPreference",
+      "kind": "theorem",
+      "module": "CESocialChoice/ConvexRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.hullPref_convex",
+      "kind": "theorem",
+      "module": "CESocialChoice/ConvexRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.ExtremePlacement",
+      "kind": "def",
+      "module": "CESocialChoice/ConvexRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_hullPref_spec",
+      "kind": "theorem",
+      "module": "CESocialChoice/ConvexRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.convexRationalizable_of_extreme",
+      "kind": "theorem",
+      "module": "CESocialChoice/ConvexRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_vertices_extreme",
+      "kind": "theorem",
+      "module": "CESocialChoice/ConvexRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.extremePlacement_of_exposed",
+      "kind": "theorem",
+      "module": "CESocialChoice/ConvexRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.polygonPlacement",
+      "kind": "def",
+      "module": "CESocialChoice/ConvexRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.polygonPlacement_extreme",
+      "kind": "theorem",
+      "module": "CESocialChoice/ConvexRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.twoPlacement_extreme",
+      "kind": "theorem",
+      "module": "CESocialChoice/ConvexRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.ExtremePlacement.comp",
+      "kind": "theorem",
+      "module": "CESocialChoice/ConvexRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_7",
+      "kind": "theorem",
+      "module": "CESocialChoice/ConvexRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_7_common_placement",
+      "kind": "theorem",
+      "module": "CESocialChoice/ConvexRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_convex_dimension_zero",
+      "kind": "theorem",
+      "module": "CESocialChoice/ConvexRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_convex_line_refutation",
+      "kind": "theorem",
+      "module": "CESocialChoice/ConvexRationalization.lean"
+    },
+    {
+      "name": "CE.SocialChoice.IsVotingRecord",
+      "kind": "structure",
+      "module": "CESocialChoice/VotingRecords.lean"
+    },
+    {
+      "name": "CE.SocialChoice.IsVotingRecord.mk",
+      "kind": "constructor",
+      "module": "CESocialChoice/VotingRecords.lean"
+    },
+    {
+      "name": "CE.SocialChoice.IsVotingRecord.finite",
+      "kind": "projection",
+      "module": "CESocialChoice/VotingRecords.lean"
+    },
+    {
+      "name": "CE.SocialChoice.IsVotingRecord.ne",
+      "kind": "projection",
+      "module": "CESocialChoice/VotingRecords.lean"
+    },
+    {
+      "name": "CE.SocialChoice.votedYes",
+      "kind": "def",
+      "module": "CESocialChoice/VotingRecords.lean"
+    },
+    {
+      "name": "CE.SocialChoice.votedNo",
+      "kind": "def",
+      "module": "CESocialChoice/VotingRecords.lean"
+    },
+    {
+      "name": "CE.SocialChoice.votedItems",
+      "kind": "def",
+      "module": "CESocialChoice/VotingRecords.lean"
+    },
+    {
+      "name": "CE.SocialChoice.StronglyPairRationalizes",
+      "kind": "def",
+      "module": "CESocialChoice/VotingRecords.lean"
+    },
+    {
+      "name": "CE.SocialChoice.StronglyPairRationalizable",
+      "kind": "def",
+      "module": "CESocialChoice/VotingRecords.lean"
+    },
+    {
+      "name": "CE.SocialChoice.VotedOver",
+      "kind": "def",
+      "module": "CESocialChoice/VotingRecords.lean"
+    },
+    {
+      "name": "CE.SocialChoice.VotedWeakly",
+      "kind": "def",
+      "module": "CESocialChoice/VotingRecords.lean"
+    },
+    {
+      "name": "CE.SocialChoice.votedItems_finite",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingRecords.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_weakly_rationalizable",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingRecords.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_acyclic_pair_iff",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingRecords.lean"
+    },
+    {
+      "name": "CE.SocialChoice.acyclic_of_votedYes_ne",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingRecords.lean"
+    },
+    {
+      "name": "CE.SocialChoice.exists_utility_of_acyclic_record",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingRecords.lean"
+    },
+    {
+      "name": "CE.SocialChoice.proposition_11_8",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingRecords.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_strongly_iff_acyclic",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingRecords.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_infinite_record",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingRecords.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_cyclic_record",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingRecords.lean"
+    },
+    {
+      "name": "CE.SocialChoice.votingExtreme",
+      "kind": "def",
+      "module": "CESocialChoice/VotingConcave.lean"
+    },
+    {
+      "name": "CE.SocialChoice.ExtremeLoser",
+      "kind": "def",
+      "module": "CESocialChoice/VotingConcave.lean"
+    },
+    {
+      "name": "CE.SocialChoice.extremePoints_subset_votingExtreme",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingConcave.lean"
+    },
+    {
+      "name": "CE.SocialChoice.subset_convexHull_votingExtreme",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingConcave.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_minimizer_extreme",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingConcave.lean"
+    },
+    {
+      "name": "CE.SocialChoice.extremeLoser_of_quasiconcave",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingConcave.lean"
+    },
+    {
+      "name": "CE.SocialChoice.exists_concave_cut",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingConcave.lean"
+    },
+    {
+      "name": "CE.SocialChoice.exists_concave_of_extremeLoser",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingConcave.lean"
+    },
+    {
+      "name": "CE.SocialChoice.norm_sq_mixture",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingConcave.lean"
+    },
+    {
+      "name": "CE.SocialChoice.exists_strictConcave_of_concave",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingConcave.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_9",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingConcave.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_afriat_numbers",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingConcave.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_extremeLoser_ne",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingConcave.lean"
+    },
+    {
+      "name": "CE.SocialChoice.lineRecord",
+      "kind": "def",
+      "module": "CESocialChoice/VotingConcave.lean"
+    },
+    {
+      "name": "CE.SocialChoice.lineRecord_isVotingRecord",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingConcave.lean"
+    },
+    {
+      "name": "CE.SocialChoice.example_11_10_extreme",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingConcave.lean"
+    },
+    {
+      "name": "CE.SocialChoice.example_11_10",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingConcave.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_extremeLoser_strictly_stronger",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingConcave.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_9_instance",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingConcave.lean"
+    },
+    {
+      "name": "CE.SocialChoice.EuclideanRationalizesRecord",
+      "kind": "def",
+      "module": "CESocialChoice/VotingEuclidean.lean"
+    },
+    {
+      "name": "CE.SocialChoice.LinearRationalizesRecord",
+      "kind": "def",
+      "module": "CESocialChoice/VotingEuclidean.lean"
+    },
+    {
+      "name": "CE.SocialChoice.euclideanRationalizesRecord_iff_strict",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingEuclidean.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_election_halfspace",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingEuclidean.lean"
+    },
+    {
+      "name": "CE.SocialChoice.innerFunctional",
+      "kind": "def",
+      "module": "CESocialChoice/VotingEuclidean.lean"
+    },
+    {
+      "name": "CE.SocialChoice.innerFunctional_apply",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingEuclidean.lean"
+    },
+    {
+      "name": "CE.SocialChoice.inner_combination_eq_zero",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingEuclidean.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_homogeneous_system",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingEuclidean.lean"
+    },
+    {
+      "name": "CE.SocialChoice.euclidean_record_iff",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingEuclidean.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_11",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingEuclidean.lean"
+    },
+    {
+      "name": "CE.SocialChoice.linear_record_iff",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingEuclidean.lean"
+    },
+    {
+      "name": "CE.SocialChoice.remark_11_12",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingEuclidean.lean"
+    },
+    {
+      "name": "CE.SocialChoice.remark_11_12_ideal_point_at_infinity",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingEuclidean.lean"
+    },
+    {
+      "name": "CE.SocialChoice.remark_11_12_weaker",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingEuclidean.lean"
+    },
+    {
+      "name": "CE.SocialChoice.remark_11_12_strictly_weaker",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingEuclidean.lean"
+    },
+    {
+      "name": "CE.SocialChoice.remark_11_12_indifference",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingEuclidean.lean"
+    },
+    {
+      "name": "CE.SocialChoice.ElectionSequence",
+      "kind": "abbrev",
+      "module": "CESocialChoice/VotingElections.lean"
+    },
+    {
+      "name": "CE.SocialChoice.electionSet",
+      "kind": "def",
+      "module": "CESocialChoice/VotingElections.lean"
+    },
+    {
+      "name": "CE.SocialChoice.ConsistentRecord",
+      "kind": "structure",
+      "module": "CESocialChoice/VotingElections.lean"
+    },
+    {
+      "name": "CE.SocialChoice.ConsistentRecord.mk",
+      "kind": "constructor",
+      "module": "CESocialChoice/VotingElections.lean"
+    },
+    {
+      "name": "CE.SocialChoice.ConsistentRecord.covered",
+      "kind": "projection",
+      "module": "CESocialChoice/VotingElections.lean"
+    },
+    {
+      "name": "CE.SocialChoice.ConsistentRecord.voted",
+      "kind": "projection",
+      "module": "CESocialChoice/VotingElections.lean"
+    },
+    {
+      "name": "CE.SocialChoice.electionSet_swap",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingElections.lean"
+    },
+    {
+      "name": "CE.SocialChoice.electionSet_eq_iff",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingElections.lean"
+    },
+    {
+      "name": "CE.SocialChoice.consistentRecord_range",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingElections.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_range_full",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingElections.lean"
+    },
+    {
+      "name": "CE.SocialChoice.rationalizable_of_linearIndependent",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingElections.lean"
+    },
+    {
+      "name": "CE.SocialChoice.refutation_of_not_linearIndependent",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingElections.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_13_criterion",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingElections.lean"
+    },
+    {
+      "name": "CE.SocialChoice.ConsistentRecord.isVotingRecord",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingElections.lean"
+    },
+    {
+      "name": "CE.SocialChoice.finite_dependent_perturbations",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingElections.lean"
+    },
+    {
+      "name": "CE.SocialChoice.generic_elections",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingElections.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_13_generic",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingElections.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_13_refutation",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingElections.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_13_printed_false",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingElections.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_13_inclusive_false",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingElections.lean"
+    },
+    {
+      "name": "CE.SocialChoice.claim_11_2_generic_needed",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingElections.lean"
+    },
+    {
+      "name": "CE.SocialChoice.theorem_11_13_instance",
+      "kind": "theorem",
+      "module": "CESocialChoice/VotingElections.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "CE.SocialChoice.IsProfile": [],
+    "CE.SocialChoice.supportCount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.MajorityRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.UnanimityRule": [],
+    "CE.SocialChoice.NMajorityRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.NUnanimityRationalizable": [],
+    "CE.SocialChoice.MajorityRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.UnanimityRationalizable": [],
+    "CE.SocialChoice.majorityRule_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.supportCount_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.supportCount_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_1_majority_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_1_unanimity_complete": [],
+    "CE.SocialChoice.claim_11_1_unanimity_needs_agent": [],
+    "CE.SocialChoice.claim_11_1_majority_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_1_unanimity_strict": [
+      "propext"
+    ],
+    "CE.SocialChoice.majority_indiff_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.majorityRule_iff_majorityVoting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.supportCount_equiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.nMajorityRationalizable_of_fintype": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.majorityRationalizable_of_fintype": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.nUnanimityRationalizable_of_fintype": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.isStrictPreference_of_score": [
+      "propext"
+    ],
+    "CE.SocialChoice.exists_opposed_orders": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_1_opposed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.mcgarveyTop": [],
+    "CE.SocialChoice.mcgarveyBottom": [],
+    "CE.SocialChoice.mcgarveyTop_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.mcgarveyBottom_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.mcgarvey_pair_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.mcgarvey_theorem_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.mcgarvey_theorem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.mcgarvey_theorem_rationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_1_incomplete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.NMajorityRationalizable.comap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.exists_complete_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.membershipRel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.membershipRel_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.upperSet_eq_of_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.membershipRel_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.membershipRel_not_majorityRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.mcgarvey_infinite_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.mcgarvey_iff_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_1_condorcet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.NUnanimityRationalizable.quasitransitive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_closure": [],
+    "CE.SocialChoice.exists_linear_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.nUnanimityRationalizable_of_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_2_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_2_size_distinct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_size_distinct_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.nUnanimityRationalizable_one_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.NUnanimityRationalizable.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.crownRel": [],
+    "CE.SocialChoice.crownRel_complete": [],
+    "CE.SocialChoice.crownRel_strict": [],
+    "CE.SocialChoice.crownRel_quasitransitive": [
+      "propext"
+    ],
+    "CE.SocialChoice.crownRel_injection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.crownRel_card_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_2_infinite_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_2_iff_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_3_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_3_disagree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.crownRel_two_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_3_restriction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.IsTransitiveOrientation": [],
+    "CE.SocialChoice.IsTransitiveOrientation.mk": [],
+    "CE.SocialChoice.IsTransitiveOrientation.adj_iff": [],
+    "CE.SocialChoice.IsTransitiveOrientation.asymm": [],
+    "CE.SocialChoice.IsTransitiveOrientation.trans": [],
+    "CE.SocialChoice.IsClosedWalk": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.HasTriangularChord": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.EdgeSimple": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.orientation_no_odd_alternation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.IsTransitiveOrientation.hasTriangularChord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.Forces": [],
+    "CE.SocialChoice.SameClass": [],
+    "CE.SocialChoice.Forces.symm": [],
+    "CE.SocialChoice.Forces.swap": [],
+    "CE.SocialChoice.SameClass.symm": [],
+    "CE.SocialChoice.SameClass.swap": [],
+    "CE.SocialChoice.SameClass.trans": [],
+    "CE.SocialChoice.SameClass.adj": [],
+    "CE.SocialChoice.closedWalk_of_seq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.WalkStep": [],
+    "CE.SocialChoice.Forces.walkStep": [],
+    "CE.SocialChoice.SameClass.exists_seq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.exists_oddCycle_of_sameClass_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.triangle_lemma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.Chosen": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.Chosen.of_sameClass": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.chosen_or_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.Chosen.not_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.no_cyclic_triangle_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.exists_orientation_of_forcing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.orientation_iff_oddCycles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.exists_edgeSimple_of_oddCycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.orientation_iff_oddCycles_simple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.edgeSimple_card_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.orientation_triangle_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.orientation_pentagon_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.IsOddIndiffCycle": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.IsTriangulated": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.IsProperlyTriangulated": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.indiffGraph": [],
+    "CE.SocialChoice.indiffGraph_adj": [],
+    "CE.SocialChoice.partialOrder_iff_orientation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_4_simple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_4_necessity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.crownRel_isTriangulated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_4_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.crownRel_cycle_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_4_needs_distinct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.UtilitarianRationalizableIn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.UtilitarianRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.FishburnCondition": [
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.utilitarianRationalizable_iff_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_5_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_5_system": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.utilitarian_necessity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.exists_matching": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.FishburnCondition.multiset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.utilitarianRow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.utilitarianStrict": [],
+    "CE.SocialChoice.utilitarian_sufficiency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_5_field": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_5_rational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_5_all_sequences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.utilitarian_pareto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.utilitarian_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_5_needs_transitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.PolicySpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.EuclideanRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.euclidPref_iff_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.euclidPref_iff_of_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.EuclideanRationalizable.isPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.EuclideanRationalizable.comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.euclidean_dist_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.euclidean_common_placement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.rationalizable_of_card_alternatives": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_simplex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_simplex_ideal_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_simplex_ideal_point_reversed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_simplex_ideal_point_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_perturbation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_quadratic_euclidean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.rationalizable_of_card_agents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_6_sufficiency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.euclidean_affine_dependence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.euclidean_dependence_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.euclidean_dependence_dist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.topProfile": [],
+    "CE.SocialChoice.topProfile_isPreference": [],
+    "CE.SocialChoice.topProfile_spec": [],
+    "CE.SocialChoice.euclidean_no_representation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_topProfile_not_rationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_line_refutation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_placement_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_topProfile_rationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.spreadProfile": [],
+    "CE.SocialChoice.spreadProfile_isPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.spreadProfile_comp": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_many_dimensions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.EuclideanOrLinearRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.EuclideanRationalizable.orLinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_3_linear_preferences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_3_common_placement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_strict_profiles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.policyInversion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_inversion_involutive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.policyInversion_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.policyInversion_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.policyInversion_ball_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_inversion_sphere": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_inversion_hyperplane": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_inversion_hyperplane_origin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_inversion_interior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_inversion_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_affine_hull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_origin_in_hull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.ConvexRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.convexPref_univ_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.upperHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.hullPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_upperHull_nested": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.hullPref_isPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.hullPref_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.ExtremePlacement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_hullPref_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.convexRationalizable_of_extreme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_vertices_extreme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.extremePlacement_of_exposed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.polygonPlacement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.polygonPlacement_extreme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.twoPlacement_extreme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.ExtremePlacement.comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_7_common_placement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_convex_dimension_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_convex_line_refutation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.IsVotingRecord": [],
+    "CE.SocialChoice.IsVotingRecord.mk": [],
+    "CE.SocialChoice.IsVotingRecord.finite": [],
+    "CE.SocialChoice.IsVotingRecord.ne": [],
+    "CE.SocialChoice.votedYes": [],
+    "CE.SocialChoice.votedNo": [],
+    "CE.SocialChoice.votedItems": [],
+    "CE.SocialChoice.StronglyPairRationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.StronglyPairRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.VotedOver": [],
+    "CE.SocialChoice.VotedWeakly": [],
+    "CE.SocialChoice.votedItems_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_weakly_rationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_acyclic_pair_iff": [],
+    "CE.SocialChoice.acyclic_of_votedYes_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.exists_utility_of_acyclic_record": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.proposition_11_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_strongly_iff_acyclic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_infinite_record": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_cyclic_record": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.votingExtreme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.ExtremeLoser": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.extremePoints_subset_votingExtreme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.subset_convexHull_votingExtreme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_minimizer_extreme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.extremeLoser_of_quasiconcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.exists_concave_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.exists_concave_of_extremeLoser": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.norm_sq_mixture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.exists_strictConcave_of_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_afriat_numbers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_extremeLoser_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.lineRecord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.lineRecord_isVotingRecord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.example_11_10_extreme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.example_11_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_extremeLoser_strictly_stronger": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_9_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.EuclideanRationalizesRecord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.LinearRationalizesRecord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.euclideanRationalizesRecord_iff_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_election_halfspace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.innerFunctional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.innerFunctional_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.inner_combination_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_homogeneous_system": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.euclidean_record_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.linear_record_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.remark_11_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.remark_11_12_ideal_point_at_infinity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.remark_11_12_weaker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.remark_11_12_strictly_weaker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.remark_11_12_indifference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.ElectionSequence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.electionSet": [],
+    "CE.SocialChoice.ConsistentRecord": [],
+    "CE.SocialChoice.ConsistentRecord.mk": [],
+    "CE.SocialChoice.ConsistentRecord.covered": [],
+    "CE.SocialChoice.ConsistentRecord.voted": [],
+    "CE.SocialChoice.electionSet_swap": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.electionSet_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.consistentRecord_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_range_full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.rationalizable_of_linearIndependent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.refutation_of_not_linearIndependent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_13_criterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.ConsistentRecord.isVotingRecord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.finite_dependent_perturbations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.generic_elections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_13_generic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_13_refutation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_13_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_13_inclusive_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.claim_11_2_generic_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.SocialChoice.theorem_11_13_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "CESocialChoice/PreferenceAggregation.lean": "5a81c0fda998bf2f5183c4e1de5264714d1e3ad7a4350ae0278977cf748017f6",
+    "CESocialChoice/UnanimityRationalization.lean": "83b8c199e4d98a02022b957f8e4c11776a68ea48f0bd222aaea38556b6afa342",
+    "CESocialChoice/TransitiveOrientation.lean": "831cb5bc0f9c7ba1b1bbd507c492befc9c223ff4757ea3ab9ba8403784f8568b",
+    "CESocialChoice/OddIndifferenceCycles.lean": "5043932b69b5c77a36ee963b4ffd20ea506677fcfff7d88caeb400fe35280c0c",
+    "CESocialChoice/UtilitarianAggregation.lean": "2d51d999baa5cf1a10f6d7806ff46509b84370db60cb9772d81d34b42c7da6f4",
+    "CESocialChoice/EuclideanProfiles.lean": "74a7a24ac31096b8d4574f4603693c6ecbe690f6dce93b161b79033c7efea2b1",
+    "CESocialChoice/EuclideanRefutation.lean": "c17bc77a38a41d583cb574227f30638b08f229e8da388e46c2bff0e8b330a131",
+    "CESocialChoice/EuclideanInversion.lean": "dab1bae10614c1afa4376a3b9159fd6462da6447924fc506d311d669cb01520f",
+    "CESocialChoice/ConvexRationalization.lean": "656bb4983631d6c78c3442c8d950558abdf89a84b0a812cb8b83d10a82dc62f3",
+    "CESocialChoice/VotingRecords.lean": "6543bb9a914e820a1e1a1cebac7ac4b235fd0915f5b577112d35894f712d2b0c",
+    "CESocialChoice/VotingConcave.lean": "b63151361c3d0b9d959a683c18973007ca0fb537ae64672aae4bb154da3d5a1a",
+    "CESocialChoice/VotingEuclidean.lean": "1af45d89c17e5bd28812ba8c4e695cc7cb6030d50855d9c46f86e481413b2237",
+    "CESocialChoice/VotingElections.lean": "f7546b39dd55ee386bf6e7ac91577da6ef2de0e355fce325a081065f5d262b7c",
+    "CESocialChoice.lean": "eab4e2b1758413d100fdf5b41b2baf7a8e549cdf473bdc47fe419c9085e0f411",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "f148e7299dc051d652987278c6a8e8cfc8b35d26073b3f082f6b735df0ea681d",
+    "lake-manifest.json": "97fb316862d94c448b21f901fe95067561c91019bf7265c20e7d97e98cf55481",
+    "proof-manifest.json": "5456feaa02073536175a30a52f3036320edf073d1d832072ad8516a797cd6f2b",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "798a9378243a6ac7af732064e672d9c435d6345cf3392d16085716b47d2c2d2b",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Chambers and Echenique, Revealed Preference Theory, Chapter 11: rationalization of social choice by unanimity, majority, utilitarian and Euclidean preferences, and voting records.",
+  "source": "Christopher P. Chambers and Federico Echenique, Revealed Preference Theory, Cambridge University Press, 2016, Chapter 11 (pp. 158-174). Exact scope: docs/source-map.md."
+}

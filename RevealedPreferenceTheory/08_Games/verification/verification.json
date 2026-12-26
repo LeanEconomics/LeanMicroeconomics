@@ -1,0 +1,3775 @@
+{
+  "checked_at_utc": "2026-12-25T11:29:18.264585+00:00",
+  "theorems": 256,
+  "module_theorems": {
+    "CEGames/GridCycles.lean": 7,
+    "CEGames/JointChoice.lean": 20,
+    "CEGames/NashRationalization.lean": 11,
+    "CEGames/TwoPlayerGrid.lean": 5,
+    "CEGames/ZeroSum.lean": 3,
+    "CEGames/ParetoTeam.lean": 6,
+    "CEGames/NashExamples.lean": 25,
+    "CEGames/NashDomains.lean": 7,
+    "CEGames/BayesianMechanism.lean": 10,
+    "CEGames/MatchingGraphs.lean": 9,
+    "CEGames/MatchingOrientation.lean": 20,
+    "CEGames/MatchingTheorem.lean": 14,
+    "CEGames/MatchingIntuition.lean": 9,
+    "CEGames/MatchingTransfers.lean": 6,
+    "CEGames/MatchingOptimal.lean": 12,
+    "CEGames/BargainingSupergradients.lean": 9,
+    "CEGames/BargainingPolynomial.lean": 24,
+    "CEGames/BargainingDivision.lean": 18,
+    "CEGames/BargainingConstruction.lean": 13,
+    "CEGames/BargainingEquivalence.lean": 28
+  },
+  "audited_declarations": 406,
+  "declarations": [
+    {
+      "name": "CE.Games.GridStep",
+      "kind": "def",
+      "module": "CEGames/GridCycles.lean"
+    },
+    {
+      "name": "CE.Games.GridFlat",
+      "kind": "def",
+      "module": "CEGames/GridCycles.lean"
+    },
+    {
+      "name": "CE.Games.GridOrders",
+      "kind": "structure",
+      "module": "CEGames/GridCycles.lean"
+    },
+    {
+      "name": "CE.Games.GridOrders.mk",
+      "kind": "constructor",
+      "module": "CEGames/GridCycles.lean"
+    },
+    {
+      "name": "CE.Games.GridOrders.row",
+      "kind": "projection",
+      "module": "CEGames/GridCycles.lean"
+    },
+    {
+      "name": "CE.Games.GridOrders.col",
+      "kind": "projection",
+      "module": "CEGames/GridCycles.lean"
+    },
+    {
+      "name": "CE.Games.GridOrders.crossing",
+      "kind": "projection",
+      "module": "CEGames/GridCycles.lean"
+    },
+    {
+      "name": "CE.Games.GridOrders.square",
+      "kind": "projection",
+      "module": "CEGames/GridCycles.lean"
+    },
+    {
+      "name": "CE.Games.StrictLoop",
+      "kind": "def",
+      "module": "CEGames/GridCycles.lean"
+    },
+    {
+      "name": "CE.Games.grid_close_one",
+      "kind": "theorem",
+      "module": "CEGames/GridCycles.lean"
+    },
+    {
+      "name": "CE.Games.grid_close_two",
+      "kind": "theorem",
+      "module": "CEGames/GridCycles.lean"
+    },
+    {
+      "name": "CE.Games.GridHigh",
+      "kind": "def",
+      "module": "CEGames/GridCycles.lean"
+    },
+    {
+      "name": "CE.Games.GridLow",
+      "kind": "def",
+      "module": "CEGames/GridCycles.lean"
+    },
+    {
+      "name": "CE.Games.grid_high_or_low",
+      "kind": "theorem",
+      "module": "CEGames/GridCycles.lean"
+    },
+    {
+      "name": "CE.Games.grid_exclusion",
+      "kind": "theorem",
+      "module": "CEGames/GridCycles.lean"
+    },
+    {
+      "name": "CE.Games.grid_labels_absurd",
+      "kind": "theorem",
+      "module": "CEGames/GridCycles.lean"
+    },
+    {
+      "name": "CE.Games.grid_no_strictLoop",
+      "kind": "theorem",
+      "module": "CEGames/GridCycles.lean"
+    },
+    {
+      "name": "CE.Games.grid_exists_preference",
+      "kind": "theorem",
+      "module": "CEGames/GridCycles.lean"
+    },
+    {
+      "name": "CE.Games.IsGameForm",
+      "kind": "def",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.Deviates",
+      "kind": "def",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.IsNash",
+      "kind": "def",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.IsJoint",
+      "kind": "def",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.ObservesAllForms",
+      "kind": "def",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.StronglyNash",
+      "kind": "def",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.WeaklyNash",
+      "kind": "def",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.IsLine",
+      "kind": "def",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.PersistentExpansion",
+      "kind": "def",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.LineContraction",
+      "kind": "def",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.PersistentContraction",
+      "kind": "def",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.Deviates.refl",
+      "kind": "theorem",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.Deviates.symm",
+      "kind": "theorem",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.Deviates.trans",
+      "kind": "theorem",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.Deviates.eq",
+      "kind": "theorem",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.isNash_iff_update",
+      "kind": "theorem",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.IsGameForm.nonempty",
+      "kind": "theorem",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.isGameForm_pi",
+      "kind": "theorem",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.isGameForm_of_deviates",
+      "kind": "theorem",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.isGameForm_pair",
+      "kind": "theorem",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.pair_eq_pi",
+      "kind": "theorem",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.lineThrough",
+      "kind": "def",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.lineThrough_eq_pi",
+      "kind": "theorem",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.isGameForm_lineThrough",
+      "kind": "theorem",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.isLine_of_deviates",
+      "kind": "theorem",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_1_isLine_iff",
+      "kind": "theorem",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.StronglyNash.weakly",
+      "kind": "theorem",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_1_weak_no_content",
+      "kind": "theorem",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_1_one_player",
+      "kind": "theorem",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_1_join",
+      "kind": "theorem",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_1_meet",
+      "kind": "theorem",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_1_lattice_printed_false",
+      "kind": "theorem",
+      "module": "CEGames/JointChoice.lean"
+    },
+    {
+      "name": "CE.Games.NashRevealed",
+      "kind": "def",
+      "module": "CEGames/NashRationalization.lean"
+    },
+    {
+      "name": "CE.Games.NashStrictlyRevealed",
+      "kind": "def",
+      "module": "CEGames/NashRationalization.lean"
+    },
+    {
+      "name": "CE.Games.LineStrictlyRevealed",
+      "kind": "def",
+      "module": "CEGames/NashRationalization.lean"
+    },
+    {
+      "name": "CE.Games.LineClosed",
+      "kind": "def",
+      "module": "CEGames/NashRationalization.lean"
+    },
+    {
+      "name": "CE.Games.NCongruent",
+      "kind": "def",
+      "module": "CEGames/NashRationalization.lean"
+    },
+    {
+      "name": "CE.Games.ObservesAllForms.lineClosed",
+      "kind": "theorem",
+      "module": "CEGames/NashRationalization.lean"
+    },
+    {
+      "name": "CE.Games.StronglyNash.of_transGen",
+      "kind": "theorem",
+      "module": "CEGames/NashRationalization.lean"
+    },
+    {
+      "name": "CE.Games.nCongruent_acyclic",
+      "kind": "theorem",
+      "module": "CEGames/NashRationalization.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_5",
+      "kind": "theorem",
+      "module": "CEGames/NashRationalization.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_1_expansion_necessary",
+      "kind": "theorem",
+      "module": "CEGames/NashRationalization.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_1_contraction_necessary",
+      "kind": "theorem",
+      "module": "CEGames/NashRationalization.lean"
+    },
+    {
+      "name": "CE.Games.mem_choice_of_pairs",
+      "kind": "theorem",
+      "module": "CEGames/NashRationalization.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_1_pair_transitive",
+      "kind": "theorem",
+      "module": "CEGames/NashRationalization.lean"
+    },
+    {
+      "name": "CE.Games.nCongruent_of_persistent",
+      "kind": "theorem",
+      "module": "CEGames/NashRationalization.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_1",
+      "kind": "theorem",
+      "module": "CEGames/NashRationalization.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_2",
+      "kind": "theorem",
+      "module": "CEGames/NashRationalization.lean"
+    },
+    {
+      "name": "CE.Games.exists_two_players",
+      "kind": "theorem",
+      "module": "CEGames/TwoPlayerGrid.lean"
+    },
+    {
+      "name": "CE.Games.Deviates.eq_of_ne",
+      "kind": "theorem",
+      "module": "CEGames/TwoPlayerGrid.lean"
+    },
+    {
+      "name": "CE.Games.IsSquare",
+      "kind": "structure",
+      "module": "CEGames/TwoPlayerGrid.lean"
+    },
+    {
+      "name": "CE.Games.IsSquare.mk",
+      "kind": "constructor",
+      "module": "CEGames/TwoPlayerGrid.lean"
+    },
+    {
+      "name": "CE.Games.IsSquare.ab",
+      "kind": "projection",
+      "module": "CEGames/TwoPlayerGrid.lean"
+    },
+    {
+      "name": "CE.Games.IsSquare.bd",
+      "kind": "projection",
+      "module": "CEGames/TwoPlayerGrid.lean"
+    },
+    {
+      "name": "CE.Games.IsSquare.de",
+      "kind": "projection",
+      "module": "CEGames/TwoPlayerGrid.lean"
+    },
+    {
+      "name": "CE.Games.IsSquare.ea",
+      "kind": "projection",
+      "module": "CEGames/TwoPlayerGrid.lean"
+    },
+    {
+      "name": "CE.Games.corners",
+      "kind": "def",
+      "module": "CEGames/TwoPlayerGrid.lean"
+    },
+    {
+      "name": "CE.Games.IsSquare.isGameForm",
+      "kind": "theorem",
+      "module": "CEGames/TwoPlayerGrid.lean"
+    },
+    {
+      "name": "CE.Games.IsSquare.isNash_iff",
+      "kind": "theorem",
+      "module": "CEGames/TwoPlayerGrid.lean"
+    },
+    {
+      "name": "CE.Games.twoPlayer_preference",
+      "kind": "theorem",
+      "module": "CEGames/TwoPlayerGrid.lean"
+    },
+    {
+      "name": "CE.Games.zeroSum",
+      "kind": "def",
+      "module": "CEGames/ZeroSum.lean"
+    },
+    {
+      "name": "CE.Games.Interchangeable",
+      "kind": "def",
+      "module": "CEGames/ZeroSum.lean"
+    },
+    {
+      "name": "CE.Games.zeroSum_isPreference",
+      "kind": "theorem",
+      "module": "CEGames/ZeroSum.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_1_zeroSum_interchangeable",
+      "kind": "theorem",
+      "module": "CEGames/ZeroSum.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_6",
+      "kind": "theorem",
+      "module": "CEGames/ZeroSum.lean"
+    },
+    {
+      "name": "CE.Games.ParetoDominates",
+      "kind": "def",
+      "module": "CEGames/ParetoTeam.lean"
+    },
+    {
+      "name": "CE.Games.ParetoRationalizes",
+      "kind": "def",
+      "module": "CEGames/ParetoTeam.lean"
+    },
+    {
+      "name": "CE.Games.TeamRationalizable",
+      "kind": "def",
+      "module": "CEGames/ParetoTeam.lean"
+    },
+    {
+      "name": "CE.Games.ParetoRationalizable",
+      "kind": "def",
+      "module": "CEGames/ParetoTeam.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_1_team_pareto",
+      "kind": "theorem",
+      "module": "CEGames/ParetoTeam.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_1_pareto_relation",
+      "kind": "theorem",
+      "module": "CEGames/ParetoTeam.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_3_general",
+      "kind": "theorem",
+      "module": "CEGames/ParetoTeam.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_3",
+      "kind": "theorem",
+      "module": "CEGames/ParetoTeam.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_4_team",
+      "kind": "theorem",
+      "module": "CEGames/ParetoTeam.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_4",
+      "kind": "theorem",
+      "module": "CEGames/ParetoTeam.lean"
+    },
+    {
+      "name": "CE.Games.formChoice",
+      "kind": "def",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.nashChoice",
+      "kind": "def",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.nashChoice_all",
+      "kind": "theorem",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.payoffPref",
+      "kind": "def",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.payoffPref_isPreference",
+      "kind": "theorem",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.isGameForm_univ",
+      "kind": "theorem",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.IsGameForm.exists_finset",
+      "kind": "theorem",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.coordPayoff",
+      "kind": "def",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.coord_exists",
+      "kind": "theorem",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.coordChoice",
+      "kind": "def",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.coordChoice_univ",
+      "kind": "theorem",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_1_instance",
+      "kind": "theorem",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_1_choice_not_product",
+      "kind": "theorem",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_6_interchangeable_needed",
+      "kind": "theorem",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_5_printed_pair_not_acyclic",
+      "kind": "theorem",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.best_exists",
+      "kind": "theorem",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.teamPayoff",
+      "kind": "def",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.teamChoice",
+      "kind": "def",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_1_team_contraction",
+      "kind": "theorem",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.teamPayoff_injective",
+      "kind": "theorem",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_1_pareto_not_nash",
+      "kind": "theorem",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_2_instance",
+      "kind": "theorem",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.paretoRationalizes_pair",
+      "kind": "theorem",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.not_pareto_of_cycle",
+      "kind": "theorem",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.cubePayoff",
+      "kind": "def",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.cube_exists",
+      "kind": "theorem",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.cubeChoice",
+      "kind": "def",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_4_three_players_false",
+      "kind": "theorem",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.squarePayoff",
+      "kind": "def",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.square_exists",
+      "kind": "theorem",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.squareChoice",
+      "kind": "def",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_4_single_valued_needed",
+      "kind": "theorem",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.sumPref",
+      "kind": "def",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.sumPref_isPreference",
+      "kind": "theorem",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.sum_exists",
+      "kind": "theorem",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.sumChoice",
+      "kind": "def",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_6_instance",
+      "kind": "theorem",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_1_footnote_3",
+      "kind": "theorem",
+      "module": "CEGames/NashExamples.lean"
+    },
+    {
+      "name": "CE.Games.isGameForm_of_unique",
+      "kind": "theorem",
+      "module": "CEGames/NashDomains.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_5_gamma",
+      "kind": "theorem",
+      "module": "CEGames/NashDomains.lean"
+    },
+    {
+      "name": "CE.Games.gammaAlphaChoice",
+      "kind": "def",
+      "module": "CEGames/NashDomains.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_1_line_contraction_independent",
+      "kind": "theorem",
+      "module": "CEGames/NashDomains.lean"
+    },
+    {
+      "name": "CE.Games.gammaLineChoice",
+      "kind": "def",
+      "module": "CEGames/NashDomains.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_1_alpha_independent",
+      "kind": "theorem",
+      "module": "CEGames/NashDomains.lean"
+    },
+    {
+      "name": "CE.Games.paretoPayoff",
+      "kind": "def",
+      "module": "CEGames/NashDomains.lean"
+    },
+    {
+      "name": "CE.Games.paretoChoice",
+      "kind": "def",
+      "module": "CEGames/NashDomains.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_3_single_valued_needed",
+      "kind": "theorem",
+      "module": "CEGames/NashDomains.lean"
+    },
+    {
+      "name": "CE.Games.openDomainChoice",
+      "kind": "def",
+      "module": "CEGames/NashDomains.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_5_line_closed_needed",
+      "kind": "theorem",
+      "module": "CEGames/NashDomains.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_5_one_budget",
+      "kind": "theorem",
+      "module": "CEGames/NashDomains.lean"
+    },
+    {
+      "name": "CE.Games.OtherTypes",
+      "kind": "abbrev",
+      "module": "CEGames/BayesianMechanism.lean"
+    },
+    {
+      "name": "CE.Games.joinType",
+      "kind": "def",
+      "module": "CEGames/BayesianMechanism.lean"
+    },
+    {
+      "name": "CE.Games.BayesianEnv",
+      "kind": "structure",
+      "module": "CEGames/BayesianMechanism.lean"
+    },
+    {
+      "name": "CE.Games.BayesianEnv.mk",
+      "kind": "constructor",
+      "module": "CEGames/BayesianMechanism.lean"
+    },
+    {
+      "name": "CE.Games.BayesianEnv.utility",
+      "kind": "projection",
+      "module": "CEGames/BayesianMechanism.lean"
+    },
+    {
+      "name": "CE.Games.BayesianEnv.belief",
+      "kind": "projection",
+      "module": "CEGames/BayesianMechanism.lean"
+    },
+    {
+      "name": "CE.Games.BayesianEnv.belief_nonneg",
+      "kind": "projection",
+      "module": "CEGames/BayesianMechanism.lean"
+    },
+    {
+      "name": "CE.Games.BayesianEnv.belief_sum",
+      "kind": "projection",
+      "module": "CEGames/BayesianMechanism.lean"
+    },
+    {
+      "name": "CE.Games.interim",
+      "kind": "def",
+      "module": "CEGames/BayesianMechanism.lean"
+    },
+    {
+      "name": "CE.Games.Matters",
+      "kind": "def",
+      "module": "CEGames/BayesianMechanism.lean"
+    },
+    {
+      "name": "CE.Games.StronglyRationalizesMechanism",
+      "kind": "def",
+      "module": "CEGames/BayesianMechanism.lean"
+    },
+    {
+      "name": "CE.Games.IsBayesNash",
+      "kind": "def",
+      "module": "CEGames/BayesianMechanism.lean"
+    },
+    {
+      "name": "CE.Games.uniformEnv",
+      "kind": "def",
+      "module": "CEGames/BayesianMechanism.lean"
+    },
+    {
+      "name": "CE.Games.uniformEnv_strong",
+      "kind": "theorem",
+      "module": "CEGames/BayesianMechanism.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_7",
+      "kind": "theorem",
+      "module": "CEGames/BayesianMechanism.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_7_common_prior",
+      "kind": "theorem",
+      "module": "CEGames/BayesianMechanism.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_2_truthful",
+      "kind": "theorem",
+      "module": "CEGames/BayesianMechanism.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_2_not_unique",
+      "kind": "theorem",
+      "module": "CEGames/BayesianMechanism.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_7_empty_types",
+      "kind": "theorem",
+      "module": "CEGames/BayesianMechanism.lean"
+    },
+    {
+      "name": "CE.Games.reportCoef",
+      "kind": "def",
+      "module": "CEGames/BayesianMechanism.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_2_display_10_2",
+      "kind": "theorem",
+      "module": "CEGames/BayesianMechanism.lean"
+    },
+    {
+      "name": "CE.Games.joinType_other",
+      "kind": "theorem",
+      "module": "CEGames/BayesianMechanism.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_2_display_10_3",
+      "kind": "theorem",
+      "module": "CEGames/BayesianMechanism.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_2_display_10_4",
+      "kind": "theorem",
+      "module": "CEGames/BayesianMechanism.lean"
+    },
+    {
+      "name": "CE.Games.IsAggregateMatching",
+      "kind": "def",
+      "module": "CEGames/MatchingGraphs.lean"
+    },
+    {
+      "name": "CE.Games.IsMatchingProfile",
+      "kind": "def",
+      "module": "CEGames/MatchingGraphs.lean"
+    },
+    {
+      "name": "CE.Games.BlockingPair",
+      "kind": "def",
+      "module": "CEGames/MatchingGraphs.lean"
+    },
+    {
+      "name": "CE.Games.IsStableMatching",
+      "kind": "def",
+      "module": "CEGames/MatchingGraphs.lean"
+    },
+    {
+      "name": "CE.Games.StableRationalizable",
+      "kind": "def",
+      "module": "CEGames/MatchingGraphs.lean"
+    },
+    {
+      "name": "CE.Games.MatchVertex",
+      "kind": "abbrev",
+      "module": "CEGames/MatchingGraphs.lean"
+    },
+    {
+      "name": "CE.Games.matchGraph",
+      "kind": "def",
+      "module": "CEGames/MatchingGraphs.lean"
+    },
+    {
+      "name": "CE.Games.isAggregateMatching_self",
+      "kind": "theorem",
+      "module": "CEGames/MatchingGraphs.lean"
+    },
+    {
+      "name": "CE.Games.IsGraphPath",
+      "kind": "def",
+      "module": "CEGames/MatchingGraphs.lean"
+    },
+    {
+      "name": "CE.Games.MinimalPath",
+      "kind": "def",
+      "module": "CEGames/MatchingGraphs.lean"
+    },
+    {
+      "name": "CE.Games.IsClosedPath",
+      "kind": "def",
+      "module": "CEGames/MatchingGraphs.lean"
+    },
+    {
+      "name": "CE.Games.cycleArc",
+      "kind": "def",
+      "module": "CEGames/MatchingGraphs.lean"
+    },
+    {
+      "name": "CE.Games.PrintedMinimalCycle",
+      "kind": "def",
+      "module": "CEGames/MatchingGraphs.lean"
+    },
+    {
+      "name": "CE.Games.PrintedMinimalCycleUnoriented",
+      "kind": "def",
+      "module": "CEGames/MatchingGraphs.lean"
+    },
+    {
+      "name": "CE.Games.MinimalCycle",
+      "kind": "def",
+      "module": "CEGames/MatchingGraphs.lean"
+    },
+    {
+      "name": "CE.Games.SameCycle",
+      "kind": "def",
+      "module": "CEGames/MatchingGraphs.lean"
+    },
+    {
+      "name": "CE.Games.CyclesConnected",
+      "kind": "def",
+      "module": "CEGames/MatchingGraphs.lean"
+    },
+    {
+      "name": "CE.Games.reachable_iff_path",
+      "kind": "theorem",
+      "module": "CEGames/MatchingGraphs.lean"
+    },
+    {
+      "name": "CE.Games.zmod_cast_ne_zero",
+      "kind": "theorem",
+      "module": "CEGames/MatchingGraphs.lean"
+    },
+    {
+      "name": "CE.Games.zmod_exists_add",
+      "kind": "theorem",
+      "module": "CEGames/MatchingGraphs.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_4_printed_minimal_cycle",
+      "kind": "theorem",
+      "module": "CEGames/MatchingGraphs.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_4_printed_minimal_cycle_of_adj",
+      "kind": "theorem",
+      "module": "CEGames/MatchingGraphs.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_4_printed_minimal_cycle_unoriented",
+      "kind": "theorem",
+      "module": "CEGames/MatchingGraphs.lean"
+    },
+    {
+      "name": "CE.Games.minimalCycle_iff_chordless",
+      "kind": "theorem",
+      "module": "CEGames/MatchingGraphs.lean"
+    },
+    {
+      "name": "CE.Games.sameCycle_iff_range",
+      "kind": "theorem",
+      "module": "CEGames/MatchingGraphs.lean"
+    },
+    {
+      "name": "CE.Games.IsEnd",
+      "kind": "def",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.IsOrientation",
+      "kind": "def",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.IsEnd.eq_or_eq",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.IsEnd.eq_of_two",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.IsEnd.isLeft_ne",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.matchGraph_adj_iff",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.isStrictPreference_of_injective",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.strictPart_of_not",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.IsStableMatching.worst",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.StableRationalizable.exists_orientation",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.rowRank",
+      "kind": "def",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.colRank",
+      "kind": "def",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.rankPref",
+      "kind": "def",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.rankPref_isStrictPreference",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.rankPref_strict",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.rankPref_of_lt",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.IsOrientation.isStable",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.stableRationalizable_iff_orientation",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.MinimalCycle.exists_nodes",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_4_flow_ends",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.MinimalCycle.exists_flow",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.FlowStep",
+      "kind": "def",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.FlowReached",
+      "kind": "def",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.flowReached_closed",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.exists_common_end",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.range_subset_of_common_end",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.IsOrientation.range_eq",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOrientation.lean"
+    },
+    {
+      "name": "CE.Games.endSet",
+      "kind": "def",
+      "module": "CEGames/MatchingTheorem.lean"
+    },
+    {
+      "name": "CE.Games.mem_endSet",
+      "kind": "theorem",
+      "module": "CEGames/MatchingTheorem.lean"
+    },
+    {
+      "name": "CE.Games.endsOf",
+      "kind": "def",
+      "module": "CEGames/MatchingTheorem.lean"
+    },
+    {
+      "name": "CE.Games.mem_endsOf",
+      "kind": "theorem",
+      "module": "CEGames/MatchingTheorem.lean"
+    },
+    {
+      "name": "CE.Games.exists_minimalCycle_of_walk",
+      "kind": "theorem",
+      "module": "CEGames/MatchingTheorem.lean"
+    },
+    {
+      "name": "CE.Games.exists_minimalCycle_of_noLeaf",
+      "kind": "theorem",
+      "module": "CEGames/MatchingTheorem.lean"
+    },
+    {
+      "name": "CE.Games.exists_minimalCycle_of_card",
+      "kind": "theorem",
+      "module": "CEGames/MatchingTheorem.lean"
+    },
+    {
+      "name": "CE.Games.HasTwoConnectedCycles",
+      "kind": "def",
+      "module": "CEGames/MatchingTheorem.lean"
+    },
+    {
+      "name": "CE.Games.hasTwoConnectedCycles_of_card",
+      "kind": "theorem",
+      "module": "CEGames/MatchingTheorem.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_9",
+      "kind": "theorem",
+      "module": "CEGames/MatchingTheorem.lean"
+    },
+    {
+      "name": "CE.Games.exampleMatching",
+      "kind": "def",
+      "module": "CEGames/MatchingTheorem.lean"
+    },
+    {
+      "name": "CE.Games.not_stableRationalizable_of_card",
+      "kind": "theorem",
+      "module": "CEGames/MatchingTheorem.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_4_example_not_rationalizable",
+      "kind": "theorem",
+      "module": "CEGames/MatchingTheorem.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_4_example_two_cycles",
+      "kind": "theorem",
+      "module": "CEGames/MatchingTheorem.lean"
+    },
+    {
+      "name": "CE.Games.exampleCycle",
+      "kind": "def",
+      "module": "CEGames/MatchingTheorem.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_4_example_cycle",
+      "kind": "theorem",
+      "module": "CEGames/MatchingTheorem.lean"
+    },
+    {
+      "name": "CE.Games.stableRationalizable_row",
+      "kind": "theorem",
+      "module": "CEGames/MatchingTheorem.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_9_printed_false",
+      "kind": "theorem",
+      "module": "CEGames/MatchingTheorem.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_9_printed_false_unoriented",
+      "kind": "theorem",
+      "module": "CEGames/MatchingTheorem.lean"
+    },
+    {
+      "name": "CE.Games.PointsTo",
+      "kind": "def",
+      "module": "CEGames/MatchingIntuition.lean"
+    },
+    {
+      "name": "CE.Games.pointsTo_total",
+      "kind": "theorem",
+      "module": "CEGames/MatchingIntuition.lean"
+    },
+    {
+      "name": "CE.Games.PointsTo.asymm",
+      "kind": "theorem",
+      "module": "CEGames/MatchingIntuition.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_4_right_angle",
+      "kind": "theorem",
+      "module": "CEGames/MatchingIntuition.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_4_path_points_away",
+      "kind": "theorem",
+      "module": "CEGames/MatchingIntuition.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_4_flow",
+      "kind": "theorem",
+      "module": "CEGames/MatchingIntuition.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_4_leaving_edge",
+      "kind": "theorem",
+      "module": "CEGames/MatchingIntuition.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_4_example_step",
+      "kind": "theorem",
+      "module": "CEGames/MatchingIntuition.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_4_example_leaving",
+      "kind": "theorem",
+      "module": "CEGames/MatchingIntuition.lean"
+    },
+    {
+      "name": "CE.Games.cornerMatching",
+      "kind": "def",
+      "module": "CEGames/MatchingIntuition.lean"
+    },
+    {
+      "name": "CE.Games.cornerCycle",
+      "kind": "def",
+      "module": "CEGames/MatchingIntuition.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_4_leaving_printed_false",
+      "kind": "theorem",
+      "module": "CEGames/MatchingIntuition.lean"
+    },
+    {
+      "name": "CE.Games.SameMargins",
+      "kind": "def",
+      "module": "CEGames/MatchingTransfers.lean"
+    },
+    {
+      "name": "CE.Games.TransferRationalizable",
+      "kind": "def",
+      "module": "CEGames/MatchingTransfers.lean"
+    },
+    {
+      "name": "CE.Games.MenOptimalRationalizable",
+      "kind": "def",
+      "module": "CEGames/MatchingTransfers.lean"
+    },
+    {
+      "name": "CE.Games.WomenOptimalRationalizable",
+      "kind": "def",
+      "module": "CEGames/MatchingTransfers.lean"
+    },
+    {
+      "name": "CE.Games.NoMinimalCycle",
+      "kind": "def",
+      "module": "CEGames/MatchingTransfers.lean"
+    },
+    {
+      "name": "CE.Games.exists_lt_of_sum_eq",
+      "kind": "theorem",
+      "module": "CEGames/MatchingTransfers.lean"
+    },
+    {
+      "name": "CE.Games.exists_ne_of_sum_eq",
+      "kind": "theorem",
+      "module": "CEGames/MatchingTransfers.lean"
+    },
+    {
+      "name": "CE.Games.exists_alternating",
+      "kind": "theorem",
+      "module": "CEGames/MatchingTransfers.lean"
+    },
+    {
+      "name": "CE.Games.exists_shifted",
+      "kind": "theorem",
+      "module": "CEGames/MatchingTransfers.lean"
+    },
+    {
+      "name": "CE.Games.TransferRationalizable.noMinimalCycle",
+      "kind": "theorem",
+      "module": "CEGames/MatchingTransfers.lean"
+    },
+    {
+      "name": "CE.Games.NoMinimalCycle.transferRationalizable",
+      "kind": "theorem",
+      "module": "CEGames/MatchingTransfers.lean"
+    },
+    {
+      "name": "CE.Games.IsStableMatching.of_support",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOptimal.lean"
+    },
+    {
+      "name": "CE.Games.MenOptimalRationalizable.noMinimalCycle",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOptimal.lean"
+    },
+    {
+      "name": "CE.Games.rowRank_eq",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOptimal.lean"
+    },
+    {
+      "name": "CE.Games.rowRank_eq_zero",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOptimal.lean"
+    },
+    {
+      "name": "CE.Games.colRank_eq_zero",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOptimal.lean"
+    },
+    {
+      "name": "CE.Games.le_of_noMinimalCycle",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOptimal.lean"
+    },
+    {
+      "name": "CE.Games.NoMinimalCycle.menOptimalRationalizable",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOptimal.lean"
+    },
+    {
+      "name": "CE.Games.transferRationalizable_swap",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOptimal.lean"
+    },
+    {
+      "name": "CE.Games.womenOptimalRationalizable_iff_swap",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOptimal.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_5_transfers",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOptimal.lean"
+    },
+    {
+      "name": "CE.Games.squareMatching",
+      "kind": "def",
+      "module": "CEGames/MatchingOptimal.lean"
+    },
+    {
+      "name": "CE.Games.squareCycle",
+      "kind": "def",
+      "module": "CEGames/MatchingOptimal.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_5_transfers_strict",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOptimal.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_5_transfers_instance",
+      "kind": "theorem",
+      "module": "CEGames/MatchingOptimal.lean"
+    },
+    {
+      "name": "CE.Games.IsHalfLineSupergradient",
+      "kind": "def",
+      "module": "CEGames/BargainingSupergradients.lean"
+    },
+    {
+      "name": "CE.Games.MaximizesNashProduct",
+      "kind": "def",
+      "module": "CEGames/BargainingSupergradients.lean"
+    },
+    {
+      "name": "CE.Games.exists_separating",
+      "kind": "theorem",
+      "module": "CEGames/BargainingSupergradients.lean"
+    },
+    {
+      "name": "CE.Games.exists_halfLineSupergradient",
+      "kind": "theorem",
+      "module": "CEGames/BargainingSupergradients.lean"
+    },
+    {
+      "name": "CE.Games.IsHalfLineSupergradient.pos",
+      "kind": "theorem",
+      "module": "CEGames/BargainingSupergradients.lean"
+    },
+    {
+      "name": "CE.Games.chord_le",
+      "kind": "theorem",
+      "module": "CEGames/BargainingSupergradients.lean"
+    },
+    {
+      "name": "CE.Games.nashProduct_lt",
+      "kind": "theorem",
+      "module": "CEGames/BargainingSupergradients.lean"
+    },
+    {
+      "name": "CE.Games.MaximizesNashProduct.slope_le",
+      "kind": "theorem",
+      "module": "CEGames/BargainingSupergradients.lean"
+    },
+    {
+      "name": "CE.Games.claim_12_2_first_order",
+      "kind": "theorem",
+      "module": "CEGames/BargainingSupergradients.lean"
+    },
+    {
+      "name": "CE.Games.claim_12_2_unique_maximizer",
+      "kind": "theorem",
+      "module": "CEGames/BargainingSupergradients.lean"
+    },
+    {
+      "name": "CE.Games.claim_12_2_weighted_sum",
+      "kind": "theorem",
+      "module": "CEGames/BargainingSupergradients.lean"
+    },
+    {
+      "name": "CE.Games.NashBargainingRationalizable",
+      "kind": "def",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.WeaklyNashBargainingRationalizable",
+      "kind": "def",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.bargainingPoint",
+      "kind": "def",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.BargainingSystem",
+      "kind": "def",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.PrintedBargainingSystem",
+      "kind": "def",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.ValueBargainingSystem",
+      "kind": "def",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.exists_finite_supergradient",
+      "kind": "theorem",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.bargainingPoint_nonneg",
+      "kind": "theorem",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.system_marginal_pos_of_lt",
+      "kind": "theorem",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.BargainingSystem.exists_pos",
+      "kind": "theorem",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.exists_envelope",
+      "kind": "theorem",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.proposition_12_2",
+      "kind": "theorem",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.kinkedUtility",
+      "kind": "def",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.kinkedUtility_concave",
+      "kind": "theorem",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.kinkedUtility_strictMono",
+      "kind": "theorem",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.kinkedUtility_supergradient",
+      "kind": "theorem",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.kinkDivision",
+      "kind": "def",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.kinkDisagreement",
+      "kind": "def",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.kink_data",
+      "kind": "theorem",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.kink_rationalizable",
+      "kind": "theorem",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.kink_no_value_solution",
+      "kind": "theorem",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.kink_points",
+      "kind": "theorem",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.proposition_12_2_printed_false",
+      "kind": "theorem",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.proposition_12_2_printed_false_values",
+      "kind": "theorem",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.ValueBargainingSystem.bargainingSystem",
+      "kind": "theorem",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.claim_12_2_marginal_can_be_negative",
+      "kind": "theorem",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.claim_12_2_weakly_monotonic_trivial",
+      "kind": "theorem",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.claim_12_2_not_rationalizable",
+      "kind": "theorem",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.claim_12_2_weakly_monotonic_printed_false",
+      "kind": "theorem",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.claim_12_2_product_not_convex",
+      "kind": "theorem",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.claim_12_2_product_strictQuasiconcave",
+      "kind": "theorem",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.UtilityGainsExact",
+      "kind": "def",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.UtilityGains",
+      "kind": "def",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.claim_12_2_gains_not_convex",
+      "kind": "theorem",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.claim_12_2_gains_convex",
+      "kind": "theorem",
+      "module": "CEGames/BargainingPolynomial.lean"
+    },
+    {
+      "name": "CE.Games.divisionSet",
+      "kind": "def",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.Comonotonic",
+      "kind": "def",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.IsBargainingUtility",
+      "kind": "structure",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.IsBargainingUtility.mk",
+      "kind": "constructor",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.IsBargainingUtility.zero",
+      "kind": "projection",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.IsBargainingUtility.strictMono",
+      "kind": "projection",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.IsBargainingUtility.strictConcave",
+      "kind": "projection",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.IsBargainingUtility.continuousOn",
+      "kind": "projection",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.IsBargainingUtility.smooth",
+      "kind": "projection",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.IsBargainingUtility.inada",
+      "kind": "projection",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.IsBargainingTransform",
+      "kind": "structure",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.IsBargainingTransform.mk",
+      "kind": "constructor",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.IsBargainingTransform.strictMono",
+      "kind": "projection",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.IsBargainingTransform.ne_top",
+      "kind": "projection",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.IsBargainingTransform.concave",
+      "kind": "projection",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.SmoothTransform",
+      "kind": "def",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.GRationalizable",
+      "kind": "def",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.MaxminRationalizable",
+      "kind": "def",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.UtilitarianRationalizable",
+      "kind": "def",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.NashRationalizable",
+      "kind": "def",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_3_normalization",
+      "kind": "theorem",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.ereal_coe_sum",
+      "kind": "theorem",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.exists_transfer",
+      "kind": "theorem",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.transfer_le",
+      "kind": "theorem",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.IsBargainingTransform.coe_toReal",
+      "kind": "theorem",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.IsBargainingTransform.ne_bot",
+      "kind": "theorem",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.IsBargainingTransform.toReal_lt",
+      "kind": "theorem",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.IsBargainingTransform.toReal_concaveOn",
+      "kind": "theorem",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.IsBargainingUtility.pos",
+      "kind": "theorem",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.IsBargainingUtility.nonneg",
+      "kind": "theorem",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.IsBargainingUtility.differentiableAt",
+      "kind": "theorem",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.IsBargainingUtility.exists_steep",
+      "kind": "theorem",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.shares_pos",
+      "kind": "theorem",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.foc_eq",
+      "kind": "theorem",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.GRationalizable.comonotonic",
+      "kind": "theorem",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_3_maxmin_equal",
+      "kind": "theorem",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.comonotonic_of_equal",
+      "kind": "theorem",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.MaxminRationalizable.comonotonic",
+      "kind": "theorem",
+      "module": "CEGames/BargainingDivision.lean"
+    },
+    {
+      "name": "CE.Games.IsMarginal",
+      "kind": "def",
+      "module": "CEGames/BargainingConstruction.lean"
+    },
+    {
+      "name": "CE.Games.marginalPiece",
+      "kind": "def",
+      "module": "CEGames/BargainingConstruction.lean"
+    },
+    {
+      "name": "CE.Games.marginalPiece_of_ge",
+      "kind": "theorem",
+      "module": "CEGames/BargainingConstruction.lean"
+    },
+    {
+      "name": "CE.Games.marginalPiece_integral",
+      "kind": "theorem",
+      "module": "CEGames/BargainingConstruction.lean"
+    },
+    {
+      "name": "CE.Games.isMarginal_add_piece",
+      "kind": "theorem",
+      "module": "CEGames/BargainingConstruction.lean"
+    },
+    {
+      "name": "CE.Games.exists_marginal_step",
+      "kind": "theorem",
+      "module": "CEGames/BargainingConstruction.lean"
+    },
+    {
+      "name": "CE.Games.exists_marginals",
+      "kind": "theorem",
+      "module": "CEGames/BargainingConstruction.lean"
+    },
+    {
+      "name": "CE.Games.rootPiece",
+      "kind": "def",
+      "module": "CEGames/BargainingConstruction.lean"
+    },
+    {
+      "name": "CE.Games.rootPiece_zero",
+      "kind": "theorem",
+      "module": "CEGames/BargainingConstruction.lean"
+    },
+    {
+      "name": "CE.Games.rootPiece_of_ge",
+      "kind": "theorem",
+      "module": "CEGames/BargainingConstruction.lean"
+    },
+    {
+      "name": "CE.Games.continuous_rootPiece",
+      "kind": "theorem",
+      "module": "CEGames/BargainingConstruction.lean"
+    },
+    {
+      "name": "CE.Games.hasDerivAt_posPart_sq",
+      "kind": "theorem",
+      "module": "CEGames/BargainingConstruction.lean"
+    },
+    {
+      "name": "CE.Games.hasDerivAt_rootPiece",
+      "kind": "theorem",
+      "module": "CEGames/BargainingConstruction.lean"
+    },
+    {
+      "name": "CE.Games.constructedUtility",
+      "kind": "def",
+      "module": "CEGames/BargainingConstruction.lean"
+    },
+    {
+      "name": "CE.Games.isBargainingUtility_constructed",
+      "kind": "theorem",
+      "module": "CEGames/BargainingConstruction.lean"
+    },
+    {
+      "name": "CE.Games.le_tangent",
+      "kind": "theorem",
+      "module": "CEGames/BargainingConstruction.lean"
+    },
+    {
+      "name": "CE.Games.exists_common_utilities",
+      "kind": "theorem",
+      "module": "CEGames/BargainingConstruction.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_3_aggregator",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.sum_eq_bot",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.IsBargainingTransform.sum_eq_coe",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.IsBargainingTransform.sum_lt",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.IsBargainingTransform.sum_quasiconcave",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.min_aggregator",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_8_common_utilities",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_3_same_utilities",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_8",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.isBargainingTransform_coe",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.smoothTransform_coe",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.logTransform",
+      "kind": "def",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.logTransform_zero",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.logTransform_of_pos",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.isBargainingTransform_log",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.smoothTransform_log",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.sum_logTransform",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_3_nash_is_log",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_3_nash_rationalizable_iff",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_3_utilitarian_rationalizable_iff",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_3_observational_equivalence",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_3_one_profile",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.isBargainingUtility_sqrt",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.kinkTransform",
+      "kind": "def",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.isBargainingTransform_kink",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_8_smoothness_needed",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.theorem_10_8_instance",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_3_testable",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_5_unobserved_disagreement",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    },
+    {
+      "name": "CE.Games.claim_10_5_unobserved_disagreement_nash",
+      "kind": "theorem",
+      "module": "CEGames/BargainingEquivalence.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "CE.Games.GridStep": [],
+    "CE.Games.GridFlat": [],
+    "CE.Games.GridOrders": [],
+    "CE.Games.GridOrders.mk": [],
+    "CE.Games.GridOrders.row": [],
+    "CE.Games.GridOrders.col": [],
+    "CE.Games.GridOrders.crossing": [],
+    "CE.Games.GridOrders.square": [],
+    "CE.Games.StrictLoop": [],
+    "CE.Games.grid_close_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.grid_close_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.GridHigh": [],
+    "CE.Games.GridLow": [],
+    "CE.Games.grid_high_or_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.grid_exclusion": [],
+    "CE.Games.grid_labels_absurd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.grid_no_strictLoop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.grid_exists_preference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsGameForm": [],
+    "CE.Games.Deviates": [],
+    "CE.Games.IsNash": [],
+    "CE.Games.IsJoint": [],
+    "CE.Games.ObservesAllForms": [],
+    "CE.Games.StronglyNash": [],
+    "CE.Games.WeaklyNash": [],
+    "CE.Games.IsLine": [],
+    "CE.Games.PersistentExpansion": [],
+    "CE.Games.LineContraction": [],
+    "CE.Games.PersistentContraction": [],
+    "CE.Games.Deviates.refl": [],
+    "CE.Games.Deviates.symm": [],
+    "CE.Games.Deviates.trans": [],
+    "CE.Games.Deviates.eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.isNash_iff_update": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.Games.IsGameForm.nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.isGameForm_pi": [],
+    "CE.Games.isGameForm_of_deviates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.isGameForm_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.pair_eq_pi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.lineThrough": [],
+    "CE.Games.lineThrough_eq_pi": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.Games.isGameForm_lineThrough": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.isLine_of_deviates": [],
+    "CE.Games.claim_10_1_isLine_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.StronglyNash.weakly": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_1_weak_no_content": [],
+    "CE.Games.claim_10_1_one_player": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_1_join": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_1_meet": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_1_lattice_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.NashRevealed": [],
+    "CE.Games.NashStrictlyRevealed": [],
+    "CE.Games.LineStrictlyRevealed": [],
+    "CE.Games.LineClosed": [],
+    "CE.Games.NCongruent": [],
+    "CE.Games.ObservesAllForms.lineClosed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.StronglyNash.of_transGen": [],
+    "CE.Games.nCongruent_acyclic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.theorem_10_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_1_expansion_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_1_contraction_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.mem_choice_of_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_1_pair_transitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.nCongruent_of_persistent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.theorem_10_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.theorem_10_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.exists_two_players": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.Deviates.eq_of_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsSquare": [],
+    "CE.Games.IsSquare.mk": [],
+    "CE.Games.IsSquare.ab": [],
+    "CE.Games.IsSquare.bd": [],
+    "CE.Games.IsSquare.de": [],
+    "CE.Games.IsSquare.ea": [],
+    "CE.Games.corners": [],
+    "CE.Games.IsSquare.isGameForm": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.Games.IsSquare.isNash_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.twoPlayer_preference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.zeroSum": [
+      "propext"
+    ],
+    "CE.Games.Interchangeable": [],
+    "CE.Games.zeroSum_isPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_1_zeroSum_interchangeable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.theorem_10_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.ParetoDominates": [],
+    "CE.Games.ParetoRationalizes": [],
+    "CE.Games.TeamRationalizable": [],
+    "CE.Games.ParetoRationalizable": [],
+    "CE.Games.claim_10_1_team_pareto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_1_pareto_relation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.theorem_10_3_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.theorem_10_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.theorem_10_4_team": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.theorem_10_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.formChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.nashChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.nashChoice_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.payoffPref": [],
+    "CE.Games.payoffPref_isPreference": [],
+    "CE.Games.isGameForm_univ": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.Games.IsGameForm.exists_finset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.coordPayoff": [
+      "propext"
+    ],
+    "CE.Games.coord_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.coordChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.coordChoice_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.theorem_10_1_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_1_choice_not_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.theorem_10_6_interchangeable_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.theorem_10_5_printed_pair_not_acyclic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.best_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.teamPayoff": [
+      "propext"
+    ],
+    "CE.Games.teamChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_1_team_contraction": [],
+    "CE.Games.teamPayoff_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_1_pareto_not_nash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.theorem_10_2_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.paretoRationalizes_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.not_pareto_of_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.cubePayoff": [
+      "propext"
+    ],
+    "CE.Games.cube_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.cubeChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.theorem_10_4_three_players_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.squarePayoff": [
+      "propext"
+    ],
+    "CE.Games.square_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.squareChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.theorem_10_4_single_valued_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.sumPref": [
+      "propext"
+    ],
+    "CE.Games.sumPref_isPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.sum_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.sumChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.theorem_10_6_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_1_footnote_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.isGameForm_of_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_5_gamma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.gammaAlphaChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_1_line_contraction_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.gammaLineChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_1_alpha_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.paretoPayoff": [
+      "propext"
+    ],
+    "CE.Games.paretoChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.theorem_10_3_single_valued_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.openDomainChoice": [
+      "propext",
+      "Classical.choice"
+    ],
+    "CE.Games.theorem_10_5_line_closed_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_5_one_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.OtherTypes": [],
+    "CE.Games.joinType": [],
+    "CE.Games.BayesianEnv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.BayesianEnv.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.BayesianEnv.utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.BayesianEnv.belief": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.BayesianEnv.belief_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.BayesianEnv.belief_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.interim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.Matters": [],
+    "CE.Games.StronglyRationalizesMechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsBayesNash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.uniformEnv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.uniformEnv_strong": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.theorem_10_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.theorem_10_7_common_prior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_2_truthful": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_2_not_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.theorem_10_7_empty_types": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.reportCoef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_2_display_10_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.joinType_other": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_2_display_10_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_2_display_10_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsAggregateMatching": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsMatchingProfile": [],
+    "CE.Games.BlockingPair": [],
+    "CE.Games.IsStableMatching": [],
+    "CE.Games.StableRationalizable": [],
+    "CE.Games.MatchVertex": [],
+    "CE.Games.matchGraph": [],
+    "CE.Games.isAggregateMatching_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsGraphPath": [],
+    "CE.Games.MinimalPath": [],
+    "CE.Games.IsClosedPath": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.Games.cycleArc": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.Games.PrintedMinimalCycle": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.Games.PrintedMinimalCycleUnoriented": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.Games.MinimalCycle": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.Games.SameCycle": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.Games.CyclesConnected": [],
+    "CE.Games.reachable_iff_path": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.Games.zmod_cast_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.zmod_exists_add": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_4_printed_minimal_cycle": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_4_printed_minimal_cycle_of_adj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_4_printed_minimal_cycle_unoriented": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.minimalCycle_iff_chordless": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.sameCycle_iff_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsEnd": [],
+    "CE.Games.IsOrientation": [],
+    "CE.Games.IsEnd.eq_or_eq": [
+      "propext"
+    ],
+    "CE.Games.IsEnd.eq_of_two": [
+      "propext"
+    ],
+    "CE.Games.IsEnd.isLeft_ne": [
+      "propext"
+    ],
+    "CE.Games.matchGraph_adj_iff": [
+      "propext"
+    ],
+    "CE.Games.isStrictPreference_of_injective": [
+      "propext"
+    ],
+    "CE.Games.strictPart_of_not": [],
+    "CE.Games.IsStableMatching.worst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.StableRationalizable.exists_orientation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.rowRank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.colRank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.rankPref": [
+      "Quot.sound"
+    ],
+    "CE.Games.rankPref_isStrictPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.rankPref_strict": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.Games.rankPref_of_lt": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.Games.IsOrientation.isStable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.stableRationalizable_iff_orientation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.MinimalCycle.exists_nodes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_4_flow_ends": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.MinimalCycle.exists_flow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.FlowStep": [],
+    "CE.Games.FlowReached": [],
+    "CE.Games.flowReached_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.exists_common_end": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.Games.range_subset_of_common_end": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.Games.IsOrientation.range_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.endSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.mem_endSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.endsOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.mem_endsOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.exists_minimalCycle_of_walk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.exists_minimalCycle_of_noLeaf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.exists_minimalCycle_of_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.HasTwoConnectedCycles": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.Games.hasTwoConnectedCycles_of_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.theorem_10_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.exampleMatching": [
+      "propext"
+    ],
+    "CE.Games.not_stableRationalizable_of_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_4_example_not_rationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_4_example_two_cycles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.exampleCycle": [
+      "propext"
+    ],
+    "CE.Games.claim_10_4_example_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.stableRationalizable_row": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.theorem_10_9_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.theorem_10_9_printed_false_unoriented": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.PointsTo": [],
+    "CE.Games.pointsTo_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.PointsTo.asymm": [],
+    "CE.Games.claim_10_4_right_angle": [],
+    "CE.Games.claim_10_4_path_points_away": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_4_flow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_4_leaving_edge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_4_example_step": [
+      "propext"
+    ],
+    "CE.Games.claim_10_4_example_leaving": [
+      "propext"
+    ],
+    "CE.Games.cornerMatching": [
+      "propext"
+    ],
+    "CE.Games.cornerCycle": [
+      "propext"
+    ],
+    "CE.Games.claim_10_4_leaving_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.SameMargins": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.TransferRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.MenOptimalRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.WomenOptimalRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.NoMinimalCycle": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.Games.exists_lt_of_sum_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.exists_ne_of_sum_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.exists_alternating": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.exists_shifted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.TransferRationalizable.noMinimalCycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.NoMinimalCycle.transferRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsStableMatching.of_support": [],
+    "CE.Games.MenOptimalRationalizable.noMinimalCycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.rowRank_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.rowRank_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.colRank_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.le_of_noMinimalCycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.NoMinimalCycle.menOptimalRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.transferRationalizable_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.womenOptimalRationalizable_iff_swap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_5_transfers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.squareMatching": [],
+    "CE.Games.squareCycle": [
+      "propext"
+    ],
+    "CE.Games.claim_10_5_transfers_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_5_transfers_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsHalfLineSupergradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.MaximizesNashProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.exists_separating": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.exists_halfLineSupergradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsHalfLineSupergradient.pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.chord_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.nashProduct_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.MaximizesNashProduct.slope_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_12_2_first_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_12_2_unique_maximizer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_12_2_weighted_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.NashBargainingRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.WeaklyNashBargainingRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.bargainingPoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.BargainingSystem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.PrintedBargainingSystem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.ValueBargainingSystem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.exists_finite_supergradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.bargainingPoint_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.system_marginal_pos_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.BargainingSystem.exists_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.exists_envelope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.proposition_12_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.kinkedUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.kinkedUtility_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.kinkedUtility_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.kinkedUtility_supergradient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.kinkDivision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.kinkDisagreement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.kink_data": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.kink_rationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.kink_no_value_solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.kink_points": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.proposition_12_2_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.proposition_12_2_printed_false_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.ValueBargainingSystem.bargainingSystem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_12_2_marginal_can_be_negative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_12_2_weakly_monotonic_trivial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_12_2_not_rationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_12_2_weakly_monotonic_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_12_2_product_not_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_12_2_product_strictQuasiconcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.UtilityGainsExact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.UtilityGains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_12_2_gains_not_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_12_2_gains_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.divisionSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.Comonotonic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsBargainingUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsBargainingUtility.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsBargainingUtility.zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsBargainingUtility.strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsBargainingUtility.strictConcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsBargainingUtility.continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsBargainingUtility.smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsBargainingUtility.inada": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsBargainingTransform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsBargainingTransform.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsBargainingTransform.strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsBargainingTransform.ne_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsBargainingTransform.concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.SmoothTransform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.GRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.MaxminRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.UtilitarianRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.NashRationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_3_normalization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.ereal_coe_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.exists_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.transfer_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsBargainingTransform.coe_toReal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsBargainingTransform.ne_bot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsBargainingTransform.toReal_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsBargainingTransform.toReal_concaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsBargainingUtility.pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsBargainingUtility.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsBargainingUtility.differentiableAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsBargainingUtility.exists_steep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.shares_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.foc_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.GRationalizable.comonotonic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_3_maxmin_equal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.comonotonic_of_equal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.MaxminRationalizable.comonotonic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsMarginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.marginalPiece": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.marginalPiece_of_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.marginalPiece_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.isMarginal_add_piece": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.exists_marginal_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.exists_marginals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.rootPiece": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.rootPiece_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.rootPiece_of_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.continuous_rootPiece": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.hasDerivAt_posPart_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.hasDerivAt_rootPiece": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.constructedUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.isBargainingUtility_constructed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.le_tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.exists_common_utilities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_3_aggregator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.sum_eq_bot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsBargainingTransform.sum_eq_coe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsBargainingTransform.sum_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.IsBargainingTransform.sum_quasiconcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.min_aggregator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.theorem_10_8_common_utilities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_3_same_utilities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.theorem_10_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.isBargainingTransform_coe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.smoothTransform_coe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.logTransform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.logTransform_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.logTransform_of_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.isBargainingTransform_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.smoothTransform_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.sum_logTransform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_3_nash_is_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_3_nash_rationalizable_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_3_utilitarian_rationalizable_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_3_observational_equivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_3_one_profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.isBargainingUtility_sqrt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.kinkTransform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.isBargainingTransform_kink": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.theorem_10_8_smoothness_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.theorem_10_8_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_3_testable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_5_unobserved_disagreement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.Games.claim_10_5_unobserved_disagreement_nash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "CEGames/GridCycles.lean": "5ed9354269407f93aa9c9ba9561d451a43799636abea5df3f40d5087c2a9784f",
+    "CEGames/JointChoice.lean": "d63e10c3d3a4e4159f4f2458788e14c698280cd632a46c1f7c1f4391a6ee4271",
+    "CEGames/NashRationalization.lean": "4f76841001bfadd6eda80d91e73c84104b16066d5a19863c02bfa78a07ad6f5a",
+    "CEGames/TwoPlayerGrid.lean": "46d3b368fba3e80cfacfb5ae9d6082fe2e604f21b987c85fd14ad197fcc9ba30",
+    "CEGames/ZeroSum.lean": "04296c32d36a058088f70f6a9e2a7dc81aa599c58a6cdf956424b023c344d94e",
+    "CEGames/ParetoTeam.lean": "a61d87cbd11e31b8a7b2fc03af6b0c338b0a115c43f3af7e8a10bea548ccaa79",
+    "CEGames/NashExamples.lean": "ef8c955a27bde489ac516d4e202b2f03e911f38fa06135cef2018a3b34423917",
+    "CEGames/NashDomains.lean": "c9e7f37deeb6d8dadb034c7e1eb84634f4c3c0fcdb76d159f009dd500a73d7d9",
+    "CEGames/BayesianMechanism.lean": "336129bd99efdf5651a2a3c754d22b0329a86d3b1f41bb47cbaff055152cf675",
+    "CEGames/MatchingGraphs.lean": "8c0d90fefc1716bd40842877a96e13d958495fdc74b9924cdd2da75f6b7391c4",
+    "CEGames/MatchingOrientation.lean": "ac54ef46162a4c98d06ac5eaf84d913a678eecdc41d880ba9b350b295962e084",
+    "CEGames/MatchingTheorem.lean": "fba80f26572b5b8d411db7efc81f55477a9363406a0462ab01f33a9a7c29a80e",
+    "CEGames/MatchingIntuition.lean": "d681d58fd97b4c7a825700a836eba9b87407635c0894895cef3cbe26cdfbbee2",
+    "CEGames/MatchingTransfers.lean": "ceaef9940d7a13e3bbdc5baf70badd02b6c76c06c26f2b6df96b393eac5ec467",
+    "CEGames/MatchingOptimal.lean": "7c3f0092e1aaaa9965790247d4e6af0638e5df0dee95b36bd4a355d7188daeea",
+    "CEGames/BargainingSupergradients.lean": "ad4dc329cc178f7286072266f61704775a8693aa076dd9638e96a3404a7b34be",
+    "CEGames/BargainingPolynomial.lean": "ac416b01f2111cd5d990693ae5f6fc85420a163fa547e81dcfaf1f13d764cbb7",
+    "CEGames/BargainingDivision.lean": "81f1fb8a501d5d0d85aee869d9c8dd43c31cff615e423ee76f2ca4377c9c8578",
+    "CEGames/BargainingConstruction.lean": "7f02d63b34c75ad355e1b91639393e37324c2c9ac26726195d8eca4d44951d7c",
+    "CEGames/BargainingEquivalence.lean": "874133b1f24b8507d9b2b316802831b1e9df4c25dbbad3f1ea8018bc84fa077e",
+    "CEGames.lean": "8df29abd7b8c8443966fcea8e46db5fcc498780d37f986433c0a9838b90cc1ff",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "b742863ec0003905d4ec2d25ab74897ef62cca50f0effe77f37985b00bef3894",
+    "lake-manifest.json": "cc5529bff8e7040fcf3d128b1d88c1df02ded36d1d176a97b1ce660771ad9baf",
+    "proof-manifest.json": "8947637cfada284efc0fcdb5d3de346adcb9f37ca87bda874b697804c709e4ce",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "23349319454a7c8b1fc88b6411525cbf7a1c0a2a2515b1dffd5698595b8b2a11",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Chambers and Echenique, Revealed Preference Theory, Chapter 10 and Section 12.2: Nash and Bayesian Nash rationalization, zero-sum games, bargaining and aggregate matchings.",
+  "source": "Christopher P. Chambers and Federico Echenique, Revealed Preference Theory, Cambridge University Press, 2016, Chapter 10 and Section 12.2 (pp. 143-157, 182-185). Exact scope: docs/source-map.md."
+}

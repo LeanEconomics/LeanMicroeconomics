@@ -115,6 +115,44 @@ The Osborne and Rubinstein programme (`GameTheory/`) uses the same arrangement: 
 requirements on MWG chapters (`../../MicroeconomicTheory/NN_Project`), on Tirole Chapter 11
 (`../../IndustrialOrganization/11_GameTheoryManual`) and on earlier `GameTheory/` projects,
 LeanEconomics at the same pin, and the same Mathlib-family revisions.
+
+## Krishna dependency arrangement (Phase 0, 2026-12-24)
+
+The Krishna programme (`AuctionTheory/`) uses the same arrangement: Lake `path` requirements on
+MWG chapters, on Tirole Chapter 11 and on earlier `AuctionTheory/` projects, LeanEconomics
+through those chapters at the same pin, and the same Mathlib-family revisions. Phase 0 tested
+it with a temporary stub, not committed, that required MWG Chapters 6 and 23 and Tirole
+Chapter 11. The programme is developed with Claude Code (Anthropic) under the user's direction.
+Vijay Krishna's *Auction Theory* (2nd edition, 2010) remains copyrighted by its rights holders
+and is not distributed.
+
+## Laffont-Martimort dependency arrangement (Phase 0, 2026-12-25)
+
+The Laffont-Martimort programme (`IncentiveTheory/`) uses the same arrangement: Lake `path`
+requirements on MWG chapters, Tirole and Osborne-Rubinstein projects and earlier
+`IncentiveTheory/` projects, LeanEconomics through those projects at the same pin, and the same
+Mathlib-family revisions. The programme is developed with Claude Code (Anthropic) under the
+user's direction. Jean-Jacques Laffont and David Martimort's *The Theory of Incentives I: The
+Principal-Agent Model* (draft of 6 February 2001) remains copyrighted by its rights holders and
+is not distributed.
+
+## Topkis dependency arrangement (Phase 0, 2026-12-25)
+
+The Topkis programme (`Supermodularity/`) uses the same arrangement: Lake `path` requirements on
+MWG chapters and earlier `Supermodularity/` projects, and the same Mathlib-family revisions. The
+programme is developed with Claude Code (Anthropic) under the user's direction. Donald M.
+Topkis's *Supermodularity and Complementarity* (Princeton University Press, 1998) remains
+copyrighted by its rights holders and is not distributed.
+
+## Chambers-Echenique dependency arrangement (Phase 0, 2026-12-25)
+
+The Chambers-Echenique programme (`RevealedPreferenceTheory/`) uses the same arrangement: Lake
+`path` requirements on Kreps and MWG chapters, `Supermodularity/` projects and earlier
+`RevealedPreferenceTheory/` projects, and the same Mathlib-family revisions. The programme is
+developed with Claude Code (Anthropic) under the user's direction. Christopher P. Chambers and
+Federico Echenique's *Revealed Preference Theory* (Cambridge University Press, 2016) remains
+copyrighted by its rights holders and is not distributed.
+
 ## Kreps Chapters 7–16 continuation (2026-12-03)
 
 At the user's request, the remaining Kreps chapters are developed by dedicated chapter

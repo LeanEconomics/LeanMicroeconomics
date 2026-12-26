@@ -1,0 +1,5132 @@
+{
+  "checked_at_utc": "2026-12-25T21:33:47.762476+00:00",
+  "theorems": 388,
+  "module_theorems": {
+    "StrzaleckiStochasticRisk/Lotteries.lean": 30,
+    "StrzaleckiStochasticRisk/ExpectedUtilityTheory.lean": 18,
+    "StrzaleckiStochasticRisk/RiskAversion.lean": 11,
+    "StrzaleckiStochasticRisk/StochasticDominance.lean": 23,
+    "StrzaleckiStochasticRisk/CaraCrra.lean": 17,
+    "StrzaleckiStochasticRisk/RandomExpectedUtility.lean": 20,
+    "StrzaleckiStochasticRisk/FiniteLotteries.lean": 26,
+    "StrzaleckiStochasticRisk/GulPesendorfer.lean": 18,
+    "StrzaleckiStochasticRisk/FinitelyAdditive.lean": 12,
+    "StrzaleckiStochasticRisk/TieBreakers.lean": 19,
+    "StrzaleckiStochasticRisk/ImproperUtility.lean": 7,
+    "StrzaleckiStochasticRisk/ShockGap.lean": 16,
+    "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean": 18,
+    "StrzaleckiStochasticRisk/LuceExpectedUtility.lean": 7,
+    "StrzaleckiStochasticRisk/PreferenceReversals.lean": 7,
+    "StrzaleckiStochasticRisk/ComparisonTable.lean": 12,
+    "StrzaleckiStochasticRisk/ExponentialSums.lean": 8,
+    "StrzaleckiStochasticRisk/ParameterDifference.lean": 11,
+    "StrzaleckiStochasticRisk/RiskAversionStatics.lean": 23,
+    "StrzaleckiStochasticRisk/CommonRatio.lean": 12,
+    "StrzaleckiStochasticRisk/SimpleRandomization.lean": 6,
+    "StrzaleckiStochasticRisk/BorelLotteries.lean": 25,
+    "StrzaleckiStochasticRisk/BorelDominance.lean": 7,
+    "StrzaleckiStochasticRisk/RationalMixing.lean": 9,
+    "StrzaleckiStochasticRisk/MachinaRepresentation.lean": 7,
+    "StrzaleckiStochasticRisk/DeliberateRandomization.lean": 19
+  },
+  "audited_declarations": 505,
+  "declarations": [
+    {
+      "name": "Strzalecki.StochasticRisk.Lottery",
+      "kind": "abbrev",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.pointMass",
+      "kind": "abbrev",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.mix",
+      "kind": "abbrev",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.EU",
+      "kind": "abbrev",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.IsEUFunction",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.mix_weights",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.pointMass_weights",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.lottery_ext",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.pointMass_injective",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.mix_one",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.mix_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.mix_self",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.mix_left_injective",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.mix_right_injective",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.mix_weight_injective",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_1_compound",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.EU_mix",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.EU_pointMass",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_1_linear",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.EU_eq_support",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.EU_eq_sum",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.EU_eq_fintype",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.weights_sum_eq_one",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.EU_affine",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.EU_add",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.EU_const",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.EU_mono",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.EU_lt",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.EU_congr",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.lottery_ext_EU",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.mixMenus",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.mem_mixMenus",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.mix_mem_mixMenus",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.mixMenus_nonempty",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.mean",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.ConcaveOnPrizes",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.FOSD",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.ConcaveOrder",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.SOSD",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.mean_mix",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.mean_pointMass",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/Lotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.RepresentsPref",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/ExpectedUtilityTheory.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.HasEURep",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/ExpectedUtilityTheory.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.VNMIndependence",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/ExpectedUtilityTheory.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.ArchimedeanContinuity",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/ExpectedUtilityTheory.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.MixtureContinuousPref",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/ExpectedUtilityTheory.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.RepresentsPref.isPreference",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ExpectedUtilityTheory.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.RepresentsPref.strict_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ExpectedUtilityTheory.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.RepresentsPref.vnmIndependence",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ExpectedUtilityTheory.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.eu_continuous_mix",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ExpectedUtilityTheory.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.RepresentsPref.mixtureContinuousPref",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ExpectedUtilityTheory.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.exists_interior_near_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ExpectedUtilityTheory.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.exists_interior_near_one",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ExpectedUtilityTheory.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.MixtureContinuousPref.archimedean",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ExpectedUtilityTheory.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.RepresentsPref.archimedean",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ExpectedUtilityTheory.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.hasEURep_of_axioms",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ExpectedUtilityTheory.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.theorem_4_5",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ExpectedUtilityTheory.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.theorem_4_5_mixture",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ExpectedUtilityTheory.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.theorem_4_5_unique",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ExpectedUtilityTheory.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.theorem_4_5_affine",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ExpectedUtilityTheory.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_1_cardinal",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ExpectedUtilityTheory.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_1_ordinal",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ExpectedUtilityTheory.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_1_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ExpectedUtilityTheory.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_3_indifference",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ExpectedUtilityTheory.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.RiskAverse",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/RiskAversion.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.MoreRiskAverse",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/RiskAversion.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_1_mean_outside",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversion.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.mean_mem_of_convex",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversion.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.concaveOnPrizes_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversion.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.concaveOnPrizes_of_concaveOn",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversion.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.ConcaveOnPrizes.slope",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversion.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.concaveOnPrizes_of_slope",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversion.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.ConcaveOnPrizes.exists_line",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversion.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.ConcaveOnPrizes.jensen",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversion.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.proposition_4_8",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversion.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.proposition_4_10",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversion.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.proposition_4_10_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversion.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.EU_sum",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.lotteryCDF",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.expectedShortfall",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.integral_lotteryCDF",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.exists_step_form",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.ConcaveOnFinset",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.exists_kink_form",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.EU_le_of_cdf_le",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_1_fosd_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_1_fosd_tails",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_1_fosd_tails_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.EU_le_of_shortfall_le",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.concaveOnPrizes_shortfall",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.monotone_shortfall",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.exists_shortfall_eq_mean",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_1_concave_order_mean",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.ConcaveOrder.shortfall_le",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_1_concave_order_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_1_sosd_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_1_sosd_of",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_1_dominance_transitive",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_1_dominance_incomplete",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.EU_lt_of_perturb",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.FOSD.EU_lt",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.StrictConcaveOnPrizes",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.ConcaveOrder.EU_lt",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_1_spread_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/StochasticDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.cara",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/CaraCrra.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.crra",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/CaraCrra.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.hasDerivAt_cara",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CaraCrra.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.hasDerivAt_crra",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CaraCrra.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.strictMono_cara",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CaraCrra.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.slope_le_of_deriv_ratio",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CaraCrra.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.moreRiskAverse_of_deriv",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CaraCrra.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.strictConcaveOnPrizes_of_deriv",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CaraCrra.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_1_cara_more_risk_averse",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CaraCrra.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_1_crra_more_risk_averse",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CaraCrra.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.strictMonoOn_crra",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CaraCrra.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.EU_map",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CaraCrra.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_1_cara_shift",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CaraCrra.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_1_crra_scale",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CaraCrra.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.spread_iff_of_shape",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CaraCrra.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.cara_spread_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CaraCrra.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.crra_spread_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CaraCrra.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.measurable_cara",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CaraCrra.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.measurable_crra",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CaraCrra.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.REURep",
+      "kind": "structure",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.REURep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.REURep.ru",
+      "kind": "projection",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.REURep.eu",
+      "kind": "projection",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.HasREU",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.bernoulliEvent",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.measurable_EU",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.measurableSet_bernoulliEvent",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.REURep.bernoulli",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.REURep.law",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.reuRep_of_law",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.hasREU_iff_law",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.REURep.hasREU",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.hasREU_iff_bernoulli",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.HasREU.hasRU",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.exists_reuRep",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_3_event_mix",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_3_event_linear",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_3_joint",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.Linearity",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.IsExtremeIn",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.Extremeness",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.extremeness_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.EU_eq_linear",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.isExtremeIn_of_strict",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.REURep.regularity",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.REURep.linearity",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.REURep.extremeness",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_3_null_preference",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RandomExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.ProbVector",
+      "kind": "abbrev",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.lotteryEquiv",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.lotteryEquiv_apply",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.lotteryEquiv_mix",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.EU_eq_dot",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.vecMenu",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.mem_vecMenu",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.mem_vecMenu_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.exists_vecMenu",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.vecMenu_nonempty",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.sum_vecMenu",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.vecMenu_mix",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.vecMenu_singleton",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.ceRule",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.ceRule_vecMenu",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.bernoulliEvent_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.regular_ceRule",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.linearRule_ceRule",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.isExtremeIn_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.extremeRule_ceRule",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.menuMeasure",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.isProbabilityMeasure_menuMeasure",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.menuLaw",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.integral_menuLaw",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.menuDist",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.Continuity",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.MixtureContinuity",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.compactSpace_probVector",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.menuDist_nonneg",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.tendsto_menuLaw_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.setContinuous_ceRule",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.mixtureContinuous_ceRule",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_4_continuity_implies",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_3_smooth_law",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_3_reu_exists",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FiniteLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.normalizedUtilities",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/GulPesendorfer.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.measurableSet_normalizedUtilities",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/GulPesendorfer.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.normalizeUtility",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/GulPesendorfer.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.normalizeUtility_base",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/GulPesendorfer.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.sum_sq_eq_zero_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/GulPesendorfer.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.normalizeUtility_sum_sq",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/GulPesendorfer.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.normalizeUtility_sum_sq_or",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/GulPesendorfer.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.normalizeUtility_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/GulPesendorfer.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.exists_directions",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/GulPesendorfer.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.measurableSet_halfSpace",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/GulPesendorfer.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.measurable_of_events",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/GulPesendorfer.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.hasREU_of_events",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/GulPesendorfer.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.lottery_subsingleton",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/GulPesendorfer.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.hasREU_of_subsingleton",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/GulPesendorfer.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.HasREU.continuity",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/GulPesendorfer.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.theorem_4_17",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/GulPesendorfer.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.normalizedEvents",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/GulPesendorfer.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.generateFrom_normalizedEvents",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/GulPesendorfer.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.isPiSystem_normalizedEvents",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/GulPesendorfer.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.theorem_4_17_unique",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/GulPesendorfer.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.theorem_4_17_single_prize",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/GulPesendorfer.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.bernoulliAlgebra",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/FinitelyAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.isSetAlgebra_bernoulliAlgebra",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FinitelyAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.bernoulliEvent_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FinitelyAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.measurableSet_of_mem_algebra",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FinitelyAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.tieSet",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/FinitelyAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.tieSet_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FinitelyAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.FinAddREURep",
+      "kind": "structure",
+      "module": "StrzaleckiStochasticRisk/FinitelyAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.FinAddREURep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiStochasticRisk/FinitelyAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.FinAddREURep.prob",
+      "kind": "projection",
+      "module": "StrzaleckiStochasticRisk/FinitelyAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.FinAddREURep.prob_eq",
+      "kind": "projection",
+      "module": "StrzaleckiStochasticRisk/FinitelyAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.FinAddREURep.proper",
+      "kind": "projection",
+      "module": "StrzaleckiStochasticRisk/FinitelyAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.isFinAddProb_of_measure",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FinitelyAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.HasREU.finAdd",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FinitelyAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.bernoulliAlgebra_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FinitelyAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.finAddREURep_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FinitelyAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.theorem_4_19_i",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FinitelyAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.theorem_4_19_i_unique",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FinitelyAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.maximizers_event_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FinitelyAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.FinAddTieBreakerRep",
+      "kind": "structure",
+      "module": "StrzaleckiStochasticRisk/FinitelyAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.FinAddTieBreakerRep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiStochasticRisk/FinitelyAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.FinAddTieBreakerRep.prob",
+      "kind": "projection",
+      "module": "StrzaleckiStochasticRisk/FinitelyAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.FinAddTieBreakerRep.tie_prob",
+      "kind": "projection",
+      "module": "StrzaleckiStochasticRisk/FinitelyAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.FinAddTieBreakerRep.tie_proper",
+      "kind": "projection",
+      "module": "StrzaleckiStochasticRisk/FinitelyAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.FinAddTieBreakerRep.prob_eq",
+      "kind": "projection",
+      "module": "StrzaleckiStochasticRisk/FinitelyAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_4_not_countably_additive",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/FinitelyAdditive.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.exists_finite_support",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/TieBreakers.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.mix_mem_maximizers",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/TieBreakers.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.maximizers_mixMenus",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/TieBreakers.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.maximizers_singleton",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/TieBreakers.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.mix_half_comm",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/TieBreakers.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.mixMenus_half_comm",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/TieBreakers.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.exists_finAddREURep",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/TieBreakers.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.FinAddTieBreakerRep.finite_average",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/TieBreakers.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.maximizers_regular",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/TieBreakers.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.maximizers_extreme",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/TieBreakers.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.maximizers_mix_apply",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/TieBreakers.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.FinAddTieBreakerRep.mix_apply",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/TieBreakers.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.FinAddTieBreakerRep.sum_half",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/TieBreakers.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.FinAddTieBreakerRep.regularity",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/TieBreakers.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.FinAddTieBreakerRep.linearity",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/TieBreakers.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.FinAddTieBreakerRep.extremeness",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/TieBreakers.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.FinAddTieBreakerRep.mixtureContinuity",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/TieBreakers.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.FinAddREURep.tieBreaker_indifference",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/TieBreakers.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.theorem_4_19_ii",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/TieBreakers.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_4_uniform_linearity",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ImproperUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.midpoint_not_extreme",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ImproperUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_4_uniform_extremeness_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ImproperUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_4_uniform_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ImproperUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_4_countably_additive_tie",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ImproperUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_4_separating_menu",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ImproperUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_4_separating_probability",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ImproperUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.gap",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/ShockGap.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.measurableSet_gap",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ShockGap.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.gap_mono",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ShockGap.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.gap_nonneg",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ShockGap.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.gap_le_one",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ShockGap.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.gap_sub_gap",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ShockGap.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.prod_line_null",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ShockGap.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.gap_add_neg",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ShockGap.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.gap_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ShockGap.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.prod_near_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ShockGap.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.gap_gt_half",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ShockGap.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.half_le_gap_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ShockGap.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.continuous_gap",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ShockGap.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.gap_strictMono",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ShockGap.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.gap_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ShockGap.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.gap_lt_one",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ShockGap.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.gap_eq_one",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ShockGap.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.StochPref",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.WST",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.SST",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.SST.wst",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.IIDAREURep",
+      "kind": "structure",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.IIDAREURep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.IIDAREURep.aru",
+      "kind": "projection",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.IIDAREURep.indep",
+      "kind": "projection",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.IIDAREURep.law",
+      "kind": "projection",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.HasIIDAREU",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.HasIIDAREU.hasRU",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.exists_iidAREURep",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.IIDAREURep.measurable_shock",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.IIDAREURep.isProbabilityMeasure",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.IIDAREURep.absolutelyContinuous",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.IIDAREURep.nullSingletonClass",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.IIDAREURep.map_pair",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.IIDAREURep.binary_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.IIDAREURep.representsPref",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.IIDAREURep.claim_4_5_stochastic_independence",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.IIDAREURep.claim_4_5_stochastic_continuity",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.IIDAREURep.claim_4_6_sst",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.IIDAREURep.positivity",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.uniformShock",
+      "kind": "abbrev",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.uniformShock_facts",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.fullSupport_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_positivity_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_positivity_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.range_EU",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/LuceExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.LEURep",
+      "kind": "structure",
+      "module": "StrzaleckiStochasticRisk/LuceExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.LEURep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiStochasticRisk/LuceExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.LEURep.pos",
+      "kind": "projection",
+      "module": "StrzaleckiStochasticRisk/LuceExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.LEURep.strictMono",
+      "kind": "projection",
+      "module": "StrzaleckiStochasticRisk/LuceExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.LEURep.prob_eq",
+      "kind": "projection",
+      "module": "StrzaleckiStochasticRisk/LuceExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.HasLEU",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/LuceExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.stochPref_luce",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/LuceExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.LEURep.luceIndex",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/LuceExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.LEURep.representsPref",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/LuceExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.proposition_4_23",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/LuceExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_5_exponential",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/LuceExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_5_leu_exists",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/LuceExpectedUtility.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.real_forall_lt_le",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/PreferenceReversals.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.EU_mix_mono",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/PreferenceReversals.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.IIDAREURep.exists_reversal",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/PreferenceReversals.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_realized_not_independent",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/PreferenceReversals.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_realized_not_eu",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/PreferenceReversals.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_realized_not_cv_monotone",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/PreferenceReversals.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_realized_not_fosd_monotone",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/PreferenceReversals.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.measurableSet_triple",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ComparisonTable.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.gap_eq_zero_of_triple",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ComparisonTable.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_areu_not_extreme",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ComparisonTable.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.areu_uniform",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ComparisonTable.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_areu_linearity_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ComparisonTable.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_areu_linearity_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ComparisonTable.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.condorcetOrder",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/ComparisonTable.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_reu_not_wst",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ComparisonTable.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.binary_eq_one_of_ae",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ComparisonTable.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_fosd_reu",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ComparisonTable.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_cv_reu",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ComparisonTable.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_fosd_areu",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ComparisonTable.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_fosd_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ComparisonTable.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.expSum",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/ExponentialSums.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.tendsto_exp_linear",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ExponentialSums.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.tendsto_expSum_tail",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ExponentialSums.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.expSum_factor",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ExponentialSums.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.eventually_expSum_pos",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ExponentialSums.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.hasDerivAt_expSum_div",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ExponentialSums.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.expSum_div_strictAntiOn",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ExponentialSums.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.expSum_div_strictMonoOn",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ExponentialSums.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.countable_zeros",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ExponentialSums.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.exists_least_difference",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ParameterDifference.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.difference_eq_expSum",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ParameterDifference.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.statics_of_shape",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ParameterDifference.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.countable_ties_of_shape",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ParameterDifference.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.cara_shape",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ParameterDifference.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.crra_shape",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ParameterDifference.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.strictMono_log_prize",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ParameterDifference.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.cara_difference_statics",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ParameterDifference.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.crra_difference_statics",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ParameterDifference.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.cara_countable_ties",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ParameterDifference.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.crra_countable_ties",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/ParameterDifference.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.paramREU",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/RiskAversionStatics.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.paramAREU",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/RiskAversionStatics.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.paramREU_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversionStatics.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.paramAREU_eq",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversionStatics.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.reu_exists_of_countable",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversionStatics.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_cara_reu",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversionStatics.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_crra_reu",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversionStatics.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.strictMono_cara_prize",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversionStatics.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_dominated_reu",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversionStatics.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_dominated_areu",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversionStatics.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_slightly_better",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversionStatics.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.paramREU_spread",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversionStatics.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.antitone_lower_tail",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversionStatics.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_cara_reu_decreasing",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversionStatics.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_crra_reu_decreasing",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversionStatics.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.half_spread",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversionStatics.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.uniformShock_nullSingletonClass",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversionStatics.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_monotone_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversionStatics.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_cv_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversionStatics.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_cara_areu",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversionStatics.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_crra_areu",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversionStatics.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.not_monotoneOn_of_strictAntiOn",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversionStatics.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_areu_cara_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversionStatics.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_areu_crra_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversionStatics.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_areu_increasing_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RiskAversionStatics.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.Linearity.binary_mix",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CommonRatio.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_6_common_ratio",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CommonRatio.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.Payoff",
+      "kind": "abbrev",
+      "module": "StrzaleckiStochasticRisk/CommonRatio.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.payoff0",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/CommonRatio.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.payoff3000",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/CommonRatio.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.payoff4000",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/CommonRatio.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.fourFifths",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/CommonRatio.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.oneQuarter",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/CommonRatio.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.ratioP",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/CommonRatio.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.ratioQ",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/CommonRatio.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.ratioP'",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/CommonRatio.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.ratioQ'",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/CommonRatio.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.oneQuarter_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CommonRatio.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.figure_4_1",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CommonRatio.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.example_4_11",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CommonRatio.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.example_4_11_count",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CommonRatio.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.example_4_24_reu",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CommonRatio.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.example_4_24_areu",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CommonRatio.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.example_4_24_data",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CommonRatio.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.quadratic_payoff",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CommonRatio.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.example_4_24_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CommonRatio.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.example_4_24_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/CommonRatio.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.QuasiConcavePref",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/SimpleRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.StrictQuasiConcavePref",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/SimpleRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.quasiConcavePref_EU",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/SimpleRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.exists_mix_mix",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/SimpleRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_7_simple_large_weight",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/SimpleRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_7_simple_large_weight_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/SimpleRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_7_simple_optimal_weight",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/SimpleRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_7_simple_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/SimpleRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.BorelLottery",
+      "kind": "abbrev",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.borel_integrable_of_monotone",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.upperStep",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.upperStep_monotone",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.integral_upperStep",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.BorelFOSD",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.BorelStrictFOSD",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.borelFOSD_refl",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.BorelFOSD.trans",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.BorelFOSD.cdf_le",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.borel_ext_of_cdf",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.BorelFOSD.antisymm",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.borel_ext_of_integral",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.borelStrictFOSD_iff_ne",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.borelStrictFOSD_iff_lt",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.BorelStrictFOSD.trans_right",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.BorelStrictFOSD.exists_cdf_lt",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.weightedSum",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.weightedSum_isProbabilityMeasure",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.integral_weightedSum",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.mixtureHull",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.borelMix",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.integral_borelMix",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.mem_mixtureHull_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.subset_mixtureHull",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.borelMix_mem_mixtureHull",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.borelMix_one",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.borelMix_zero",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.borelMix_self",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.mem_mixtureHull_pair",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.borelMix_strict_left",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.borelMix_strict_right",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelLotteries.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.borel_Iio_le_of_cdf",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.borel_upperSet_le_of_cdf",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.borelFOSD_iff_cdf",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.BorelStrictFOSD.mean_lt",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.borelSigned",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/BorelDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.borelSigned_injective",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.weightedSum_real",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.mem_mixtureHull_iff_convexHull",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/BorelDominance.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.averageChoice",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/RationalMixing.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.FOSDMonotone",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/RationalMixing.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.MachinaRep",
+      "kind": "structure",
+      "module": "StrzaleckiStochasticRisk/RationalMixing.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.MachinaRep.mk",
+      "kind": "constructor",
+      "module": "StrzaleckiStochasticRisk/RationalMixing.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.MachinaRep.isPreference",
+      "kind": "projection",
+      "module": "StrzaleckiStochasticRisk/RationalMixing.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.MachinaRep.monotone",
+      "kind": "projection",
+      "module": "StrzaleckiStochasticRisk/RationalMixing.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.MachinaRep.best",
+      "kind": "projection",
+      "module": "StrzaleckiStochasticRisk/RationalMixing.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.HasMachinaRep",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/RationalMixing.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.RationalMixing",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/RationalMixing.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.averageChoice_mem",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RationalMixing.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.integral_averageChoice",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RationalMixing.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.RationalMixing.one",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RationalMixing.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.RationalMixing.two",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RationalMixing.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.MixingRevealed",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/RationalMixing.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.MixingRevealed.absorb",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RationalMixing.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.MixingRevealed.exists_menus",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RationalMixing.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.RationalMixing.no_chain",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RationalMixing.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.MixingAtLeast",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/RationalMixing.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.RationalMixing.normal_form",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RationalMixing.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.RationalMixing.acyclicPair",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/RationalMixing.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.MachinaRep.rationalMixing",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/MachinaRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.RationalMixing.hasMachinaRep",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/MachinaRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.proposition_4_26",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/MachinaRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.exists_scf_averageChoice",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/MachinaRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.borelPoint",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/MachinaRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.integral_borelPoint",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/MachinaRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.borelPoint_strict",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/MachinaRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.proposition_4_26_weak_monotone_false",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/MachinaRepresentation.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.utilityPreference",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/DeliberateRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.StrictFOSDMonotone",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/DeliberateRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.utilityPreference_isPreference",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/DeliberateRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.StrictFOSDMonotone.fosdMonotone",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/DeliberateRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.machinaRep_utility_iff",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/DeliberateRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.averageChoice_pair",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/DeliberateRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_7_binary",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/DeliberateRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.BorelQuasiconcave",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/DeliberateRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.borelMix_borelMix_left",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/DeliberateRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_7_large_weight",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/DeliberateRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.borelMean",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/DeliberateRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.borelMean_mix",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/DeliberateRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_7_large_weight_printed_false",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/DeliberateRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.borel_integrable_of_continuous",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/DeliberateRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.continuous_borelMix",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/DeliberateRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.isCompact_mixtureHull",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/DeliberateRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_7_exists",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/DeliberateRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.borelFOSD_point_left",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/DeliberateRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_7_not_regular",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/DeliberateRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.borelSecondMoment",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/DeliberateRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.momentUtility",
+      "kind": "def",
+      "module": "StrzaleckiStochasticRisk/DeliberateRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.momentUtility_continuous",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/DeliberateRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.monotone_sq_unit",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/DeliberateRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.momentUtility_strict",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/DeliberateRandomization.lean"
+    },
+    {
+      "name": "Strzalecki.StochasticRisk.claim_4_7_not_regular_instance",
+      "kind": "theorem",
+      "module": "StrzaleckiStochasticRisk/DeliberateRandomization.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Strzalecki.StochasticRisk.Lottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.pointMass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.EU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.IsEUFunction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.mix_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.pointMass_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.lottery_ext": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.pointMass_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.mix_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.mix_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.mix_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.mix_left_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.mix_right_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.mix_weight_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_1_compound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.EU_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.EU_pointMass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_1_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.EU_eq_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.EU_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.EU_eq_fintype": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.weights_sum_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.EU_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.EU_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.EU_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.EU_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.EU_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.EU_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.lottery_ext_EU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.mixMenus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.mem_mixMenus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.mix_mem_mixMenus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.mixMenus_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.ConcaveOnPrizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.FOSD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.ConcaveOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.SOSD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.mean_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.mean_pointMass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.RepresentsPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.HasEURep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.VNMIndependence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.ArchimedeanContinuity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.MixtureContinuousPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.RepresentsPref.isPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.RepresentsPref.strict_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.RepresentsPref.vnmIndependence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.eu_continuous_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.RepresentsPref.mixtureContinuousPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.exists_interior_near_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.exists_interior_near_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.MixtureContinuousPref.archimedean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.RepresentsPref.archimedean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.hasEURep_of_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.theorem_4_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.theorem_4_5_mixture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.theorem_4_5_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.theorem_4_5_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_1_cardinal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_1_ordinal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_1_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_3_indifference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.RiskAverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.MoreRiskAverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_1_mean_outside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.mean_mem_of_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.concaveOnPrizes_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.concaveOnPrizes_of_concaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.ConcaveOnPrizes.slope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.concaveOnPrizes_of_slope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.ConcaveOnPrizes.exists_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.ConcaveOnPrizes.jensen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.proposition_4_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.proposition_4_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.proposition_4_10_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.EU_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.lotteryCDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.expectedShortfall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.integral_lotteryCDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.exists_step_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.ConcaveOnFinset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.exists_kink_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.EU_le_of_cdf_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_1_fosd_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_1_fosd_tails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_1_fosd_tails_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.EU_le_of_shortfall_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.concaveOnPrizes_shortfall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.monotone_shortfall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.exists_shortfall_eq_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_1_concave_order_mean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.ConcaveOrder.shortfall_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_1_concave_order_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_1_sosd_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_1_sosd_of": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_1_dominance_transitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_1_dominance_incomplete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.EU_lt_of_perturb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.FOSD.EU_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.StrictConcaveOnPrizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.ConcaveOrder.EU_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_1_spread_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.cara": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.crra": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.hasDerivAt_cara": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.hasDerivAt_crra": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.strictMono_cara": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.slope_le_of_deriv_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.moreRiskAverse_of_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.strictConcaveOnPrizes_of_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_1_cara_more_risk_averse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_1_crra_more_risk_averse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.strictMonoOn_crra": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.EU_map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_1_cara_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_1_crra_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.spread_iff_of_shape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.cara_spread_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.crra_spread_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.measurable_cara": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.measurable_crra": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.REURep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.REURep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.REURep.ru": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.REURep.eu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.HasREU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.bernoulliEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.measurable_EU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.measurableSet_bernoulliEvent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.REURep.bernoulli": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.REURep.law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.reuRep_of_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.hasREU_iff_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.REURep.hasREU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.hasREU_iff_bernoulli": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.HasREU.hasRU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.exists_reuRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_3_event_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_3_event_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_3_joint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.Linearity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.IsExtremeIn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.Extremeness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.extremeness_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.EU_eq_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.isExtremeIn_of_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.REURep.regularity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.REURep.linearity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.REURep.extremeness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_3_null_preference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.ProbVector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.lotteryEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.lotteryEquiv_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.lotteryEquiv_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.EU_eq_dot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.vecMenu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.mem_vecMenu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.mem_vecMenu_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.exists_vecMenu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.vecMenu_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.sum_vecMenu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.vecMenu_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.vecMenu_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.ceRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.ceRule_vecMenu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.bernoulliEvent_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.regular_ceRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.linearRule_ceRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.isExtremeIn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.extremeRule_ceRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.menuMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.isProbabilityMeasure_menuMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.menuLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.integral_menuLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.menuDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.Continuity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.MixtureContinuity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.compactSpace_probVector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.menuDist_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.tendsto_menuLaw_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.setContinuous_ceRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.mixtureContinuous_ceRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_4_continuity_implies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_3_smooth_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_3_reu_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.normalizedUtilities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.measurableSet_normalizedUtilities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.normalizeUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.normalizeUtility_base": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.sum_sq_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.normalizeUtility_sum_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.normalizeUtility_sum_sq_or": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.normalizeUtility_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.exists_directions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.measurableSet_halfSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.measurable_of_events": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.hasREU_of_events": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.lottery_subsingleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.hasREU_of_subsingleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.HasREU.continuity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.theorem_4_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.normalizedEvents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.generateFrom_normalizedEvents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.isPiSystem_normalizedEvents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.theorem_4_17_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.theorem_4_17_single_prize": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.bernoulliAlgebra": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.isSetAlgebra_bernoulliAlgebra": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.bernoulliEvent_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.measurableSet_of_mem_algebra": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.tieSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.tieSet_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.FinAddREURep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.FinAddREURep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.FinAddREURep.prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.FinAddREURep.prob_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.FinAddREURep.proper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.isFinAddProb_of_measure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.HasREU.finAdd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.bernoulliAlgebra_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.finAddREURep_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.theorem_4_19_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.theorem_4_19_i_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.maximizers_event_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.FinAddTieBreakerRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.FinAddTieBreakerRep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.FinAddTieBreakerRep.prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.FinAddTieBreakerRep.tie_prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.FinAddTieBreakerRep.tie_proper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.FinAddTieBreakerRep.prob_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_4_not_countably_additive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.exists_finite_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.mix_mem_maximizers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.maximizers_mixMenus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.maximizers_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.mix_half_comm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.mixMenus_half_comm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.exists_finAddREURep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.FinAddTieBreakerRep.finite_average": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.maximizers_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.maximizers_extreme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.maximizers_mix_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.FinAddTieBreakerRep.mix_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.FinAddTieBreakerRep.sum_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.FinAddTieBreakerRep.regularity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.FinAddTieBreakerRep.linearity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.FinAddTieBreakerRep.extremeness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.FinAddTieBreakerRep.mixtureContinuity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.FinAddREURep.tieBreaker_indifference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.theorem_4_19_ii": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_4_uniform_linearity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.midpoint_not_extreme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_4_uniform_extremeness_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_4_uniform_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_4_countably_additive_tie": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_4_separating_menu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_4_separating_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.measurableSet_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.gap_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.gap_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.gap_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.gap_sub_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.prod_line_null": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.gap_add_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.gap_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.prod_near_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.gap_gt_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.half_le_gap_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.continuous_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.gap_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.gap_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.gap_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.gap_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.StochPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.WST": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.SST": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.SST.wst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.IIDAREURep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.IIDAREURep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.IIDAREURep.aru": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.IIDAREURep.indep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.IIDAREURep.law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.HasIIDAREU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.HasIIDAREU.hasRU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.exists_iidAREURep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.IIDAREURep.measurable_shock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.IIDAREURep.isProbabilityMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.IIDAREURep.absolutelyContinuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.IIDAREURep.nullSingletonClass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.IIDAREURep.map_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.IIDAREURep.binary_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.IIDAREURep.representsPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.IIDAREURep.claim_4_5_stochastic_independence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.IIDAREURep.claim_4_5_stochastic_continuity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.IIDAREURep.claim_4_6_sst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.IIDAREURep.positivity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.uniformShock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.uniformShock_facts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.fullSupport_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_positivity_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_positivity_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.range_EU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.LEURep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.LEURep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.LEURep.pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.LEURep.strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.LEURep.prob_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.HasLEU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.stochPref_luce": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.LEURep.luceIndex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.LEURep.representsPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.proposition_4_23": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_5_exponential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_5_leu_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.real_forall_lt_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.EU_mix_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.IIDAREURep.exists_reversal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_realized_not_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_realized_not_eu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_realized_not_cv_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_realized_not_fosd_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.measurableSet_triple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.gap_eq_zero_of_triple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_areu_not_extreme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.areu_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_areu_linearity_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_areu_linearity_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.condorcetOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_reu_not_wst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.binary_eq_one_of_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_fosd_reu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_cv_reu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_fosd_areu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_fosd_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.expSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.tendsto_exp_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.tendsto_expSum_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.expSum_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.eventually_expSum_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.hasDerivAt_expSum_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.expSum_div_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.expSum_div_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.countable_zeros": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.exists_least_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.difference_eq_expSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.statics_of_shape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.countable_ties_of_shape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.cara_shape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.crra_shape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.strictMono_log_prize": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.cara_difference_statics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.crra_difference_statics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.cara_countable_ties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.crra_countable_ties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.paramREU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.paramAREU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.paramREU_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.paramAREU_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.reu_exists_of_countable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_cara_reu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_crra_reu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.strictMono_cara_prize": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_dominated_reu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_dominated_areu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_slightly_better": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.paramREU_spread": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.antitone_lower_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_cara_reu_decreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_crra_reu_decreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.half_spread": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.uniformShock_nullSingletonClass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_monotone_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_cv_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_cara_areu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_crra_areu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.not_monotoneOn_of_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_areu_cara_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_areu_crra_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_areu_increasing_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.Linearity.binary_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_6_common_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.Payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.payoff0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.payoff3000": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.payoff4000": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.fourFifths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.oneQuarter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.ratioP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.ratioQ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.ratioP'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.ratioQ'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.oneQuarter_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.figure_4_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.example_4_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.example_4_11_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.example_4_24_reu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.example_4_24_areu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.example_4_24_data": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.quadratic_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.example_4_24_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.example_4_24_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.QuasiConcavePref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.StrictQuasiConcavePref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.quasiConcavePref_EU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.exists_mix_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_7_simple_large_weight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_7_simple_large_weight_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_7_simple_optimal_weight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_7_simple_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.BorelLottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.borel_integrable_of_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.upperStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.upperStep_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.integral_upperStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.BorelFOSD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.BorelStrictFOSD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.borelFOSD_refl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.BorelFOSD.trans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.BorelFOSD.cdf_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.borel_ext_of_cdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.BorelFOSD.antisymm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.borel_ext_of_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.borelStrictFOSD_iff_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.borelStrictFOSD_iff_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.BorelStrictFOSD.trans_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.BorelStrictFOSD.exists_cdf_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.weightedSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.weightedSum_isProbabilityMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.integral_weightedSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.mixtureHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.borelMix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.integral_borelMix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.mem_mixtureHull_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.subset_mixtureHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.borelMix_mem_mixtureHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.borelMix_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.borelMix_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.borelMix_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.mem_mixtureHull_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.borelMix_strict_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.borelMix_strict_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.borel_Iio_le_of_cdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.borel_upperSet_le_of_cdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.borelFOSD_iff_cdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.BorelStrictFOSD.mean_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.borelSigned": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.borelSigned_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.weightedSum_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.mem_mixtureHull_iff_convexHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.averageChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.FOSDMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.MachinaRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.MachinaRep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.MachinaRep.isPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.MachinaRep.monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.MachinaRep.best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.HasMachinaRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.RationalMixing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.averageChoice_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.integral_averageChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.RationalMixing.one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.RationalMixing.two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.MixingRevealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.MixingRevealed.absorb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.MixingRevealed.exists_menus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.RationalMixing.no_chain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.MixingAtLeast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.RationalMixing.normal_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.RationalMixing.acyclicPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.MachinaRep.rationalMixing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.RationalMixing.hasMachinaRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.proposition_4_26": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.exists_scf_averageChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.borelPoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.integral_borelPoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.borelPoint_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.proposition_4_26_weak_monotone_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.utilityPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.StrictFOSDMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.utilityPreference_isPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.StrictFOSDMonotone.fosdMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.machinaRep_utility_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.averageChoice_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_7_binary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.BorelQuasiconcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.borelMix_borelMix_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_7_large_weight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.borelMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.borelMean_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_7_large_weight_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.borel_integrable_of_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.continuous_borelMix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.isCompact_mixtureHull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_7_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.borelFOSD_point_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_7_not_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.borelSecondMoment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.momentUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.momentUtility_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.monotone_sq_unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.momentUtility_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Strzalecki.StochasticRisk.claim_4_7_not_regular_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "StrzaleckiStochasticRisk/Lotteries.lean": "0d79eed760d05dd6ed92ba9f3b8d029e01e58a6788297f2c016fbdbf4270e880",
+    "StrzaleckiStochasticRisk/ExpectedUtilityTheory.lean": "45da0f6a9696e6f26fc425acf2ea091e75f031c0a5faf7a1e3d02a074c01580d",
+    "StrzaleckiStochasticRisk/RiskAversion.lean": "4ca9638e8b2f5f68e2e52d2855c0d88e3dfdee1b679c95d4724ad05b988c0833",
+    "StrzaleckiStochasticRisk/StochasticDominance.lean": "81c3d57170158154cd743b34db2da35ceaa6d2c9ee7b69665d1ef22b530b9f9a",
+    "StrzaleckiStochasticRisk/CaraCrra.lean": "6b704763971cca37c5fb09569ed53e58c77b293347a6b739e42988ed1e2917eb",
+    "StrzaleckiStochasticRisk/RandomExpectedUtility.lean": "6b8ea80626b538ed323bbc234e611f6b0456d27bb53e5f890969e6eaca5c92ee",
+    "StrzaleckiStochasticRisk/FiniteLotteries.lean": "17d60634633dcea348e6843850c2fd082a1a1685ff7204dc20fc1dba3d96f574",
+    "StrzaleckiStochasticRisk/GulPesendorfer.lean": "25a58443a26ac63f6ef25fc2c5e7e7cd20e288cc7a8eb35bff9a7aaad3d61a00",
+    "StrzaleckiStochasticRisk/FinitelyAdditive.lean": "4f59e46bdfcd9dfa340c0bd5ec198fd67fd6bfb1db2c81d458c20909e97e12c6",
+    "StrzaleckiStochasticRisk/TieBreakers.lean": "4df20ca480712b3925c0203b300c794201eca00fc63cdd151bd1e63a6bf562d9",
+    "StrzaleckiStochasticRisk/ImproperUtility.lean": "7bd2185a21746c2fe0b1977c3fd8f0c1076d444d3833447aa0974f0519de1b20",
+    "StrzaleckiStochasticRisk/ShockGap.lean": "c7042c17cf387635235f2fce80c4f3af5a4e281a6d7c0d2edcd77b8f6701002e",
+    "StrzaleckiStochasticRisk/AdditiveExpectedUtility.lean": "19c2174264ee9819fac6c8fa54ae62f75c1f7d49b4ddfe386fea56896f8cc5c5",
+    "StrzaleckiStochasticRisk/LuceExpectedUtility.lean": "ffca7b273e280bad1e7f3da6bfe505ac4c643dc33d62748fca8b3f06d4cc05dd",
+    "StrzaleckiStochasticRisk/PreferenceReversals.lean": "97a20c903e241082c4f0fc2ba6e1534187276fa7089f9056c3033203aa4f5ce4",
+    "StrzaleckiStochasticRisk/ComparisonTable.lean": "50829a5f9735b8cb3e50bffd964c013e9936c1d0e783784f1becc63b7d2ad29b",
+    "StrzaleckiStochasticRisk/ExponentialSums.lean": "a11810d6c2dce50ee148a05da867d5556a56ca5faaee20a6c110fd48f6eec25d",
+    "StrzaleckiStochasticRisk/ParameterDifference.lean": "b21eb00fada47860fd8c0150eebb853781c7854e54e30bfeca59ef4af9064b5c",
+    "StrzaleckiStochasticRisk/RiskAversionStatics.lean": "76794f4bcad0813f101bb02d4d02b828af325ad1fb86f4080b87317ef864d1df",
+    "StrzaleckiStochasticRisk/CommonRatio.lean": "b0786d81e064cd27ece091e934e7f3297c97eec4133c67626d7c7eefef46a4b5",
+    "StrzaleckiStochasticRisk/SimpleRandomization.lean": "81000d8f517e3e70b3769c42a40f7163b207c90ed29a4f670f0e0197532c4aac",
+    "StrzaleckiStochasticRisk/BorelLotteries.lean": "0cf45f4804af0f6aeb58db7c5383e553d0f435f6542e431aa6fd5598ba5bda1b",
+    "StrzaleckiStochasticRisk/BorelDominance.lean": "ddc0a74d78df4e5f9fa2615c17de9dd1a3ed70253500b17d2232da2b9fd84541",
+    "StrzaleckiStochasticRisk/RationalMixing.lean": "52128bbee9b83d31ef503d842c2a36ef10fc9d92f372c322cc759dd0c1f213ca",
+    "StrzaleckiStochasticRisk/MachinaRepresentation.lean": "879e1283fdff520113a7a5a4bf3e4e86adf04f6e66176d15b478337815c90934",
+    "StrzaleckiStochasticRisk/DeliberateRandomization.lean": "c5f1fc737376cd29342e856bc3ec20750ef7feebb4b63715179bc07de2fb6d38",
+    "StrzaleckiStochasticRisk.lean": "9545abece68106a50e7cadb8146d59538ffe12ae70094e8705998e0a40ae8536",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "db3f52429be1247951495c8bb9b97b00e13575be8d9bd049c59693a8f238206f",
+    "lake-manifest.json": "10da76cc17d0bd33f1c99b7e25cb7845c9c41189a53a18d6cbda81994c3beee0",
+    "proof-manifest.json": "f6f815c7ecea09dc41802bffd14a9b837ba5484088198f6c2ff81620490e31bc",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "f40743eed6993e999718a60317bfdc66380205407c575b2b865fa1e5395e10b1",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Strzalecki, Stochastic Choice Theory, Chapter 4: expected utility, risk aversion, random expected utility, additive random expected utility and deliberate randomization.",
+  "source": "Tomasz Strzalecki, Stochastic Choice Theory, Cambridge University Press, 2025, Chapter 4 (pp. 47-60), Appendix A.4 (p. 172). Exact scope: docs/source-map.md."
+}

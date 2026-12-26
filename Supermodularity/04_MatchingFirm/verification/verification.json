@@ -1,0 +1,4812 @@
+{
+  "checked_at_utc": "2026-12-24T21:06:45.155083+00:00",
+  "theorems": 290,
+  "module_theorems": {
+    "TopkisMatchingFirm/MatchingMarket.lean": 25,
+    "TopkisMatchingFirm/MatchingExchange.lean": 18,
+    "TopkisMatchingFirm/MatchingComplementarity.lean": 9,
+    "TopkisMatchingFirm/MatchingOptimal.lean": 14,
+    "TopkisMatchingFirm/MatchingLoose.lean": 7,
+    "TopkisMatchingFirm/MatchingOperations.lean": 10,
+    "TopkisMatchingFirm/MatchingHiring.lean": 11,
+    "TopkisMatchingFirm/MatchingExamples.lean": 19,
+    "TopkisMatchingFirm/FirmModel.lean": 18,
+    "TopkisMatchingFirm/CostLinear.lean": 5,
+    "TopkisMatchingFirm/FirmConstantPrice.lean": 7,
+    "TopkisMatchingFirm/ProfitPriceChoice.lean": 12,
+    "TopkisMatchingFirm/FirmPriceDecision.lean": 16,
+    "TopkisMatchingFirm/FirmPriceAnomalies.lean": 13,
+    "TopkisMatchingFirm/FirmVariablePrice.lean": 29,
+    "TopkisMatchingFirm/FirmApplications.lean": 18,
+    "TopkisMatchingFirm/FirmManufacturing.lean": 20,
+    "TopkisMatchingFirm/FirmManufacturingPrice.lean": 14,
+    "TopkisMatchingFirm/FirmNecessity.lean": 19,
+    "TopkisMatchingFirm/DemandNecessity.lean": 6
+  },
+  "audited_declarations": 476,
+  "declarations": [
+    {
+      "name": "Topkis.MatchingFirm.IsMatching",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.qualityBox",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.IsTight",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.IsLoose",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.IsIncreasingMatching",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.IsOrderedMatching",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.mem_qualityBox",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.qualityBox_isSublattice",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.qualityBox_finite",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_increasing_iff_succ",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.isMatching_iff_count",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.IsMatching.mem_box",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_matching_iff_assignment",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.matching_exists_increasing",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_matching_exists",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_matching_exists_iff",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_finitely_many",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_tight_all_hired",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.IsTight.le_card",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.tight_increasing_eq_sort",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_tight_jth_best",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_tight_increasing_unique",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_tight_jth_best_printed_false",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_loose_matching_iff",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_loose_iff",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.IsLoose.le_card",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.IsIncreasingMatching.isOrdered",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.IsMatching.comp_perm",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_ordered_permutation",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_tight_ordered_iff",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_tight_ordered_jth_best",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingMarket.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.totalProfit",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/MatchingExchange.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.optimalMatchings",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/MatchingExchange.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_optimal_exists",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExchange.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.exchange",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/MatchingExchange.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.exchange_right",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExchange.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.exchange_left",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExchange.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.exchange_of_ne",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExchange.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.exchange_apply_cases",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExchange.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.exchange_map_eq",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExchange.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.IsMatching.exchange",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExchange.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.exchange_sum_sub",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExchange.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.exchange_totalProfit_le",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExchange.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.exchange_totalProfit_lt_unordered",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExchange.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.exchange_totalProfit_lt",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExchange.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ExchangeStep",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/MatchingExchange.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.exchange_monotone_of_no_step",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExchange.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.exchange_potential_lt",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExchange.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.exchange_reaches_monotone",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExchange.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.exchange_totalProfit_le_of_reaches",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExchange.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_exchange_algorithm",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExchange.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ViolatesAt",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/MatchingExchange.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_monotone_iff_no_violation",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExchange.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_exchange_lexicographic",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExchange.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.complementarity_section_left",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingComplementarity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.complementarity_section_right",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingComplementarity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.complementarity_section_left_strict",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingComplementarity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.complementarity_diff_iff",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingComplementarity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.complementarity_diff_iff_strict",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingComplementarity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_complementarity_iff",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingComplementarity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_complementarity_iff_strict",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingComplementarity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_hypotheses_iff",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingComplementarity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_operational_complementarity_iff",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingComplementarity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_2_3",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingOptimal.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_2_3_tight",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingOptimal.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_2_4",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingOptimal.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_2_5",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingOptimal.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_tight_optimal_iff_increasing",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingOptimal.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.HomogeneousOn",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/MatchingOptimal.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.HomogeneousOn.supermodularOn",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingOptimal.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.HomogeneousOn.totalProfit_perm",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingOptimal.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_lin_ordered_optimal",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingOptimal.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_lin_optimal_ordered",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingOptimal.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_lin_optimal_iff_ordered",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingOptimal.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_becker",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingOptimal.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.prod_strictMonoOn",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingOptimal.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.prod_strictSupermodularOn",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingOptimal.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_kremer",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingOptimal.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.hiringDecisions",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/MatchingLoose.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_loose_optimal_iff",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingLoose.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.hiringDecisions_increasing",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingLoose.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_2_1",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingLoose.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.wages_confine",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingLoose.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_2_2",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingLoose.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_2_2_net",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingLoose.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_wages_iff",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingLoose.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.IsOperationalProfit",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/MatchingOperations.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.operationalSet",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/MatchingOperations.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.operationalDecisions",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/MatchingOperations.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.operationalProfit_exists",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingOperations.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.sectionAt_operationalSet",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingOperations.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.snd_image_operationalSet",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingOperations.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.isGreatest_operationalSet",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingOperations.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_2_6_a",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingOperations.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_2_6_b",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingOperations.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_2_6_c",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingOperations.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_2_7_a",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingOperations.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_2_7_b",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingOperations.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_2_7_c",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingOperations.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.IsPartialMatching",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/MatchingHiring.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.withArtificial",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/MatchingHiring.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.encodeHiring",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/MatchingHiring.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.decodeHiring",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/MatchingHiring.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.IsPartialMatching.mem",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingHiring.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.decode_encodeHiring",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingHiring.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.encode_decodeHiring",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingHiring.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_no_worker",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingHiring.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_no_worker_optimal",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingHiring.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_no_worker_profit",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingHiring.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.IsPooledMatching",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/MatchingHiring.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_pooled_id",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingHiring.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.IsPooledMatching.isMatching",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingHiring.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_pooled_differs",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingHiring.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.IsPooledMatching.exchange",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingHiring.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_pooled_increasing",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingHiring.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.twoWorkers",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/MatchingExamples.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.twoWorkers_pos",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExamples.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.twoWorkers_tight",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExamples.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.matching_markets_instance",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExamples.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.mul_strictSupermodularOn",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExamples.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.mul_strictMonoOn",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExamples.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.cobbDouglasProfit",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/MatchingExamples.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.efficiency_strictMono",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExamples.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.cobbDouglasProfit_strict",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExamples.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.matching_instance_3_2_1",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExamples.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.matching_instance_3_2_2",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExamples.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.twoWorkers_increasing",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExamples.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.matching_instance_3_2_5",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExamples.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.matching_instance_3_2_7",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExamples.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.twoWorkers_mixed",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExamples.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.twoWorkers_mixed_not_ordered",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExamples.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_strict_needed_for_ordered",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExamples.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_strict_needed_for_increasing",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExamples.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_supermodular_needed",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExamples.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_tight_needed",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExamples.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_2_operational_complementarity_printed_false",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/MatchingExamples.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.firmProfit",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmModel.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.profitConstantPrice",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmModel.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.profitVariableCost",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmModel.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.profitVariablePrice",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmModel.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.profitPriceDemand",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmModel.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.profitExtraVariable",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmModel.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.example_3_3_1",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmModel.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.example_3_3_3",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmModel.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.example_3_3_3_parameter",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmModel.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.example_3_3_5",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmModel.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.example_3_3_7",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmModel.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.example_3_3_9",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmModel.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.example_3_3_9_parameter",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmModel.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ForChains",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmModel.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.firm_isChain_pair",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmModel.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.firm_pair_isSublattice",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmModel.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.firm_inducedLE_prod",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmModel.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ForChains.pair",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmModel.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_3_chain_convention",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmModel.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.firm_statics_max",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmModel.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.firm_statics_argmax",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmModel.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_3_compact_convention",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmModel.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.firm_extremes_pair",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmModel.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_3_regularity",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmModel.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.firm_isGreatest_iff",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmModel.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.cost_linear_submodular_iff",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/CostLinear.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.cost_linear_submodular_neg_iff",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/CostLinear.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.cost_linear_supermodular_iff",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/CostLinear.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.cost_linear_margin_iff",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/CostLinear.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.cost_linear_concave_convex",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/CostLinear.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.profit_operating_supermodular",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmConstantPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ConstantPriceConditions",
+      "kind": "structure",
+      "module": "TopkisMatchingFirm/FirmConstantPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ConstantPriceConditions.mk",
+      "kind": "constructor",
+      "module": "TopkisMatchingFirm/FirmConstantPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ConstantPriceConditions.convex_levels",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmConstantPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ConstantPriceConditions.demand_mem",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmConstantPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ConstantPriceConditions.demand_mono",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmConstantPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ConstantPriceConditions.demand_super",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmConstantPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ConstantPriceConditions.margin_mono",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmConstantPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ConstantPriceConditions.cost_concave",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmConstantPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ConstantPriceConditions.cost_sub",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmConstantPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ConstantPriceConditions.other_sub",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmConstantPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ConstantPriceConditions.mono",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmConstantPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_1_a",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmConstantPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_1_b",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmConstantPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_1_c",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmConstantPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_3_linear_cost_constant_price",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmConstantPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.constantPrice_instance",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmConstantPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.priceMargin",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/ProfitPriceChoice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.priceMargin_scalar",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/ProfitPriceChoice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.priceMargin_exchange",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/ProfitPriceChoice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.priceMargin_lt_of_pos",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/ProfitPriceChoice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.priceMargin_mono",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/ProfitPriceChoice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.priceMargin_max_pos",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/ProfitPriceChoice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.priceMargin_max_supermodular",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/ProfitPriceChoice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.priceMargin_max_convex",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/ProfitPriceChoice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.priceMargin_argmax_inducedLE",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/ProfitPriceChoice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.priceMargin_arith",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/ProfitPriceChoice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.priceMargin_joint",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/ProfitPriceChoice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.twoStage_mem_iff",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/ProfitPriceChoice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.twoStage_extremes",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/ProfitPriceChoice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PriceDecisionConditions",
+      "kind": "structure",
+      "module": "TopkisMatchingFirm/FirmPriceDecision.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PriceDecisionConditions.mk",
+      "kind": "constructor",
+      "module": "TopkisMatchingFirm/FirmPriceDecision.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PriceDecisionConditions.exists_price",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmPriceDecision.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PriceDecisionConditions.demand_mono",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmPriceDecision.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PriceDecisionConditions.demand_log",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmPriceDecision.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PriceDecisionConditions.other_sub",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmPriceDecision.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PriceDecisionConditions.mono",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceDecision.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.priceDecision_profit_eq",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceDecision.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.priceDecision_isGreatest",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceDecision.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_2_a",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceDecision.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_2_b",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceDecision.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_2_c",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceDecision.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_2_c_cost",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceDecision.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_2_d",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceDecision.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_2_d_cost",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceDecision.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.priceDecision_joint",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceDecision.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_2_e_increasing_sets",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceDecision.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_2_e_cost_increasing_sets",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceDecision.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_2_e",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceDecision.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_2_e_cost",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceDecision.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_3_stronger_conditions",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceDecision.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.priceDecision_instance",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceDecision.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.demand_log_of_cross",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceAnomalies.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.demand_parabola_argmax",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceAnomalies.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.anomalyDemand",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmPriceAnomalies.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.anomalyCost",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmPriceAnomalies.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.anomaly_profit",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceAnomalies.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_3_anomaly_conditions",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceAnomalies.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_3_price_parameter_optimum",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceAnomalies.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_3_price_parameter_optimum_printed_false",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceAnomalies.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.anomaly_values",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceAnomalies.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_3_price_parameter",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceAnomalies.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_3_not_monotone_in_prices",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceAnomalies.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_3_no_transformation",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceAnomalies.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_3_price_above_cost_needed",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceAnomalies.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_3_giffen",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceAnomalies.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_3_supermodular_not_enough",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmPriceAnomalies.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.VariablePriceConditions",
+      "kind": "structure",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.VariablePriceConditions.mk",
+      "kind": "constructor",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.VariablePriceConditions.price_ge",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.VariablePriceConditions.demand_mono",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.VariablePriceConditions.demand_super",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.VariablePriceConditions.other_sub",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.VariablePriceConditions.forChains",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.profit_margin_supermodular",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_3_a",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_3_b",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_3_b_price",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_3_c",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_3_c_price",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.variablePrice_instance",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PriceDemandConditions",
+      "kind": "structure",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PriceDemandConditions.mk",
+      "kind": "constructor",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PriceDemandConditions.demand_mem",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PriceDemandConditions.demand_anti",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PriceDemandConditions.cost_sub",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PriceDemandConditions.other_sub",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PriceDemandConditions.forChains",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_4_a",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_4_b",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_4_b_price",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_4_c",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_4_c_price",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_3_linear_cost_price_demand",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.priceDemand_instance",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ExtraVariableConditions",
+      "kind": "structure",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ExtraVariableConditions.mk",
+      "kind": "constructor",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ExtraVariableConditions.chain",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ExtraVariableConditions.convex_levels",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ExtraVariableConditions.demand_mem",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ExtraVariableConditions.demand_anti",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ExtraVariableConditions.demand_mono",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ExtraVariableConditions.demand_super",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ExtraVariableConditions.margin_mono",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ExtraVariableConditions.cost_convex",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ExtraVariableConditions.cost_super",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ExtraVariableConditions.other_sub",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ExtraVariableConditions.forChains",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.profit_convex_increment",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.profit_extra_inequality",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_5_a",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.firm_chain_isSublattice",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_5_b_parameter_price",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_5_b_parameter_extra",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_5_b",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_5_c_parameter_price",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_5_c_parameter_extra",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_5_c",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_3_linear_cost_extra",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.extraVariable_instance",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmVariablePrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.SubstituteProducts",
+      "kind": "structure",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.SubstituteProducts.mk",
+      "kind": "constructor",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.SubstituteProducts.price_ge",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.SubstituteProducts.mono_quality",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.SubstituteProducts.mono_others",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.SubstituteProducts.super",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.SubstituteProducts.increasing_diff",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.example_3_3_6",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.example_3_3_6_instance",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.technologyProfit",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.example_3_3_8_profit",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.TechnologyConditions",
+      "kind": "structure",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.TechnologyConditions.mk",
+      "kind": "constructor",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.TechnologyConditions.demand_mem",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.TechnologyConditions.demand_anti",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.TechnologyConditions.cost_sub",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.TechnologyConditions.other_diff",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.example_3_3_8",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.momentum_of_monotone",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.example_3_3_8_momentum",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.example_3_3_8_momentum_selection",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.example_3_3_8_instance",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.momentumPath",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.example_3_3_8_momentum_instance",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.demand_single_crossing",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_3_milgrom_shannon",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_3_log_weaker",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_3_log_strictly_weaker",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.QualityConditions",
+      "kind": "structure",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.QualityConditions.mk",
+      "kind": "constructor",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.QualityConditions.convex_levels",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.QualityConditions.demand_mem",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.QualityConditions.demand_anti",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.QualityConditions.demand_mono",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.QualityConditions.demand_super",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.QualityConditions.margin_mono",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.QualityConditions.cost_convex",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.QualityConditions.cost_super",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.QualityConditions.extraVariable",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.example_3_3_10_time",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.example_3_3_10_price",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.example_3_3_10_quality",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.example_3_3_10_instance",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmApplications.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.firm_coord_fun",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.firm_coord_mul",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.firmVectors",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.firmVectors_join",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.firmVectors_isSublattice",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.firmVectors_mono",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.firmVectors_join_mono",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.firmVectors_supermodular",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.firmVectors_Icc",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ShrinkageConditions",
+      "kind": "structure",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ShrinkageConditions.mk",
+      "kind": "constructor",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ShrinkageConditions.convex_delays",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ShrinkageConditions.delay_mem",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ShrinkageConditions.delta_nonneg",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ShrinkageConditions.delta_anti",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ShrinkageConditions.delta_convex",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ShrinkageConditions.delta_mono",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ShrinkageConditions.delta_sub",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ShrinkageConditions.omega_anti",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ShrinkageConditions.omega_sub",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ShrinkageConditions.mono",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.shrinkage_supermodular",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.fixedCost_submodular",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingModel",
+      "kind": "structure",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingModel.mk",
+      "kind": "constructor",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingModel.\u03bd",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingModel.\u03b4",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingModel.\u03c9",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingModel.lam",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingModel.\u03ba",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingModel.\u03c8",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingModel.p",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingModel.\u03c1",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingModel.h",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.manufacturingProfit",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.manufacturingValue",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingConditions",
+      "kind": "structure",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingConditions.mk",
+      "kind": "constructor",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingConditions.shrink",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingConditions.nu_nonneg",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingConditions.nu_mono",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingConditions.nu_super",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingConditions.convex_levels",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingConditions.levels_nonneg",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingConditions.demand_mem",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingConditions.margin_mono",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingConditions.lam_concave",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingConditions.lam_sub",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingConditions.kappa_sub",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingConditions.psi_sub",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingConditions.repair_nonneg",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingConditions.holding_nonneg",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingConditions.setups_pos",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ManufacturingConditions.mono",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.unitCost_antitone",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.manufacturing_supermodular",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.corollary_3_3_1_a",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.corollary_3_3_1_b",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.corollary_3_3_1_c",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.manufacturingLower",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.manufacturingUpper",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.manufacturing_bounds",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.manufacturingExample",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.manufacturing_instance",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.manufacturing_instance_all",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturing.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PricingModel",
+      "kind": "structure",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PricingModel.mk",
+      "kind": "constructor",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PricingModel.\u03bd",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PricingModel.\u03b4",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PricingModel.\u03c9",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PricingModel.\u03ba",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PricingModel.\u03c8",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PricingModel.\u03c1",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PricingModel.h",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.pricingProfit",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.pricingValue",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.pricingDemand",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.pricingCost",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.pricingShrinkage",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.pricingFixed",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.pricingValue_eq",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PrintedPricingConditions",
+      "kind": "structure",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PrintedPricingConditions.mk",
+      "kind": "constructor",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PrintedPricingConditions.shrink",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PrintedPricingConditions.delta_pos",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PrintedPricingConditions.demand_mono",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PrintedPricingConditions.demand_log",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PrintedPricingConditions.price_above",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PrintedPricingConditions.kappa_sub",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PrintedPricingConditions.psi_sub",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PrintedPricingConditions.repair_nonneg",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PrintedPricingConditions.holding_nonneg",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PrintedPricingConditions.setups_pos",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PricingConditions",
+      "kind": "structure",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PricingConditions.mk",
+      "kind": "constructor",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PricingConditions.printed",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PricingConditions.convex_costs",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PricingConditions.cost_mem",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PricingConditions.exists_price",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PricingConditions.attained",
+      "kind": "projection",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PrintedPricingConditions.mono",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PricingConditions.mono",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.PricingConditions.exists_optimal",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.corollary_3_3_2_a",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.corollary_3_3_2_b",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.pricing_twoStage",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.corollary_3_3_2_c",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.corollary_3_3_2_d",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.corollary_3_3_2_e",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.pricingCounterexample",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.pricingCounterLower",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.pricingCounterUpper",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.corollary_3_3_2_a_printed_false",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.pricingLower",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.pricingUpper",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.pricing_bounds",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.pricingExample",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.pricing_instance",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.pricing_instance_all",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmManufacturingPrice.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.ArgmaxIncreasing",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.firm_max_add_min_mul",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.necessity_argmax_congr",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.necessity_iff",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_6_a",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_6_b",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_6_e",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.necessity_scaling",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.necessity_margin",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_6_c",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_6_c_converse",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_6_c_printed_false",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.necessity_two_prices",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_6_d",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_6_d_printed_false",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.linearDemand",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/FirmNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.necessity_sum_single",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_6_f",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_6_f_univ",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_6_f_instance",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_6_f_printed_false",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/FirmNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.demand_unit_cost",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/DemandNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.demand_log_necessary",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/DemandNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_7",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/DemandNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_7_iff",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/DemandNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.theorem_3_3_7_instance",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/DemandNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.degreesProfit",
+      "kind": "def",
+      "module": "TopkisMatchingFirm/DemandNecessity.lean"
+    },
+    {
+      "name": "Topkis.MatchingFirm.claim_3_3_three_degrees",
+      "kind": "theorem",
+      "module": "TopkisMatchingFirm/DemandNecessity.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Topkis.MatchingFirm.IsMatching": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.qualityBox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.IsTight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.IsLoose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.IsIncreasingMatching": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.IsOrderedMatching": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.mem_qualityBox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.qualityBox_isSublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.qualityBox_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_increasing_iff_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.isMatching_iff_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.IsMatching.mem_box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_matching_iff_assignment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.matching_exists_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_matching_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_matching_exists_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_finitely_many": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_tight_all_hired": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.IsTight.le_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.tight_increasing_eq_sort": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_tight_jth_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_tight_increasing_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_tight_jth_best_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_loose_matching_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_loose_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.IsLoose.le_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.IsIncreasingMatching.isOrdered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.IsMatching.comp_perm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_ordered_permutation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_tight_ordered_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_tight_ordered_jth_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.totalProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.optimalMatchings": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_optimal_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.exchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.exchange_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.exchange_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.exchange_of_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.exchange_apply_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.exchange_map_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.IsMatching.exchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.exchange_sum_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.exchange_totalProfit_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.exchange_totalProfit_lt_unordered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.exchange_totalProfit_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ExchangeStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.exchange_monotone_of_no_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.exchange_potential_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.exchange_reaches_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.exchange_totalProfit_le_of_reaches": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_exchange_algorithm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ViolatesAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_monotone_iff_no_violation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_exchange_lexicographic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.complementarity_section_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.complementarity_section_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.complementarity_section_left_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.complementarity_diff_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.complementarity_diff_iff_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_complementarity_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_complementarity_iff_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_hypotheses_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_operational_complementarity_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_2_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_2_3_tight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_2_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_2_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_tight_optimal_iff_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.HomogeneousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.HomogeneousOn.supermodularOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.HomogeneousOn.totalProfit_perm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_lin_ordered_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_lin_optimal_ordered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_lin_optimal_iff_ordered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_becker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.prod_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.prod_strictSupermodularOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_kremer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.hiringDecisions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_loose_optimal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.hiringDecisions_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_2_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.wages_confine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_2_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_2_2_net": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_wages_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.IsOperationalProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.operationalSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.operationalDecisions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.operationalProfit_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.sectionAt_operationalSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.snd_image_operationalSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.isGreatest_operationalSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_2_6_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_2_6_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_2_6_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_2_7_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_2_7_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_2_7_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.IsPartialMatching": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.withArtificial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.encodeHiring": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.decodeHiring": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.IsPartialMatching.mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.decode_encodeHiring": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.encode_decodeHiring": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_no_worker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_no_worker_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_no_worker_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.IsPooledMatching": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_pooled_id": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.IsPooledMatching.isMatching": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_pooled_differs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.IsPooledMatching.exchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_pooled_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.twoWorkers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.twoWorkers_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.twoWorkers_tight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.matching_markets_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.mul_strictSupermodularOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.mul_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.cobbDouglasProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.efficiency_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.cobbDouglasProfit_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.matching_instance_3_2_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.matching_instance_3_2_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.twoWorkers_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.matching_instance_3_2_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.matching_instance_3_2_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.twoWorkers_mixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.twoWorkers_mixed_not_ordered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_strict_needed_for_ordered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_strict_needed_for_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_supermodular_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_tight_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_2_operational_complementarity_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.firmProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.profitConstantPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.profitVariableCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.profitVariablePrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.profitPriceDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.profitExtraVariable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.example_3_3_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.example_3_3_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.example_3_3_3_parameter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.example_3_3_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.example_3_3_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.example_3_3_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.example_3_3_9_parameter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ForChains": [],
+    "Topkis.MatchingFirm.firm_isChain_pair": [],
+    "Topkis.MatchingFirm.firm_pair_isSublattice": [
+      "propext"
+    ],
+    "Topkis.MatchingFirm.firm_inducedLE_prod": [],
+    "Topkis.MatchingFirm.ForChains.pair": [],
+    "Topkis.MatchingFirm.claim_3_3_chain_convention": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.firm_statics_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.firm_statics_argmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_3_compact_convention": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.firm_extremes_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_3_regularity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.firm_isGreatest_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.cost_linear_submodular_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.cost_linear_submodular_neg_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.cost_linear_supermodular_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.cost_linear_margin_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.cost_linear_concave_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.profit_operating_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ConstantPriceConditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ConstantPriceConditions.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ConstantPriceConditions.convex_levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ConstantPriceConditions.demand_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ConstantPriceConditions.demand_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ConstantPriceConditions.demand_super": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ConstantPriceConditions.margin_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ConstantPriceConditions.cost_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ConstantPriceConditions.cost_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ConstantPriceConditions.other_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ConstantPriceConditions.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_3_linear_cost_constant_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.constantPrice_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.priceMargin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.priceMargin_scalar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.priceMargin_exchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.priceMargin_lt_of_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.priceMargin_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.priceMargin_max_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.priceMargin_max_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.priceMargin_max_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.priceMargin_argmax_inducedLE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.priceMargin_arith": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.priceMargin_joint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.twoStage_mem_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.twoStage_extremes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PriceDecisionConditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PriceDecisionConditions.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PriceDecisionConditions.exists_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PriceDecisionConditions.demand_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PriceDecisionConditions.demand_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PriceDecisionConditions.other_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PriceDecisionConditions.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.priceDecision_profit_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.priceDecision_isGreatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_2_c_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_2_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_2_d_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.priceDecision_joint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_2_e_increasing_sets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_2_e_cost_increasing_sets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_2_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_2_e_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_3_stronger_conditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.priceDecision_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.demand_log_of_cross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.demand_parabola_argmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.anomalyDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.anomalyCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.anomaly_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_3_anomaly_conditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_3_price_parameter_optimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_3_price_parameter_optimum_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.anomaly_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_3_price_parameter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_3_not_monotone_in_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_3_no_transformation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_3_price_above_cost_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_3_giffen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_3_supermodular_not_enough": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.VariablePriceConditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.VariablePriceConditions.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.VariablePriceConditions.price_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.VariablePriceConditions.demand_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.VariablePriceConditions.demand_super": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.VariablePriceConditions.other_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.VariablePriceConditions.forChains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.profit_margin_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_3_b_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_3_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_3_c_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.variablePrice_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PriceDemandConditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PriceDemandConditions.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PriceDemandConditions.demand_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PriceDemandConditions.demand_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PriceDemandConditions.cost_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PriceDemandConditions.other_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PriceDemandConditions.forChains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_4_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_4_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_4_b_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_4_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_4_c_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_3_linear_cost_price_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.priceDemand_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ExtraVariableConditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ExtraVariableConditions.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ExtraVariableConditions.chain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ExtraVariableConditions.convex_levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ExtraVariableConditions.demand_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ExtraVariableConditions.demand_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ExtraVariableConditions.demand_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ExtraVariableConditions.demand_super": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ExtraVariableConditions.margin_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ExtraVariableConditions.cost_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ExtraVariableConditions.cost_super": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ExtraVariableConditions.other_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ExtraVariableConditions.forChains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.profit_convex_increment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.profit_extra_inequality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_5_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.firm_chain_isSublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_5_b_parameter_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_5_b_parameter_extra": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_5_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_5_c_parameter_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_5_c_parameter_extra": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_5_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_3_linear_cost_extra": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.extraVariable_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.SubstituteProducts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.SubstituteProducts.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.SubstituteProducts.price_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.SubstituteProducts.mono_quality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.SubstituteProducts.mono_others": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.SubstituteProducts.super": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.SubstituteProducts.increasing_diff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.example_3_3_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.example_3_3_6_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.technologyProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.example_3_3_8_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.TechnologyConditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.TechnologyConditions.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.TechnologyConditions.demand_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.TechnologyConditions.demand_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.TechnologyConditions.cost_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.TechnologyConditions.other_diff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.example_3_3_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.momentum_of_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.example_3_3_8_momentum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.example_3_3_8_momentum_selection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.example_3_3_8_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.momentumPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.example_3_3_8_momentum_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.demand_single_crossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_3_milgrom_shannon": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_3_log_weaker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_3_log_strictly_weaker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.QualityConditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.QualityConditions.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.QualityConditions.convex_levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.QualityConditions.demand_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.QualityConditions.demand_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.QualityConditions.demand_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.QualityConditions.demand_super": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.QualityConditions.margin_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.QualityConditions.cost_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.QualityConditions.cost_super": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.QualityConditions.extraVariable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.example_3_3_10_time": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.example_3_3_10_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.example_3_3_10_quality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.example_3_3_10_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.firm_coord_fun": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.firm_coord_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.firmVectors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.firmVectors_join": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.firmVectors_isSublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.firmVectors_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.firmVectors_join_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.firmVectors_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.firmVectors_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ShrinkageConditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ShrinkageConditions.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ShrinkageConditions.convex_delays": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ShrinkageConditions.delay_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ShrinkageConditions.delta_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ShrinkageConditions.delta_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ShrinkageConditions.delta_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ShrinkageConditions.delta_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ShrinkageConditions.delta_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ShrinkageConditions.omega_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ShrinkageConditions.omega_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ShrinkageConditions.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.shrinkage_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.fixedCost_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingModel.\u03bd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingModel.\u03b4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingModel.\u03c9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingModel.lam": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingModel.\u03ba": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingModel.\u03c8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingModel.p": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingModel.\u03c1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingModel.h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.manufacturingProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.manufacturingValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingConditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingConditions.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingConditions.shrink": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingConditions.nu_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingConditions.nu_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingConditions.nu_super": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingConditions.convex_levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingConditions.levels_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingConditions.demand_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingConditions.margin_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingConditions.lam_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingConditions.lam_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingConditions.kappa_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingConditions.psi_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingConditions.repair_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingConditions.holding_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingConditions.setups_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ManufacturingConditions.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.unitCost_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.manufacturing_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.corollary_3_3_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.corollary_3_3_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.corollary_3_3_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.manufacturingLower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.manufacturingUpper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.manufacturing_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.manufacturingExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.manufacturing_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.manufacturing_instance_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PricingModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PricingModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PricingModel.\u03bd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PricingModel.\u03b4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PricingModel.\u03c9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PricingModel.\u03ba": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PricingModel.\u03c8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PricingModel.\u03c1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PricingModel.h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.pricingProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.pricingValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.pricingDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.pricingCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.pricingShrinkage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.pricingFixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.pricingValue_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PrintedPricingConditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PrintedPricingConditions.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PrintedPricingConditions.shrink": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PrintedPricingConditions.delta_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PrintedPricingConditions.demand_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PrintedPricingConditions.demand_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PrintedPricingConditions.price_above": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PrintedPricingConditions.kappa_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PrintedPricingConditions.psi_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PrintedPricingConditions.repair_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PrintedPricingConditions.holding_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PrintedPricingConditions.setups_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PricingConditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PricingConditions.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PricingConditions.printed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PricingConditions.convex_costs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PricingConditions.cost_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PricingConditions.exists_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PricingConditions.attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PrintedPricingConditions.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PricingConditions.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.PricingConditions.exists_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.corollary_3_3_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.corollary_3_3_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.pricing_twoStage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.corollary_3_3_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.corollary_3_3_2_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.corollary_3_3_2_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.pricingCounterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.pricingCounterLower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.pricingCounterUpper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.corollary_3_3_2_a_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.pricingLower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.pricingUpper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.pricing_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.pricingExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.pricing_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.pricing_instance_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.ArgmaxIncreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.firm_max_add_min_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.necessity_argmax_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.necessity_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_6_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_6_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_6_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.necessity_scaling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.necessity_margin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_6_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_6_c_converse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_6_c_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.necessity_two_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_6_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_6_d_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.linearDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.necessity_sum_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_6_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_6_f_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_6_f_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_6_f_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.demand_unit_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.demand_log_necessary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_7_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.theorem_3_3_7_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.degreesProfit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.MatchingFirm.claim_3_3_three_degrees": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "TopkisMatchingFirm/MatchingMarket.lean": "9ce73de314d66aad9b5842a30de4d2098c99096467b9c06ac7b1981036b2b2cd",
+    "TopkisMatchingFirm/MatchingExchange.lean": "837ab095c68abd5263f448491d9080e2a0845af210c6f484f0115ddfe435b433",
+    "TopkisMatchingFirm/MatchingComplementarity.lean": "d322c006d9ccee43128620b0d8547a4876626c33138e6e23498fdc1839b9b1e8",
+    "TopkisMatchingFirm/MatchingOptimal.lean": "a6ca354954d6b19fef2bcedc9c699f896272ff61d20989eae80d16d16a37bae5",
+    "TopkisMatchingFirm/MatchingLoose.lean": "2f09c8a125fae9ea243d69fabef5a1f37af7ae4cd43566c9f21fa383e863781c",
+    "TopkisMatchingFirm/MatchingOperations.lean": "cade7be4fe048b84853ff1aeafad8bfca4de92fe4b9b557361853e33dc940217",
+    "TopkisMatchingFirm/MatchingHiring.lean": "7026a9210c3a529f95858254d9e671ccc96b7be7bb43d3177e9ba8f2fd2d4379",
+    "TopkisMatchingFirm/MatchingExamples.lean": "edd417c68b01a56ff538b0807588ecdae3481009c99fb4cac1b8ccd601804465",
+    "TopkisMatchingFirm/FirmModel.lean": "e175e322b2f9868c2f7d865c4381f9103b9e6f6f2f9e5609f3f96ca82a9187d6",
+    "TopkisMatchingFirm/CostLinear.lean": "bfef6cd262e67667c2a44955b8300f3a6c3e7698092327528ea7253d43bdaead",
+    "TopkisMatchingFirm/FirmConstantPrice.lean": "54049757ecc03eac98b02b1d9b0441d8ea80d97c7f90a2bd693a8f47869f46e7",
+    "TopkisMatchingFirm/ProfitPriceChoice.lean": "c5de2c6f77ab75e0fb1eed0a4df7ce1ed326e3f7954f15b093107a3875cfa3e8",
+    "TopkisMatchingFirm/FirmPriceDecision.lean": "9a1df9172e95111928ad01f06c9020184ef9bcafd32dc4a7640883140138ae5f",
+    "TopkisMatchingFirm/FirmPriceAnomalies.lean": "6216b95e4b9e6c1a32f13c9e8c50c03133304d2ab15dd88935729dc44c2d4a1c",
+    "TopkisMatchingFirm/FirmVariablePrice.lean": "1a7e3335898323fe36075995f75d0195bf3bc3508a0cf93f27d677be6abbf1f9",
+    "TopkisMatchingFirm/FirmApplications.lean": "0ce6c1d1184754e5ed541d18958e6ad9bd2ff3f0713dc31a8b2fd812131ec92e",
+    "TopkisMatchingFirm/FirmManufacturing.lean": "b41fa28d23f06387dc7da1fa88331231baec41d819174980afa2b1b431be68b0",
+    "TopkisMatchingFirm/FirmManufacturingPrice.lean": "ca0c3da1060db88d23f4c2d7a9fd92fda49d49ba6fa398e5de07f6a90509e281",
+    "TopkisMatchingFirm/FirmNecessity.lean": "3819fb96384140d0e365dbe6511c648cca0e7c4b0dee939493572b8971fde099",
+    "TopkisMatchingFirm/DemandNecessity.lean": "655a5b0db176e76a6c94407a3e486fb4bf1c6fa2a9ea5e69d61e443303ddb423",
+    "TopkisMatchingFirm.lean": "f83ddcd68ee3c2bd2d2fc3a97ab95bad9b66fd9155b47c6c978358809f368290",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "45eca3fb3ea8b9522e14847266c8da33747f352d2656039f5c5969e1b1bfdd82",
+    "lake-manifest.json": "c0fafae05d9dd143c4464a543fd8c98aee4fff8be3ed1952f04a824718955461",
+    "proof-manifest.json": "33ab9379e2d41607a7ff0053e106416067aa3c05d6172a216fc0e5951887dcde",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "0046331ec608be487a0dd0a31328f1510f0912bdd4d95be77f0ce1180cc83c6e",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Topkis, Supermodularity and Complementarity, Sections 3.1-3.3: matching problems and comparative statics of the firm.",
+  "source": "Donald M. Topkis, Supermodularity and Complementarity, Princeton University Press, 1998, Sections 3.2 and 3.3, pp. 95-125. Exact scope: docs/source-map.md."
+}

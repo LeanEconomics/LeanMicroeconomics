@@ -118,6 +118,9 @@ Departures from the printed text of MWG Chapter 17, numbered in book order of di
     points of lower level, rotated towards the other axes (`debreuRho`) so that they vary
     continuously with the level, and each `αᵢ` extended off the normalized prices by Tietze. For
     `ε > 1`, `P_ε = ∅`; for `L = 1`, `z = 0` on `P_ε`; these cases are handled directly.
+    **Closed later:** `CE.GeneralEquilibrium.mwg_17_E_3_strictly_convex` in
+    `RevealedPreferenceTheory/07_GeneralEquilibrium` proves the proposition with strictly convex
+    preferences.
 19. **Remark: the "small constant" `ε` (p. 602).** No smallness is needed; the statement is
     proved for every `ε > 0`.
 20. **Departure: Exercise 17.E.4 (p. 645).** The exercise's domain is `ε < p₁/p₂ < 1/ε` (strict),

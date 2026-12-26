@@ -1,0 +1,5791 @@
+{
+  "checked_at_utc": "2026-12-24T21:32:53.821068+00:00",
+  "theorems": 426,
+  "module_theorems": {
+    "TopkisSupermodularGames/Definitions.lean": 1,
+    "TopkisSupermodularGames/GameNotation.lean": 23,
+    "TopkisSupermodularGames/FeasibleConditions.lean": 11,
+    "TopkisSupermodularGames/BestResponses.lean": 36,
+    "TopkisSupermodularGames/EquilibriumExistence.lean": 15,
+    "TopkisSupermodularGames/EquilibriumExamples.lean": 12,
+    "TopkisSupermodularGames/ParametricGames.lean": 10,
+    "TopkisSupermodularGames/AdditionalPlayers.lean": 25,
+    "TopkisSupermodularGames/AlgorithmChains.lean": 20,
+    "TopkisSupermodularGames/AlgorithmTools.lean": 10,
+    "TopkisSupermodularGames/SequentialRuns.lean": 16,
+    "TopkisSupermodularGames/SequentialOptimization.lean": 29,
+    "TopkisSupermodularGames/SimultaneousOptimization.lean": 43,
+    "TopkisSupermodularGames/AlgorithmExamples.lean": 9,
+    "TopkisSupermodularGames/AlgorithmLimitExamples.lean": 18,
+    "TopkisSupermodularGames/AlgorithmDiscontinuous.lean": 18,
+    "TopkisSupermodularGames/GameTools.lean": 28,
+    "TopkisSupermodularGames/GamePricing.lean": 19,
+    "TopkisSupermodularGames/GamePricingEntry.lean": 7,
+    "TopkisSupermodularGames/GameProduction.lean": 11,
+    "TopkisSupermodularGames/GameOligopoly.lean": 11,
+    "TopkisSupermodularGames/GameArmsRace.lean": 9,
+    "TopkisSupermodularGames/GameSearch.lean": 9,
+    "TopkisSupermodularGames/GameConsumption.lean": 14,
+    "TopkisSupermodularGames/GameFacility.lean": 6,
+    "TopkisSupermodularGames/GameMinimumCut.lean": 16
+  },
+  "audited_declarations": 574,
+  "declarations": [
+    {
+      "name": "Topkis.SupermodularGames.Game",
+      "kind": "structure",
+      "module": "TopkisSupermodularGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.mk",
+      "kind": "constructor",
+      "module": "TopkisSupermodularGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.S",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.f",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.feasible",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.others",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.strategies",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.responses",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.bestResponse",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.jointPayoff",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.bestJointResponse",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsEquilibrium",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsSupermodular",
+      "kind": "structure",
+      "module": "TopkisSupermodularGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsSupermodular.mk",
+      "kind": "constructor",
+      "module": "TopkisSupermodularGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsSupermodular.sublattice",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsSupermodular.supermodular",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsSupermodular.increasingDiff",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsQuasisupermodular",
+      "kind": "structure",
+      "module": "TopkisSupermodularGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsQuasisupermodular.mk",
+      "kind": "constructor",
+      "module": "TopkisSupermodularGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsQuasisupermodular.sublattice",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsQuasisupermodular.quasisupermodular",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsQuasisupermodular.singleCrossing",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.feasible_update",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/Definitions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsProduct",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameNotation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.self_mem_feasible",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameNotation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.mem_others",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameNotation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.feasible_subset",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameNotation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.update_congr",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameNotation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.feasible_congr",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameNotation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.bestResponse_congr",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameNotation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.responses_subset",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameNotation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.self_mem_responses",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameNotation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.update_mem_responses",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameNotation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsProduct.feasible_eq",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameNotation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsProduct.responses_eq",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameNotation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.jointPayoff_update",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameNotation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_1_strategies_union",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameNotation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_1_others_projection",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameNotation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_1_product_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameNotation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_1_product_infinite_false",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameNotation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_1_bestResponse_product",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameNotation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_1_bestJointResponse_product",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameNotation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_1_equilibrium_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameNotation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_1_infinite_sum",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameNotation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_1",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameNotation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_1_product",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameNotation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_1_complements",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameNotation.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsCrossSupermodular",
+      "kind": "structure",
+      "module": "TopkisSupermodularGames/FeasibleConditions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsCrossSupermodular.mk",
+      "kind": "constructor",
+      "module": "TopkisSupermodularGames/FeasibleConditions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsCrossSupermodular.inducedLE",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/FeasibleConditions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsCrossSupermodular.payoff",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/FeasibleConditions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsCrossQuasisupermodular",
+      "kind": "structure",
+      "module": "TopkisSupermodularGames/FeasibleConditions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsCrossQuasisupermodular.mk",
+      "kind": "constructor",
+      "module": "TopkisSupermodularGames/FeasibleConditions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsCrossQuasisupermodular.inducedLE",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/FeasibleConditions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsCrossQuasisupermodular.payoff",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/FeasibleConditions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.inf_eq_update",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/FeasibleConditions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.sup_eq_update",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/FeasibleConditions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsCrossSupermodular.quasi",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/FeasibleConditions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.isCrossSupermodular_of",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/FeasibleConditions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.isCrossQuasisupermodular_of",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/FeasibleConditions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsSupermodular.cross",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/FeasibleConditions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsQuasisupermodular.cross",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/FeasibleConditions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsSupermodular.isQuasisupermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/FeasibleConditions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_1_quasi_not_supermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/FeasibleConditions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_1_feasible_chains",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/FeasibleConditions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.restrictedGame",
+      "kind": "abbrev",
+      "module": "TopkisSupermodularGames/FeasibleConditions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_1_restricted_conditions_false",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/FeasibleConditions.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_2_feasible_increasing",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_2_responses_increasing",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_e_feasible",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_f_feasible",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_f_product",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_g_feasible",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_h_feasible",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_2_feasible_compact",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_2_responses_compact",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.bestResponse_nonempty_compact",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.bestJointResponse_nonempty_compact",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.productResponse_nonempty_compact",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_a_feasible",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_a_quasi",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_a",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_c_feasible",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_c_quasi",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_c",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_b_feasible",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_b_product",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_b",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_b_quasi",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_d_feasible",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_d",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_d_quasi",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_e",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_e_quasi",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_f",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_f_quasi",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_g_quasi",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_g",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_h",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.productResponse_subset",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_h_quasi",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.lemma_4_2_2_finite",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/BestResponses.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.fixedPoint_above",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExistence.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.fixedPoint_below",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExistence.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.fixedPoint_family",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExistence.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.weakInducedLE_extremes",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExistence.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.equilibria_family",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExistence.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.equilibria_family_quasi",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExistence.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_2_1_feasible",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExistence.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_2_1",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExistence.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_2_1_quasi",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExistence.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_2_1_euclidean",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExistence.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_2_1_finite",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExistence.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_2_one_player",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExistence.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_2_one_player_compact_sublattice",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExistence.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.IsLscCorrOn",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/EquilibriumExistence.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_2_equilibria_compact",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExistence.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_2_product_lsc",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExistence.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.game421",
+      "kind": "abbrev",
+      "module": "TopkisSupermodularGames/EquilibriumExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_2_1_supermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_2_1_regular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_2_1_equilibria",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_2_1",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_2_example_not_lsc",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.game422",
+      "kind": "abbrev",
+      "module": "TopkisSupermodularGames/EquilibriumExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_2_2_others",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_2_2_supermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_2_2_regular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_2_2_equilibria",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_2_2",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsStrongEquilibrium",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/EquilibriumExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_2_strong_equilibrium",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.game423",
+      "kind": "abbrev",
+      "module": "TopkisSupermodularGames/EquilibriumExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_2_3",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/EquilibriumExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.parametric_extremes",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/ParametricGames.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_2_2_feasible",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/ParametricGames.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_2_2",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/ParametricGames.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_2_2_supermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/ParametricGames.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_2_2_union",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/ParametricGames.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_2_2_common",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/ParametricGames.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_2_2_quasi",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/ParametricGames.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_2_2_euclidean",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/ParametricGames.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.printedGame",
+      "kind": "abbrev",
+      "module": "TopkisSupermodularGames/ParametricGames.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_2_2_printed_false",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/ParametricGames.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.printedGameOne",
+      "kind": "abbrev",
+      "module": "TopkisSupermodularGames/ParametricGames.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_2_2_printed_false_one_player",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/ParametricGames.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.extend",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.extend_mem",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.extend_notMem",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.extend_restrict",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.extend_update",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.subgame",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.frozen",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.subgame_feasible",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.subgame_payoff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.subgame_others",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.subgame_strategies",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.frozen_feasible_subset",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.subgame_equilibrium_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.subgame_extremes",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.subgame_sublattice",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.extend_le_extend",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_2_3_supermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_2_3_quasisupermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_2_3_feasible_increasing",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.frozen_cross",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.frozen_cross_quasi",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.frozen_product",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.additionalPlayers_transfer",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.frozen_compact",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_2_3_feasible",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_2_3",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_2_3_quasi",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_2_3_euclidean",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AdditionalPlayers.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ChainBound",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/AlgorithmChains.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.IsChainNumber",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/AlgorithmChains.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ChainBound.mono",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmChains.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.chainBound_of_encard_le",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmChains.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ChainBound.pos",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmChains.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.exists_isChainNumber",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmChains.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.IsChainNumber.le",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmChains.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_product_chainBound",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmChains.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.chain_exists_product",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmChains.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_product_chainNumber",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmChains.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_chainNumber_insert",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmChains.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.roundRobinBound",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/AlgorithmChains.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_1_bound_forms",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmChains.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_1_bound_const",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmChains.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_add_element_card",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmChains.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_1_bound_add_element",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmChains.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_3_bound_add_element",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmChains.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_add_element_cases",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmChains.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_1_strategies_bound",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmChains.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.chain_zero_one",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmChains.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_1_strategies_bound_printed_false",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmChains.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_3_bound_const",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmChains.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_integer_box",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmChains.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.leastOf",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/AlgorithmTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.leastOf_eq_some",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.leastOf_eq_none",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.isLeast_argmaxOn_of_greatest",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.reversed",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/AlgorithmTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsCrossQuasisupermodular.reversed",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsCrossSupermodular.reversed",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.algorithm_monotone_limit",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_continuous_usc",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_finite_lsc",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_product_responses_lsc",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_finite_continuous",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.roundRobin",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/SequentialRuns.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.GeneratesRoundRobin",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/SequentialRuns.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsBestReplyRun",
+      "kind": "structure",
+      "module": "TopkisSupermodularGames/SequentialRuns.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsBestReplyRun.mk",
+      "kind": "constructor",
+      "module": "TopkisSupermodularGames/SequentialRuns.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsBestReplyRun.start",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/SequentialRuns.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsBestReplyRun.best",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/SequentialRuns.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsBestReplyRun.same",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/SequentialRuns.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsBestReplyRun.turn",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/SequentialRuns.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.roundRobinIterate",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/SequentialRuns.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.roundRobin_succ",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialRuns.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.algorithm_4_3_1",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialRuns.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.algorithm_4_3_1_stops",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialRuns.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.GeneratesRoundRobin.run",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialRuns.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.roundRobin_exists",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialRuns.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.roundRobinIterate_eq",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialRuns.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.roundRobinIterate_succ",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialRuns.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.roundRobinIterate_step",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialRuns.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.roundRobinIterate_least",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialRuns.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.roundRobinIterate_mem",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialRuns.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.roundRobin_unmodified",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialRuns.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.roundRobin_exists_turn",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialRuns.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_1_b_run",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialRuns.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_1_d_run",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialRuns.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_1_distinct",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialRuns.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_2_run",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialRuns.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.roundRobin_extend",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.roundRobin_monotone",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.roundRobin_le_equilibrium",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.roundRobin_equilibrium_stays",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.roundRobin_monotoneOn",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_1_generated",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_1_least",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_1_restricted",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_1_stopping_rule",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.roundRobin_generates",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.roundRobin_converges",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_1_feasible",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_1_a",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_1_b",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_1_c",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_1_d",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_1_quasi",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_1_euclidean",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_1_finite",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_2_feasible",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_2",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_2_quasi",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_2_euclidean",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.GeneratesRoundRobinGreatest",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.algorithm_4_3_1_greatest",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.chainBound_dual",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_1_greatest",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_2_greatest",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_1_any_optimal_step",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_1_any_optimal",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SequentialOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.leastIteration",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.leastIteration_iff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.leastIteration_exists",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.iteration_bound",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.leastIteration_generated",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.simultaneous",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.GeneratesSimultaneous",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.simultaneousProduct",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.GeneratesSimultaneousProduct",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.algorithm_4_3_2",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.algorithm_4_3_2_stops",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.isLeast_univ_pi",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.algorithm_4_3_2_product",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_simultaneous_product",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.equilibrium_iff_fixed",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.equilibrium_iff_fixed_product",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_3_generated",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_3_generated_product",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_3_stopping_rule",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_3_restricted",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_3_least",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_3_strategy_bound",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_3_b",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_3_c",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_3_d",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.simultaneous_generates",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.simultaneousProduct_generates",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_3_feasible",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_3_a",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_3_euclidean",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_3_product_feasible",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_3_quasi",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_3_finite",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_4_run",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_4_run_product",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_4_feasible",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_4",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_4_euclidean",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_4_product_feasible",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_4_quasi",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.GeneratesSimultaneousGreatest",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.algorithm_4_3_2_greatest",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_3_greatest",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_4_greatest",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.GeneratesSimultaneousProductGreatest",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.algorithm_4_3_2_product_greatest",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_4_quasi_greatest",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.theorem_4_3_3_quasi_greatest",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_3_any_optimal_step",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_3_any_optimal",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/SimultaneousOptimization.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.strategies431",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/AlgorithmExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_3_1_card",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_3_1",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_3_4",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_3_1_instance",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_no_convergence",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_3_stopping_printed_false",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_infinite_instance",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_1_any_optimal_not_least",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_3_3_any_optimal_not_least",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.approachOne",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/AlgorithmLimitExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.approachOne_strictMono",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmLimitExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.approachOne_lt",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmLimitExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.approachOne_zero",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmLimitExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.approachOne_nonneg",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmLimitExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.approachOne_tendsto",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmLimitExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.game432",
+      "kind": "abbrev",
+      "module": "TopkisSupermodularGames/AlgorithmLimitExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.game432_mem",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmLimitExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.game432_chain",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmLimitExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_3_2_supermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmLimitExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_3_2_compact",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmLimitExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.game432_feasible_zero",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmLimitExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.game432_feasible_one",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmLimitExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_3_2_equilibria",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmLimitExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_3_2_not_lsc",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmLimitExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_3_2_lsc",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmLimitExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.game432_best_zero",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmLimitExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.game432_best_one",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmLimitExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_3_2",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmLimitExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_3_5",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmLimitExamples.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.payoff433",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/AlgorithmDiscontinuous.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.game433",
+      "kind": "abbrev",
+      "module": "TopkisSupermodularGames/AlgorithmDiscontinuous.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.payoff433_pos",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmDiscontinuous.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.payoff433_neg",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmDiscontinuous.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.payoff433_ne",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmDiscontinuous.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.payoff433_increasingDiff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmDiscontinuous.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.payoff433_continuous",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmDiscontinuous.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_3_3_derivatives",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmDiscontinuous.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_3_3_usc",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmDiscontinuous.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_3_3_not_continuous",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmDiscontinuous.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_3_3_supermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmDiscontinuous.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_3_3_regular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmDiscontinuous.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.game433_best_zero",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmDiscontinuous.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.game433_best_one",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmDiscontinuous.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_3_3_equilibria",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmDiscontinuous.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.halving433",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmDiscontinuous.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_3_3_zero",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmDiscontinuous.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.game433_least",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmDiscontinuous.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_3_3",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmDiscontinuous.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.example_4_3_6",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/AlgorithmDiscontinuous.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.HasExtremeEquilibria",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.EquilibriaMonotone",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.EntryMonotone",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.EntryAntitone",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.IncreasingDiffOthers",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.IncreasingDiffPairs",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.IncreasingInOthers",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.box_monotone",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.pairwise_increasingDiff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.increasingInOthers_le",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.box",
+      "kind": "abbrev",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.others_representative",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.box_strategies",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.box_isProduct",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.box_feasible",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.box_update",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.box_supermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.box_Icc_sublattice",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.supermodular_of_joint",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.dual",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsSupermodular.dual",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.quasisupermodular_dual",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.Game.IsQuasisupermodular.dual",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.equilibrium_transform",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.equilibrium_preferred",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.usc_neg",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.usc_mul",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.usc_log",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.parametric_finite",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.entry_finite",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.entry_dual",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.entry_dual_quasi",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.box_regular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.box_usc",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.box_equilibria",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.box_entry",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.box_parametric",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameTools.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.pricingPayoff",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GamePricing.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.pricingGame",
+      "kind": "abbrev",
+      "module": "TopkisSupermodularGames/GamePricing.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.priceRange",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GamePricing.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.mem_priceRange",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GamePricing.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_1_increasing_differences",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GamePricing.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.priceGame_supermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GamePricing.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_1_supermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GamePricing.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.pricingPayoff_usc",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GamePricing.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_1_equilibria",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GamePricing.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_1_price_constraints",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GamePricing.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_1_separable",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GamePricing.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_1_affine",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GamePricing.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_1_instance",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GamePricing.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.feasibleOnlyPrices",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GamePricing.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.feasibleOnlyDemand",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GamePricing.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_1_feasible_only_false",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GamePricing.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.logPricingGame",
+      "kind": "abbrev",
+      "module": "TopkisSupermodularGames/GamePricing.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_1_log_payoff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GamePricing.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_1_log_equilibrium",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GamePricing.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.log_sub_increasingDiff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GamePricing.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_1_log_supermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GamePricing.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_1_log_quasisupermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GamePricing.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_1_log_parametric",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GamePricing.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_1_elasticity",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GamePricing.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_1_log_instance",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GamePricing.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.marketGame",
+      "kind": "abbrev",
+      "module": "TopkisSupermodularGames/GamePricingEntry.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.PricesDecreaseWithEntry",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GamePricingEntry.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.market_of_entry",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GamePricingEntry.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_1_entry",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GamePricingEntry.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_1_entry_no_interaction",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GamePricingEntry.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_1_no_demand_quasisupermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GamePricingEntry.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_1_entry_no_demand",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GamePricingEntry.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_1_entry_instance",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GamePricingEntry.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_1_entry_instance_affine",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GamePricingEntry.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel",
+      "kind": "structure",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.mk",
+      "kind": "constructor",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.price",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.demand",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.cost",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.techCost",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.marketCost",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.payoff",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.game",
+      "kind": "abbrev",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsComplementary",
+      "kind": "structure",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsComplementary.mk",
+      "kind": "constructor",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsComplementary.sublattice",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsComplementary.demand_nonneg",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsComplementary.demand_mono",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsComplementary.demand_supermodular",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsComplementary.demand_diff",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsComplementary.cost_concave",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsComplementary.cost_submodular",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsComplementary.profit_mono",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsComplementary.techCost_submodular",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsRegular",
+      "kind": "structure",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsRegular.mk",
+      "kind": "constructor",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsRegular.nonempty",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsRegular.compact",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsRegular.demand_usc",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsRegular.cost_lsc",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsRegular.techCost_lsc",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsRegular.marketCost_lsc",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsTimeMonotone",
+      "kind": "structure",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsTimeMonotone.mk",
+      "kind": "constructor",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsTimeMonotone.demand_time",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsTimeMonotone.demand_time_diff",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsTimeMonotone.cost_time",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsTimeMonotone.techCost_time",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsTimeMonotone.marketCost_time",
+      "kind": "projection",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.productionPayoff_update",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsComplementary.profit",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.ProductionModel.IsComplementary.profit_increment",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.supermodular_component",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_2_supermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.usc_comp_mono",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.productionPayoff_usc",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_2_entry",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_2_time_differences",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_2_parametric",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.productionSample",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_2_instance",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameProduction.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.marketProfile",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameOligopoly.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.oligopolyPayoff",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameOligopoly.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.oligopolyStrategies",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameOligopoly.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.oligopolyGame",
+      "kind": "abbrev",
+      "module": "TopkisSupermodularGames/GameOligopoly.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.marketProfile_mem",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameOligopoly.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.marketProfile_update",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameOligopoly.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.oligopolyPayoff_update",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameOligopoly.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_3_general_cost",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameOligopoly.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.oligopoly_own_cost",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameOligopoly.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_3_supermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameOligopoly.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_3_complements",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameOligopoly.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.oligopolyPayoff_usc",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameOligopoly.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_3_entry",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameOligopoly.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_3_parametric",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameOligopoly.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_3_instance",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameOligopoly.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_4_supermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameArmsRace.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_4_equilibria",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameArmsRace.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_4_least_preferred",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameArmsRace.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_4_entry",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameArmsRace.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_4_parametric",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameArmsRace.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.concave_sub_increasingDiff",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameArmsRace.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.armsPayoff",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameArmsRace.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.armsPayoff_update",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameArmsRace.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_4_milgrom_roberts",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameArmsRace.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_4_instance",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameArmsRace.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.searchPayoff",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameSearch.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_5_supermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameSearch.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.searchPayoff_usc",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameSearch.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_5_entry",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameSearch.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_5_increasing_differences",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameSearch.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_5_parametric",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameSearch.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.searchReturn",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameSearch.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.searchReturn_update",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameSearch.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_5_milgrom_roberts",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameSearch.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_5_negative_alpha",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameSearch.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_5_instance",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameSearch.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.consumptionCost",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameConsumption.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.consumptionPayoff",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameConsumption.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.consumptionOthers",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameConsumption.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.consumption_total_update",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameConsumption.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.consumptionPayoff_update",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameConsumption.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.consumptionOthers_le",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameConsumption.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.consumptionCost_step",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameConsumption.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_6_cost_differences",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameConsumption.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_6_supermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameConsumption.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.consumption_finite",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameConsumption.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_6_equilibria",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameConsumption.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_6_entry",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameConsumption.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_6_strategies",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameConsumption.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_6_average_cost",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameConsumption.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_6_allocation",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameConsumption.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_6_allocated",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameConsumption.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_6_instance",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameConsumption.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.facilityLocation",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameFacility.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.facilityStrategies",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameFacility.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.facilityPayoff",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameFacility.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.facilityGame",
+      "kind": "abbrev",
+      "module": "TopkisSupermodularGames/GameFacility.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_7_joint",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameFacility.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_7_supermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameFacility.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.facilityPayoff_usc",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameFacility.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_7_parametric",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameFacility.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.rectilinearDistance",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameFacility.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.squaredDistance",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameFacility.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_7_distances",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameFacility.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_7_instance",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameFacility.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.CutNode",
+      "kind": "abbrev",
+      "module": "TopkisSupermodularGames/GameMinimumCut.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.cutSource",
+      "kind": "abbrev",
+      "module": "TopkisSupermodularGames/GameMinimumCut.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.cutSink",
+      "kind": "abbrev",
+      "module": "TopkisSupermodularGames/GameMinimumCut.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.networkCut",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameMinimumCut.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.networkCut_eq",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameMinimumCut.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.networkCut_supermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameMinimumCut.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.jointCut",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameMinimumCut.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.cutGame",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameMinimumCut.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_8_strategies",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameMinimumCut.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.jointCut_lattice",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameMinimumCut.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.jointCut_supermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameMinimumCut.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_8_supermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameMinimumCut.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_8_equilibria",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameMinimumCut.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.reducedCapacity",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameMinimumCut.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.reducedCapacity_nonneg",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameMinimumCut.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.mem_jointCut_update",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameMinimumCut.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_8_reduced",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameMinimumCut.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.selectionCost",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameMinimumCut.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.selectionCapacity",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameMinimumCut.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.selectionGame",
+      "kind": "def",
+      "module": "TopkisSupermodularGames/GameMinimumCut.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.selectionCost_eq",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameMinimumCut.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_8_selection_cut",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameMinimumCut.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_8_selection_display",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameMinimumCut.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_8_selection_supermodular",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameMinimumCut.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_8_selection_parametric",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameMinimumCut.lean"
+    },
+    {
+      "name": "Topkis.SupermodularGames.claim_4_4_8_instance",
+      "kind": "theorem",
+      "module": "TopkisSupermodularGames/GameMinimumCut.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Topkis.SupermodularGames.Game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.S": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.others": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.strategies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.responses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.bestResponse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.jointPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.bestJointResponse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsSupermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsSupermodular.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsSupermodular.sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsSupermodular.supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsSupermodular.increasingDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsQuasisupermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsQuasisupermodular.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsQuasisupermodular.sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsQuasisupermodular.quasisupermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsQuasisupermodular.singleCrossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.feasible_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.self_mem_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.mem_others": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.feasible_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.update_congr": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.feasible_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.bestResponse_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.responses_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.self_mem_responses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.update_mem_responses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsProduct.feasible_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsProduct.responses_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.jointPayoff_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_1_strategies_union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_1_others_projection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_1_product_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_1_product_infinite_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_1_bestResponse_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_1_bestJointResponse_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_1_equilibrium_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_1_infinite_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_1_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_1_complements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsCrossSupermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsCrossSupermodular.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsCrossSupermodular.inducedLE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsCrossSupermodular.payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsCrossQuasisupermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsCrossQuasisupermodular.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsCrossQuasisupermodular.inducedLE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsCrossQuasisupermodular.payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.inf_eq_update": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.sup_eq_update": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsCrossSupermodular.quasi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.isCrossSupermodular_of": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.isCrossQuasisupermodular_of": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsSupermodular.cross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsQuasisupermodular.cross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsSupermodular.isQuasisupermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_1_quasi_not_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_1_feasible_chains": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.restrictedGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_1_restricted_conditions_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_2_feasible_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_2_responses_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_e_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_f_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_f_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_g_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_h_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_2_feasible_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_2_responses_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.bestResponse_nonempty_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.bestJointResponse_nonempty_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.productResponse_nonempty_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_a_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_a_quasi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_c_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_c_quasi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_b_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_b_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_b_quasi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_d_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_d_quasi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_e_quasi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_f_quasi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_g_quasi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.productResponse_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_h_quasi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.lemma_4_2_2_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.fixedPoint_above": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.fixedPoint_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.fixedPoint_family": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.weakInducedLE_extremes": [],
+    "Topkis.SupermodularGames.equilibria_family": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.equilibria_family_quasi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_2_1_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_2_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_2_1_quasi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_2_1_euclidean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_2_1_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_2_one_player": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_2_one_player_compact_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.IsLscCorrOn": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_2_equilibria_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_2_product_lsc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.game421": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_2_1_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_2_1_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_2_1_equilibria": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_2_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_2_example_not_lsc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.game422": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_2_2_others": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_2_2_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_2_2_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_2_2_equilibria": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_2_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsStrongEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_2_strong_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.game423": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_2_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.parametric_extremes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_2_2_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_2_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_2_2_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_2_2_union": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_2_2_common": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_2_2_quasi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_2_2_euclidean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.printedGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_2_2_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.printedGameOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_2_2_printed_false_one_player": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.extend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.extend_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.extend_notMem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.extend_restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.extend_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.subgame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.frozen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.subgame_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.subgame_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.subgame_others": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.subgame_strategies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.frozen_feasible_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.subgame_equilibrium_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.subgame_extremes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.subgame_sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.extend_le_extend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_2_3_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_2_3_quasisupermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_2_3_feasible_increasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.frozen_cross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.frozen_cross_quasi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.frozen_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.additionalPlayers_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.frozen_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_2_3_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_2_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_2_3_quasi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_2_3_euclidean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ChainBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.IsChainNumber": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ChainBound.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.chainBound_of_encard_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ChainBound.pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.exists_isChainNumber": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.IsChainNumber.le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_product_chainBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.chain_exists_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_product_chainNumber": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_chainNumber_insert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.roundRobinBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_1_bound_forms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_1_bound_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_add_element_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_1_bound_add_element": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_3_bound_add_element": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_add_element_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_1_strategies_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.chain_zero_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_1_strategies_bound_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_3_bound_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_integer_box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.leastOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.leastOf_eq_some": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.leastOf_eq_none": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.isLeast_argmaxOn_of_greatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.reversed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsCrossQuasisupermodular.reversed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsCrossSupermodular.reversed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.algorithm_monotone_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_continuous_usc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_finite_lsc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_product_responses_lsc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_finite_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.roundRobin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.GeneratesRoundRobin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsBestReplyRun": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsBestReplyRun.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsBestReplyRun.start": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsBestReplyRun.best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsBestReplyRun.same": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsBestReplyRun.turn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.roundRobinIterate": [],
+    "Topkis.SupermodularGames.roundRobin_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.algorithm_4_3_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.algorithm_4_3_1_stops": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.GeneratesRoundRobin.run": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.roundRobin_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.roundRobinIterate_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.roundRobinIterate_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.roundRobinIterate_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.roundRobinIterate_least": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.roundRobinIterate_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.roundRobin_unmodified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.roundRobin_exists_turn": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_1_b_run": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_1_d_run": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_1_distinct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_2_run": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.roundRobin_extend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.roundRobin_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.roundRobin_le_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.roundRobin_equilibrium_stays": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.roundRobin_monotoneOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_1_generated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_1_least": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_1_restricted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_1_stopping_rule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.roundRobin_generates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.roundRobin_converges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_1_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_1_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_1_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_1_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_1_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_1_quasi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_1_euclidean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_1_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_2_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_2_quasi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_2_euclidean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.GeneratesRoundRobinGreatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.algorithm_4_3_1_greatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.chainBound_dual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_1_greatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_2_greatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_1_any_optimal_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_1_any_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.leastIteration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.leastIteration_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.leastIteration_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.iteration_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.leastIteration_generated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.simultaneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.GeneratesSimultaneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.simultaneousProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.GeneratesSimultaneousProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.algorithm_4_3_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.algorithm_4_3_2_stops": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.isLeast_univ_pi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.algorithm_4_3_2_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_simultaneous_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.equilibrium_iff_fixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.equilibrium_iff_fixed_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_3_generated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_3_generated_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_3_stopping_rule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_3_restricted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_3_least": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_3_strategy_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_3_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_3_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_3_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.simultaneous_generates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.simultaneousProduct_generates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_3_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_3_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_3_euclidean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_3_product_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_3_quasi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_3_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_4_run": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_4_run_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_4_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_4_euclidean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_4_product_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_4_quasi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.GeneratesSimultaneousGreatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.algorithm_4_3_2_greatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_3_greatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_4_greatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.GeneratesSimultaneousProductGreatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.algorithm_4_3_2_product_greatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_4_quasi_greatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.theorem_4_3_3_quasi_greatest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_3_any_optimal_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_3_any_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.strategies431": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_3_1_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_3_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_3_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_3_1_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_no_convergence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_3_stopping_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_infinite_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_1_any_optimal_not_least": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_3_3_any_optimal_not_least": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.approachOne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.approachOne_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.approachOne_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.approachOne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.approachOne_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.approachOne_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.game432": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.game432_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.game432_chain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_3_2_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_3_2_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.game432_feasible_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.game432_feasible_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_3_2_equilibria": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_3_2_not_lsc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_3_2_lsc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.game432_best_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.game432_best_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_3_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_3_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.payoff433": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.game433": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.payoff433_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.payoff433_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.payoff433_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.payoff433_increasingDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.payoff433_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_3_3_derivatives": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_3_3_usc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_3_3_not_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_3_3_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_3_3_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.game433_best_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.game433_best_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_3_3_equilibria": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.halving433": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_3_3_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.game433_least": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_3_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.example_4_3_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.HasExtremeEquilibria": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.EquilibriaMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.EntryMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.EntryAntitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.IncreasingDiffOthers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.IncreasingDiffPairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.IncreasingInOthers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.box_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.pairwise_increasingDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.increasingInOthers_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.box": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.others_representative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.box_strategies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.box_isProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.box_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.box_update": [
+      "propext"
+    ],
+    "Topkis.SupermodularGames.box_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.box_Icc_sublattice": [],
+    "Topkis.SupermodularGames.supermodular_of_joint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.dual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsSupermodular.dual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.quasisupermodular_dual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.Game.IsQuasisupermodular.dual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.equilibrium_transform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.equilibrium_preferred": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.usc_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.usc_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.usc_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.parametric_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.entry_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.entry_dual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.entry_dual_quasi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.box_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.box_usc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.box_equilibria": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.box_entry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.box_parametric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.pricingPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.pricingGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.priceRange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.mem_priceRange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_1_increasing_differences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.priceGame_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_1_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.pricingPayoff_usc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_1_equilibria": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_1_price_constraints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_1_separable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_1_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_1_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.feasibleOnlyPrices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.feasibleOnlyDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_1_feasible_only_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.logPricingGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_1_log_payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_1_log_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.log_sub_increasingDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_1_log_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_1_log_quasisupermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_1_log_parametric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_1_elasticity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_1_log_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.marketGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.PricesDecreaseWithEntry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.market_of_entry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_1_entry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_1_entry_no_interaction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_1_no_demand_quasisupermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_1_entry_no_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_1_entry_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_1_entry_instance_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.techCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.marketCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.payoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsComplementary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsComplementary.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsComplementary.sublattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsComplementary.demand_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsComplementary.demand_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsComplementary.demand_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsComplementary.demand_diff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsComplementary.cost_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsComplementary.cost_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsComplementary.profit_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsComplementary.techCost_submodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsRegular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsRegular.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsRegular.nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsRegular.compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsRegular.demand_usc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsRegular.cost_lsc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsRegular.techCost_lsc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsRegular.marketCost_lsc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsTimeMonotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsTimeMonotone.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsTimeMonotone.demand_time": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsTimeMonotone.demand_time_diff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsTimeMonotone.cost_time": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsTimeMonotone.techCost_time": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsTimeMonotone.marketCost_time": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.productionPayoff_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsComplementary.profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.ProductionModel.IsComplementary.profit_increment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.supermodular_component": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_2_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.usc_comp_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.productionPayoff_usc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_2_entry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_2_time_differences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_2_parametric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.productionSample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_2_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.marketProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.oligopolyPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.oligopolyStrategies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.oligopolyGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.marketProfile_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.marketProfile_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.oligopolyPayoff_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_3_general_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.oligopoly_own_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_3_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_3_complements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.oligopolyPayoff_usc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_3_entry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_3_parametric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_3_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_4_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_4_equilibria": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_4_least_preferred": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_4_entry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_4_parametric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.concave_sub_increasingDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.armsPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.armsPayoff_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_4_milgrom_roberts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_4_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.searchPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_5_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.searchPayoff_usc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_5_entry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_5_increasing_differences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_5_parametric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.searchReturn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.searchReturn_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_5_milgrom_roberts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_5_negative_alpha": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_5_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.consumptionCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.consumptionPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.consumptionOthers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.consumption_total_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.consumptionPayoff_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.consumptionOthers_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.consumptionCost_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_6_cost_differences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_6_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.consumption_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_6_equilibria": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_6_entry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_6_strategies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_6_average_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_6_allocation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_6_allocated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_6_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.facilityLocation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.facilityStrategies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.facilityPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.facilityGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_7_joint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_7_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.facilityPayoff_usc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_7_parametric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.rectilinearDistance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.squaredDistance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_7_distances": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_7_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.CutNode": [],
+    "Topkis.SupermodularGames.cutSource": [],
+    "Topkis.SupermodularGames.cutSink": [],
+    "Topkis.SupermodularGames.networkCut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.networkCut_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.networkCut_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.jointCut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.cutGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_8_strategies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.jointCut_lattice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.jointCut_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_8_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_8_equilibria": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.reducedCapacity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.reducedCapacity_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.mem_jointCut_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_8_reduced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.selectionCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.selectionCapacity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.selectionGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.selectionCost_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_8_selection_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_8_selection_display": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_8_selection_supermodular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_8_selection_parametric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Topkis.SupermodularGames.claim_4_4_8_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "TopkisSupermodularGames/Definitions.lean": "15b3efa4d41b80d3c39b8b0062c885933851eabb90fdd59483d1931b394d06e0",
+    "TopkisSupermodularGames/GameNotation.lean": "13760b7cf9dd8d9649c5104800153fdd7dd935da8ccb05b98493d9dca15699cd",
+    "TopkisSupermodularGames/FeasibleConditions.lean": "16b417fd9c739c7fb4d39eb99ac80fdb56616bafc4f22533554895db9ea9931d",
+    "TopkisSupermodularGames/BestResponses.lean": "cfb4295b15a68ce82aa4690db577c7ef25e2bf7154d0889b6a608645319794ca",
+    "TopkisSupermodularGames/EquilibriumExistence.lean": "861aab5bab73254cc4d075c1fbef4471a87583e55b7527073b25fc863bb8ed89",
+    "TopkisSupermodularGames/EquilibriumExamples.lean": "d720d35b069e8ad01966d9b7d4881cff309a02b76809fe6c3d56013049c97c04",
+    "TopkisSupermodularGames/ParametricGames.lean": "11a9ad64d20c0c11095cf1d97dc2be68c872179c0e6f1c4559a2289f2a394dec",
+    "TopkisSupermodularGames/AdditionalPlayers.lean": "df7d3f98ef087295d0b00888e3b1714c00db551d5da5adc7387366e4aa11e0ff",
+    "TopkisSupermodularGames/AlgorithmChains.lean": "08db1fe0901ea203291327dd89a6178a399169536a72d08b5459c85c2b500cb4",
+    "TopkisSupermodularGames/AlgorithmTools.lean": "f8ea9318f3eedba0e673853841de8eb6704491465e2bd65a73b6d01ac7653683",
+    "TopkisSupermodularGames/SequentialRuns.lean": "9407a2d8cfbddc08ce410a4c6562ee2d1bf811443f1e19a114b2e2d459ee1dad",
+    "TopkisSupermodularGames/SequentialOptimization.lean": "e81f215c07cc596f2aa2d70b6fb14500ce15cab09679433cb38e58da567aaa91",
+    "TopkisSupermodularGames/SimultaneousOptimization.lean": "3738a74d9f3a00574a75b3348b0a4d0dabff5508a58c52ce67b622ff3a2aa0ed",
+    "TopkisSupermodularGames/AlgorithmExamples.lean": "50f8dffe04d81cc06ce027f4962f303d1c6b5cfa8c9f0b78752a6b39bd47385d",
+    "TopkisSupermodularGames/AlgorithmLimitExamples.lean": "6b689794fb9e95942146f42713f11f11bc52a29bc39fc9c65f2353033a3495dc",
+    "TopkisSupermodularGames/AlgorithmDiscontinuous.lean": "51084ab700729a166115744c1bbfc2c034de4122a997294f935a2d2d4b3aa6b4",
+    "TopkisSupermodularGames/GameTools.lean": "f38d6b1774de64f1e622e7360264089a6cbc504cd72c4a8e40ddd06c16e7f2cb",
+    "TopkisSupermodularGames/GamePricing.lean": "dee8bab339213e1092e5ec995db3ce443d518aef5fd76820f2c7cbc84cb309d2",
+    "TopkisSupermodularGames/GamePricingEntry.lean": "55f651b01de6b6542bfe038a1b498d3ee7b0053ad34e8d1d0166665421f1999a",
+    "TopkisSupermodularGames/GameProduction.lean": "93bad6b2b22c174851a3006831b5ae0aaed2e8ee343854100156b7801b22a462",
+    "TopkisSupermodularGames/GameOligopoly.lean": "1b2d1b441edd1ae6db4dfea0d569e71bd8882bf1b90335463a4bc8f7d6269fa0",
+    "TopkisSupermodularGames/GameArmsRace.lean": "ea31861fcdd4c8e93dc64a2288022341e4e1df8f20d96f72665bb9db86afe7fd",
+    "TopkisSupermodularGames/GameSearch.lean": "a009087f84f4e6710cdd47fa73aad7832f21dec2e9aba778bbf6fb3a85606ddc",
+    "TopkisSupermodularGames/GameConsumption.lean": "847f0b876775d40dc1b6d8c9121b9c87fa539961bcb5f00a159c359feb879d73",
+    "TopkisSupermodularGames/GameFacility.lean": "6ae06fdb012883d61649fad3d3ab207d7ea4293855bb73d60ebd7787228f5e45",
+    "TopkisSupermodularGames/GameMinimumCut.lean": "9bb87b5d4b2b70337f5bc06da1ea49e018add6e6062656885906395ee56485d9",
+    "TopkisSupermodularGames.lean": "404fe0aff3a584f0f2f73cd0cd62c6c4bcc3f761d90b2b21e89cd07caf51e32a",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "2b28bc2327741c546429714d9419736db86ed414a4de7f7463f7cd4facfea628",
+    "lake-manifest.json": "286f35f4c0b2893a172d2eccde1f0bd38f08e63c6dfe1a56c3cd09582ab6f0ab",
+    "proof-manifest.json": "c69db95f3f1b1513105e55aaf56a79957fa101dc7c58bda5fb36c577003925ed",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "e5d755d3d085b56586cb1a908a2ef6e4298844ce8e48eb9e689fe1df685d7b15",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Topkis, Supermodularity and Complementarity, Chapter 4: supermodular games.",
+  "source": "Donald M. Topkis, Supermodularity and Complementarity, Princeton University Press, 1998, Chapter 4, pp. 175-206. Exact scope: docs/source-map.md."
+}

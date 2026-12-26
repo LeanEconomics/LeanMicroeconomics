@@ -1,0 +1,1872 @@
+{
+  "checked_at_utc": "2026-12-24T12:09:02.332946+00:00",
+  "theorems": 153,
+  "module_theorems": {
+    "KrishnaEquilibriumExistence/CutoffStrategies.lean": 19,
+    "KrishnaEquilibriumExistence/CutoffEquilibria.lean": 19,
+    "KrishnaEquilibriumExistence/DiscreteBids.lean": 36,
+    "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean": 20,
+    "KrishnaEquilibriumExistence/HellySelection.lean": 5,
+    "KrishnaEquilibriumExistence/LimitPayoffs.lean": 32,
+    "KrishnaEquilibriumExistence/LimitEquilibrium.lean": 10,
+    "KrishnaEquilibriumExistence/FirstPriceExistence.lean": 12
+  },
+  "audited_declarations": 183,
+  "declarations": [
+    {
+      "name": "Krishna.EquilibriumExistence.cutoffs",
+      "kind": "def",
+      "module": "KrishnaEquilibriumExistence/CutoffStrategies.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.bidIndex",
+      "kind": "def",
+      "module": "KrishnaEquilibriumExistence/CutoffStrategies.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.cutoffAt",
+      "kind": "def",
+      "module": "KrishnaEquilibriumExistence/CutoffStrategies.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.cutoffAt_zero",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffStrategies.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.cutoffAt_succ",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffStrategies.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.cutoffAt_last",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffStrategies.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.bidIndex_le",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffStrategies.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.lt_bidIndex_iff",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffStrategies.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.bidIndex_mono",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffStrategies.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.bidIndex_eq_zero",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffStrategies.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.index_eq_of_forall",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffStrategies.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.bidIndex_eq_of_mem",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffStrategies.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.mem_Ioo_cutoffAt",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffStrategies.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.figure_G_1",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffStrategies.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.eventually_bidIndex_left",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffStrategies.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.eventually_bidIndex_eq",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffStrategies.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.exists_cutoffs",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffStrategies.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.cutoffs_nonempty",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffStrategies.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.convex_cutoffs",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffStrategies.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.isClosed_cutoffs",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffStrategies.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.isCompact_cutoffs",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffStrategies.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.frequently_left_of_ae",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffStrategies.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsCutoffReply",
+      "kind": "def",
+      "module": "KrishnaEquilibriumExistence/CutoffEquilibria.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.isCutoffReply_of_ae",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffEquilibria.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.isCutoffReply_of_forall",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffEquilibria.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.exists_isCutoffReply",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffEquilibria.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.exists_greatest_reply",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffEquilibria.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.monotoneOn_difference",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffEquilibria.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.exists_isCutoffReply_of_differences",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffEquilibria.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.payoff_bidIndex",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffEquilibria.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.cutoffValue",
+      "kind": "def",
+      "module": "KrishnaEquilibriumExistence/CutoffEquilibria.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.cutoff_integral",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffEquilibria.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.concaveOn_tail",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffEquilibria.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.concaveOn_cutoffValue",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffEquilibria.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.isCutoffReply_iff",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffEquilibria.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.exists_value",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffEquilibria.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.convex_isCutoffReply",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffEquilibria.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsCutoffReply.of_tendsto",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffEquilibria.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.kakutani_fixed_point",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffEquilibria.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.cutoffProfiles",
+      "kind": "def",
+      "module": "KrishnaEquilibriumExistence/CutoffEquilibria.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.exists_cutoff_equilibrium",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffEquilibria.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.exists_cutoff_equilibrium_of_differences",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffEquilibria.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.isCutoffReply_unique",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffEquilibria.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.claim_G_n",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/CutoffEquilibria.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.bidLevel",
+      "kind": "def",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.gridBids",
+      "kind": "def",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.bidLevel_zero",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.bidLevel_mono",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.bidLevel_strictMono",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.bidLevel_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.zero_mem_gridBids",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.gridBids_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.exists_gridBid",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.winProb_update_mono",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.integrable_winProb",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.winChance_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.winChance_le_one",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.claim_G_b",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.winChance_congr",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.rivalsAt",
+      "kind": "def",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.winProb_eq_inv_rivalsAt",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.rivalsAt_mem",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.measurable_rivalsAt",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.aemeasurable_allBids",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.equation_G_1",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.equation_G_1_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.bestBids",
+      "kind": "def",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsDiscreteEq",
+      "kind": "def",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.isDiscreteEq_univ",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.isDiscreteEq_iff",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.equation_G_3",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.claim_G_c",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.bestBids_le",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.lemma_G_1",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.lemma_G_1_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.claim_G_e",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.claim_G_e_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.stepBid",
+      "kind": "def",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.Represents",
+      "kind": "def",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.stepBid_mem",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.stepBid_mono",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.represents_stepBid",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.equation_G_4",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.Represents.eq_stepBid",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.claim_G_d",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.claim_G_cutoff",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.claim_G_cutoff_printed_false",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteBids.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsValueLaw",
+      "kind": "structure",
+      "module": "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsValueLaw.mk",
+      "kind": "constructor",
+      "module": "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsValueLaw.atomless",
+      "kind": "projection",
+      "module": "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsValueLaw.mem",
+      "kind": "projection",
+      "module": "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsValueLaw.low",
+      "kind": "projection",
+      "module": "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.isValueLaw_law",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.exists_mem_of_ae",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.cutoffPayoff",
+      "kind": "def",
+      "module": "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.aemeasurable_stepBid",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.tendsto_winChance_stepBid",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.concave_increment",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.continuous_of_concave",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.continuous_cutoffPayoff",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.cutoffPayoff_differences",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.claim_G_f",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.claim_G_g",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.claim_G_h",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.isCutoffReply_iff_bestBids",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.claim_G_o",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.proposition_G_1_general",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.highestValue_pos",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.proposition_G_1",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.winChance_pos",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.discreteEq_winChance_zero_pos",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.proposition_G_1_nondecreasing",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.discreteEq_bounds",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.exists_common_subseq",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/HellySelection.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.helly_selection_real",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/HellySelection.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.helly_selection",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/HellySelection.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.uniform_off_small",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/HellySelection.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.uniform_of_continuousOn",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/HellySelection.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.tendsto_real_of_eventually_iff",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.eventually_real_le",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.eventually_le_real",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.capLe",
+      "kind": "def",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.nullMeasurableSet_others",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.capLe_eq_prod",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.capLe_nonneg",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.capLe_le_one",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.capLe_mono",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.capLe_pos_iff",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.winChance_le_capLe",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.lt_real_le_winChance",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit",
+      "kind": "structure",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit.mk",
+      "kind": "constructor",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit.law",
+      "kind": "projection",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit.le",
+      "kind": "projection",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit.meas",
+      "kind": "projection",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit.eq",
+      "kind": "projection",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit.steps",
+      "kind": "projection",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit.lim",
+      "kind": "projection",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsValueLaw.width_pos",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit.omega_pos",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit.bounds",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit.monotoneOn",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit.aemeasurable",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit.ae_tendsto",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit.winChance_upper",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit.winChance_lower",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit.exists_bids",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit.payoff_lower",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit.optimal",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit.capLe_pos",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit.profit_pos",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit.tendsto_winChance",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.unitFormat",
+      "kind": "def",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.countFormat",
+      "kind": "def",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.unitFormat_payment",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.countFormat_payment",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.unitFormat_isMeasurable",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.measurable_card_winners",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.countFormat_isMeasurable",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.countFormat_interimPayment",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit.unique_winner",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitPayoffs.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.claim_G_i",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.claim_G_j",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit.winChance_eq_capLe",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit.isAsymmetricEq_of_no_atoms",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit.no_common_atom",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit.gap_below",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.IsGridLimit.no_atoms",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.claim_G_k",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.claim_G_l",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.claim_G_m",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/LimitEquilibrium.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.claim_G_a",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/FirstPriceExistence.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.firstPrice_equilibrium_exists_general",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/FirstPriceExistence.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.law_Ioo_ne_zero",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/FirstPriceExistence.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.firstPrice_equilibrium_exists",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/FirstPriceExistence.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.firstPrice_equilibrium_exists_two",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/FirstPriceExistence.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.claim_G_j_two",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/FirstPriceExistence.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.equation_G_5",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/FirstPriceExistence.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.claim_G_p",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/FirstPriceExistence.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.claim_G_q",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/FirstPriceExistence.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.firstPrice_example_power",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/FirstPriceExistence.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.isGridLimit_example",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/FirstPriceExistence.lean"
+    },
+    {
+      "name": "Krishna.EquilibriumExistence.firstPrice_example_uniform",
+      "kind": "theorem",
+      "module": "KrishnaEquilibriumExistence/FirstPriceExistence.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Krishna.EquilibriumExistence.cutoffs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.bidIndex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.cutoffAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.cutoffAt_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.cutoffAt_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.cutoffAt_last": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.bidIndex_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.lt_bidIndex_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.bidIndex_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.bidIndex_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.index_eq_of_forall": [],
+    "Krishna.EquilibriumExistence.bidIndex_eq_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.mem_Ioo_cutoffAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.figure_G_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.eventually_bidIndex_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.eventually_bidIndex_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.exists_cutoffs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.cutoffs_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.convex_cutoffs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.isClosed_cutoffs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.isCompact_cutoffs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.frequently_left_of_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsCutoffReply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.isCutoffReply_of_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.isCutoffReply_of_forall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.exists_isCutoffReply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.exists_greatest_reply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.monotoneOn_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.exists_isCutoffReply_of_differences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.payoff_bidIndex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.cutoffValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.cutoff_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.concaveOn_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.concaveOn_cutoffValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.isCutoffReply_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.exists_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.convex_isCutoffReply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsCutoffReply.of_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.kakutani_fixed_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.cutoffProfiles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.exists_cutoff_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.exists_cutoff_equilibrium_of_differences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.isCutoffReply_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.claim_G_n": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.bidLevel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.gridBids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.bidLevel_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.bidLevel_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.bidLevel_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.bidLevel_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.zero_mem_gridBids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.gridBids_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.exists_gridBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.winProb_update_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.integrable_winProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.winChance_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.winChance_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.claim_G_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.winChance_congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.rivalsAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.winProb_eq_inv_rivalsAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.rivalsAt_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.measurable_rivalsAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.aemeasurable_allBids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.equation_G_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.equation_G_1_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.bestBids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsDiscreteEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.isDiscreteEq_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.isDiscreteEq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.equation_G_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.claim_G_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.bestBids_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.lemma_G_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.lemma_G_1_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.claim_G_e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.claim_G_e_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.stepBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.Represents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.stepBid_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.stepBid_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.represents_stepBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.equation_G_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.Represents.eq_stepBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.claim_G_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.claim_G_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.claim_G_cutoff_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsValueLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsValueLaw.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsValueLaw.atomless": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsValueLaw.mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsValueLaw.low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.isValueLaw_law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.exists_mem_of_ae": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.cutoffPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.aemeasurable_stepBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.tendsto_winChance_stepBid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.concave_increment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.continuous_of_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.continuous_cutoffPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.cutoffPayoff_differences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.claim_G_f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.claim_G_g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.claim_G_h": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.isCutoffReply_iff_bestBids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.claim_G_o": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.proposition_G_1_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.highestValue_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.proposition_G_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.winChance_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.discreteEq_winChance_zero_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.proposition_G_1_nondecreasing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.discreteEq_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.exists_common_subseq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.helly_selection_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.helly_selection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.uniform_off_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.uniform_of_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.tendsto_real_of_eventually_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.eventually_real_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.eventually_le_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.capLe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.nullMeasurableSet_others": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.capLe_eq_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.capLe_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.capLe_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.capLe_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.capLe_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.winChance_le_capLe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.lt_real_le_winChance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit.law": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit.le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit.meas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit.eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit.steps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit.lim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsValueLaw.width_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit.omega_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit.bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit.monotoneOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit.aemeasurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit.ae_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit.winChance_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit.winChance_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit.exists_bids": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit.payoff_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit.optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit.capLe_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit.profit_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit.tendsto_winChance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.unitFormat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.countFormat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.unitFormat_payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.countFormat_payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.unitFormat_isMeasurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.measurable_card_winners": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.countFormat_isMeasurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.countFormat_interimPayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit.unique_winner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.claim_G_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.claim_G_j": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit.winChance_eq_capLe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit.isAsymmetricEq_of_no_atoms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit.no_common_atom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit.gap_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.IsGridLimit.no_atoms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.claim_G_k": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.claim_G_l": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.claim_G_m": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.claim_G_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.firstPrice_equilibrium_exists_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.law_Ioo_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.firstPrice_equilibrium_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.firstPrice_equilibrium_exists_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.claim_G_j_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.equation_G_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.claim_G_p": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.claim_G_q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.firstPrice_example_power": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.isGridLimit_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Krishna.EquilibriumExistence.firstPrice_example_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "KrishnaEquilibriumExistence/CutoffStrategies.lean": "5a2e767a6c4578fd0948a4dacc9d4c90516a5298dd5aaaa443423f9245a70e19",
+    "KrishnaEquilibriumExistence/CutoffEquilibria.lean": "4cb566a58b69b75af0299b06483602091f11a126082616fe5b32284cec3e14fd",
+    "KrishnaEquilibriumExistence/DiscreteBids.lean": "7e20f2a977f7870927f4a752fb5de5b54726ebf19c37e28319d826f60a9ce2c0",
+    "KrishnaEquilibriumExistence/DiscreteEquilibrium.lean": "7cfe4b761008e788ceaf1d86b3770369ea6933131fb60e26679b2140a478200b",
+    "KrishnaEquilibriumExistence/HellySelection.lean": "f0d3da6788a3b387c7c8c9e300a8b15c2c4876bc91908c04f947ce051176d414",
+    "KrishnaEquilibriumExistence/LimitPayoffs.lean": "38a57bf4cb9e471415e57fd11891e1012b8821953aff9654324aca90a555ae47",
+    "KrishnaEquilibriumExistence/LimitEquilibrium.lean": "51584d34d9f8d7c9a77af28c01a81e053089a348d0b6c609a3c1c72410ea65e8",
+    "KrishnaEquilibriumExistence/FirstPriceExistence.lean": "b6c5dd333efa211b453f9e493a7186ca8bc8f55450ed3d52c2d5dc810c81e7d8",
+    "KrishnaEquilibriumExistence.lean": "b2f66a0b0e2989bf9d83b4348548c382b0c8a448e0fbfe40526f8248d0ebb7c6",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "09eaa95c3dd3e221ba635fb3fcdb1fffa0bcc680b4c964af6c6719397648667d",
+    "lake-manifest.json": "0ddd3b46de619e87c45b7a99966e5b3793d98a92fa8ca25ebc5dde61afab9908",
+    "proof-manifest.json": "0549a719b3821b2861c6873ff60eb2c2891fcc40d0b444240fe82c2088e83d88",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "1d25e7b5f6b8d5932e6652072b015cec4feea3474e1bc26653e8774e8c53f562",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Krishna, Auction Theory, Appendix G: existence of equilibrium in first-price auctions with asymmetric bidders.",
+  "source": "Vijay Krishna, Auction Theory, 2nd edition (Academic Press, 2010), Appendix G, pp. 299-304. Exact scope: docs/source-map.md."
+}

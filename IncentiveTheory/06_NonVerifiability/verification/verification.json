@@ -1,0 +1,2401 @@
+{
+  "checked_at_utc": "2026-12-24T14:01:01.487136+00:00",
+  "theorems": 142,
+  "module_theorems": {
+    "IncentivesNonVerifiability/Mechanisms.lean": 17,
+    "IncentivesNonVerifiability/MixedExample.lean": 3,
+    "IncentivesNonVerifiability/ExPostBargaining.lean": 11,
+    "IncentivesNonVerifiability/IncentiveContracts.lean": 8,
+    "IncentivesNonVerifiability/NashFirstBest.lean": 28,
+    "IncentivesNonVerifiability/Monotonicity.lean": 13,
+    "IncentivesNonVerifiability/ChallengeGame.lean": 22,
+    "IncentivesNonVerifiability/BidimensionalExample.lean": 22,
+    "IncentivesNonVerifiability/SubgamePerfectImplementation.lean": 7,
+    "IncentivesNonVerifiability/RiskAversion.lean": 11
+  },
+  "audited_declarations": 244,
+  "declarations": [
+    {
+      "name": "Incentives.NonVerifiability.Env",
+      "kind": "structure",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Env.mk",
+      "kind": "constructor",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Env.V",
+      "kind": "projection",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Env.U",
+      "kind": "projection",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.quasi",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.TwoPartyMechanism",
+      "kind": "abbrev",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.TwoPartyDirect",
+      "kind": "abbrev",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.IsNash",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Implements",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Truthful",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.ImplementsDirect",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.UniquelyImplements",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.FullyImplements",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.UniquelyImplements.fully",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.FullyImplements.implements",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.equation_6_7_8",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.equation_6_9_10",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.proposition_6_1",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.ImplementsDirect.implements",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_implementable_iff",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.dominant_unique_nash",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.weights",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.weights_exists_pos",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.single_mem_weights",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.mixedValue",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.IsMixedNash",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.mixedValue_eq_principal",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.mixedValue_eq_agent",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.simplex_sum_le",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.IsMixedNash.mixed_deviation",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.simplex_eq_single",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.dominant_unique_mixedNash",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.footnote_6_3",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Mechanisms.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.penniesMech",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/MixedExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.penniesMix",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/MixedExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.penniesEnv",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/MixedExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.pennies_nash_iff",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/MixedExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.pennies_mixedNash",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/MixedExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.footnote_6_3_unique_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/MixedExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.bestSurplus",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/ExPostBargaining.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.firstBest_spec",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ExPostBargaining.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.bestSurplus_nonneg",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ExPostBargaining.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.surplus_le_best",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ExPostBargaining.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.surplus_eq_best_iff",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ExPostBargaining.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.offerPayoff",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/ExPostBargaining.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.IsOfferSPE",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/ExPostBargaining.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_offer_spe",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ExPostBargaining.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.IsRational",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/ExPostBargaining.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.equation_6_1_2",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ExPostBargaining.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.equation_6_3",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ExPostBargaining.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.equation_6_1_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ExPostBargaining.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_efficient_bargaining",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ExPostBargaining.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.firstBestValue_eq",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ExPostBargaining.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_waiting_detrimental",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ExPostBargaining.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.equation_6_4",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/IncentiveContracts.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_exAnte_firstBest",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/IncentiveContracts.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.footnote_6_2",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/IncentiveContracts.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_residual_claimant",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/IncentiveContracts.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_spenceMirrlees_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/IncentiveContracts.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_implementable_two_types",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/IncentiveContracts.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_nonresponsive",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/IncentiveContracts.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_riskAverse_inefficient",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/IncentiveContracts.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.twoStateRule",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.boxMech",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BoxConditions",
+      "kind": "structure",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BoxConditions.mk",
+      "kind": "constructor",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BoxConditions.eq11",
+      "kind": "projection",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BoxConditions.eq12",
+      "kind": "projection",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BoxConditions.eq13",
+      "kind": "projection",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BoxConditions.eq14",
+      "kind": "projection",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BoxConditions.eq15",
+      "kind": "projection",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BoxConditions.eq16",
+      "kind": "projection",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Env.transform",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BoxConditions.transform",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BoxConditions.dominant",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BoxConditions.bestReply",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BoxConditions.nash_iff",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BoxConditions.unique",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BoxConditions.unique_mixed",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.equation_6_15_iff",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.equation_6_16_iff",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.box_exists_iff",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.costOf",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.basicEnv",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.firstBestRule",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.bestSurplus_low",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.bestSurplus_high",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.bestSurplus_high_pos",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.bestSurplus_lt",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_noTrade_implements",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.noTradeMech",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_figure_6_4",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_not_pareto_ranked",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.regionC",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.regionE",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.regionD",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_D_subset",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_C_output",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_D_above",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.regionE_exists",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_E_nonempty_iff",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.box_basic_iff",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.proposition_6_2",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.proposition_6_2_mixed",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.proposition_6_2_instance",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.proposition_6_2_general",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.proposition_6_2_reverse",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.commonEnv",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.proposition_6_2_nonresponsive",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/NashFirstBest.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Env.pay",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/Monotonicity.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.stateProfile",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/Monotonicity.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.stateProfile_isPref",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Monotonicity.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Msgs",
+      "kind": "abbrev",
+      "module": "IncentivesNonVerifiability/Monotonicity.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.toForm",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/Monotonicity.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.isNash_iff_nashSet",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Monotonicity.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.ruleOf",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/Monotonicity.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.FullyImplements.sImplements",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Monotonicity.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.CondP",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/Monotonicity.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.CondA",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/Monotonicity.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Monotonic",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/Monotonicity.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.WeaklyMonotonic",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/Monotonicity.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Monotonic.weakly",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Monotonicity.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.footnote_6_5",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Monotonicity.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.monotonic_of_isMonotonic",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Monotonicity.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.FullyImplements.monotonic_univ",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Monotonicity.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.proposition_6_3_full",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Monotonicity.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Monotonic.mono",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Monotonicity.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.proposition_6_3",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Monotonicity.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_no_condP",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Monotonicity.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.nonnegOutput",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/Monotonicity.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_firstBest_monotonic",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Monotonicity.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_worse_for_both_printed_false",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/Monotonicity.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.IsSPE",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.SPEUniquelyImplements",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.SPEUniquelyImplements.extSImplements",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.challengeHist",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.challengeHist_of_append",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.challengeMover",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.challengeForm",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.challengeOutcome",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.challengeGame",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.mem_H",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.nt_nil",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.nt_one",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.nt_two",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.t_final",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.t_agree",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.t_choice",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.nt_cases",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.finiteHorizon",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.Strategies",
+      "kind": "abbrev",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.Plays",
+      "kind": "structure",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.Plays.mk",
+      "kind": "constructor",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.Plays.ann",
+      "kind": "projection",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.Plays.chal",
+      "kind": "projection",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.Plays.choice",
+      "kind": "projection",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.exists_plays",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.planAct",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.plan",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.plan_plays",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.plays_unique",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.pick",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.branch",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.result",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.reach",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.reach_terminal",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.reach_step",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.reach_choice",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.reach_challenge",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.reach_announce",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.reach_root",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.challenge_spe_iff",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.Challenge.challenge_unique",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/ChallengeGame.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel",
+      "kind": "structure",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.mk",
+      "kind": "constructor",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.\u03bc",
+      "kind": "projection",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.lam",
+      "kind": "projection",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.L",
+      "kind": "projection",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.H",
+      "kind": "projection",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.lam_pos",
+      "kind": "projection",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.L_pos",
+      "kind": "projection",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.L_lt",
+      "kind": "projection",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.H_lt",
+      "kind": "projection",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.par",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.S",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.cost",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.env",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.qStar",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.rule",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.Balanced",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.H_pos",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.par_pos",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.par_lt",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.denom_pos",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.qStar_pos",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.surplus_loss",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.output_iff",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.claim_6_balance_iff",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.qStar_mid",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.claim_6_figure_6_7",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.curve",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.curve_hasDerivAt",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.curve_diff",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.claim_6_tangency",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.footnote_6_7",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.claim_6_no_reversal",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.rule_mid_ne",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.claim_6_not_monotonic",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.claim_6_persistence",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.claim_6_no_nash",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.cost_lt",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.claim_6_weak_reading",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.bidimExample",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.bidimExample_balanced",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/BidimensionalExample.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.ChallengeConditions",
+      "kind": "structure",
+      "module": "IncentivesNonVerifiability/SubgamePerfectImplementation.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.ChallengeConditions.mk",
+      "kind": "constructor",
+      "module": "IncentivesNonVerifiability/SubgamePerfectImplementation.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.ChallengeConditions.eq21",
+      "kind": "projection",
+      "module": "IncentivesNonVerifiability/SubgamePerfectImplementation.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.ChallengeConditions.eq22",
+      "kind": "projection",
+      "module": "IncentivesNonVerifiability/SubgamePerfectImplementation.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.ChallengeConditions.eq23",
+      "kind": "projection",
+      "module": "IncentivesNonVerifiability/SubgamePerfectImplementation.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.ChallengeConditions.eq24",
+      "kind": "projection",
+      "module": "IncentivesNonVerifiability/SubgamePerfectImplementation.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.ChallengeConditions.eq25",
+      "kind": "projection",
+      "module": "IncentivesNonVerifiability/SubgamePerfectImplementation.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.ChallengeConditions.eq26",
+      "kind": "projection",
+      "module": "IncentivesNonVerifiability/SubgamePerfectImplementation.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.figure_6_8",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/SubgamePerfectImplementation.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.ChallengeConditions.transform",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/SubgamePerfectImplementation.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.ChallengeConditions.spe",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/SubgamePerfectImplementation.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.midEnv",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/SubgamePerfectImplementation.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.equations_6_21_to_6_26",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/SubgamePerfectImplementation.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.claim_6_figure_6_8",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/SubgamePerfectImplementation.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_spe_general",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/SubgamePerfectImplementation.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.BidimModel.claim_6_spe_four_states",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/SubgamePerfectImplementation.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_spe_basic",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/SubgamePerfectImplementation.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.splitRule",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.surplus_unbounded_below",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.box_split_iff",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_any_split",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_riskAverse_agent_bound",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_riskAverse_agent",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_riskAverse_principal_no_contract",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.equation_6_27_28",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.insuranceRule",
+      "kind": "def",
+      "module": "IncentivesNonVerifiability/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_insurance_optimal",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_riskAverse_principal_incentive",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.equations_6_29_to_6_34",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/RiskAversion.lean"
+    },
+    {
+      "name": "Incentives.NonVerifiability.claim_6_utility_instance",
+      "kind": "theorem",
+      "module": "IncentivesNonVerifiability/RiskAversion.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Incentives.NonVerifiability.Env": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.Env.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.Env.V": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.Env.U": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.quasi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.TwoPartyMechanism": [],
+    "Incentives.NonVerifiability.TwoPartyDirect": [],
+    "Incentives.NonVerifiability.IsNash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.Implements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.Truthful": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.ImplementsDirect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.UniquelyImplements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.FullyImplements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.UniquelyImplements.fully": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.FullyImplements.implements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.equation_6_7_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.equation_6_9_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.proposition_6_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.ImplementsDirect.implements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_implementable_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.dominant_unique_nash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.weights_exists_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.single_mem_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.mixedValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.IsMixedNash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.mixedValue_eq_principal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.mixedValue_eq_agent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.simplex_sum_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.IsMixedNash.mixed_deviation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.simplex_eq_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.dominant_unique_mixedNash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.footnote_6_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.penniesMech": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.penniesMix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.penniesEnv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.pennies_nash_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.pennies_mixedNash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.footnote_6_3_unique_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.bestSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.firstBest_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.bestSurplus_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.surplus_le_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.surplus_eq_best_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.offerPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.IsOfferSPE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_offer_spe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.IsRational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.equation_6_1_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.equation_6_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.equation_6_1_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_efficient_bargaining": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.firstBestValue_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_waiting_detrimental": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.equation_6_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_exAnte_firstBest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.footnote_6_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_residual_claimant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_spenceMirrlees_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_implementable_two_types": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_nonresponsive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_riskAverse_inefficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.twoStateRule": [],
+    "Incentives.NonVerifiability.boxMech": [],
+    "Incentives.NonVerifiability.BoxConditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BoxConditions.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BoxConditions.eq11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BoxConditions.eq12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BoxConditions.eq13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BoxConditions.eq14": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BoxConditions.eq15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BoxConditions.eq16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.Env.transform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BoxConditions.transform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BoxConditions.dominant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BoxConditions.bestReply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BoxConditions.nash_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BoxConditions.unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BoxConditions.unique_mixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.equation_6_15_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.equation_6_16_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.box_exists_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.costOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.basicEnv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.firstBestRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.bestSurplus_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.bestSurplus_high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.bestSurplus_high_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.bestSurplus_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_noTrade_implements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.noTradeMech": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_figure_6_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_not_pareto_ranked": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.regionC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.regionE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.regionD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_D_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_C_output": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_D_above": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.regionE_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_E_nonempty_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.box_basic_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.proposition_6_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.proposition_6_2_mixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.proposition_6_2_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.proposition_6_2_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.proposition_6_2_reverse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.commonEnv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.proposition_6_2_nonresponsive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.Env.pay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.stateProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.stateProfile_isPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.Msgs": [],
+    "Incentives.NonVerifiability.toForm": [],
+    "Incentives.NonVerifiability.isNash_iff_nashSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.ruleOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.FullyImplements.sImplements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.CondP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.CondA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.Monotonic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.WeaklyMonotonic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.Monotonic.weakly": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.footnote_6_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.monotonic_of_isMonotonic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.FullyImplements.monotonic_univ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.proposition_6_3_full": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.Monotonic.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.proposition_6_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_no_condP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.nonnegOutput": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_firstBest_monotonic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_worse_for_both_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.IsSPE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.SPEUniquelyImplements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.SPEUniquelyImplements.extSImplements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.challengeHist": [
+      "propext"
+    ],
+    "Incentives.NonVerifiability.challengeHist_of_append": [
+      "propext"
+    ],
+    "Incentives.NonVerifiability.challengeMover": [
+      "propext"
+    ],
+    "Incentives.NonVerifiability.challengeForm": [
+      "propext"
+    ],
+    "Incentives.NonVerifiability.challengeOutcome": [
+      "propext"
+    ],
+    "Incentives.NonVerifiability.challengeGame": [
+      "propext"
+    ],
+    "Incentives.NonVerifiability.Challenge.mem_H": [
+      "propext"
+    ],
+    "Incentives.NonVerifiability.Challenge.nt_nil": [
+      "propext"
+    ],
+    "Incentives.NonVerifiability.Challenge.nt_one": [
+      "propext"
+    ],
+    "Incentives.NonVerifiability.Challenge.nt_two": [
+      "propext"
+    ],
+    "Incentives.NonVerifiability.Challenge.t_final": [
+      "propext"
+    ],
+    "Incentives.NonVerifiability.Challenge.t_agree": [
+      "propext"
+    ],
+    "Incentives.NonVerifiability.Challenge.t_choice": [
+      "propext"
+    ],
+    "Incentives.NonVerifiability.Challenge.nt_cases": [
+      "propext"
+    ],
+    "Incentives.NonVerifiability.Challenge.finiteHorizon": [
+      "propext"
+    ],
+    "Incentives.NonVerifiability.Challenge.Strategies": [
+      "propext"
+    ],
+    "Incentives.NonVerifiability.Challenge.Plays": [
+      "propext"
+    ],
+    "Incentives.NonVerifiability.Challenge.Plays.mk": [
+      "propext"
+    ],
+    "Incentives.NonVerifiability.Challenge.Plays.ann": [
+      "propext"
+    ],
+    "Incentives.NonVerifiability.Challenge.Plays.chal": [
+      "propext"
+    ],
+    "Incentives.NonVerifiability.Challenge.Plays.choice": [
+      "propext"
+    ],
+    "Incentives.NonVerifiability.Challenge.exists_plays": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.Challenge.planAct": [],
+    "Incentives.NonVerifiability.Challenge.plan": [
+      "propext"
+    ],
+    "Incentives.NonVerifiability.Challenge.plan_plays": [
+      "propext"
+    ],
+    "Incentives.NonVerifiability.Challenge.plays_unique": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.Challenge.pick": [],
+    "Incentives.NonVerifiability.Challenge.branch": [],
+    "Incentives.NonVerifiability.Challenge.result": [],
+    "Incentives.NonVerifiability.Challenge.reach": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.Challenge.reach_terminal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.Challenge.reach_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.Challenge.reach_choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.Challenge.reach_challenge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.Challenge.reach_announce": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.Challenge.reach_root": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.Challenge.challenge_spe_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.Challenge.challenge_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.\u03bc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.lam": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.L": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.H": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.lam_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.L_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.L_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.H_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.par": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.S": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.env": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.qStar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.rule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.Balanced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.H_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.par_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.par_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.denom_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.qStar_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.surplus_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.output_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.claim_6_balance_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.qStar_mid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.claim_6_figure_6_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.curve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.curve_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.curve_diff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.claim_6_tangency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.footnote_6_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.claim_6_no_reversal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.rule_mid_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.claim_6_not_monotonic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.claim_6_persistence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.claim_6_no_nash": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.cost_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.claim_6_weak_reading": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.bidimExample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.bidimExample_balanced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.ChallengeConditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.ChallengeConditions.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.ChallengeConditions.eq21": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.ChallengeConditions.eq22": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.ChallengeConditions.eq23": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.ChallengeConditions.eq24": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.ChallengeConditions.eq25": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.ChallengeConditions.eq26": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.figure_6_8": [
+      "propext"
+    ],
+    "Incentives.NonVerifiability.ChallengeConditions.transform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.ChallengeConditions.spe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.midEnv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.equations_6_21_to_6_26": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.claim_6_figure_6_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_spe_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.BidimModel.claim_6_spe_four_states": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_spe_basic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.splitRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.surplus_unbounded_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.box_split_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_any_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_riskAverse_agent_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_riskAverse_agent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_riskAverse_principal_no_contract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.equation_6_27_28": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.insuranceRule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_insurance_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_riskAverse_principal_incentive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.equations_6_29_to_6_34": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Incentives.NonVerifiability.claim_6_utility_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "IncentivesNonVerifiability/Mechanisms.lean": "b2c08490a1b5c30ce1d7c821675bfcb0eb349d9d5a1518322477995d38114334",
+    "IncentivesNonVerifiability/MixedExample.lean": "7b4e096c0d29656fe2e62818624a2b652079fded8f1d67ce759382338ee8169c",
+    "IncentivesNonVerifiability/ExPostBargaining.lean": "15e51a440ebd8db7d4c35a7281e680c996e6d0c3518e31ba721da05e222804a1",
+    "IncentivesNonVerifiability/IncentiveContracts.lean": "1f232827068e97920ce1fbca6417aaa0522b42e879cce72dfca077b8f70ee2c4",
+    "IncentivesNonVerifiability/NashFirstBest.lean": "d6955d51a160dcdda11a1b2f971ca108e965e30370d7a12176a7af24cba90543",
+    "IncentivesNonVerifiability/Monotonicity.lean": "dc56d9f17a0b9c2c30871750e1bd2c1244c8305da0c5756a9dda7ec8ebde9ba6",
+    "IncentivesNonVerifiability/ChallengeGame.lean": "166ae8c8566684c3d6b7fb0d0c20b8b56848002339812ded1015b8bbc782bf30",
+    "IncentivesNonVerifiability/BidimensionalExample.lean": "eec437252012d4d340131893ff6335d8f1d41c25aa677cbeb32eb7d1721dc1fc",
+    "IncentivesNonVerifiability/SubgamePerfectImplementation.lean": "1faa55961b848b3872c1cb7f7298b47a74db9b02ca6878bb618818068fceb0e4",
+    "IncentivesNonVerifiability/RiskAversion.lean": "effd077bcc3a8225cee7bda09f526657c4ace8c3d5ce2b24a0b893943af8eab6",
+    "IncentivesNonVerifiability.lean": "70f86e0f113fc87dbe68f137414c3dbe1dbf12220a7738d34e7e2a58c30e1976",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "b472a9e6a4aa9eba8df08535de25341d4165c02c47feb7f8e48475626e1bae7c",
+    "lake-manifest.json": "74f7297df9972a14e715540956508bab74d4ec0d7a6741964a00cf329073c3c2",
+    "proof-manifest.json": "68517d5227e7167ffdc87964e46be6dda7406b42c210cdcf780f747f9f9e9fd7",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "f9df0ee08ed02d477c5d6dfd443ca577c9556effe70ea3e9ab435560fceb03d3",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Laffont and Martimort, The Theory of Incentives I, Chapter 6: non-verifiability.",
+  "source": "Jean-Jacques Laffont and David Martimort, The Theory of Incentives I: The Principal-Agent Model, draft of 6 February 2001, Chapter 6, pp. 231-254. Exact scope: docs/source-map.md."
+}

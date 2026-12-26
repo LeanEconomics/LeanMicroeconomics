@@ -1,0 +1,2225 @@
+{
+  "checked_at_utc": "2026-12-24T22:05:21.709043+00:00",
+  "theorems": 188,
+  "module_theorems": {
+    "CEAbstractChoice/Definitions.lean": 1,
+    "CEAbstractChoice/FiniteTables.lean": 9,
+    "CEAbstractChoice/StrongRationalization.lean": 35,
+    "CEAbstractChoice/WeakAxiomTheorems.lean": 30,
+    "CEAbstractChoice/MaximalQuasitransitive.lean": 18,
+    "CEAbstractChoice/Satisficing.lean": 12,
+    "CEAbstractChoice/WeakRationalization.lean": 26,
+    "CEAbstractChoice/WeakObservations.lean": 12,
+    "CEAbstractChoice/WeakExamples.lean": 5,
+    "CEAbstractChoice/Subrationalizability.lean": 26,
+    "CEAbstractChoice/ElicitationRandomSelection.lean": 14
+  },
+  "audited_declarations": 253,
+  "declarations": [
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction",
+      "kind": "structure",
+      "module": "CEAbstractChoice/Definitions.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.mk",
+      "kind": "constructor",
+      "module": "CEAbstractChoice/Definitions.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.budgets",
+      "kind": "projection",
+      "module": "CEAbstractChoice/Definitions.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.choice",
+      "kind": "projection",
+      "module": "CEAbstractChoice/Definitions.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.budget_nonempty",
+      "kind": "projection",
+      "module": "CEAbstractChoice/Definitions.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.choice_nonempty",
+      "kind": "projection",
+      "module": "CEAbstractChoice/Definitions.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.choice_subset",
+      "kind": "projection",
+      "module": "CEAbstractChoice/Definitions.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.StronglyRationalizes",
+      "kind": "def",
+      "module": "CEAbstractChoice/Definitions.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.StronglyRationalizable",
+      "kind": "def",
+      "module": "CEAbstractChoice/Definitions.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.WeaklyRationalizes",
+      "kind": "def",
+      "module": "CEAbstractChoice/Definitions.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.Revealed",
+      "kind": "def",
+      "module": "CEAbstractChoice/Definitions.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.StrictlyRevealed",
+      "kind": "def",
+      "module": "CEAbstractChoice/Definitions.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.Congruent",
+      "kind": "def",
+      "module": "CEAbstractChoice/Definitions.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.WeakAxiom",
+      "kind": "def",
+      "module": "CEAbstractChoice/Definitions.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.SingleValued",
+      "kind": "def",
+      "module": "CEAbstractChoice/Definitions.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.revealed_isOrderPair",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Definitions.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.MonotonicWrt",
+      "kind": "def",
+      "module": "CEAbstractChoice/Definitions.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.Comprehensive",
+      "kind": "def",
+      "module": "CEAbstractChoice/Definitions.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.Row",
+      "kind": "structure",
+      "module": "CEAbstractChoice/FiniteTables.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.Row.mk",
+      "kind": "constructor",
+      "module": "CEAbstractChoice/FiniteTables.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.Row.budget",
+      "kind": "projection",
+      "module": "CEAbstractChoice/FiniteTables.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.Row.chosen",
+      "kind": "projection",
+      "module": "CEAbstractChoice/FiniteTables.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ValidTable",
+      "kind": "abbrev",
+      "module": "CEAbstractChoice/FiniteTables.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ofTable",
+      "kind": "def",
+      "module": "CEAbstractChoice/FiniteTables.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ofTable_mem_budgets",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/FiniteTables.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ofTable_mem_choice",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/FiniteTables.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ofTable_choice",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/FiniteTables.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ofTable_revealed",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/FiniteTables.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ofTable_strictlyRevealed",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/FiniteTables.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ofTable_stronglyRationalizes",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/FiniteTables.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ofTable_weakAxiom",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/FiniteTables.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ofTable_singleValued",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/FiniteTables.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ofTable_all_budgets",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/FiniteTables.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.UtilityWeaklyRationalizes",
+      "kind": "def",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_0_indifference_weakly",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_0_constant_utility",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.StronglyRationalizes.weakly",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.StronglyRationalizes.of_revealed",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_strictPart_subset",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_strictPart_iff_weakAxiom",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.conflictTable",
+      "kind": "abbrev",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.conflictTable_valid",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_strict_not_asymmetric",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_0_not_strongly_rationalizable",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_revealed_pair_restrictions",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_orderPair_not_revealed",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.exampleTable21",
+      "kind": "abbrev",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.exampleTable21'",
+      "kind": "abbrev",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.exampleTable21_valid",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.exampleTable21'_valid",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.exampleRel21",
+      "kind": "abbrev",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.example_2_1_relation",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.example_2_1_first",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.example_2_1_same_pair",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.example_2_1_second",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_pair_not_sufficient",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.proposition_2_2",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.VAxiom",
+      "kind": "def",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_3",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_4",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_5",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_theorem_2_4_converse_false",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_6",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.finite_exists_undominated",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.transitiveRel_of_transGen",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.quasitransitive_acyclicRel",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.quasitransitive_exists_undominated",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_singleValued_revealed",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_singleValued_revealed_printed_false",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.exists_strictPreference_of_acyclic",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.proposition_2_7",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.twoChains",
+      "kind": "def",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.chainBudget",
+      "kind": "def",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.twoChains_best",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.chainChoice",
+      "kind": "def",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.proposition_2_7_finite_needed",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.proposition_2_7_instance",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/StrongRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_congruent_weakAxiom",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_weakAxiom_iff_no_short_cycle",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.cycleTable",
+      "kind": "abbrev",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.cycleTable_valid",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_weakAxiom_not_congruent",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_weakAxiom_mono",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_footnote_1_asymmetric",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_footnote_1",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_8",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_8_extension_needed",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.ContainsSmallSets",
+      "kind": "def",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.ContainsPairs",
+      "kind": "def",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.IntersectionClosed",
+      "kind": "def",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_small_sets_nonempty",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.ContainsSmallSets.triple",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.ContainsSmallSets.pairs",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_revealed_complete",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_revealed_transitive",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_9",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_revealed_rationalizes",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_unique_rationalization",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.fullTable",
+      "kind": "abbrev",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.fullTable_valid",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_9_instance",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.ConditionAlpha",
+      "kind": "def",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.ConditionBeta",
+      "kind": "def",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_10_necessity",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_10_sufficiency",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_10",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.corollary_2_11",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_singleValued_beta",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_12",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ofTable_alpha",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ofTable_beta",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_10_domain_needed",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_alpha_beta_independent",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_12_instance",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakAxiomTheorems.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.MaximallyRationalizes",
+      "kind": "def",
+      "module": "CEAbstractChoice/MaximalQuasitransitive.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.canonicalConjugate",
+      "kind": "def",
+      "module": "CEAbstractChoice/MaximalQuasitransitive.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.canonicalConjugate_complete",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/MaximalQuasitransitive.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_maximal_iff_conjugate",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/MaximalQuasitransitive.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_conjugate_of_complete",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/MaximalQuasitransitive.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_maximal_iff_strong",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/MaximalQuasitransitive.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_maximal_iff_complete",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/MaximalQuasitransitive.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.exampleTable213",
+      "kind": "abbrev",
+      "module": "CEAbstractChoice/MaximalQuasitransitive.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.exampleTable213_valid",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/MaximalQuasitransitive.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.exampleRel213",
+      "kind": "abbrev",
+      "module": "CEAbstractChoice/MaximalQuasitransitive.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.example_2_13",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/MaximalQuasitransitive.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.proposition_2_14",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/MaximalQuasitransitive.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.exampleTable215",
+      "kind": "abbrev",
+      "module": "CEAbstractChoice/MaximalQuasitransitive.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.exampleTable215_valid",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/MaximalQuasitransitive.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.exampleRel215",
+      "kind": "abbrev",
+      "module": "CEAbstractChoice/MaximalQuasitransitive.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.example_2_15",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/MaximalQuasitransitive.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_preference_strict",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/MaximalQuasitransitive.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_quasitransitive_not_strict",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/MaximalQuasitransitive.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.bestElements",
+      "kind": "def",
+      "module": "CEAbstractChoice/MaximalQuasitransitive.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.stronglyRationalizes_iff_best",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/MaximalQuasitransitive.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.bestElements_nonempty",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/MaximalQuasitransitive.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_choice_exists_iff_acyclic",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/MaximalQuasitransitive.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_transitive_iff",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/MaximalQuasitransitive.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_transitive_iff_acyclic_needed",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/MaximalQuasitransitive.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_1_quasitransitive_iff",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/MaximalQuasitransitive.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.SatisficingRationalizes",
+      "kind": "def",
+      "module": "CEAbstractChoice/Satisficing.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.WeakenedWeakAxiom",
+      "kind": "def",
+      "module": "CEAbstractChoice/Satisficing.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.satisficing_iff_not_reversed",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Satisficing.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_2_satisficing_iff_extends",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Satisficing.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_2_equality_satisficing",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Satisficing.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_2_strong_satisficing",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Satisficing.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_16",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Satisficing.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_16_preference_iff",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Satisficing.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_17",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Satisficing.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_2_axioms_weaker",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Satisficing.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_2_axioms_strictly_weaker",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Satisficing.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.satisficingTable",
+      "kind": "abbrev",
+      "module": "CEAbstractChoice/Satisficing.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.satisficingTable_valid",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Satisficing.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_2_no_counterpart",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Satisficing.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_2_no_counterpart_printed_false",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Satisficing.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.StrictlyRevealedWrt",
+      "kind": "def",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.GeneralizedAxiom",
+      "kind": "def",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.StrictWeakTrans",
+      "kind": "def",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.NotBelow",
+      "kind": "def",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_3_revealed_isOrderPair",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_3_indifference_rationalizes",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_18",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_3_observation_a",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_3_observation_b",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_3_observation_c",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_3_normal_form",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_3_union_acyclic",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_3_footnote_3",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_19_necessity",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_19",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.weak_utility_isPreference",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChainThrough",
+      "kind": "def",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_3_chainThrough_transitive",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.seriesUtility",
+      "kind": "def",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.weak_series_summable",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.weak_seriesUtility_le",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.weak_seriesUtility_lt",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.weak_exists_utility",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_19_utility",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.weak_strictPart_notBelow",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.proposition_2_20_complete",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.proposition_2_20_monotonic",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.proposition_2_20",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_21",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_3_boundary",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_3_quasitransitivity_no_content",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_3_axiom_implies_boundary",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakRationalization.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.ofObservations",
+      "kind": "def",
+      "module": "CEAbstractChoice/WeakObservations.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.weak_revealed_ofObservations",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakObservations.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.weak_strictlyRevealed_ofObservations",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakObservations.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.weak_rationalizes_ofObservations",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakObservations.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.weak_strictPart_utility",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakObservations.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_19_observations",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakObservations.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_19_observations_utility",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakObservations.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.weak_preorder_pair",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakObservations.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_3_ge_gt",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakObservations.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_3_ge_strong",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakObservations.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_3_countable_dense_strong",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakObservations.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_19_euclidean",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakObservations.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_3_no_countable_dense_gt",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakObservations.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_3_instance_real",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakExamples.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_3_axiom_testable",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakExamples.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_3_preference_has_content",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakExamples.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_19_needs_comprehensive",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakExamples.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_19_needs_strictWeakTrans",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/WeakExamples.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.Subrationalizes",
+      "kind": "def",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.alwaysChosen",
+      "kind": "def",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.PartiallyCongruent",
+      "kind": "def",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_4_dual",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_4_alwaysChosen_singleton",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_4_alwaysChosen_finite",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.subrational_exists_best",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.proposition_2_22",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_4_partial_not_congruent",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_4_exists_wellOrdering",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_23_break_ties",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_23_necessity",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.MaximalIn",
+      "kind": "def",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.Admissible",
+      "kind": "def",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_4_eq_admissible",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.subrational_chain_finite",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_4_chain_admissible",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.RankAbove",
+      "kind": "def",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_4_rankAbove_eq_transGen",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_4_rankAbove_partialOrder",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_4_display_2_2",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_4_maximal_complete",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_23_of_pairs",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.addPairs",
+      "kind": "def",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.subrational_addPairs_of_mem",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.subrational_addPairs_of_notMem",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_4_addPairs_partiallyCongruent",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_23_sufficiency",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_23",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_4_instance",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.theorem_2_23_needs_finite_choice",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_4_not_falsifiable",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_4_falsifiable_finite",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/Subrationalizability.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.MonotonicOverActs",
+      "kind": "def",
+      "module": "CEAbstractChoice/ElicitationRandomSelection.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.ChoiceFunction.PaysAct",
+      "kind": "def",
+      "module": "CEAbstractChoice/ElicitationRandomSelection.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_5_act_exists_unique",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/ElicitationRandomSelection.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_5_acts_iff",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/ElicitationRandomSelection.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.elicitation_best_iff",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/ElicitationRandomSelection.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_5_dominance",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/ElicitationRandomSelection.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_5_dominance_all_states",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/ElicitationRandomSelection.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_5_dominates_everything",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/ElicitationRandomSelection.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_5_dominance_printed_only_if",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/ElicitationRandomSelection.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.elicitation_statewise_monotonic",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/ElicitationRandomSelection.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_5_dominance_printed_false",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/ElicitationRandomSelection.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_5_unassociated_state",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/ElicitationRandomSelection.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_5_shared_state",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/ElicitationRandomSelection.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_5_dominance_instance",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/ElicitationRandomSelection.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_5_complementarity",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/ElicitationRandomSelection.lean"
+    },
+    {
+      "name": "CE.AbstractChoice.claim_2_5_no_separability",
+      "kind": "theorem",
+      "module": "CEAbstractChoice/ElicitationRandomSelection.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "CE.AbstractChoice.ChoiceFunction": [],
+    "CE.AbstractChoice.ChoiceFunction.mk": [],
+    "CE.AbstractChoice.ChoiceFunction.budgets": [],
+    "CE.AbstractChoice.ChoiceFunction.choice": [],
+    "CE.AbstractChoice.ChoiceFunction.budget_nonempty": [],
+    "CE.AbstractChoice.ChoiceFunction.choice_nonempty": [],
+    "CE.AbstractChoice.ChoiceFunction.choice_subset": [],
+    "CE.AbstractChoice.ChoiceFunction.StronglyRationalizes": [],
+    "CE.AbstractChoice.ChoiceFunction.StronglyRationalizable": [],
+    "CE.AbstractChoice.ChoiceFunction.WeaklyRationalizes": [],
+    "CE.AbstractChoice.ChoiceFunction.Revealed": [],
+    "CE.AbstractChoice.ChoiceFunction.StrictlyRevealed": [],
+    "CE.AbstractChoice.ChoiceFunction.Congruent": [],
+    "CE.AbstractChoice.ChoiceFunction.WeakAxiom": [],
+    "CE.AbstractChoice.ChoiceFunction.SingleValued": [],
+    "CE.AbstractChoice.ChoiceFunction.revealed_isOrderPair": [],
+    "CE.AbstractChoice.MonotonicWrt": [],
+    "CE.AbstractChoice.Comprehensive": [],
+    "CE.AbstractChoice.Row": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.Row.mk": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.Row.budget": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.Row.chosen": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ValidTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ofTable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ofTable_mem_budgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ofTable_mem_choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ofTable_choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ofTable_revealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ofTable_strictlyRevealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ofTable_stronglyRationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ofTable_weakAxiom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ofTable_singleValued": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ofTable_all_budgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ChoiceFunction.UtilityWeaklyRationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_0_indifference_weakly": [],
+    "CE.AbstractChoice.claim_2_0_constant_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ChoiceFunction.StronglyRationalizes.weakly": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ChoiceFunction.StronglyRationalizes.of_revealed": [],
+    "CE.AbstractChoice.claim_2_1_strictPart_subset": [],
+    "CE.AbstractChoice.claim_2_1_strictPart_iff_weakAxiom": [],
+    "CE.AbstractChoice.conflictTable": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.conflictTable_valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_1_strict_not_asymmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_0_not_strongly_rationalizable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_1_revealed_pair_restrictions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_1_orderPair_not_revealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.exampleTable21": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.exampleTable21'": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.exampleTable21_valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.exampleTable21'_valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.exampleRel21": [
+      "propext"
+    ],
+    "CE.AbstractChoice.example_2_1_relation": [
+      "propext"
+    ],
+    "CE.AbstractChoice.example_2_1_first": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.example_2_1_same_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.example_2_1_second": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_1_pair_not_sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.proposition_2_2": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ChoiceFunction.VAxiom": [],
+    "CE.AbstractChoice.theorem_2_3": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.theorem_2_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.theorem_2_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_1_theorem_2_4_converse_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.theorem_2_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.finite_exists_undominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.transitiveRel_of_transGen": [],
+    "CE.AbstractChoice.quasitransitive_acyclicRel": [],
+    "CE.AbstractChoice.quasitransitive_exists_undominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_1_singleValued_revealed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_1_singleValued_revealed_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.exists_strictPreference_of_acyclic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.proposition_2_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.twoChains": [],
+    "CE.AbstractChoice.chainBudget": [],
+    "CE.AbstractChoice.twoChains_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.chainChoice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.proposition_2_7_finite_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.proposition_2_7_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_1_congruent_weakAxiom": [],
+    "CE.AbstractChoice.claim_2_1_weakAxiom_iff_no_short_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.cycleTable": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.cycleTable_valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_1_weakAxiom_not_congruent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_1_weakAxiom_mono": [],
+    "CE.AbstractChoice.claim_2_1_footnote_1_asymmetric": [],
+    "CE.AbstractChoice.claim_2_1_footnote_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.theorem_2_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.theorem_2_8_extension_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ChoiceFunction.ContainsSmallSets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ChoiceFunction.ContainsPairs": [],
+    "CE.AbstractChoice.ChoiceFunction.IntersectionClosed": [],
+    "CE.AbstractChoice.claim_2_1_small_sets_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ChoiceFunction.ContainsSmallSets.triple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ChoiceFunction.ContainsSmallSets.pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_1_revealed_complete": [
+      "propext"
+    ],
+    "CE.AbstractChoice.claim_2_1_revealed_transitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.theorem_2_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_1_revealed_rationalizes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_1_unique_rationalization": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.fullTable": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.fullTable_valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.theorem_2_9_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ChoiceFunction.ConditionAlpha": [],
+    "CE.AbstractChoice.ChoiceFunction.ConditionBeta": [],
+    "CE.AbstractChoice.theorem_2_10_necessity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.theorem_2_10_sufficiency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.theorem_2_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.corollary_2_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_1_singleValued_beta": [],
+    "CE.AbstractChoice.theorem_2_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ofTable_alpha": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ofTable_beta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.theorem_2_10_domain_needed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_1_alpha_beta_independent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.theorem_2_12_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ChoiceFunction.MaximallyRationalizes": [],
+    "CE.AbstractChoice.canonicalConjugate": [],
+    "CE.AbstractChoice.canonicalConjugate_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_1_maximal_iff_conjugate": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_1_conjugate_of_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_1_maximal_iff_strong": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_1_maximal_iff_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.exampleTable213": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.exampleTable213_valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.exampleRel213": [
+      "propext"
+    ],
+    "CE.AbstractChoice.example_2_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.proposition_2_14": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.exampleTable215": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.exampleTable215_valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.exampleRel215": [
+      "propext"
+    ],
+    "CE.AbstractChoice.example_2_15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_1_preference_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_1_quasitransitive_not_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.bestElements": [],
+    "CE.AbstractChoice.stronglyRationalizes_iff_best": [],
+    "CE.AbstractChoice.bestElements_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_1_choice_exists_iff_acyclic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_1_transitive_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_1_transitive_iff_acyclic_needed": [
+      "propext"
+    ],
+    "CE.AbstractChoice.claim_2_1_quasitransitive_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ChoiceFunction.SatisficingRationalizes": [],
+    "CE.AbstractChoice.ChoiceFunction.WeakenedWeakAxiom": [],
+    "CE.AbstractChoice.satisficing_iff_not_reversed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_2_satisficing_iff_extends": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_2_equality_satisficing": [],
+    "CE.AbstractChoice.claim_2_2_strong_satisficing": [],
+    "CE.AbstractChoice.theorem_2_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.theorem_2_16_preference_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.theorem_2_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_2_axioms_weaker": [],
+    "CE.AbstractChoice.claim_2_2_axioms_strictly_weaker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.satisficingTable": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.satisficingTable_valid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_2_no_counterpart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_2_no_counterpart_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ChoiceFunction.StrictlyRevealedWrt": [],
+    "CE.AbstractChoice.ChoiceFunction.GeneralizedAxiom": [],
+    "CE.AbstractChoice.StrictWeakTrans": [],
+    "CE.AbstractChoice.NotBelow": [],
+    "CE.AbstractChoice.claim_2_3_revealed_isOrderPair": [],
+    "CE.AbstractChoice.claim_2_3_indifference_rationalizes": [],
+    "CE.AbstractChoice.theorem_2_18": [],
+    "CE.AbstractChoice.claim_2_3_observation_a": [],
+    "CE.AbstractChoice.claim_2_3_observation_b": [],
+    "CE.AbstractChoice.claim_2_3_observation_c": [],
+    "CE.AbstractChoice.claim_2_3_normal_form": [],
+    "CE.AbstractChoice.claim_2_3_union_acyclic": [],
+    "CE.AbstractChoice.claim_2_3_footnote_3": [],
+    "CE.AbstractChoice.theorem_2_19_necessity": [],
+    "CE.AbstractChoice.theorem_2_19": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.weak_utility_isPreference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ChainThrough": [],
+    "CE.AbstractChoice.claim_2_3_chainThrough_transitive": [],
+    "CE.AbstractChoice.seriesUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.weak_series_summable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.weak_seriesUtility_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.weak_seriesUtility_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.weak_exists_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.theorem_2_19_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.weak_strictPart_notBelow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.proposition_2_20_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.proposition_2_20_monotonic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.proposition_2_20": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.theorem_2_21": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_3_boundary": [],
+    "CE.AbstractChoice.claim_2_3_quasitransitivity_no_content": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_3_axiom_implies_boundary": [],
+    "CE.AbstractChoice.ChoiceFunction.ofObservations": [],
+    "CE.AbstractChoice.weak_revealed_ofObservations": [],
+    "CE.AbstractChoice.weak_strictlyRevealed_ofObservations": [],
+    "CE.AbstractChoice.weak_rationalizes_ofObservations": [],
+    "CE.AbstractChoice.weak_strictPart_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.theorem_2_19_observations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.theorem_2_19_observations_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.weak_preorder_pair": [],
+    "CE.AbstractChoice.claim_2_3_ge_gt": [],
+    "CE.AbstractChoice.claim_2_3_ge_strong": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_3_countable_dense_strong": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.theorem_2_19_euclidean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_3_no_countable_dense_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_3_instance_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_3_axiom_testable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_3_preference_has_content": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.theorem_2_19_needs_comprehensive": [
+      "propext"
+    ],
+    "CE.AbstractChoice.theorem_2_19_needs_strictWeakTrans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ChoiceFunction.Subrationalizes": [],
+    "CE.AbstractChoice.ChoiceFunction.alwaysChosen": [],
+    "CE.AbstractChoice.ChoiceFunction.PartiallyCongruent": [],
+    "CE.AbstractChoice.claim_2_4_dual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_4_alwaysChosen_singleton": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_4_alwaysChosen_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.subrational_exists_best": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.proposition_2_22": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_4_partial_not_congruent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_4_exists_wellOrdering": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.theorem_2_23_break_ties": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.theorem_2_23_necessity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.MaximalIn": [],
+    "CE.AbstractChoice.ChoiceFunction.Admissible": [],
+    "CE.AbstractChoice.claim_2_4_eq_admissible": [],
+    "CE.AbstractChoice.subrational_chain_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_4_chain_admissible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.RankAbove": [],
+    "CE.AbstractChoice.claim_2_4_rankAbove_eq_transGen": [],
+    "CE.AbstractChoice.claim_2_4_rankAbove_partialOrder": [],
+    "CE.AbstractChoice.claim_2_4_display_2_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_4_maximal_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.theorem_2_23_of_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.ChoiceFunction.addPairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.subrational_addPairs_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.subrational_addPairs_of_notMem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_4_addPairs_partiallyCongruent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.theorem_2_23_sufficiency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.theorem_2_23": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_4_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.theorem_2_23_needs_finite_choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_4_not_falsifiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_4_falsifiable_finite": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.MonotonicOverActs": [],
+    "CE.AbstractChoice.ChoiceFunction.PaysAct": [],
+    "CE.AbstractChoice.claim_2_5_act_exists_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_5_acts_iff": [],
+    "CE.AbstractChoice.elicitation_best_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_5_dominance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_5_dominance_all_states": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_5_dominates_everything": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_5_dominance_printed_only_if": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.elicitation_statewise_monotonic": [],
+    "CE.AbstractChoice.claim_2_5_dominance_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_5_unassociated_state": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_5_shared_state": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_5_dominance_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_5_complementarity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CE.AbstractChoice.claim_2_5_no_separability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "CEAbstractChoice/Definitions.lean": "28aadb60e872f4b0777fb3615bbdfa8a3f449039b49b41b39cf09d08c51bab8c",
+    "CEAbstractChoice/FiniteTables.lean": "9eabf0514ef41aa7ee6e78e6f2d36a9c494da79eb81903eece48ca6c4bddfc3b",
+    "CEAbstractChoice/StrongRationalization.lean": "6d5b7a753f045a10947f9ea687348c19f5946791dbaf75c000928f1fe98b467c",
+    "CEAbstractChoice/WeakAxiomTheorems.lean": "9e77749085b1abbb032380a010ae8c088d8fa4e7d2eecb28c4aa1baf012126a2",
+    "CEAbstractChoice/MaximalQuasitransitive.lean": "d123723e7ce100709dcada983a68d5311f331ee50031819239cbd4ac164691ad",
+    "CEAbstractChoice/Satisficing.lean": "f383190a113cb2d8a8769d364de79a1dfad7eeb847b4728c9edb32d2be137931",
+    "CEAbstractChoice/WeakRationalization.lean": "c9ad5ba61bb8d99857909923394dac9a3cb2e8b1d8d977669f930ebebc781d51",
+    "CEAbstractChoice/WeakObservations.lean": "da769a1fde09710b59577dea63dc166339e6b121d714cd79c20cac7c42173d3c",
+    "CEAbstractChoice/WeakExamples.lean": "c2c38c052b06fce6f14a3626a0b3c81459a866860d99902e27e2d88769139abc",
+    "CEAbstractChoice/Subrationalizability.lean": "0f649d66db13217a4eba8f11c7f971a96542edb2688420d277facfaf630c4893",
+    "CEAbstractChoice/ElicitationRandomSelection.lean": "d92e38d01218de5c17310c3455360219592032b9aa60d77ef06bf9f921007e1e",
+    "CEAbstractChoice.lean": "8fc277e6276ed3c1ada87163bbfc0f2dd35ed71ababf8e681f695fadfe992581",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "dc918cd061776804dd5cd8e37388215ab74ba2d417cab13e8eff8116226799cd",
+    "lake-manifest.json": "aba60c0ee151ad3fddf55b1f6c3112a8a23d641a1420dec1b6696e93a6a33de4",
+    "proof-manifest.json": "65b155d17c751acf9121b334ab3ac0db6516724d31e25fe1c3c7912659228726",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "4ff2413e75922cd558f92488cc86a1890092bbeeeb3980cf14a8947ec79defd2",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Chambers and Echenique, Revealed Preference Theory, Chapter 2: choice functions on arbitrary families of budgets, strong and weak rationalization, satisficing, subrationalizability and random decision selection.",
+  "source": "Christopher P. Chambers and Federico Echenique, Revealed Preference Theory, Cambridge University Press, 2016, Chapter 2, pp. 15-33. Exact scope: docs/source-map.md."
+}

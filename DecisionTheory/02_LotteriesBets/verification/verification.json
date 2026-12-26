@@ -1,0 +1,2160 @@
+{
+  "checked_at_utc": "2026-12-25T23:42:53.151106+00:00",
+  "theorems": 164,
+  "module_theorems": {
+    "GilboaLotteriesBets/Lotteries.lean": 15,
+    "GilboaLotteriesBets/SegmentFacts.lean": 9,
+    "GilboaLotteriesBets/LotteryExamples.lean": 9,
+    "GilboaLotteriesBets/Elicitation.lean": 8,
+    "GilboaLotteriesBets/Differences.lean": 3,
+    "GilboaLotteriesBets/Restriction.lean": 13,
+    "GilboaLotteriesBets/AlgebraicProof.lean": 18,
+    "GilboaLotteriesBets/GeometricProof.lean": 13,
+    "GilboaLotteriesBets/RadialTopology.lean": 13,
+    "GilboaLotteriesBets/RaySeparation.lean": 4,
+    "GilboaLotteriesBets/SeparationProof.lean": 19,
+    "GilboaLotteriesBets/Bets.lean": 21,
+    "GilboaLotteriesBets/BetExamples.lean": 13,
+    "GilboaLotteriesBets/BetsInfinite.lean": 6
+  },
+  "audited_declarations": 212,
+  "declarations": [
+    {
+      "name": "Gilboa.LotteriesBets.BookLottery",
+      "kind": "abbrev",
+      "module": "GilboaLotteriesBets/Lotteries.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_2_sum_well_defined",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Lotteries.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.lottery_finsum",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Lotteries.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.lotteryEquiv",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/Lotteries.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.lotteryEquiv_apply",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Lotteries.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_2_mixing",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Lotteries.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.expectedUtility_eq_finsum",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Lotteries.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.Independence",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/Lotteries.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.VNMAxioms",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/Lotteries.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.ForwardIndependence",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/Lotteries.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.BackwardIndependence",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/Lotteries.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.backward_iff_strictIndependence",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Lotteries.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.vnmAxioms_iff_mixtureAxioms",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Lotteries.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.theorem_3",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Lotteries.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.theorem_3_unique",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Lotteries.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.theorem_3_necessity",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Lotteries.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.vnmAxioms_instance",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Lotteries.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.footnote_70",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Lotteries.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.footnote_70_unique",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Lotteries.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.footnote_65_backward_suffices",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Lotteries.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.CertaintyPref",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/Lotteries.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.footnote_65_forward_printed_false",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Lotteries.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.segment_strictIndependence",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SegmentFacts.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.segment_independence_left",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SegmentFacts.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.segment_mix_both",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SegmentFacts.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.segment_above_base",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SegmentFacts.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.segment_strict_mono",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SegmentFacts.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.fact_15",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SegmentFacts.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.fact_16",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SegmentFacts.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.segment_substitution",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SegmentFacts.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_2_high_enough_weight",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SegmentFacts.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.petersburgProb",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/LotteryExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.petersburgPrize",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/LotteryExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.petersburg_total",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/LotteryExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_1_expected_prize_infinite",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/LotteryExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_1_expected_log_finite",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/LotteryExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_1_log_certainty_equivalent",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/LotteryExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.footnote_63",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/LotteryExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.footnote_63_bounded",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/LotteryExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.NeverRiskDeath",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/LotteryExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_2_death_example",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/LotteryExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.footnote_66_refusals",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/LotteryExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.footnote_66_acceptances",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/LotteryExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.elicitation_two_outcomes",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Elicitation.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_4_normalised",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Elicitation.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_4_elicit_between",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Elicitation.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_4_dollar_example",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Elicitation.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_4_elicit_above",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Elicitation.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_4_elicit_below",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Elicitation.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.AgreeOnBinary",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/Elicitation.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.elicitation_segment",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Elicitation.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_4_binary_comparisons_determine",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Elicitation.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.differences_rank",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Differences.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_2_parallel",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Differences.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_2_midpoints_identical",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Differences.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.PullPref",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/Restriction.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.restrict_map_mix",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Restriction.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.restrict_map_pure",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Restriction.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.restrict_expectedUtility_map",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Restriction.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.restrict_vnmAxioms",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Restriction.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.RepOn",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/Restriction.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.restrict_support_map",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Restriction.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.restrict_exists_map",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Restriction.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.repOn_iff",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Restriction.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.repOn_mono",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Restriction.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.repOn_unique",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Restriction.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.repOn_affine",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Restriction.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.repOn_normalised",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Restriction.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.repOn_agree",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Restriction.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_patching",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Restriction.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.BetterWeights",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/AlgebraicProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.WorseWeights",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/AlgebraicProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_1_better_open",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/AlgebraicProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_1_worse_open",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/AlgebraicProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_1_disjoint",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/AlgebraicProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_1_sets_nonempty",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/AlgebraicProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_1_sets_nonempty_printed_false",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/AlgebraicProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_1_calibration",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/AlgebraicProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.algebraic_iConvexComb_mix",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/AlgebraicProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.algebraic_lottery_induction",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/AlgebraicProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_1_substitution",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/AlgebraicProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_1_split",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/AlgebraicProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.Replaced",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/AlgebraicProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_1_replacement",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/AlgebraicProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_1_elimination",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/AlgebraicProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_1_indifferent_extremes",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/AlgebraicProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_1_best_worst",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/AlgebraicProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.PrefInterval",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/AlgebraicProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_1_interval",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/AlgebraicProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_1_nested_agree",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/AlgebraicProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.algebraic_finite_interval",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/AlgebraicProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.theorem_3_algebraic",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/AlgebraicProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.Triangle",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/GeometricProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.triPoint",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/GeometricProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.geometric_total",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/GeometricProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_2_triangle",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/GeometricProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_2_corners",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/GeometricProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.geometric_point_mix",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/GeometricProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.SidePoint",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/GeometricProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_2_unique_point",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/GeometricProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.geometric_weight_interior",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/GeometricProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_2_curve",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/GeometricProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_2_slide",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/GeometricProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_2_linear_function",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/GeometricProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_2_curves_parallel",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/GeometricProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_2_expected_utility",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/GeometricProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.FanIndex",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/GeometricProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.FanPref",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/GeometricProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.geometric_fan_level",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/GeometricProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.footnote_69",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/GeometricProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.RayOpen",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/RadialTopology.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.rayTopology",
+      "kind": "abbrev",
+      "module": "GilboaLotteriesBets/RadialTopology.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_3_segments",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/RadialTopology.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_3_affine_continuous",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/RadialTopology.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_3_translation_continuous",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/RadialTopology.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_3_finer",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/RadialTopology.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.ParabolaGap",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/RadialTopology.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.radial_parabolaGap_rayOpen",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/RadialTopology.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_3_not_standard",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/RadialTopology.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_3_addition_printed_false",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/RadialTopology.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_3_star_not_open",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/RadialTopology.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.PrintedNeighbourhood",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/RadialTopology.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_3_neighbourhood_printed_false",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/RadialTopology.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.LotteryOpen",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/RadialTopology.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.lotteryTopology",
+      "kind": "abbrev",
+      "module": "GilboaLotteriesBets/RadialTopology.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_3_continuity_iff",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/RadialTopology.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.radial_mix_interchange",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/RadialTopology.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_3_mixing_separately_continuous",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/RadialTopology.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_3_mixing_printed_false",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/RadialTopology.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.separation_absorbent",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/RaySeparation.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.separation_gauge_lt_one",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/RaySeparation.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.separation_point",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/RaySeparation.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_3_separation",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/RaySeparation.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.DiffA",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/SeparationProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.DiffB",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/SeparationProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.DiffAll",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/SeparationProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.separation_rank",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SeparationProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_3_mem_A",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SeparationProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_3_mem_B",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SeparationProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_3_disjoint",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SeparationProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_3_cover",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SeparationProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_3_mixed_difference",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SeparationProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_3_convex_A",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SeparationProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_3_convex_B",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SeparationProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_3_B_open",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SeparationProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_3_A_closed",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SeparationProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_3_B_not_open_in_space",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SeparationProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.Centre",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/SeparationProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.separation_centre_apply",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SeparationProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.separation_centre_diff",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SeparationProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.separation_exists_multiple",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SeparationProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.ConeExt",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/SeparationProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.separation_coneExt_convex",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SeparationProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.separation_coneExt_rayOpen",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SeparationProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.separation_coneExt_disjoint",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SeparationProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.theorem_3_separation",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SeparationProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_9_3_3_affine_expected_utility",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/SeparationProof.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.BetContinuity",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.Additivity",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.BetMonotonicity",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.BetNontriviality",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.ProbVector",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.DeFinettiAxioms",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_3_reduction",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_3_midpoint",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_3_dyadic",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.bets_exists_dyadic",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_3_segment",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.BetA",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.BetB",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_3_A_B",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_3_convex",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_3_separation",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_3_doubling",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_3_threshold_zero",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_3_linear",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_3_linear_unique",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.BetValue",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.bets_value_single",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_3_vector",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_3_monotone_iff",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_3_nontrivial_iff",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_3_positive_sum",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.theorem_4",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.theorem_4_unique",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_2_without_nontriviality",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.deFinettiAxioms_instance",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/Bets.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_2_additivity_example",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/BetExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.ExpectedUtilityBets",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/BetExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_2_equally_likely",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/BetExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_2_any_utility",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/BetExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_2_risk_averse_violates",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/BetExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_2_risk_averse_instance",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/BetExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.bets_sum_rank",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/BetExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.bets_nsmul_cancel",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/BetExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_2_symmetric_expectation",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/BetExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_4_odds",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/BetExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_4_certainty_equivalent",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/BetExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_4_elicit_probability",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/BetExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.RouletteLottery",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/BetExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.RouletteValue",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/BetExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_4_roulette_affine",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/BetExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_4_roulette_additive",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/BetExamples.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.IsExpectation",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/BetsInfinite.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.BoundedBetAxioms",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/BetsInfinite.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.infinite_expectation_mono",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/BetsInfinite.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.infinite_expectation_bound",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/BetsInfinite.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_2_infinite_states",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/BetsInfinite.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_2_infinite_unique",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/BetsInfinite.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.EventBet",
+      "kind": "def",
+      "module": "GilboaLotteriesBets/BetsInfinite.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_2_infinite_probability",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/BetsInfinite.lean"
+    },
+    {
+      "name": "Gilboa.LotteriesBets.claim_10_2_infinite_instance",
+      "kind": "theorem",
+      "module": "GilboaLotteriesBets/BetsInfinite.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Gilboa.LotteriesBets.BookLottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_2_sum_well_defined": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.lottery_finsum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.lotteryEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.lotteryEquiv_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_2_mixing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.expectedUtility_eq_finsum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.Independence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.VNMAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.ForwardIndependence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.BackwardIndependence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.backward_iff_strictIndependence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.vnmAxioms_iff_mixtureAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.theorem_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.theorem_3_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.theorem_3_necessity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.vnmAxioms_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.footnote_70": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.footnote_70_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.footnote_65_backward_suffices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.CertaintyPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.footnote_65_forward_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.segment_strictIndependence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.segment_independence_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.segment_mix_both": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.segment_above_base": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.segment_strict_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.fact_15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.fact_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.segment_substitution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_2_high_enough_weight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.petersburgProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.petersburgPrize": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.petersburg_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_1_expected_prize_infinite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_1_expected_log_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_1_log_certainty_equivalent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.footnote_63": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.footnote_63_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.NeverRiskDeath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_2_death_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.footnote_66_refusals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.footnote_66_acceptances": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.elicitation_two_outcomes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_4_normalised": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_4_elicit_between": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_4_dollar_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_4_elicit_above": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_4_elicit_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.AgreeOnBinary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.elicitation_segment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_4_binary_comparisons_determine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.differences_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_2_parallel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_2_midpoints_identical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.PullPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.restrict_map_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.restrict_map_pure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.restrict_expectedUtility_map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.restrict_vnmAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.RepOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.restrict_support_map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.restrict_exists_map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.repOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.repOn_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.repOn_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.repOn_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.repOn_normalised": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.repOn_agree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_patching": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.BetterWeights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.WorseWeights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_1_better_open": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_1_worse_open": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_1_disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_1_sets_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_1_sets_nonempty_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_1_calibration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.algebraic_iConvexComb_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.algebraic_lottery_induction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_1_substitution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_1_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.Replaced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_1_replacement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_1_elimination": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_1_indifferent_extremes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_1_best_worst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.PrefInterval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_1_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_1_nested_agree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.algebraic_finite_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.theorem_3_algebraic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.Triangle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.triPoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.geometric_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_2_triangle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_2_corners": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.geometric_point_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.SidePoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_2_unique_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.geometric_weight_interior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_2_curve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_2_slide": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_2_linear_function": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_2_curves_parallel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_2_expected_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.FanIndex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.FanPref": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.geometric_fan_level": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.footnote_69": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.RayOpen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.rayTopology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_3_segments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_3_affine_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_3_translation_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_3_finer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.ParabolaGap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.radial_parabolaGap_rayOpen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_3_not_standard": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_3_addition_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_3_star_not_open": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.PrintedNeighbourhood": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_3_neighbourhood_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.LotteryOpen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.lotteryTopology": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_3_continuity_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.radial_mix_interchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_3_mixing_separately_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_3_mixing_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.separation_absorbent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.separation_gauge_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.separation_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_3_separation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.DiffA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.DiffB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.DiffAll": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.separation_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_3_mem_A": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_3_mem_B": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_3_disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_3_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_3_mixed_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_3_convex_A": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_3_convex_B": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_3_B_open": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_3_A_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_3_B_not_open_in_space": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.Centre": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.separation_centre_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.separation_centre_diff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.separation_exists_multiple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.ConeExt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.separation_coneExt_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.separation_coneExt_rayOpen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.separation_coneExt_disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.theorem_3_separation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_9_3_3_affine_expected_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.BetContinuity": [],
+    "Gilboa.LotteriesBets.Additivity": [],
+    "Gilboa.LotteriesBets.BetMonotonicity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.BetNontriviality": [],
+    "Gilboa.LotteriesBets.ProbVector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.DeFinettiAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_3_reduction": [
+      "propext"
+    ],
+    "Gilboa.LotteriesBets.claim_10_3_midpoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_3_dyadic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.bets_exists_dyadic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_3_segment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.BetA": [
+      "propext"
+    ],
+    "Gilboa.LotteriesBets.BetB": [
+      "propext"
+    ],
+    "Gilboa.LotteriesBets.claim_10_3_A_B": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_3_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_3_separation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_3_doubling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_3_threshold_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_3_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_3_linear_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.BetValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.bets_value_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_3_vector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_3_monotone_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_3_nontrivial_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_3_positive_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.theorem_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.theorem_4_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_2_without_nontriviality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.deFinettiAxioms_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_2_additivity_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.ExpectedUtilityBets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_2_equally_likely": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_2_any_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_2_risk_averse_violates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_2_risk_averse_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.bets_sum_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.bets_nsmul_cancel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_2_symmetric_expectation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_4_odds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_4_certainty_equivalent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_4_elicit_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.RouletteLottery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.RouletteValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_4_roulette_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_4_roulette_additive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.IsExpectation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.BoundedBetAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.infinite_expectation_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.infinite_expectation_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_2_infinite_states": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_2_infinite_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.EventBet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_2_infinite_probability": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.LotteriesBets.claim_10_2_infinite_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "GilboaLotteriesBets/Lotteries.lean": "85c5458cc2cc34cd43b8bb18eed568fa566dc406422b34fea3d7e4f34f9738a3",
+    "GilboaLotteriesBets/SegmentFacts.lean": "219e3ec69d2b5bfac160590e25f0f09c3bae5d6a8c734b2aaeea8746d099d947",
+    "GilboaLotteriesBets/LotteryExamples.lean": "1e23e74030fb7ac720c1726923e6cd8bdb15a5c8d5b55d69b6bd648673f51950",
+    "GilboaLotteriesBets/Elicitation.lean": "53e7b7e7981c83f12d35291c4ad7436e545380103a2e521d10d035dae379c866",
+    "GilboaLotteriesBets/Differences.lean": "136d28cbad417d26ba545dfb3a8fd88d1fc3f09d7c718e5c12a257174d175636",
+    "GilboaLotteriesBets/Restriction.lean": "474eba8675082dbbeab6eb95b32556eff63273b1c93be5e921d400cc7bd6b07e",
+    "GilboaLotteriesBets/AlgebraicProof.lean": "c3997026cf6135d927790332fb6ecdeda780d8c59b9688ee1816b631e9740ed2",
+    "GilboaLotteriesBets/GeometricProof.lean": "84d8d258ff4e732966c3b33cdea002aa47eafe28872b973888ae7fc1e2866486",
+    "GilboaLotteriesBets/RadialTopology.lean": "4c5ad662b5c270736561f9f2103bb00f7a04c2c78df5b3af904ef0a637ab9284",
+    "GilboaLotteriesBets/RaySeparation.lean": "aaaa62e5019524320440482de2a738f49f620499195db522ee704777af1f6904",
+    "GilboaLotteriesBets/SeparationProof.lean": "7e562c74645b64cae0450b81cd5312e9b18558395fce0e42e7c81e2a0284abd1",
+    "GilboaLotteriesBets/Bets.lean": "5174d0b34d18e925d4ec586b5baf4b568794ed0c936ec893ad8dfe7ec0c7faf5",
+    "GilboaLotteriesBets/BetExamples.lean": "5282df19020bd5827af19da03b92f1243467f43f30658ece22e7d67cfbdf3e74",
+    "GilboaLotteriesBets/BetsInfinite.lean": "c1817aa57481cf12d426eeb5c811d61dac6208dc22d75d3f08237796a7dbe43e",
+    "GilboaLotteriesBets.lean": "141b29cc302550fdb639a34ff36748d85aad00174d8d77dcd68d67955d609b70",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "e7d7a77dfb01e06bf5b23d03704fd3c134d81b5d7afbaedee2a86f9c97c3cc16",
+    "lake-manifest.json": "7f6c11f15701b1f98fab7a7398d6d81bca34c2558d77914f43c0762f082ad4f5",
+    "proof-manifest.json": "93a824f1e896a8177d05bc61df2b30db91a6c46770ca4daeb11cb3db84cd459d",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "bbe7d3d938030ebeddbe5ffb25b773a758401d668ea6d2225bc8b7834193df7f",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Gilboa, Theory of Decision under Uncertainty (draft of 22 July 2008), Chapters 9 and 10: expected utility and subjective probability from bets.",
+  "source": "Itzhak Gilboa, Theory of Decision under Uncertainty, lecture-notes draft of 22 July 2008, Chapters 9 and 10. Exact scope: docs/source-map.md."
+}

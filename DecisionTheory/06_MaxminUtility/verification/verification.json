@@ -1,0 +1,3176 @@
+{
+  "checked_at_utc": "2026-12-26T00:12:16.435826+00:00",
+  "theorems": 217,
+  "module_theorems": {
+    "GilboaMaxminUtility/Priors.lean": 41,
+    "GilboaMaxminUtility/SuperlinearFunctionals.lean": 5,
+    "GilboaMaxminUtility/CapacityCore.lean": 12,
+    "GilboaMaxminUtility/MaxminAxioms.lean": 18,
+    "GilboaMaxminUtility/MaxminTheorem.lean": 15,
+    "GilboaMaxminUtility/ChoquetComparison.lean": 9,
+    "GilboaMaxminUtility/PriorExamples.lean": 21,
+    "GilboaMaxminUtility/MaxminApplications.lean": 19,
+    "GilboaMaxminUtility/PreferenceCones.lean": 11,
+    "GilboaMaxminUtility/BewleyTheorem.lean": 13,
+    "GilboaMaxminUtility/BewleyStrict.lean": 11,
+    "GilboaMaxminUtility/TwoRationalities.lean": 14,
+    "GilboaMaxminUtility/EllsbergParadox.lean": 28
+  },
+  "audited_declarations": 313,
+  "declarations": [
+    {
+      "name": "Gilboa.MaxminUtility.priorMean",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsPriorSet",
+      "kind": "structure",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsPriorSet.mk",
+      "kind": "constructor",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsPriorSet.nonempty",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsPriorSet.closed",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsPriorSet.prob",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.minExp",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.priorMean_add",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.priorMean_smul",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.priorMean_const",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.priorMean_affine",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.priorMean_mono",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.priorMean_sub",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.priorMean_combo",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.priorMean_continuous",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.priorMean_indicator",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.exists_weights",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.isClosed_isProbVector",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.isProbVector_combo",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.convex_isProbVector",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.isProbVector_le_one",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsPriorSet.isCompact",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.allPriors_isPriorSet",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.singleton_isPriorSet",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.minExp_bddBelow",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.minExp_le",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.le_minExp",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_2_min_attained",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsPriorSet.exists_minimizer",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.minExp_singleton",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.minExp_const",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.minExp_mono",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.minExp_affine",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.minExp_add_const",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.minExp_smul",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.minExp_superadditive",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.minExp_lipschitz",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.minExp_continuous",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.minExp_anti",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_2_convex_hull",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.footnote_123",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.isCompact_convexHull_of_compact",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_2_convex_hull_closed",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.exists_separating",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.mem_iff_minExp_le",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.subset_iff_minExp_le",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.eq_of_minExp_eq",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_4_same_hull",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/Priors.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsSuperlinear",
+      "kind": "structure",
+      "module": "GilboaMaxminUtility/SuperlinearFunctionals.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsSuperlinear.mk",
+      "kind": "constructor",
+      "module": "GilboaMaxminUtility/SuperlinearFunctionals.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsSuperlinear.mono",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/SuperlinearFunctionals.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsSuperlinear.smul",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/SuperlinearFunctionals.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsSuperlinear.add",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/SuperlinearFunctionals.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsSuperlinear.one",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/SuperlinearFunctionals.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsSuperlinear.neg_one",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/SuperlinearFunctionals.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsSuperlinear.zero",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/SuperlinearFunctionals.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.priorsOf",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/SuperlinearFunctionals.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsSuperlinear.exists_prior",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/SuperlinearFunctionals.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsSuperlinear.eq_minExp",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/SuperlinearFunctionals.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.minExp_isSuperlinear",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/SuperlinearFunctionals.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.superlinear_iff_existsUnique",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/SuperlinearFunctionals.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_1_marginal",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/CapacityCore.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.isConvexGame_iff",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/CapacityCore.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.priorCore",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/CapacityCore.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.priorCore_eq_core",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/CapacityCore.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.priorCore_isPriorSet",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/CapacityCore.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.priorCore_convex",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/CapacityCore.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_1_shapley",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/CapacityCore.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.choquet_two_indicators",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/CapacityCore.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.choquet_isLeast_core",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/CapacityCore.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_1_schmeidler_game",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/CapacityCore.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_1_schmeidler",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/CapacityCore.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.choquet_neg_set",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/CapacityCore.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_2_concave",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/CapacityCore.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.CIndependence",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.UncertaintyAversion",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.halfWeight",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.HalfUncertaintyAversion",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.MaxminAxioms",
+      "kind": "structure",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.MaxminAxioms.mk",
+      "kind": "constructor",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.MaxminAxioms.weakOrder",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.MaxminAxioms.continuity",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.MaxminAxioms.cIndependence",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.MaxminAxioms.monotonicity",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.MaxminAxioms.nontrivial",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.MaxminAxioms.uncertaintyAversion",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.halfWeight_pos",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.UncertaintyAversion.half",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_3_independence_cIndependence",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_3_independence_aversion",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_3_anscombeAumann",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.maxminValue",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsMaxminRep",
+      "kind": "structure",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsMaxminRep.mk",
+      "kind": "constructor",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsMaxminRep.priors",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsMaxminRep.convex",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsMaxminRep.nonconstant",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsMaxminRep.represents",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.maxminValue_const",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.maxminValue_affine",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.maxminValue_mix_le",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.maxminValue_mix_const",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsMaxminRep.const_iff",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsMaxminRep.strict_iff",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsMaxminRep.indiff_iff",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsMaxminRep.weakOrder",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsMaxminRep.outcomeNontrivial",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsMaxminRep.continuity",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsMaxminRep.axioms",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.theorem_9_instance",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_3_schmeidler_cIndependence",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminAxioms.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.exists_lottery_index",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.exists_constant_utility",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.nonconstant_of_not_weak",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.exists_lottery_utility",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.exists_act_utility",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.exists_common_bound",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.exists_superlinear",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.exists_priors_of_axioms",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.theorem_9",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.footnote_124",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.theorem_9_outcomes",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.eq_of_eq_on_acts",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsMaxminRep.priors_unique",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsMaxminRep.affine",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.theorem_9_unique",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_2_cognitive",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/ChoquetComparison.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_2_nonconvex",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/ChoquetComparison.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_2_both",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/ChoquetComparison.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_1_aversion_iff_convex",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/ChoquetComparison.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_2_uncertainty_liking",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/ChoquetComparison.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.majorityGame_isCapacity",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/ChoquetComparison.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_2_empty_core",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/ChoquetComparison.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_2_nonconvex_core",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/ChoquetComparison.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_2_choquet_not_maxmin",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/ChoquetComparison.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.FinitelyDescribed",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.priorCore_finitelyDescribed",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.not_finitelyDescribed",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.sqDist",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.sqDist_continuous",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.sqDist_combo_le",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.arcHeight",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.arcPoint",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.arcPoint_apply",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.arcHeight_facts",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.disc_not_finitelyDescribed",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_2_six_numbers",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.priorsC1",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.priorsC1_isPriorSet",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_2_C1",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_2_conditional",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.priorsC2",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.priorsC2Closed",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.centre_C2_facts",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_2_C2",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.priorsC2Closed_isPriorSet",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_2_C2_not_closed",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.priorsC3",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.priorsC3Closed",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.sqDist_two_points",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_2_C3_printed_false",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.centre_C3_facts",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_2_C3",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.priorsC3Closed_isPriorSet",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_2_maxmin_not_choquet",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PriorExamples.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.intervalPriors",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/MaxminApplications.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.isProbVector_two",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminApplications.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.priorMean_two",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminApplications.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.intervalPriors_isPriorSet",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminApplications.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.minExp_intervalPriors",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminApplications.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.intervalPriors_zero_one",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminApplications.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.utilityOf_coinBet",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminApplications.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_4_all_priors",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminApplications.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_4_smaller_set",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminApplications.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_4_core",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminApplications.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_5_second_order",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminApplications.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.costValue",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/MaxminApplications.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.indicatorCost",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/MaxminApplications.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.indicatorCost_values",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminApplications.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_5_cost",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminApplications.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsConvexCost",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/MaxminApplications.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsConcaveCost",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/MaxminApplications.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_5_cost_convex",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminApplications.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_5_concave_printed_false",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminApplications.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_8_no_trade",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminApplications.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_8_single_prior",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminApplications.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_8_more_uncertainty",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminApplications.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_8_example",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminApplications.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.footnote_132",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/MaxminApplications.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.dualPriors",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/PreferenceCones.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.dualPriors_closed_convex",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PreferenceCones.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.normalize_weights",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PreferenceCones.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.closed_cone_priors",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PreferenceCones.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.open_cone_priors",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PreferenceCones.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.exists_weight_near_one",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PreferenceCones.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.exists_weight_near_zero",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PreferenceCones.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.prefCone",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/PreferenceCones.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.prefCone_smul",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PreferenceCones.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.prefCone_mem_iff",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PreferenceCones.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.prefCone_add",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PreferenceCones.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.exists_act_difference",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PreferenceCones.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.prefCone_mem_iff_const",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/PreferenceCones.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.ConstantCompleteness",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.ClosedMixtures",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.ObjectiveAxioms",
+      "kind": "structure",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.ObjectiveAxioms.mk",
+      "kind": "constructor",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.ObjectiveAxioms.refl",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.ObjectiveAxioms.trans",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.ObjectiveAxioms.constantCompleteness",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.ObjectiveAxioms.continuity",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.ObjectiveAxioms.independence",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.ObjectiveAxioms.monotonicity",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.ObjectiveAxioms.nontrivial",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsUnanimityRep",
+      "kind": "structure",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsUnanimityRep.mk",
+      "kind": "constructor",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsUnanimityRep.priors",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsUnanimityRep.convex",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsUnanimityRep.nonconstant",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsUnanimityRep.represents",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.priorMean_constAct",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.priorMean_mix",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsUnanimityRep.const_iff",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsUnanimityRep.iff_minExp",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsUnanimityRep.axioms",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.ObjectiveAxioms.exists_utility",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.ObjectiveAxioms.exists_priors",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_6_bewley",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_6_instance",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.eq_of_nonneg_iff",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsUnanimityRep.affine",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_6_unique",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_6_complete_iff",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/BewleyTheorem.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.OpenMixtures",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.StrictObjectiveAxioms",
+      "kind": "structure",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.StrictObjectiveAxioms.mk",
+      "kind": "constructor",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.StrictObjectiveAxioms.irrefl",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.StrictObjectiveAxioms.trans",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.StrictObjectiveAxioms.constantOrder",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.StrictObjectiveAxioms.openMixtures",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.StrictObjectiveAxioms.independence",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.StrictObjectiveAxioms.strictMonotonicity",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.StrictObjectiveAxioms.nontrivial",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsBewleyRep",
+      "kind": "structure",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsBewleyRep.mk",
+      "kind": "constructor",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsBewleyRep.priors",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsBewleyRep.convex",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsBewleyRep.nonconstant",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsBewleyRep.represents",
+      "kind": "projection",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.minExp_pos_iff",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsBewleyRep.iff_minExp",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsBewleyRep.const_iff",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.IsBewleyRep.axioms",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.StrictObjectiveAxioms.exists_utility",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.mix_mix_common",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.StrictObjectiveAxioms.exchange",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.StrictObjectiveAxioms.exists_priors",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_6_bewley_strict",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_6_strict_instance",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_6_strict_unique",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/BewleyStrict.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.Consistency",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/TwoRationalities.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.Caution",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/TwoRationalities.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.exists_act_and_constant",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/TwoRationalities.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_7_consistency",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/TwoRationalities.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_7_caution",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/TwoRationalities.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_7_both",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/TwoRationalities.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.affine_of_strict_imp",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/TwoRationalities.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_7_consistency_general",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/TwoRationalities.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_7_caution_general",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/TwoRationalities.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_7_representation",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/TwoRationalities.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_7_single_set",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/TwoRationalities.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.intervalUnanimity",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/TwoRationalities.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.intervalMaxmin",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/TwoRationalities.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.interval_reps",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/TwoRationalities.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_7_proper_subset",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/TwoRationalities.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_7_independence",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/TwoRationalities.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_7_cycle",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/TwoRationalities.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_18_7_cycle_instance",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/TwoRationalities.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_13_3_reasoned_choice",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.UrnState",
+      "kind": "abbrev",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.urnStates",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.urnBet",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_13_3_two_urn_matrix",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_13_3_two_urn_agree",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_13_3_two_urn_p2",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_13_3_two_urn_black",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_13_3_two_urn_paradox",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.winProb",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.winProb_add",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.urnBet_expectedUtility",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_13_3_no_expected_utility",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_13_3_no_probabilistic_rule",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.singleUrnBet",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_13_3_single_urn_p2",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_13_3_single_urn_paradox",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_13_3_single_urn_no_rule",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.singleUrnPriors",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.singleUrn_means",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.singleUrnPriors_mem",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_13_3_single_urn_ranges",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.minExp_eq_of_attained",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.singleUrnPriors_isPriorSet",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_13_3_single_urn_maxmin",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.twoUrnPriors",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.sum_urnState",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.sureUrnPrior",
+      "kind": "def",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.sureUrnPrior_mem",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.twoUrnPriors_isPriorSet",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_13_3_two_urn_maxmin",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_13_3_two_urn_instance",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_13_3_symmetric_prior",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_13_3_symmetric_prior_instance",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_13_3_larger_model",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    },
+    {
+      "name": "Gilboa.MaxminUtility.claim_13_3_exponential",
+      "kind": "theorem",
+      "module": "GilboaMaxminUtility/EllsbergParadox.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Gilboa.MaxminUtility.priorMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsPriorSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsPriorSet.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsPriorSet.nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsPriorSet.closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsPriorSet.prob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.minExp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.priorMean_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.priorMean_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.priorMean_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.priorMean_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.priorMean_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.priorMean_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.priorMean_combo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.priorMean_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.priorMean_indicator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.exists_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.isClosed_isProbVector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.isProbVector_combo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.convex_isProbVector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.isProbVector_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsPriorSet.isCompact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.allPriors_isPriorSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.singleton_isPriorSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.minExp_bddBelow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.minExp_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.le_minExp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_2_min_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsPriorSet.exists_minimizer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.minExp_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.minExp_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.minExp_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.minExp_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.minExp_add_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.minExp_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.minExp_superadditive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.minExp_lipschitz": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.minExp_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.minExp_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_2_convex_hull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.footnote_123": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.isCompact_convexHull_of_compact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_2_convex_hull_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.exists_separating": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.mem_iff_minExp_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.subset_iff_minExp_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.eq_of_minExp_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_4_same_hull": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsSuperlinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsSuperlinear.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsSuperlinear.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsSuperlinear.smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsSuperlinear.add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsSuperlinear.one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsSuperlinear.neg_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsSuperlinear.zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.priorsOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsSuperlinear.exists_prior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsSuperlinear.eq_minExp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.minExp_isSuperlinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.superlinear_iff_existsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_1_marginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.isConvexGame_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.priorCore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.priorCore_eq_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.priorCore_isPriorSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.priorCore_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_1_shapley": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.choquet_two_indicators": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.choquet_isLeast_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_1_schmeidler_game": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_1_schmeidler": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.choquet_neg_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_2_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.CIndependence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.UncertaintyAversion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.halfWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.HalfUncertaintyAversion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.MaxminAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.MaxminAxioms.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.MaxminAxioms.weakOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.MaxminAxioms.continuity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.MaxminAxioms.cIndependence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.MaxminAxioms.monotonicity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.MaxminAxioms.nontrivial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.MaxminAxioms.uncertaintyAversion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.halfWeight_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.UncertaintyAversion.half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_3_independence_cIndependence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_3_independence_aversion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_3_anscombeAumann": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.maxminValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsMaxminRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsMaxminRep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsMaxminRep.priors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsMaxminRep.convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsMaxminRep.nonconstant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsMaxminRep.represents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.maxminValue_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.maxminValue_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.maxminValue_mix_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.maxminValue_mix_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsMaxminRep.const_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsMaxminRep.strict_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsMaxminRep.indiff_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsMaxminRep.weakOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsMaxminRep.outcomeNontrivial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsMaxminRep.continuity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsMaxminRep.axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.theorem_9_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_3_schmeidler_cIndependence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.exists_lottery_index": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.exists_constant_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.nonconstant_of_not_weak": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.exists_lottery_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.exists_act_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.exists_common_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.exists_superlinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.exists_priors_of_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.theorem_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.footnote_124": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.theorem_9_outcomes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.eq_of_eq_on_acts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsMaxminRep.priors_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsMaxminRep.affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.theorem_9_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_2_cognitive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_2_nonconvex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_2_both": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_1_aversion_iff_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_2_uncertainty_liking": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.majorityGame_isCapacity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_2_empty_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_2_nonconvex_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_2_choquet_not_maxmin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.FinitelyDescribed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.priorCore_finitelyDescribed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.not_finitelyDescribed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.sqDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.sqDist_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.sqDist_combo_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.arcHeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.arcPoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.arcPoint_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.arcHeight_facts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.disc_not_finitelyDescribed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_2_six_numbers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.priorsC1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.priorsC1_isPriorSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_2_C1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_2_conditional": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.priorsC2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.priorsC2Closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.centre_C2_facts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_2_C2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.priorsC2Closed_isPriorSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_2_C2_not_closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.priorsC3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.priorsC3Closed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.sqDist_two_points": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_2_C3_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.centre_C3_facts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_2_C3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.priorsC3Closed_isPriorSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_2_maxmin_not_choquet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.intervalPriors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.isProbVector_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.priorMean_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.intervalPriors_isPriorSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.minExp_intervalPriors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.intervalPriors_zero_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.utilityOf_coinBet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_4_all_priors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_4_smaller_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_4_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_5_second_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.costValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.indicatorCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.indicatorCost_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_5_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsConvexCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsConcaveCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_5_cost_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_5_concave_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_8_no_trade": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_8_single_prior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_8_more_uncertainty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_8_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.footnote_132": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.dualPriors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.dualPriors_closed_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.normalize_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.closed_cone_priors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.open_cone_priors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.exists_weight_near_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.exists_weight_near_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.prefCone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.prefCone_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.prefCone_mem_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.prefCone_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.exists_act_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.prefCone_mem_iff_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.ConstantCompleteness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.ClosedMixtures": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.ObjectiveAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.ObjectiveAxioms.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.ObjectiveAxioms.refl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.ObjectiveAxioms.trans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.ObjectiveAxioms.constantCompleteness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.ObjectiveAxioms.continuity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.ObjectiveAxioms.independence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.ObjectiveAxioms.monotonicity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.ObjectiveAxioms.nontrivial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsUnanimityRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsUnanimityRep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsUnanimityRep.priors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsUnanimityRep.convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsUnanimityRep.nonconstant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsUnanimityRep.represents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.priorMean_constAct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.priorMean_mix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsUnanimityRep.const_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsUnanimityRep.iff_minExp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsUnanimityRep.axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.ObjectiveAxioms.exists_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.ObjectiveAxioms.exists_priors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_6_bewley": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_6_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.eq_of_nonneg_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsUnanimityRep.affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_6_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_6_complete_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.OpenMixtures": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.StrictObjectiveAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.StrictObjectiveAxioms.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.StrictObjectiveAxioms.irrefl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.StrictObjectiveAxioms.trans": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.StrictObjectiveAxioms.constantOrder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.StrictObjectiveAxioms.openMixtures": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.StrictObjectiveAxioms.independence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.StrictObjectiveAxioms.strictMonotonicity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.StrictObjectiveAxioms.nontrivial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsBewleyRep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsBewleyRep.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsBewleyRep.priors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsBewleyRep.convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsBewleyRep.nonconstant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsBewleyRep.represents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.minExp_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsBewleyRep.iff_minExp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsBewleyRep.const_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.IsBewleyRep.axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.StrictObjectiveAxioms.exists_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.mix_mix_common": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.StrictObjectiveAxioms.exchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.StrictObjectiveAxioms.exists_priors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_6_bewley_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_6_strict_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_6_strict_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.Consistency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.Caution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.exists_act_and_constant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_7_consistency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_7_caution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_7_both": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.affine_of_strict_imp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_7_consistency_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_7_caution_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_7_representation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_7_single_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.intervalUnanimity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.intervalMaxmin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.interval_reps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_7_proper_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_7_independence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_7_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_18_7_cycle_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_13_3_reasoned_choice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.UrnState": [],
+    "Gilboa.MaxminUtility.urnStates": [
+      "propext"
+    ],
+    "Gilboa.MaxminUtility.urnBet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_13_3_two_urn_matrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_13_3_two_urn_agree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_13_3_two_urn_p2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_13_3_two_urn_black": [],
+    "Gilboa.MaxminUtility.claim_13_3_two_urn_paradox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.winProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.winProb_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.urnBet_expectedUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_13_3_no_expected_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_13_3_no_probabilistic_rule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.singleUrnBet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_13_3_single_urn_p2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_13_3_single_urn_paradox": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_13_3_single_urn_no_rule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.singleUrnPriors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.singleUrn_means": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.singleUrnPriors_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_13_3_single_urn_ranges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.minExp_eq_of_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.singleUrnPriors_isPriorSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_13_3_single_urn_maxmin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.twoUrnPriors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.sum_urnState": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.sureUrnPrior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.sureUrnPrior_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.twoUrnPriors_isPriorSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_13_3_two_urn_maxmin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_13_3_two_urn_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_13_3_symmetric_prior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_13_3_symmetric_prior_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_13_3_larger_model": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Gilboa.MaxminUtility.claim_13_3_exponential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "GilboaMaxminUtility/Priors.lean": "4741e19c045c141e95814d234311cc40e4376ad05f5582c402c6783c16c6cc6c",
+    "GilboaMaxminUtility/SuperlinearFunctionals.lean": "01a3465472cb40f7c523a22218b87cf326a9800d2bd820e11e6d83c489f88cbd",
+    "GilboaMaxminUtility/CapacityCore.lean": "876d541b0df018d3c6b639e0126b91053dcecaa3aac784a3dd7d387b846b3ed1",
+    "GilboaMaxminUtility/MaxminAxioms.lean": "3a1d84de65835ecdab9a979b8db32ec800ce3b760bc5b49b99ac03c96d222dc8",
+    "GilboaMaxminUtility/MaxminTheorem.lean": "7cecee64400a61e9576760d50e3f0d1d8541dbd9a5928ca0910d1b29bed41975",
+    "GilboaMaxminUtility/ChoquetComparison.lean": "88f5aeaba28faeaae2e5ddadbd07066c69a56d5339c849c7717cc116ad1007cf",
+    "GilboaMaxminUtility/PriorExamples.lean": "05802b326fe7e17e30dc27a7a0022df13ef37af909c8c2ca9be980abbc6a778f",
+    "GilboaMaxminUtility/MaxminApplications.lean": "397b3589e9638bf81e990fdf29787d82987ee9835555cb1e9f4bb53586d48a0b",
+    "GilboaMaxminUtility/PreferenceCones.lean": "bb7554b6237e6d4153e3e78639d192777e691448c1c9da65ce68c8c70723e56e",
+    "GilboaMaxminUtility/BewleyTheorem.lean": "7b42baff5af841049bfd711af612ae1c446db666f1c3bd550a7fc3efffc69563",
+    "GilboaMaxminUtility/BewleyStrict.lean": "6c17a43e79cec0e851595bc6f809bbb0862b013a94261fe45ce9c42911ec5d1a",
+    "GilboaMaxminUtility/TwoRationalities.lean": "ad94bcb65018323d1bee6b8181f5345b69e6950a7f9c1db714d4f4486e102c5b",
+    "GilboaMaxminUtility/EllsbergParadox.lean": "1c0c0e9aa780acdfdb8444019e13bea3fe69860ea06792cf326929c35cba9c59",
+    "GilboaMaxminUtility.lean": "65f6b5dc5a68aa9fd7e18d1b9e8351e4ff9f5c97ae6e4088bc102d7566a939a5",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "6f7deba30c28c63cd0cbb4420fa7b76c7ff94a44ec08cf3be0c5dcce41d876fd",
+    "lake-manifest.json": "2cfeead7d54acf68abcec1bcd295ff48d1c70b1c99a95720f5b9d0546aa12df3",
+    "proof-manifest.json": "44c7b3654c64ca95fb7c1b20d6e5acdbfe68a7ab4696aad6df595f11b1cc6c8a",
+    "scripts/verify.py": "a70b1fa704dd590f937f8b37682afa88a9d85a9150065acb935c7d2c9589da3b",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "635a118f4992e7ae2ac71ec140ffa78b25f256d5d3e2d5933d542123177c53f6",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Gilboa, Theory of Decision under Uncertainty (draft of 22 July 2008), Chapter 18 and the Ellsberg examples of Section 13.3: maxmin expected utility.",
+  "source": "Itzhak Gilboa, Theory of Decision under Uncertainty, lecture-notes draft of 22 July 2008, Chapter 18 (pp. 225-240) and Section 13.3. Exact scope: docs/source-map.md."
+}
