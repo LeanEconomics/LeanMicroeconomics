@@ -1,4 +1,26 @@
-# Kreps Foundations in Lean
+# Microeconomic Theory in Lean
+
+Lean 4 formalizations of textbooks in microeconomic theory, checked against Mathlib: consumer and
+producer theory, general equilibrium, game theory, industrial organization, auctions, contracts,
+mechanism design, revealed preference and decision theory. It began with Kreps, *Microeconomic
+Foundations I*, and now covers these books. Each section below lists the projects, what is proved
+and what remains open.
+
+| Book | Folder |
+| --- | --- |
+| [Kreps, *Microeconomic Foundations I*](#kreps-microeconomic-foundations-i) | `Volume1/` |
+| [Mas-Colell, Whinston and Green (MWG), *Microeconomic Theory*](#mas-colell-whinston-and-green-microeconomic-theory) | `MicroeconomicTheory/` |
+| [Tirole, *The Theory of Industrial Organization*](#tirole-the-theory-of-industrial-organization) | `IndustrialOrganization/` |
+| [Osborne and Rubinstein, *A Course in Game Theory*](#osborne-and-rubinstein-a-course-in-game-theory) | `GameTheory/` |
+| [Krishna, *Auction Theory*](#krishna-auction-theory) | `AuctionTheory/` |
+| [Laffont and Martimort, *The Theory of Incentives*](#laffont-and-martimort-the-theory-of-incentives) | `IncentiveTheory/` |
+| [Topkis, *Supermodularity and Complementarity*](#topkis-supermodularity-and-complementarity) | `Supermodularity/` |
+| [Chambers and Echenique, *Revealed Preference Theory*](#chambers-and-echenique-revealed-preference-theory) | `RevealedPreferenceTheory/` |
+| [Börgers, *An Introduction to the Theory of Mechanism Design*](#börgers-an-introduction-to-the-theory-of-mechanism-design) | `MechanismDesign/` |
+| [Strzalecki, *Stochastic Choice Theory*](#strzalecki-stochastic-choice-theory) | `StochasticChoiceTheory/` |
+| [Gilboa, *Theory of Decision under Uncertainty*](#gilboa-theory-of-decision-under-uncertainty) | `DecisionTheory/` |
+
+## Kreps, *Microeconomic Foundations I*
 
 A chapter-by-chapter formalization of David M. Kreps, *Microeconomic Foundations I:
 Choice and Competitive Markets*. The [proposal](PROPOSAL-KrepsFoundations.md) specifies
