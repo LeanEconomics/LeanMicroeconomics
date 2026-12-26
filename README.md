@@ -340,8 +340,9 @@ Lake library `Gilboa<Project>` and namespace `Gilboa.<Project>`.
 | [DecisionTheory/06_MaxminUtility](DecisionTheory/06_MaxminUtility/README.md) | Chapter 18 and Section 13.3: maxmin expected utility and Ellsberg's paradox | 217 theorems / 313 declarations; fresh audit passed | [Project overview](DecisionTheory/06_MaxminUtility/README.md) |
 | [DecisionTheory/07_CaseBased](DecisionTheory/07_CaseBased/README.md) | Chapters 19 and 20: case-based beliefs and similarity-weighted frequencies | 157 theorems / 240 declarations; fresh audit passed | [Project overview](DecisionTheory/07_CaseBased/README.md) |
 | [DecisionTheory/08_StatesEvidence](DecisionTheory/08_StatesEvidence/README.md) | Chapters 4, 5, 12 and most of 6: indifference, frequencies, evidence and states | 323 theorems / 438 declarations; fresh audit passed | [Project overview](DecisionTheory/08_StatesEvidence/README.md) |
+| [DecisionTheory/09_Exchangeability](DecisionTheory/09_Exchangeability/README.md) | Section 6.3.3: exchangeability and the law of large numbers | 101 theorems / 119 declarations; fresh audit passed | [Project overview](DecisionTheory/09_Exchangeability/README.md) |
 
-Implemented Gilboa projects: 01, 02, 03, 05, 06, 07, 08.
+Implemented Gilboa projects: 01, 02, 03, 05, 06, 07, 08, 09.
 
 ## Build and verify
 
