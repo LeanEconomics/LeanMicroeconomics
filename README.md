@@ -337,8 +337,9 @@ Lake library `Gilboa<Project>` and namespace `Gilboa.<Project>`.
 | [DecisionTheory/02_LotteriesBets](DecisionTheory/02_LotteriesBets/README.md) | Chapters 9 and 10: expected utility, and probability from bets | 164 theorems / 212 declarations; fresh audit passed | [Project overview](DecisionTheory/02_LotteriesBets/README.md) |
 | [DecisionTheory/03_QualitativeProbability](DecisionTheory/03_QualitativeProbability/README.md) | Sections 11.4 and 11.7: finitely additive measures and qualitative probability | 236 theorems / 326 declarations; fresh audit passed | [Project overview](DecisionTheory/03_QualitativeProbability/README.md) |
 | [DecisionTheory/05_ChoquetUtility](DecisionTheory/05_ChoquetUtility/README.md) | Chapters 15 and 16, Sections 17.3 and 17.4: Anscombe-Aumann and Choquet expected utility | 173 theorems / 256 declarations; fresh audit passed | [Project overview](DecisionTheory/05_ChoquetUtility/README.md) |
+| [DecisionTheory/07_CaseBased](DecisionTheory/07_CaseBased/README.md) | Chapters 19 and 20: case-based beliefs and similarity-weighted frequencies | 157 theorems / 240 declarations; fresh audit passed | [Project overview](DecisionTheory/07_CaseBased/README.md) |
 
-Implemented Gilboa projects: 01, 02, 03, 05.
+Implemented Gilboa projects: 01, 02, 03, 05, 07.
 
 ## Build and verify
 
