@@ -8,6 +8,9 @@ of the draft.
 **Target.** Repository LeanMicroeconomics, new top-level folder `DecisionTheory/`.
 
 **Status.** All seven decisions in section 6 approved 26 December 2026. Work started on 26 December 2026, after Strzalecki.
+**All nine projects are implemented (26 December 2026), and no statement in their scope is open.**
+Section 4 lists what was suspected before the work; the checked corrections are in the
+`docs/corrections.md` of each project.
 
 ---
 
